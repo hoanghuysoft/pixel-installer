@@ -145,10 +145,12 @@ class CloudBackupManager(
             runCatching { service.revokeDevice(linkId) }
         }
         SyncTokenStore.clearToken(context)
+        com.techfox.pixelinstaller.core.network.sync.CloudSyncSessionRefresher.refreshGuestProStatus(context)
     }
 
     suspend fun clearLocalSession() {
         SyncTokenStore.clearToken(context)
+        com.techfox.pixelinstaller.core.network.sync.CloudSyncSessionRefresher.refreshGuestProStatus(context)
     }
 
     suspend fun fetchVaultMeta(): Result<CloudVaultMetaUi> = service.getVaultMeta().map { resp ->
