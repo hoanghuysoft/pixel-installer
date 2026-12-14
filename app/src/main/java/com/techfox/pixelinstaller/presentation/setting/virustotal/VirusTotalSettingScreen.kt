@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.presentation.setting.virustotal
 
 import android.content.ClipboardManager
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -149,7 +150,10 @@ fun VirusTotalSettingScreen(
                                     ScannerOptionItem(
                                         title = stringResource(R.string.setting_scanner_appshield_title),
                                         subtitle = if (isBillingAvailable) {
-                                            stringResource(R.string.setting_scanner_appshield_desc)
+                                            stringResource(
+                                                R.string.setting_scanner_appshield_desc,
+                                                uiState.quotaStatus.dailyLimit,
+                                            )
                                         } else {
                                             stringResource(
                                                 R.string.setting_scanner_appshield_desc_opensource,
@@ -172,6 +176,36 @@ fun VirusTotalSettingScreen(
                                 },
                             ),
                         )
+                    }
+
+                    // API key lives here now (upstream 6b49b636): shown only when
+                    // VirusTotal is the primary scanner, instead of its own section.
+                    item {
+                        AnimatedVisibility(visible = uiState.primaryScanner == "virustotal") {
+                            SettingsCardGroup(
+                                title = stringResource(R.string.setting_vt_key_section_header),
+                                items = listOf(
+                                    {
+                                        SettingsSegmentedCard {
+                                            ApiKeySection(
+                                                apiKey = uiState.apiKey,
+                                                onApiKeyChange = { viewModel.setApiKey(it) },
+                                                onPasteClick = {
+                                                    val clipboard = context.getSystemService<ClipboardManager>()
+                                                    val clipText = clipboard?.primaryClip?.getItemAt(0)?.text?.toString().orEmpty().trim()
+                                                    if (clipText.isNotEmpty()) {
+                                                        viewModel.setApiKey(clipText)
+                                                    }
+                                                },
+                                                onGetFreeKeyClick = {
+                                                    runCatching { uriHandler.openUri(VIRUSTOTAL_API_KEY_URL) }
+                                                },
+                                            )
+                                        }
+                                    },
+                                ),
+                            )
+                        }
                     }
 
                     // ── 3. Orchestration & Fallback Options ─────────────────────
@@ -204,34 +238,7 @@ fun VirusTotalSettingScreen(
                         )
                     }
 
-                    // ── 4. Personal VirusTotal API Key ───────────────────────────
-                    item {
-                        SettingsCardGroup(
-                            title = stringResource(R.string.setting_vt_key_section_header),
-                            items = listOf(
-                                {
-                                    SettingsSegmentedCard {
-                                        ApiKeySection(
-                                            apiKey = uiState.apiKey,
-                                            onApiKeyChange = { viewModel.setApiKey(it) },
-                                            onPasteClick = {
-                                                val clipboard = context.getSystemService<ClipboardManager>()
-                                                val clipText = clipboard?.primaryClip?.getItemAt(0)?.text?.toString().orEmpty().trim()
-                                                if (clipText.isNotEmpty()) {
-                                                    viewModel.setApiKey(clipText)
-                                                }
-                                            },
-                                            onGetFreeKeyClick = {
-                                                runCatching { uriHandler.openUri(VIRUSTOTAL_API_KEY_URL) }
-                                            },
-                                        )
-                                    }
-                                },
-                            ),
-                        )
-                    }
-
-                    // ── 5. Quota Status Card ─────────────────────────────────────
+                    // ── 4. Quota Status Card ─────────────────────────────────────
                     item {
                         val quota = uiState.quotaStatus
                         val infoItems = buildList<@Composable () -> Unit> {
@@ -277,7 +284,7 @@ fun VirusTotalSettingScreen(
                                     }
                                 }
                             }
-                            // ── 6. Pro Cloud Scan History ────────────────────────────────
+                            // ── 5. Pro Cloud Scan History ────────────────────────────────
                             if (isBillingAvailable || isProOrTrial) {
                                 add {
                                     CloudScanHistorySettingCard(

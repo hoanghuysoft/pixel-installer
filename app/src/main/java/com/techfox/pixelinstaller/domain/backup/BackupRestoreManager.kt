@@ -142,6 +142,11 @@ class BackupRestoreManager(
                 manageSortDirection = prefs[PreferencesKeys.MANAGE_SORT_DIRECTION],
                 manageGroupBy = prefs[PreferencesKeys.MANAGE_GROUP_BY],
                 manageAppFilter = prefs[PreferencesKeys.MANAGE_APP_FILTER],
+                apkMirrorFullName = prefs[PreferencesKeys.APKMIRROR_FULL_NAME]?.takeIf { it.isNotBlank() }
+                    ?: prefs[SharedPrefsKeys.APKMIRROR_FULLNAME]?.takeIf { it.isNotBlank() },
+                apkMirrorEmail = prefs[PreferencesKeys.APKMIRROR_EMAIL]?.takeIf { it.isNotBlank() }
+                    ?: prefs[SharedPrefsKeys.APKMIRROR_EMAIL]?.takeIf { it.isNotBlank() },
+                apkMirrorSubmissionsJson = com.techfox.pixelinstaller.core.network.apkmirror.ApkMirrorSubmissionHistory.exportRecordsJson(context),
             )
         } else null
 
@@ -303,6 +308,22 @@ class BackupRestoreManager(
                 s.manageSortDirection?.let { prefs[PreferencesKeys.MANAGE_SORT_DIRECTION] = it }
                 s.manageGroupBy?.let { prefs[PreferencesKeys.MANAGE_GROUP_BY] = it }
                 s.manageAppFilter?.let { prefs[PreferencesKeys.MANAGE_APP_FILTER] = it }
+
+                // APKMirror Contributor info
+                s.apkMirrorFullName?.takeIf { it.isNotBlank() }?.let {
+                    prefs[PreferencesKeys.APKMIRROR_FULL_NAME] = it
+                    prefs[SharedPrefsKeys.APKMIRROR_FULLNAME] = it
+                }
+                s.apkMirrorEmail?.takeIf { it.isNotBlank() }?.let {
+                    prefs[PreferencesKeys.APKMIRROR_EMAIL] = it
+                    prefs[SharedPrefsKeys.APKMIRROR_EMAIL] = it
+                }
+            }
+            if (!s.apkMirrorSubmissionsJson.isNullOrBlank()) {
+                com.techfox.pixelinstaller.core.network.apkmirror.ApkMirrorSubmissionHistory.mergeRecordsJson(
+                    context = context,
+                    incomingJson = s.apkMirrorSubmissionsJson,
+                )
             }
             settingsRestored = true
         }
