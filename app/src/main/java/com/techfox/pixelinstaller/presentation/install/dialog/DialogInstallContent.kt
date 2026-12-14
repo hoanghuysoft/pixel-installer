@@ -31,6 +31,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import com.techfox.pixelinstaller.core.data.local.dataStore
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -129,6 +131,14 @@ fun DialogInstallContent(
     onScanVirusTotal: (Context) -> Unit,
 ) {
     val context = LocalContext.current
+    val prefs by context.dataStore.data.collectAsState(initial = null)
+    val isUsingSystemInstaller = prefs?.let {
+        it[com.techfox.pixelinstaller.presentation.setting.PreferencesKeys.USE_SHIZUKU] != true &&
+            it[com.techfox.pixelinstaller.presentation.setting.PreferencesKeys.USE_ROOT] != true &&
+            it[com.techfox.pixelinstaller.presentation.setting.PreferencesKeys.USE_DHIZUKU] != true &&
+            it[com.techfox.pixelinstaller.presentation.setting.PreferencesKeys.USE_CUSTOM_AUTHORIZER] != true &&
+            it[com.techfox.pixelinstaller.presentation.setting.PreferencesKeys.USE_MICROG] != true
+    } ?: true
     var pendingRisks by remember { mutableStateOf<List<InstallRisk>>(emptyList()) }
 
     LaunchedEffect(autoBlockedRisks) {
@@ -403,7 +413,7 @@ fun DialogInstallContent(
                                     }
                                     onDismissAndFinish()
                                 }
-                            }.takeIf { (dialogTarget?.apkUri ?: viewModel.pendingOriginalUri) != null },
+                            }.takeIf { !isUsingSystemInstaller && (dialogTarget?.apkUri ?: viewModel.pendingOriginalUri) != null },
                             onMergeSplits = onMergeSplits,
                             onSubmitToApkMirror = onSubmitToApkMirror,
                             uiStyle = uiStyle,
