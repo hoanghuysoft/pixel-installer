@@ -317,12 +317,12 @@ fun DialogSuccessContent(
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(
-            imageVector = Icons.Rounded.CheckCircle,
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_success),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
             modifier = Modifier
-                .size(64.dp)
+                .size(104.dp)
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
