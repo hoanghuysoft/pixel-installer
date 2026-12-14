@@ -40,9 +40,13 @@ import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.bridge.AntiSplitBridge
 import com.techfox.pixelinstaller.presentation.composable.AntiSplitPromptDialog
+import com.techfox.pixelinstaller.presentation.pro.components.ProLinkEmailReminderDialog
+import com.techfox.pixelinstaller.presentation.pro.components.ProLinkEmailReminderHelper
+import com.techfox.pixelinstaller.presentation.setting.backup.CloudSyncActivity
 import com.techfox.pixelinstaller.presentation.install.components.DefaultInstallerPromptCard
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import com.techfox.pixelinstaller.util.extension.disableSceneTransition
@@ -57,6 +61,7 @@ class InstallActivity : BaseActivity() {
     ) { /* granted or not — uninstall flow works either way, notifications just won't show */ }
 
     private var showAntiSplitPrompt by mutableStateOf(false)
+    private var showProLinkEmailReminder by mutableStateOf(false)
 
     val antiSplitLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -120,6 +125,17 @@ class InstallActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         maybeRequestNotificationPermission()
         observeReviewOpportunities()
+        // Pro email-linking reminder (upstream 1a0b5360): Play flavor only —
+        // FLAVOR is always "opensource" here, so this never fires. The
+        // `celebrationTier` check from upstream is dropped: the milestone
+        // celebration UI it guarded was removed with Stats.
+        lifecycleScope.launch {
+            if (BuildConfig.FLAVOR != "play") return@launch
+            delay(1_200L)
+            if (!showAntiSplitPrompt && ProLinkEmailReminderHelper.shouldShow(this@InstallActivity)) {
+                showProLinkEmailReminder = true
+            }
+        }
         setContentWithTheme {
             AdaptiveNavScaffold(currentTab = BottomBarItem.Install) {
                 Box(modifier = Modifier.fillMaxSize()) {
@@ -157,6 +173,28 @@ class InstallActivity : BaseActivity() {
                 AntiSplitPromptDialog(
                     onDismiss = { showAntiSplitPrompt = false },
                     onDownload = { AntiSplitBridge.openDownloadPage(this@InstallActivity) },
+                )
+            }
+            if (showProLinkEmailReminder) {
+                ProLinkEmailReminderDialog(
+                    onLinkEmail = {
+                        showProLinkEmailReminder = false
+                        lifecycleScope.launch {
+                            ProLinkEmailReminderHelper.recordDismissed(this@InstallActivity)
+                        }
+                        startActivity(
+                            Intent(
+                                this@InstallActivity,
+                                CloudSyncActivity::class.java,
+                            ),
+                        )
+                    },
+                    onDismiss = {
+                        showProLinkEmailReminder = false
+                        lifecycleScope.launch {
+                            ProLinkEmailReminderHelper.recordDismissed(this@InstallActivity)
+                        }
+                    },
                 )
             }
         }
