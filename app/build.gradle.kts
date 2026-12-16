@@ -46,7 +46,7 @@ android {
     namespace = "com.techfox.pixelinstaller"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt()) {
-            minorApiLevel = 0
+            minorApiLevel = 2
         }
     }
 
@@ -106,10 +106,9 @@ android {
         }
     }
 
-    // Both flavors ship the same installer backends — libsu for Root alongside Shizuku and the
-    // default system installer. The dimension exists purely to keep Google's proprietary
-    // Analytics/Crashlytics libraries out of the build we publish as open source. (An earlier
-    // store/full split over libsu was removed for unrelated reasons; this is not that split.)
+    // Pixel Installer ships one installer backend: the default system installer.
+    // The dimension exists purely to keep Google's proprietary
+    // Analytics/Crashlytics libraries out of the build we publish as open source.
     flavorDimensions += "distribution"
     productFlavors {
         // What `assembleDebug` / `assembleRelease` and the IDE pick by default, and the build
@@ -132,7 +131,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-        aidl = true
     }
 
     dependenciesInfo {
@@ -218,12 +216,8 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
+    // Ackpine core/ktx/splits/assets only — the DEFAULT (system installer) engine.
     implementation(libs.bundles.ackpine)
-    // Kept out of the shared ackpine bundle: these declare
-    // minSdk 26 against the modules' minSdk 24. Only the phone app offers Dhizuku.
-    implementation(libs.ackpine.dhizuku)
-    implementation(libs.ackpine.dhizuku.ktx)
-    implementation(libs.dhizuku.api)
     implementation(project.dependencies.platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.android)
@@ -233,21 +227,12 @@ dependencies {
     implementation(libs.bottom.sheet)
 
     implementation(libs.timber)
-    compileOnly(libs.rikka.stub)
     implementation(libs.hiddenapibypass)
     implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
     implementation(libs.ktor.client.logging)
-
-    implementation(libs.shizuku.api)
-    implementation(libs.shizuku.provider)
-    implementation(libs.porter.shizuku.bridge)
-
-    implementation(libs.bundles.ackpine.libsu)
-    implementation(libs.libsu.core)
-    implementation(libs.libsu.service)
 
     // App Updater module — opensource flavor only. Keeps Google Play build free of self-updating code.
     "opensourceImplementation"(project(":updater"))
