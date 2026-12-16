@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "app.pwhs.tv.baselineprofile"
+    namespace = "com.techfox.pixelinstaller.tv.baselineprofile"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt()) {
             minorApiLevel = 0

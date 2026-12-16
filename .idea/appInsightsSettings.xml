@@ -22,7 +22,7 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="app.pwhs.universalinstaller" />
+                  <option name="appId" value="com.techfox.pixelinstaller" />
                   <option name="mobileSdkAppId" value="1:466719970426:android:6b971973fbb71b702597c3" />
                   <option name="projectId" value="aurora-8cef9" />
                   <option name="projectNumber" value="466719970426" />

@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">即時判定、リスクスコア、署名検証バッジ</string>
     <string name="cloud_scan_history_preview_bullet_3">検証済みセキュリティレポートの共有や履歴の削除がいつでも可能</string>
     <string name="cloud_scan_history_unlock_pro_btn">Proでロック解除</string>
-    <string name="cloud_scan_history_foss_hint">Universal Installer Proまたはクラウド同期の端末ペアリングで利用できます。</string>
+    <string name="cloud_scan_history_foss_hint">Pixel Installer Proまたはクラウド同期の端末ペアリングで利用できます。</string>
     <string name="cloud_scan_history_empty_title">クラウドスキャンはまだありません</string>
     <string name="cloud_scan_history_empty_desc">Pro有効時にAppShieldでスキャンしたAPKがここに自動表示されます。</string>
     <string name="cloud_scan_history_offline_title">スキャン履歴を読み込めませんでした</string>

@@ -1,4 +1,4 @@
-# Universal Installer — Roadmap
+# Pixel Installer — Roadmap
 
 Last updated: 2026-04-26
 

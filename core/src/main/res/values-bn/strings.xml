@@ -23,7 +23,7 @@
     <string name="permission_return_channel_name">অ্যাপে ফিরে যান</string>
     <string name="permission_return_channel_desc">সিস্টেম সেটিংসে অনুমতি দেওয়ার পরে অ্যাপে ফিরে আসার বিজ্ঞপ্তি।</string>
     <string name="permission_return_title">অনুমতি দেওয়া হয়েছে</string>
-    <string name="permission_return_body">Universal Installer-এ ফিরে যেতে ট্যাপ করুন।</string>
+    <string name="permission_return_body">Pixel Installer-এ ফিরে যেতে ট্যাপ করুন।</string>
     <!-- Onboarding: anonymous reporting. Shown only on the Play build, opted in. -->
     <string name="onboarding_analytics_title">ত্রুটি সমাধানে সাহায্য করুন</string>
     <string name="onboarding_analytics_desc">প্রতিটি ফোনে অ্যাপ ইনস্টলেশন ভিন্নভাবে কাজ করে, এবং অ্যাপটি জানালেই কেবল আমরা ব্যর্থতার কারণ জানতে পারি। এটি শুধুমাত্র ইনস্টলেশন কাজ করেছে কিনা এবং কী ভুল হয়েছে তা জানায় — আপনি কোন অ্যাপ ইনস্টল করেছেন তা কখনোই প্রকাশ করে না।</string>
@@ -115,12 +115,12 @@
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
     <string name="nav_stats">পরিসংখ্যান</string>
-    <string name="error_cannot_open_settings">সিস্টেম সেটিংস খুলতে ব্যর্থ হয়েছে। অনুমতি দিতে অনুগ্রহ করে ম্যানুয়ালি সেটিংস &gt; অ্যাপস &gt; Universal Installer খুলুন।</string>
+    <string name="error_cannot_open_settings">সিস্টেম সেটিংস খুলতে ব্যর্থ হয়েছে। অনুমতি দিতে অনুগ্রহ করে ম্যানুয়ালি সেটিংস &gt; অ্যাপস &gt; Pixel Installer খুলুন।</string>
     <string name="onboarding_xiaomi_dev_options_hint">বিকাশকারী বিকল্পগুলি আনলক করা নেই। অনুগ্রহ করে সেটিংস &gt; ফোন সম্পর্কিত খুলুন এবং বিল্ড নম্বরে ৭ বার ট্যাপ করুন।</string>
-    <string name="vt_quota_unlimited_pro">সীমাহীন (Universal Installer Pro সক্রিয়)</string>
+    <string name="vt_quota_unlimited_pro">সীমাহীন (Pixel Installer Pro সক্রিয়)</string>
     <string name="vt_unlock_pro_btn">Pro-তে আপগ্রেড করুন</string>
-    <string name="vt_unlock_pro_coming_soon">Universal Installer Pro বিলিং শীঘ্রই আসছে! সীমাহীন স্ক্যানের জন্য আপনি এখনই একটি ফ্রি ব্যক্তিগত VirusTotal API কী দিতে পারেন।</string>
-    <string name="pro_upgrade_sheet_title">Universal Installer Pro</string>
+    <string name="vt_unlock_pro_coming_soon">Pixel Installer Pro বিলিং শীঘ্রই আসছে! সীমাহীন স্ক্যানের জন্য আপনি এখনই একটি ফ্রি ব্যক্তিগত VirusTotal API কী দিতে পারেন।</string>
+    <string name="pro_upgrade_sheet_title">Pixel Installer Pro</string>
     <string name="pro_upgrade_sheet_subtitle">নিরাপত্তা ও নিরবচ্ছিন্ন ইনস্টলেশনের পূর্ণ ক্ষমতা আনলক করুন</string>
     <string name="pro_benefit_vt_title">জিরো-ক্লিক স্বয়ংক্রিয় AppShield স্ক্যান</string>
     <string name="pro_benefit_recent_apks_title">1-ট্যাপে সাম্প্রতিক APK</string>
@@ -134,7 +134,7 @@
     <string name="pro_plan_lifetime_active">আজীবন Pro</string>
     <string name="pro_plan_yearly_active">বার্ষিক Pro</string>
     <string name="pro_trial_welcome_title">আপনি একটি ফ্রি Pro ট্রায়াল আনলক করেছেন!</string>
-    <string name="pro_trial_welcome_desc">কোনো পেমেন্ট ছাড়াই Universal Installer Pro-এর সম্পূর্ণ সুবিধা (%1$s) উপভোগ করুন।</string>
+    <string name="pro_trial_welcome_desc">কোনো পেমেন্ট ছাড়াই Pixel Installer Pro-এর সম্পূর্ণ সুবিধা (%1$s) উপভোগ করুন।</string>
     <string name="pro_trial_welcome_cta">ব্যবহার শুরু করুন</string>
     <string name="pro_benefit_vt_desc">ফাইল খোলার সাথে সাথে স্বয়ংক্রিয়ভাবে APK-এর নিরাপত্তা পরীক্ষা করে — কোনো বোতামে ট্যাপ, API কী সেটআপ বা দৈনিক সীমা ছাড়াই</string>
     <string name="pro_benefit_priority_title">আপডেট পার্থক্য ও স্মার্ট স্প্লিট ডিব্লোটার</string>
@@ -152,10 +152,10 @@
     <string name="pro_plan_lifetime_default">$4.99</string>
     <string name="pro_plan_lifetime_desc">একবার পেমেন্ট করুন, চিরতরে আনলক রাখুন</string>
     <string name="pro_restore_btn">কেনাকাটা পুনরুদ্ধার করুন</string>
-    <string name="pro_restore_success">Universal Installer Pro সফলভাবে পুনরুদ্ধার করা হয়েছে!</string>
+    <string name="pro_restore_success">Pixel Installer Pro সফলভাবে পুনরুদ্ধার করা হয়েছে!</string>
     <string name="pro_restore_not_found">এই Google অ্যাকাউন্টের জন্য কোনো সক্রিয় Pro কেনাকাটা পাওয়া যায়নি।</string>
     <string name="pro_thank_you_title">সহায়তা করার জন্য ধন্যবাদ!</string>
-    <string name="pro_thank_you_subtitle">আপনার ডিভাইসে Universal Installer Pro এখন সম্পূর্ণভাবে আনলক হয়েছে।</string>
+    <string name="pro_thank_you_subtitle">আপনার ডিভাইসে Pixel Installer Pro এখন সম্পূর্ণভাবে আনলক হয়েছে।</string>
     <string name="pro_thank_you_perk1">সীমাহীন ক্লাউড AppShield স্ক্যান</string>
     <string name="pro_thank_you_perk2">কোনো কনফিগারেশন ছাড়াই স্বয়ংক্রিয় নিরাপত্তা যাচাই</string>
     <string name="pro_thank_you_perk3">অগ্রাধিকার ইঞ্জিন ও চলমান ওপেন-সোর্স সহায়তা</string>
@@ -172,10 +172,10 @@
     <string name="pro_issue_pending_desc">Google Play বর্তমানে আপনার পেমেন্ট প্রক্রিয়া করছে। নিশ্চিত হওয়ার সাথে সাথে Pro স্বয়ংক্রিয়ভাবে সক্রিয় হবে।</string>
     <string name="pro_issue_already_owned_title">ইতিমধ্যেই সাবস্ক্রাইব করা আছে</string>
     <string name="pro_issue_already_owned_desc">আপনার Google অ্যাকাউন্টে ইতিমধ্যেই Pro রয়েছে! আমরা এটি আপনার জন্য পুনরুদ্ধার ও সক্রিয় করেছি।</string>
-    <string name="pro_supporter_active_title">Universal Installer Pro</string>
+    <string name="pro_supporter_active_title">Pixel Installer Pro</string>
     <string name="pro_supporter_active_desc">এই ডিভাইসে বর্তমানে Pro সক্রিয় আছে। আমাদের ওপেন-সোর্স যাত্রাকে সম্ভব করার জন্য ধন্যবাদ!</string>
     <string name="pro_manage_subscription">Google Play-তে সাবস্ক্রিপশন পরিচালনা করুন</string>
-    <string name="setting_pro_banner_title">Universal Installer Pro</string>
+    <string name="setting_pro_banner_title">Pixel Installer Pro</string>
     <string name="setting_pro_banner_desc_inactive">সীমাহীন AppShield স্ক্যান, অগ্রাধিকার নিরাপত্তা যাচাই ও ডেভেলপমেন্টে সহায়তা</string>
     <string name="setting_pro_banner_desc_active">আমাদের প্রজেক্টে সহায়তা করার জন্য ধন্যবাদ!</string>
     <string name="setting_pro_banner_badge_active">সক্রিয়</string>

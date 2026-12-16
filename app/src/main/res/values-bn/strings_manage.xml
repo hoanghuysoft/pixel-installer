@@ -156,7 +156,7 @@
     <string name="uninstall_search_open_cd">অনুসন্ধান</string>
     <string name="uninstall_search_close_cd">অনুসন্ধান বন্ধ করুন</string>
     <string name="backup_output_path">আউটপুট পাথ</string>
-    <string name="backup_output_path_default">ডিফল্ট (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">ডিফল্ট (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">অভ্যন্তরীণ স্টোরেজ</string>
     <string name="backup_output_path_selected_folder">নির্বাচিত ফোল্ডার</string>
     <string name="backup_filename_template">ফাইলের নামের টেমপ্লেট</string>
@@ -272,7 +272,7 @@
     <string name="inspector_launch_activity_cd">অ্যাক্টিভিটি চালু করুন</string>
     <string name="inspector_launch_requires_privileged">নন-এক্সপোর্টেড অ্যাক্টিভিটি চালু করতে Shizuku বা Root প্রয়োজন।</string>
     <string name="inspector_launch_failed">চালু করতে ব্যর্থ: %s</string>
-    <string name="inspector_toggle_self_blocked">Universal Installer-এর নিজস্ব কম্পোনেন্ট নিষ্ক্রিয় করা যাবে না।</string>
+    <string name="inspector_toggle_self_blocked">Pixel Installer-এর নিজস্ব কম্পোনেন্ট নিষ্ক্রিয় করা যাবে না।</string>
     <string name="inspector_component_enabled">%s চালু করা হয়েছে</string>
     <string name="inspector_component_disabled">%s বন্ধ করা হয়েছে</string>
     <string name="inspector_component_toggle_failed">কম্পোনেন্ট পরিবর্তন করতে ব্যর্থ: %s</string>

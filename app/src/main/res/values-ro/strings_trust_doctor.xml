@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Verdict instant, scor de risc și insigne de verificare a semnăturii</string>
     <string name="cloud_scan_history_preview_bullet_3">Partajează rapoarte de securitate verificate sau șterge intrările oricând</string>
     <string name="cloud_scan_history_unlock_pro_btn">Deblochează cu Pro</string>
-    <string name="cloud_scan_history_foss_hint">Disponibil cu Universal Installer Pro sau prin asocierea dispozitivelor Cloud Sync.</string>
+    <string name="cloud_scan_history_foss_hint">Disponibil cu Pixel Installer Pro sau prin asocierea dispozitivelor Cloud Sync.</string>
     <string name="cloud_scan_history_empty_title">Nicio scanare în Cloud încă</string>
     <string name="cloud_scan_history_empty_desc">Fișierele APK scanate cu AppShield cât timp Pro este activ vor apărea automat aici.</string>
     <string name="cloud_scan_history_offline_title">Istoricul scanărilor nu a putut fi încărcat</string>

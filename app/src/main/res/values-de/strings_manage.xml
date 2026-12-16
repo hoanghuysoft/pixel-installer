@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s ist nicht mehr gesperrt.</string>
     <string name="manage_action_block">Installation sperren</string>
     <string name="manage_blocked_toast">%1$s ist jetzt gesperrt. Die Liste verwaltest du unter Einstellungen → Gesperrte Pakete.</string>
-    <string name="backup_output_path_default">Standard (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Standard (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Interner Speicher</string>
     <string name="backup_output_path_selected_folder">Ausgewählter Ordner</string>
     <string name="backup_export_sheet_title">Sicherung exportieren</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Activity starten</string>
     <string name="inspector_launch_requires_privileged">Zum Starten nicht exportierter Activities ist Shizuku oder Root erforderlich.</string>
     <string name="inspector_launch_failed">Start fehlgeschlagen: %s</string>
-    <string name="inspector_toggle_self_blocked">Komponenten von Universal Installer selbst können nicht deaktiviert werden.</string>
+    <string name="inspector_toggle_self_blocked">Komponenten von Pixel Installer selbst können nicht deaktiviert werden.</string>
     <string name="inspector_component_enabled">%s aktiviert</string>
     <string name="inspector_component_disabled">%s deaktiviert</string>
     <string name="inspector_component_toggle_failed">Komponente konnte nicht umgeschaltet werden: %s</string>

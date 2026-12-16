@@ -16,7 +16,7 @@
     <string name="done_cd">Готово</string>
     <string name="edit">Редагувати</string>
     <string name="more_actions_cd">Інші дії</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f ГБ</string>
     <string name="file_size_mb">%1$.1f МБ</string>
     <string name="file_size_kb">%1$.0f КБ</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Назва папки</string>
     <string name="dir_picker_empty">Тут немає підпапок</string>
     <string name="dir_picker_grant_title">Потрібен доступ до сховища</string>
-    <string name="dir_picker_grant_message">Щоб зберігати в папки на кшталт Завантаження, Universal Installer потребує доступ до всіх файлів. Надайте його та спробуйте знову.</string>
+    <string name="dir_picker_grant_message">Щоб зберігати в папки на кшталт Завантаження, Pixel Installer потребує доступ до всіх файлів. Надайте його та спробуйте знову.</string>
     <string name="dir_picker_grant_action">Надати доступ</string>
     <string name="error_cannot_open_app">Не вдалося відкрити додаток</string>
     <string name="error_no_file_picker">Не знайдено диспетчера файлів для вибору файлів</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Привілейований Pro</string>
     <string name="stats_rank_privileged_pro_sub">Опанували розширені інструменти та перевірки безпеки</string>
     <string name="stats_rank_sideload_master">Майстер встановлення</string>
-    <string name="stats_rank_sideload_master_sub">Ветеран Universal Installer найвищого рівня</string>
+    <string name="stats_rank_sideload_master_sub">Ветеран Pixel Installer найвищого рівня</string>
     <string name="stats_next_rank_progress">Відкрито %1$d / %2$d досягнень</string>
     <string name="stats_next_rank_hint">Відкрийте ще %1$d для %2$s</string>
     <string name="stats_max_rank_reached">Досягнуто максимального рангу!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Вартовий безпеки</string>
     <string name="milestone_security_guardian_desc">Перевірте 5 пакетів через AppShield або сканер трекерів</string>
     <string name="milestone_pro_supporter_title">Прихильник Pro</string>
-    <string name="milestone_pro_supporter_desc">Розблокуйте Universal Installer Pro та підтримайте розробку з відкритим кодом</string>
+    <string name="milestone_pro_supporter_desc">Розблокуйте Pixel Installer Pro та підтримайте розробку з відкритим кодом</string>
     <string name="milestone_pro_vt_guardian_title">Вартовий AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Виконайте 20 перевірок безпеки AppShield із функціями Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Чемпіон AppShield Pro</string>

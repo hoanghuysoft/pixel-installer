@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">İsteğe bağlı — Kaldırma ekranının uygulamaları son kullanılana göre sıralamasını ve her bir uygulamanın kullanım sürelerini göstermesini sağlar.</string>
     <string name="edit">Düzenle</string>
     <string name="more_actions_cd">Diğer eylemler</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Klasör adı</string>
     <string name="dir_picker_empty">Burada alt klasör yok</string>
     <string name="dir_picker_grant_title">Depolama erişimi gerekli</string>
-    <string name="dir_picker_grant_message">İndirilenler gibi klasörlere kaydetmek için Universal Installer\'ın tüm dosyalara erişimi gerekir. İzin verin ve tekrar deneyin.</string>
+    <string name="dir_picker_grant_message">İndirilenler gibi klasörlere kaydetmek için Pixel Installer\'ın tüm dosyalara erişimi gerekir. İzin verin ve tekrar deneyin.</string>
     <string name="dir_picker_grant_action">Erişim ver</string>
     <string name="error_cannot_open_app">Uygulama açılamıyor</string>
     <string name="error_no_file_picker">Dosya seçmek için dosya yöneticisi uygulaması bulunamadı</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Yetkili Pro</string>
     <string name="stats_rank_privileged_pro_sub">Gelişmiş yükleme araçlarında ve güvenlik kontrollerinde uzman</string>
     <string name="stats_rank_sideload_master">Yükleme Ustası</string>
-    <string name="stats_rank_sideload_master_sub">Üst düzey Universal Installer ustası</string>
+    <string name="stats_rank_sideload_master_sub">Üst düzey Pixel Installer ustası</string>
     <string name="stats_next_rank_progress">%1$d / %2$d kilometre taşı açıldı</string>
     <string name="stats_next_rank_hint">%2$s için %1$d tane daha açın</string>
     <string name="stats_max_rank_reached">En yüksek rütbeye ulaşıldı!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Güvenlik Muhafızı</string>
     <string name="milestone_security_guardian_desc">AppShield veya İzleyici Tarayıcı ile 5 paket tarayın</string>
     <string name="milestone_pro_supporter_title">Pro Destekçisi</string>
-    <string name="milestone_pro_supporter_desc">Universal Installer Pro sürümünü açın ve açık kaynak geliştirmeyi destekleyin</string>
+    <string name="milestone_pro_supporter_desc">Pixel Installer Pro sürümünü açın ve açık kaynak geliştirmeyi destekleyin</string>
     <string name="milestone_pro_vt_guardian_title">Pro AppShield Muhafızı</string>
     <string name="milestone_pro_vt_guardian_desc">Pro özellikleriyle 20 AppShield güvenlik taraması yapın</string>
     <string name="milestone_pro_unlimited_champion_title">Pro AppShield Şampiyonu</string>

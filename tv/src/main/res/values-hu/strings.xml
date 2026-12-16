@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Universal Installer TV</string>
+    <string name="app_name">Pixel Installer TV</string>
     <string name="tv_receive_from_phone">Fogadás telefonról</string>
     <string name="tv_receive_code_label">Kód:</string>
     <string name="tv_receive_step_app">📱 Android-alkalmazás: nyisd meg az azonnali csatlakozáshoz</string>
@@ -41,7 +41,7 @@
     <string name="tv_url_download_in_progress">Letöltés…</string>
     <string name="tv_settings_title">Beállítások</string>
     <string name="tv_settings_section_about">Névjegy</string>
-    <string name="tv_settings_app_name">Universal Installer</string>
+    <string name="tv_settings_app_name">Pixel Installer</string>
     <string name="tv_settings_app_tagline">Telepíts bármit, bárhol</string>
     <string name="tv_settings_version">Verzió: %s</string>
     <string name="tv_settings_section_install">Telepítés</string>

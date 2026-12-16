@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">तुरंत परिणाम, जोखिम स्कोर और सिग्नेचर सत्यापन बैज</string>
     <string name="cloud_scan_history_preview_bullet_3">सत्यापित सुरक्षा रिपोर्ट शेयर करें या प्रविष्टियाँ कभी भी हटाएं</string>
     <string name="cloud_scan_history_unlock_pro_btn">Pro के साथ अनलॉक करें</string>
-    <string name="cloud_scan_history_foss_hint">Universal Installer Pro के साथ या Cloud Sync डिवाइस पेयरिंग के माध्यम से उपलब्ध।</string>
+    <string name="cloud_scan_history_foss_hint">Pixel Installer Pro के साथ या Cloud Sync डिवाइस पेयरिंग के माध्यम से उपलब्ध।</string>
     <string name="cloud_scan_history_empty_title">अभी तक कोई क्लाउड स्कैन नहीं</string>
     <string name="cloud_scan_history_empty_desc">Pro सक्रिय रहने पर AppShield से स्कैन किए गए APK यहाँ स्वचालित रूप से दिखाई देंगे।</string>
     <string name="cloud_scan_history_offline_title">स्कैन इतिहास लोड नहीं हो सका</string>

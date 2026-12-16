@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">نام پوشه</string>
     <string name="dir_picker_empty">هیچ زیرپوشه‌ای اینجا نیست</string>
     <string name="dir_picker_grant_title">نیاز به دسترسی به حافظه</string>
-    <string name="dir_picker_grant_message">برای ذخیره در پوشه‌هایی مانند Download، برنامه Universal Installer به دسترسی به همه فایل‌ها نیاز دارد. این مجوز را اعطا کرده و سپس دوباره امتحان کنید.</string>
+    <string name="dir_picker_grant_message">برای ذخیره در پوشه‌هایی مانند Download، برنامه Pixel Installer به دسترسی به همه فایل‌ها نیاز دارد. این مجوز را اعطا کرده و سپس دوباره امتحان کنید.</string>
     <string name="dir_picker_grant_action">اعطای دسترسی</string>
     <string name="error_cannot_open_app">باز کردن برنامه امکان‌پذیر نیست</string>
     <string name="error_no_file_picker">هیچ برنامه مدیریت فایلی برای انتخاب فایل‌ها یافت نشد</string>
@@ -45,7 +45,7 @@
     <string name="stats_rank_privileged_pro">کاربر ویژه Pro</string>
     <string name="stats_rank_privileged_pro_sub">مسلط به ابزارهای پیشرفته نصب و بررسی‌های امنیتی</string>
     <string name="stats_rank_sideload_master">استاد نصب دستی</string>
-    <string name="stats_rank_sideload_master_sub">کاربر کهنه‌کار رده‌بالای Universal Installer</string>
+    <string name="stats_rank_sideload_master_sub">کاربر کهنه‌کار رده‌بالای Pixel Installer</string>
     <string name="stats_next_rank_progress">%1$d / %2$d دستاورد باز شده</string>
     <string name="stats_next_rank_hint">%1$d مورد دیگر باز کنید تا به %2$s برسید</string>
     <string name="stats_max_rank_reached">به بالاترین رتبه رسیدید!</string>
@@ -114,7 +114,7 @@
     <string name="milestone_security_guardian_title">نگهبان امنیت</string>
     <string name="milestone_security_guardian_desc">۵ بسته را با AppShield یا اسکنر ردیاب بررسی کنید</string>
     <string name="milestone_pro_supporter_title">حامی Pro</string>
-    <string name="milestone_pro_supporter_desc">Universal Installer Pro را باز کنید و از توسعه متن‌باز حمایت کنید</string>
+    <string name="milestone_pro_supporter_desc">Pixel Installer Pro را باز کنید و از توسعه متن‌باز حمایت کنید</string>
     <string name="milestone_pro_vt_guardian_title">نگهبان AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">۲۰ اسکن امنیتی AppShield را با ویژگی‌های Pro انجام دهید</string>
     <string name="milestone_pro_unlimited_champion_title">قهرمان AppShield Pro</string>

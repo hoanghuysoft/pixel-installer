@@ -258,7 +258,7 @@
     <string name="install_blocked_unblock">Débloquer</string>
     <string name="install_error_conflict_downgrade_guidance">Une version plus récente est déjà installée. Android refuse le downgrade tant que vous ne l\'autorisez pas — activez « Autoriser le Downgrade » dans les options d\'installation, ou désinstallez d\'abord la version actuelle. « Remplacer l\'existant » ne couvre pas ce cas.</string>
     <string name="install_error_conflict_signature_guidance">L\'application installée est signée avec une autre clé, Android ne traitera donc pas ce fichier comme une mise à jour. Désinstallez d\'abord l\'application existante — ses données seront perdues. Aucune option d\'installation ne permet de contourner cela.</string>
-    <string name="install_delete_source_failed">Installé, mais le fichier APK n\'a pas pu être supprimé. Les applications qui partagent un fichier avec Universal Installer n\'autorisent souvent pas sa suppression — retirez-le depuis le gestionnaire de fichiers avec lequel vous l\'avez ouvert.</string>
+    <string name="install_delete_source_failed">Installé, mais le fichier APK n\'a pas pu être supprimé. Les applications qui partagent un fichier avec Pixel Installer n\'autorisent souvent pas sa suppression — retirez-le depuis le gestionnaire de fichiers avec lequel vous l\'avez ouvert.</string>
     <string name="install_error_miui_hint">Sur les appareils Xiaomi, Redmi et POCO, l\'optimisation MIUI/HyperOS bloque souvent les installations sans rien dire. Ouvrez Paramètres &gt; Paramètres supplémentaires &gt; Options pour les développeurs, désactivez « Optimisation MIUI », installez l\'application, puis réactivez-la. Tant qu\'elle est désactivée, le thème du système peut sembler déformé — redémarrer le téléphone corrige cela.</string>
     <string name="install_error_miui_shizuku_hint">Sur les appareils Xiaomi/HyperOS avec Shizuku, activez « Installer via USB » et « Débogage USB (paramètres de sécurité) » dans les Options développeur (nécessite une carte SIM et un compte Mi). Si le problème persiste, passez au mode d\'installation par défaut dans les Paramètres.</string>
     <string name="dialog_risk_signature_mismatch">L\'application installée est signée avec une autre clé. Android n\'acceptera pas ce fichier comme mise à jour — l\'application existante doit d\'abord être désinstallée, et ses données seront perdues.</string>
@@ -529,7 +529,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">%1$s ne figure pas parmi les ABI prises en charge par cet appareil (%2$s). L\'installation sera probablement refusée par Android.</string>
     <string name="dialog_menu_abi_override_rom_note">S\'applique uniquement à cette installation via Shizuku, Root ou Shell personnalisé. Certains appareils et ROM OEM ne permettent pas de forcer l\'ABI.</string>
     <string name="review_card_title">Installation réussie ?</string>
-    <string name="review_card_subtitle">Soutenez Universal Installer avec une note rapide sur Google Play.</string>
+    <string name="review_card_subtitle">Soutenez Pixel Installer avec une note rapide sur Google Play.</string>
     <string name="review_card_rate_btn">Noter 5★</string>
     <string name="review_card_report_btn">Signaler un problème</string>
     <string name="review_card_later_btn">Plus tard</string>
@@ -544,6 +544,6 @@
     <string name="milestone_celebration_view_all">Voir les paliers</string>
     <string name="milestone_celebration_claimed_toast">+%1$dh de Pro gratuit obtenues !</string>
     <string name="default_installer_prompt_title">Définir comme installateur d\'APK par défaut</string>
-    <string name="default_installer_prompt_desc">Ouvrez les fichiers .apk et .xapk directement avec Universal Installer en un geste.</string>
+    <string name="default_installer_prompt_desc">Ouvrez les fichiers .apk et .xapk directement avec Pixel Installer en un geste.</string>
     <string name="default_installer_prompt_cta">Définir par défaut</string>
 </resources>

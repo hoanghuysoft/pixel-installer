@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Universal Installer</string>
+    <string name="app_name" translatable="false">Pixel Installer</string>
     <string name="txt_install">Instalează</string>
     <string name="cancel">Anulează</string>
     <string name="status_success">Succes</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Numele dosarului</string>
     <string name="dir_picker_empty">Niciun subdosar aici</string>
     <string name="dir_picker_grant_title">Acces la stocare necesar</string>
-    <string name="dir_picker_grant_message">Pentru a salva în dosare precum Descărcări, Universal Installer are nevoie de acces la toate fișierele. Acordați permisiunea și încercați din nou.</string>
+    <string name="dir_picker_grant_message">Pentru a salva în dosare precum Descărcări, Pixel Installer are nevoie de acces la toate fișierele. Acordați permisiunea și încercați din nou.</string>
     <string name="dir_picker_grant_action">Acordă acces</string>
     <string name="error_cannot_open_app">Nu se poate deschide aplicația</string>
     <string name="error_no_file_picker">Nu s-a găsit nicio aplicație de gestionare a fișierelor pentru a selecta fișiere</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Pro Privilegiat</string>
     <string name="stats_rank_privileged_pro_sub">Stăpânești metode avansate de instalare și verificări de securitate</string>
     <string name="stats_rank_sideload_master">Maestru al instalărilor</string>
-    <string name="stats_rank_sideload_master_sub">Veteran de top Universal Installer</string>
+    <string name="stats_rank_sideload_master_sub">Veteran de top Pixel Installer</string>
     <string name="stats_next_rank_progress">%1$d / %2$d realizări deblocate</string>
     <string name="stats_next_rank_hint">Deblochează încă %1$d pentru %2$s</string>
     <string name="stats_max_rank_reached">Ai atins rangul maxim!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Gardian de securitate</string>
     <string name="milestone_security_guardian_desc">Scanează 5 pachete cu AppShield sau scanerul de trackere</string>
     <string name="milestone_pro_supporter_title">Susținător Pro</string>
-    <string name="milestone_pro_supporter_desc">Deblochează Universal Installer Pro și susține dezvoltarea open-source</string>
+    <string name="milestone_pro_supporter_desc">Deblochează Pixel Installer Pro și susține dezvoltarea open-source</string>
     <string name="milestone_pro_vt_guardian_title">Gardian AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Efectuează 20 de scanări de securitate AppShield cu funcțiile Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Campion AppShield Pro</string>

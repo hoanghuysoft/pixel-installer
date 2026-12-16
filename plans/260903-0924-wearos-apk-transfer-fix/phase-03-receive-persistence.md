@@ -120,7 +120,7 @@ chối — list vẫn là đường vào chính.
 
 ## Success Criteria
 
-- [ ] Nhận 1 APK → `adb shell am force-stop app.pwhs.universalinstaller` trên watch → mở lại app: APK vẫn trong list
+- [ ] Nhận 1 APK → `adb shell am force-stop com.techfox.pixelinstaller` trên watch → mở lại app: APK vẫn trong list
 - [ ] `adb shell ls filesDir/wear_apk_cache` và list trên UI khớp nhau 1-1 sau mọi thao tác
 - [ ] Ngắt Bluetooth giữa lúc truyền → file truncated bị xoá, list không có mục rác
 - [ ] Để màn hình watch tắt suốt lúc truyền file lớn → vẫn nhận đủ (wake lock giữ được)

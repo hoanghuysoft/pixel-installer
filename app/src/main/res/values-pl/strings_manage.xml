@@ -162,7 +162,7 @@
     <string name="manage_unblocked_toast">%1$s nie jest już zablokowany.</string>
     <string name="manage_action_block">Zablokuj instalowanie</string>
     <string name="manage_blocked_toast">%1$s jest teraz zablokowany. Listą zarządzasz w Ustawienia → Zablokowane pakiety.</string>
-    <string name="backup_output_path_default">Domyślna (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Domyślna (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Pamięć wewnętrzna</string>
     <string name="backup_output_path_selected_folder">Wybrany folder</string>
     <string name="backup_export_sheet_title">Eksportuj kopię zapasową</string>
@@ -272,7 +272,7 @@
     <string name="inspector_launch_activity_cd">Uruchom aktywność</string>
     <string name="inspector_launch_requires_privileged">Niewyeksportowana aktywność wymaga Shizuku lub Roota do uruchomienia.</string>
     <string name="inspector_launch_failed">Nie udało się uruchomić: %s</string>
-    <string name="inspector_toggle_self_blocked">Nie można wyłączyć komponentów samego Universal Installer.</string>
+    <string name="inspector_toggle_self_blocked">Nie można wyłączyć komponentów samego Pixel Installer.</string>
     <string name="inspector_component_enabled">Włączono: %s</string>
     <string name="inspector_component_disabled">Wyłączono: %s</string>
     <string name="inspector_component_toggle_failed">Nie udało się przełączyć komponentu: %s</string>

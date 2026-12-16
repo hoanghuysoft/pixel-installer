@@ -16,7 +16,7 @@
     <string name="done_cd">Τέλος</string>
     <string name="edit">Επεξεργασία</string>
     <string name="more_actions_cd">Περισσότερες ενέργειες</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Όνομα φακέλου</string>
     <string name="dir_picker_empty">Δεν υπάρχουν υποφάκελοι εδώ</string>
     <string name="dir_picker_grant_title">Απαιτείται πρόσβαση αποθήκευσης</string>
-    <string name="dir_picker_grant_message">Για αποθήκευση σε φακέλους όπως οι Λήψεις, το Universal Installer χρειάζεται πρόσβαση σε όλα τα αρχεία. Δώστε πρόσβαση και δοκιμάστε ξανά.</string>
+    <string name="dir_picker_grant_message">Για αποθήκευση σε φακέλους όπως οι Λήψεις, το Pixel Installer χρειάζεται πρόσβαση σε όλα τα αρχεία. Δώστε πρόσβαση και δοκιμάστε ξανά.</string>
     <string name="dir_picker_grant_action">Παραχώρηση πρόσβασης</string>
     <string name="error_cannot_open_app">Δεν είναι δυνατό το άνοιγμα της εφαρμογής</string>
     <string name="error_no_file_picker">Δεν βρέθηκε εφαρμογή διαχείρισης αρχείων για την επιλογή αρχείων</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Προνομιούχος Pro</string>
     <string name="stats_rank_privileged_pro_sub">Εξειδίκευση σε προηγμένα εργαλεία εγκατάστασης και ελέγχους ασφαλείας</string>
     <string name="stats_rank_sideload_master">Μάστερ του Sideload</string>
-    <string name="stats_rank_sideload_master_sub">Κορυφαίος βετεράνος του Universal Installer</string>
+    <string name="stats_rank_sideload_master_sub">Κορυφαίος βετεράνος του Pixel Installer</string>
     <string name="stats_next_rank_progress">%1$d / %2$d ορόσημα ξεκλειδώθηκαν</string>
     <string name="stats_next_rank_hint">Ξεκλειδώστε %1$d ακόμη για %2$s</string>
     <string name="stats_max_rank_reached">Επιτεύχθηκε η μέγιστη βαθμίδα!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Φύλακας ασφαλείας</string>
     <string name="milestone_security_guardian_desc">Σαρώστε 5 πακέτα με το AppShield ή τον σαρωτή ιχνηλατών</string>
     <string name="milestone_pro_supporter_title">Υποστηρικτής Pro</string>
-    <string name="milestone_pro_supporter_desc">Ξεκλειδώστε το Universal Installer Pro και στηρίξτε την ανάπτυξη ανοιχτού κώδικα</string>
+    <string name="milestone_pro_supporter_desc">Ξεκλειδώστε το Pixel Installer Pro και στηρίξτε την ανάπτυξη ανοιχτού κώδικα</string>
     <string name="milestone_pro_vt_guardian_title">Φύλακας AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Εκτελέστε 20 σαρώσεις ασφαλείας AppShield με λειτουργίες Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Πρωταθλητής AppShield Pro</string>

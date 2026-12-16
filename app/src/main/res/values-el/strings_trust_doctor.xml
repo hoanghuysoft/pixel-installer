@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Άμεσο αποτέλεσμα, βαθμολογία κινδύνου &amp; σήματα επαλήθευσης υπογραφής</string>
     <string name="cloud_scan_history_preview_bullet_3">Κοινοποιήστε επαληθευμένες αναφορές ασφαλείας ή διαγράψτε καταχωρήσεις ανά πάσα στιγμή</string>
     <string name="cloud_scan_history_unlock_pro_btn">Ξεκλείδωμα με Pro</string>
-    <string name="cloud_scan_history_foss_hint">Διαθέσιμο με το Universal Installer Pro ή μέσω σύζευξης συσκευών Cloud Sync.</string>
+    <string name="cloud_scan_history_foss_hint">Διαθέσιμο με το Pixel Installer Pro ή μέσω σύζευξης συσκευών Cloud Sync.</string>
     <string name="cloud_scan_history_empty_title">Καμία σάρωση Cloud ακόμη</string>
     <string name="cloud_scan_history_empty_desc">Τα APK που σαρώνονται με το AppShield ενώ το Pro είναι ενεργό θα εμφανίζονται αυτόματα εδώ.</string>
     <string name="cloud_scan_history_offline_title">Αδυναμία φόρτωσης ιστορικού σαρώσεων</string>

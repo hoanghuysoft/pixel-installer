@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Kết quả tức thì, điểm rủi ro &amp; huy hiệu xác minh chữ ký</string>
     <string name="cloud_scan_history_preview_bullet_3">Chia sẻ báo cáo bảo mật đã xác minh hoặc xóa mục bất cứ lúc nào</string>
     <string name="cloud_scan_history_unlock_pro_btn">Mở khóa với Pro</string>
-    <string name="cloud_scan_history_foss_hint">Khả dụng với Universal Installer Pro hoặc qua ghép nối thiết bị Cloud Sync.</string>
+    <string name="cloud_scan_history_foss_hint">Khả dụng với Pixel Installer Pro hoặc qua ghép nối thiết bị Cloud Sync.</string>
     <string name="cloud_scan_history_empty_title">Chưa có lượt quét đám mây nào</string>
     <string name="cloud_scan_history_empty_desc">Các tệp APK được quét bằng AppShield khi Pro đang bật sẽ tự động xuất hiện tại đây.</string>
     <string name="cloud_scan_history_offline_title">Không thể tải lịch sử quét</string>

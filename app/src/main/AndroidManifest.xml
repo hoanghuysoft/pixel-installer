@@ -70,12 +70,12 @@
 
     <queries>
         <!-- Khai báo package của Universal Anti-Split -->
-        <package android:name="app.pwhs.universalantisplit" />
+        <package android:name="com.techfox.universalantisplit" />
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="com.hamondev.shevery" />
         <package android:name="eu.darken.porter" />
         <intent>
-            <action android:name="app.pwhs.universalinstaller.action.MERGE_SPLIT" />
+            <action android:name="com.techfox.pixelinstaller.action.MERGE_SPLIT" />
         </intent>
         <intent>
             <action android:name="moe.shizuku.manager.action.REQUEST_PERMISSION" />
@@ -94,7 +94,7 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.UniversalInstaller">
+        android:theme="@style/Theme.PixelInstaller">
         <!-- Launcher entry. SplashActivity owns the cold-start splash and decides whether
              to show onboarding before handing control to MainActivity. File-open intents
              land directly in DialogInstallActivity below so external installs never flash
@@ -103,14 +103,14 @@
             android:name=".presentation.splash.SplashActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.UniversalInstaller.Splash">
+            android:theme="@style/Theme.PixelInstaller.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Deep-link target for shortcuts (universalinstaller://sync, ://uninstall) and
+        <!-- Deep-link target for shortcuts (pixelinstaller://sync, ://uninstall) and
              post-splash hand-off from SplashActivity. Kept on the Splash theme so cold
              launches via shortcuts still get a polished system splash. -->
         <activity
@@ -118,7 +118,7 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.UniversalInstaller.Splash" />
+            android:theme="@style/Theme.PixelInstaller.Splash" />
 
         <activity
             android:name=".presentation.install.InstallActivity"
@@ -126,7 +126,7 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:excludeFromRecents="true"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
 
         <!-- Dialog-style install entry point. Owns every file-open / share intent filter so
              external apps land here directly without a router-activity hop. singleInstance
@@ -142,7 +142,7 @@
             android:launchMode="singleInstance"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.UniversalInstaller.Dialog">
+            android:theme="@style/Theme.PixelInstaller.Dialog">
 
             <!-- Package files opened with explicit package MIME types -->
             <intent-filter>
@@ -317,7 +317,7 @@
             android:launchMode="singleInstance"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.UniversalInstaller.Dialog">
+            android:theme="@style/Theme.PixelInstaller.Dialog">
 
             <!-- Concise intent filter for uninstallation requests:
                  Handles standard ACTION_UNINSTALL_PACKAGE and ACTION_DELETE with package: URI
@@ -337,87 +337,87 @@
             android:name=".presentation.manage.ManageActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.stats.StatsActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.manage.BackupsActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.manage.permissions.AppPermissionsActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.manage.inspector.AppInspectorActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.sync.SyncActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.sync.SendToTvActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="true"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.SettingActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.download.DownloadHistoryActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.manage.logs.UninstallLogsActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.language.LanguageActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.profile.ProfileActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.profile.edit.ProfileEditActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.about.AboutActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.diagnostics.DiagnosticsActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.help.HelpActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.blacklist.BlacklistActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.install.controller.MicroGInstallActivity"
             android:excludeFromRecents="true"
@@ -427,12 +427,12 @@
             android:name=".presentation.setting.autoapprove.AutoApproveActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".presentation.setting.backup.CloudSyncActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
-            android:theme="@style/Theme.UniversalInstaller" />
+            android:theme="@style/Theme.PixelInstaller" />
 
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
@@ -521,7 +521,7 @@
 
         <!-- Android 16+ AppFunctions service exposing app capabilities to on-device AI agents. -->
         <service
-            android:name="app.pwhs.universalinstaller.appfunctions.UniversalInstallerAppFunctionService"
+            android:name="com.techfox.pixelinstaller.appfunctions.PixelInstallerAppFunctionService"
             android:exported="true"
             android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
             tools:targetApi="36">

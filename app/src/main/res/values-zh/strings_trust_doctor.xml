@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">即时安全结论、风险评分与签名认证徽章</string>
     <string name="cloud_scan_history_preview_bullet_3">随时分享已验证的安全报告或删除记录</string>
     <string name="cloud_scan_history_unlock_pro_btn">升级 Pro 解锁</string>
-    <string name="cloud_scan_history_foss_hint">需使用 Universal Installer Pro 或通过云同步设备配对启用。</string>
+    <string name="cloud_scan_history_foss_hint">需使用 Pixel Installer Pro 或通过云同步设备配对启用。</string>
     <string name="cloud_scan_history_empty_title">暂无云端扫描记录</string>
     <string name="cloud_scan_history_empty_desc">开启 Pro 后，使用 AppShield 扫描的 APK 将自动显示在此处。</string>
     <string name="cloud_scan_history_offline_title">无法加载扫描历史</string>

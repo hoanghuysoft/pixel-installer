@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s tidak lagi diblokir.</string>
     <string name="manage_action_block">Blokir pemasangan</string>
     <string name="manage_blocked_toast">%1$s sekarang diblokir. Kelola daftarnya di Pengaturan → Paket diblokir.</string>
-    <string name="backup_output_path_default">Default (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Default (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Penyimpanan internal</string>
     <string name="backup_output_path_selected_folder">Folder yang dipilih</string>
     <string name="backup_export_sheet_title">Ekspor Cadangan</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Jalankan activity</string>
     <string name="inspector_launch_requires_privileged">Activity non-ekspor memerlukan Shizuku atau Root untuk dijalankan.</string>
     <string name="inspector_launch_failed">Gagal menjalankan: %s</string>
-    <string name="inspector_toggle_self_blocked">Tidak dapat menonaktifkan komponen milik Universal Installer.</string>
+    <string name="inspector_toggle_self_blocked">Tidak dapat menonaktifkan komponen milik Pixel Installer.</string>
     <string name="inspector_component_enabled">%s diaktifkan</string>
     <string name="inspector_component_disabled">%s dinonaktifkan</string>
     <string name="inspector_component_toggle_failed">Gagal mengubah status komponen: %s</string>

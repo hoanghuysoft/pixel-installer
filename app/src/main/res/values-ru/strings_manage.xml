@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s больше не заблокирован.</string>
     <string name="manage_action_block">Заблокировать установку</string>
     <string name="manage_blocked_toast">%1$s теперь заблокирован. Списком можно управлять в разделе Настройки → Заблокированные пакеты.</string>
-    <string name="backup_output_path_default">По умолчанию (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">По умолчанию (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Внутренняя память</string>
     <string name="backup_output_path_selected_folder">Выбранная папка</string>
     <string name="backup_export_sheet_title">Экспорт резервной копии</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Запустить Activity</string>
     <string name="inspector_launch_requires_privileged">Для запуска неэкспортируемой Activity нужен Shizuku или Root.</string>
     <string name="inspector_launch_failed">Ошибка запуска: %s</string>
-    <string name="inspector_toggle_self_blocked">Нельзя отключить компоненты самого Universal Installer.</string>
+    <string name="inspector_toggle_self_blocked">Нельзя отключить компоненты самого Pixel Installer.</string>
     <string name="inspector_component_enabled">Включено: %s</string>
     <string name="inspector_component_disabled">Отключено: %s</string>
     <string name="inspector_component_toggle_failed">Не удалось переключить компонент: %s</string>

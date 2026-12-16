@@ -18,7 +18,7 @@
     <string name="download_history_file_missing_inline">ファイルがありません</string>
     <string name="download_history_url_copied">URLをコピーしました</string>
     <string name="download_history_clear_title">ダウンロード履歴をクリアしますか？</string>
-    <string name="download_history_clear_message">これにより、すべてのエントリが削除され、Download/UniversalInstaller内のすべてのファイルが削除されます。</string>
+    <string name="download_history_clear_message">これにより、すべてのエントリが削除され、Download/PixelInstaller内のすべてのファイルが削除されます。</string>
     <string name="download_history_clear_confirm">クリア</string>
     <string name="download_history_delete_title">このダウンロードを削除しますか？</string>
     <string name="download_history_delete_message">%s をディスクおよび履歴から削除します。</string>
@@ -62,7 +62,7 @@
     <string name="sync_transfer_progress">%1$s / %2$s</string>
     <string name="tv_sync_hero_subtitle">ローカルWi-Fi経由でAPKパッケージをTVに簡単に転送してインストールします。</string>
     <string name="tv_sync_how_it_works">使い方</string>
-    <string name="tv_sync_step_1">テレビでUniversal Installerを開きます</string>
+    <string name="tv_sync_step_1">テレビでPixel Installerを開きます</string>
     <string name="tv_sync_step_2">両方のデバイスが同じWi-Fiに接続されていることを確認してください</string>
     <string name="tv_sync_step_3">下のテレビをタップするか、QRコードをスキャンします</string>
     <string name="tv_sync_btn_enter_code">コード / IP を手動で入力</string>
@@ -90,16 +90,16 @@
     <string name="watch_send_connecting">ウォッチに接続しています…</string>
     <string name="watch_send_sending">APK をウォッチに送信中（%1$d%%）…</string>
     <string name="watch_send_success_title">APK を送信しました</string>
-    <string name="watch_send_success_msg">APK をウォッチに転送しました。ウォッチで Universal Installer を開いてインストールしてください。</string>
+    <string name="watch_send_success_msg">APK をウォッチに転送しました。ウォッチで Pixel Installer を開いてインストールしてください。</string>
     <string name="watch_send_no_watch_title">ウォッチが接続されていません</string>
-    <string name="watch_send_no_watch_msg">Universal Installer が入った Wear OS ウォッチが見つかりません。ウォッチがペア設定され、Bluetooth で接続され、ウォッチ用アプリがインストールされているか確認してください。</string>
+    <string name="watch_send_no_watch_msg">Pixel Installer が入った Wear OS ウォッチが見つかりません。ウォッチがペア設定され、Bluetooth で接続され、ウォッチ用アプリがインストールされているか確認してください。</string>
     <string name="watch_send_error_title">転送に失敗しました</string>
     <string name="watch_send_not_watch_app_title">ウォッチ用アプリではありません</string>
     <string name="watch_send_not_watch_app_msg">%1$s は Wear OS 対応を宣言していません。ウォッチにインストールして動作する可能性はありますが、おそらくスマートフォン向けです。それでも送信しますか？</string>
     <string name="watch_send_anyway">それでも送信</string>
     <string name="watch_status_ready">受信できます</string>
     <string name="watch_status_none">ウォッチが見つかりません</string>
-    <string name="watch_status_none_hint">ウォッチをペア設定し、Universal Installer をインストールしてください。</string>
+    <string name="watch_status_none_hint">ウォッチをペア設定し、Pixel Installer をインストールしてください。</string>
     <string name="watch_status_retry">再試行</string>
     <string name="watch_sheet_current">現在開いている項目</string>
     <string name="watch_sheet_on_device">この端末内のパッケージ</string>

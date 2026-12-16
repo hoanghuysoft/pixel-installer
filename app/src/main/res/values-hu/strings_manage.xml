@@ -157,7 +157,7 @@
     <string name="uninstall_search_open_cd">Keresés</string>
     <string name="uninstall_search_close_cd">Keresés bezárása</string>
     <string name="backup_output_path">Kimeneti útvonal</string>
-    <string name="backup_output_path_default">Alapértelmezett (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Alapértelmezett (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Belső tárhely</string>
     <string name="backup_output_path_selected_folder">Kiválasztott mappa</string>
     <string name="backup_filename_template">Fájlnévsablon</string>
@@ -272,7 +272,7 @@
     <string name="inspector_launch_activity_cd">Aktivitás indítása</string>
     <string name="inspector_launch_requires_privileged">A nem exportált aktivitás indításához Shizuku vagy Root szükséges.</string>
     <string name="inspector_launch_failed">Indítás sikertelen: %s</string>
-    <string name="inspector_toggle_self_blocked">A Universal Installer saját komponensei nem tilthatók le.</string>
+    <string name="inspector_toggle_self_blocked">A Pixel Installer saját komponensei nem tilthatók le.</string>
     <string name="inspector_component_enabled">Engedélyezve: %s</string>
     <string name="inspector_component_disabled">Letiltva: %s</string>
     <string name="inspector_component_toggle_failed">Komponens állapotának váltása sikertelen: %s</string>

@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Universal Installer"
+rootProject.name = "Pixel Installer"
 include(":app")
 include(":core")
 include(":updater")

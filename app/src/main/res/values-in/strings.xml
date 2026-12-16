@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">Opsional — memungkinkan layar Copot pemasangan mengurutkan aplikasi berdasarkan yang terakhir digunakan dan menampilkan waktu penggunaan aplikasi masing-masing.</string>
     <string name="edit">Edit</string>
     <string name="more_actions_cd">Tindakan lainnya</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Nama folder</string>
     <string name="dir_picker_empty">Tidak ada subfolder di sini</string>
     <string name="dir_picker_grant_title">Akses penyimpanan diperlukan</string>
-    <string name="dir_picker_grant_message">Untuk menyimpan ke folder seperti Download, Universal Installer memerlukan akses semua file. Izinkan, lalu coba lagi.</string>
+    <string name="dir_picker_grant_message">Untuk menyimpan ke folder seperti Download, Pixel Installer memerlukan akses semua file. Izinkan, lalu coba lagi.</string>
     <string name="dir_picker_grant_action">Izinkan akses</string>
     <string name="error_cannot_open_app">Tidak dapat membuka aplikasi</string>
     <string name="error_no_file_picker">Tidak ada aplikasi pengelola file yang ditemukan untuk memilih file</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Pro Akses Istimewa</string>
     <string name="stats_rank_privileged_pro_sub">Menguasai alat pemasangan lanjutan dan pemeriksaan keamanan</string>
     <string name="stats_rank_sideload_master">Master Sideload</string>
-    <string name="stats_rank_sideload_master_sub">Veteran Universal Installer tingkat atas</string>
+    <string name="stats_rank_sideload_master_sub">Veteran Pixel Installer tingkat atas</string>
     <string name="stats_next_rank_progress">%1$d / %2$d pencapaian terbuka</string>
     <string name="stats_next_rank_hint">Buka %1$d lagi untuk %2$s</string>
     <string name="stats_max_rank_reached">Peringkat maksimal tercapai!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Penjaga Keamanan</string>
     <string name="milestone_security_guardian_desc">Pindai 5 paket dengan AppShield atau Pemindai Pelacak</string>
     <string name="milestone_pro_supporter_title">Pendukung Pro</string>
-    <string name="milestone_pro_supporter_desc">Buka Universal Installer Pro dan dukung pengembangan open-source</string>
+    <string name="milestone_pro_supporter_desc">Buka Pixel Installer Pro dan dukung pengembangan open-source</string>
     <string name="milestone_pro_vt_guardian_title">Penjaga AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Lakukan 20 pemindaian keamanan AppShield dengan fitur Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Juara AppShield Pro</string>

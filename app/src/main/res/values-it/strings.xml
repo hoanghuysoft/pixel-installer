@@ -16,7 +16,7 @@
     <string name="done_cd">Fatto</string>
     <string name="edit">Modifica</string>
     <string name="more_actions_cd">Altre azioni</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Nome cartella</string>
     <string name="dir_picker_empty">Nessuna sottocartella qui</string>
     <string name="dir_picker_grant_title">Accesso all\'archivio necessario</string>
-    <string name="dir_picker_grant_message">Per salvare in cartelle come Download, Universal Installer necessita dell\'accesso a tutti i file. Concedilo, poi riprova.</string>
+    <string name="dir_picker_grant_message">Per salvare in cartelle come Download, Pixel Installer necessita dell\'accesso a tutti i file. Concedilo, poi riprova.</string>
     <string name="dir_picker_grant_action">Concedi accesso</string>
     <string name="error_cannot_open_app">Impossibile aprire l\'applicazione</string>
     <string name="error_no_file_picker">Nessuna app di gestione file trovata per selezionare i file</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Pro privilegiato</string>
     <string name="stats_rank_privileged_pro_sub">Padronanza degli strumenti avanzati e dei controlli di sicurezza</string>
     <string name="stats_rank_sideload_master">Maestro del sideload</string>
-    <string name="stats_rank_sideload_master_sub">Veterano di Universal Installer ai massimi livelli</string>
+    <string name="stats_rank_sideload_master_sub">Veterano di Pixel Installer ai massimi livelli</string>
     <string name="stats_next_rank_progress">%1$d / %2$d traguardi sbloccati</string>
     <string name="stats_next_rank_hint">Sblocca altri %1$d per %2$s</string>
     <string name="stats_max_rank_reached">Grado massimo raggiunto!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Guardiano della sicurezza</string>
     <string name="milestone_security_guardian_desc">Scansiona 5 pacchetti con AppShield o lo scanner tracker</string>
     <string name="milestone_pro_supporter_title">Sostenitore Pro</string>
-    <string name="milestone_pro_supporter_desc">Sblocca Universal Installer Pro e sostieni lo sviluppo open source</string>
+    <string name="milestone_pro_supporter_desc">Sblocca Pixel Installer Pro e sostieni lo sviluppo open source</string>
     <string name="milestone_pro_vt_guardian_title">Guardiano AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Esegui 20 scansioni di sicurezza AppShield con le funzioni Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Campione AppShield Pro</string>

@@ -1,8 +1,8 @@
 <resources>
 
-    <style name="Theme.UniversalInstaller" parent="Theme.AppCompat.DayNight.NoActionBar" />
+    <style name="Theme.PixelInstaller" parent="Theme.AppCompat.DayNight.NoActionBar" />
 
-    <style name="Theme.UniversalInstaller.TvDialog" parent="Theme.UniversalInstaller">
+    <style name="Theme.PixelInstaller.TvDialog" parent="Theme.PixelInstaller">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>

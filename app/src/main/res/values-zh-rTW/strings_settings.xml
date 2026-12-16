@@ -81,7 +81,7 @@
     <string name="setting_shizuku_permission_denied">Shizuku 權限遭拒絕</string>
     <string name="setting_shizuku_start_service_hint">請先開啟 Shizuku 應用程式並啟動服務</string>
     <string name="setting_porter_start_service_hint">請先開啟 Porter 並啟動其服務</string>
-    <string name="setting_shevery_grant_permission_hint">請在 Shevery 中授予 Universal Installer 權限</string>
+    <string name="setting_shevery_grant_permission_hint">請在 Shevery 中授予 Pixel Installer 權限</string>
     <string name="setting_shizuku_install_hint">請從 Play 商店安裝 Shizuku 以使用此後端</string>
     <string name="setting_delete_apk_title">安裝後刪除 APK</string>
     <string name="setting_auto_open_title">安裝後開啟應用程式</string>
@@ -90,15 +90,15 @@
     <string name="setting_show_download_tab_title">顯示下載分頁</string>
     <string name="setting_show_download_tab_subtitle">在主畫面顯示下載分頁，用於遠端安裝 APK</string>
     <string name="setting_default_installer_title">設為預設安裝程式</string>
-    <string name="setting_default_installer_subtitle">停用系統安裝程式，一律使用 Universal Installer 處理 APK 檔案（需要 Shizuku、Porter 或 Root）</string>
+    <string name="setting_default_installer_subtitle">停用系統安裝程式，一律使用 Pixel Installer 處理 APK 檔案（需要 Shizuku、Porter 或 Root）</string>
     <string name="setting_default_installer_needs_backend">請先啟用 Shizuku、Porter 或 Root，才能變更預設安裝程式</string>
-    <string name="setting_default_installer_enabled">Universal Installer 已設為預設安裝程式</string>
+    <string name="setting_default_installer_enabled">Pixel Installer 已設為預設安裝程式</string>
     <string name="setting_default_installer_disabled">已還原系統安裝程式</string>
     <string name="setting_default_installer_failed">無法變更預設安裝程式</string>
     <string name="setting_default_uninstaller_title">設為預設解除安裝程式</string>
-    <string name="setting_default_uninstaller_subtitle">將 Universal Installer 設為處理解除安裝的預設程式（需要 Shizuku、Porter 或 Root）</string>
+    <string name="setting_default_uninstaller_subtitle">將 Pixel Installer 設為處理解除安裝的預設程式（需要 Shizuku、Porter 或 Root）</string>
     <string name="setting_default_uninstaller_needs_backend">請先啟用 Shizuku 或 Root，才能變更預設解除安裝程式</string>
-    <string name="setting_default_uninstaller_enabled">Universal Installer 已設為預設解除安裝程式</string>
+    <string name="setting_default_uninstaller_enabled">Pixel Installer 已設為預設解除安裝程式</string>
     <string name="setting_default_uninstaller_disabled">已清除預設解除安裝程式偏好設定</string>
     <string name="setting_default_uninstaller_failed">無法變更預設解除安裝程式</string>
     <string name="setting_shizuku_options_install_group">安裝</string>
@@ -273,7 +273,7 @@
     <string name="setting_pin_lock_uninstall_title">解除安裝需要 PIN</string>
     <string name="setting_pin_lock_uninstall_subtitle">移除任何套件前要求輸入 PIN</string>
     <string name="setting_pin_lock_app_open_title">開啟時鎖定應用程式</string>
-    <string name="setting_pin_lock_app_open_subtitle">每次開啟 Universal Installer 時都要求輸入 PIN</string>
+    <string name="setting_pin_lock_app_open_subtitle">每次開啟 Pixel Installer 時都要求輸入 PIN</string>
     <string name="setting_pin_lock_protect_settings_title">保護安全性設定</string>
     <string name="setting_pin_lock_protect_settings_subtitle">開啟安全性設定時要求輸入 PIN</string>
     <string name="setting_security_group_biometric">生物辨識驗證</string>
@@ -283,7 +283,7 @@
     <string name="pin_dialog_title_confirm">確認 PIN</string>
     <string name="pin_dialog_desc_confirm">再次輸入 4 位數 PIN 以確認</string>
     <string name="pin_dialog_title_verify">輸入 PIN</string>
-    <string name="pin_dialog_desc_app_open">輸入 PIN 以開啟 Universal Installer</string>
+    <string name="pin_dialog_desc_app_open">輸入 PIN 以開啟 Pixel Installer</string>
     <string name="pin_dialog_desc_install">輸入 PIN 以授權安裝</string>
     <string name="pin_dialog_desc_uninstall">輸入 PIN 以授權解除安裝</string>
     <string name="pin_dialog_desc_settings">輸入 PIN 以存取安全性設定</string>
@@ -297,7 +297,7 @@
     <string name="parental_guidance_card_subtitle">如何防止孩子解除安裝應用程式或繞過安全防護</string>
     <string name="parental_guidance_card_btn">查看指南</string>
     <string name="parental_guidance_dialog_title">全面的家長保護</string>
-    <string name="parental_guidance_dialog_content">為確保孩子無法繞過 Universal Installer：\n\n1. 防止解除安裝：\nAndroid 允許透過系統「設定」解除安裝。請使用手機內建的應用程式鎖（Samsung 安全資料夾／應用程式鎖、Xiaomi 應用程式鎖）或 Google Family Link 鎖定「設定」應用程式。\n\n2. 防止其他安裝程式：\n使用下方的「凍結系統套件安裝程式」選項（需要 Shizuku、Porter 或 Root），讓其他應用程式（瀏覽器、檔案管理員）無法觸發系統安裝程式。\n\n3. 撤銷權限：\n使用下方的「撤銷其他應用程式的安裝權限」，確保只有 Universal Installer 能安裝套件。</string>
+    <string name="parental_guidance_dialog_content">為確保孩子無法繞過 Pixel Installer：\n\n1. 防止解除安裝：\nAndroid 允許透過系統「設定」解除安裝。請使用手機內建的應用程式鎖（Samsung 安全資料夾／應用程式鎖、Xiaomi 應用程式鎖）或 Google Family Link 鎖定「設定」應用程式。\n\n2. 防止其他安裝程式：\n使用下方的「凍結系統套件安裝程式」選項（需要 Shizuku、Porter 或 Root），讓其他應用程式（瀏覽器、檔案管理員）無法觸發系統安裝程式。\n\n3. 撤銷權限：\n使用下方的「撤銷其他應用程式的安裝權限」，確保只有 Pixel Installer 能安裝套件。</string>
     <string name="setting_security_group_privileged">進階保護（Shizuku / Root）</string>
     <string name="setting_security_privileged_not_running">需要 Shizuku、Porter 或 Root 才能啟用這些選項</string>
     <string name="setting_disable_system_installer_title">凍結系統套件安裝程式</string>
@@ -310,7 +310,7 @@
     <string name="setting_revoke_other_installers_title">撤銷其他應用程式的安裝權限</string>
     <string name="setting_revoke_other_installers_subtitle">撤銷 Chrome、檔案管理員和其他應用程式的 APK 安裝權限</string>
     <string name="setting_revoke_other_installers_dialog_title">撤銷安裝權限？</string>
-    <string name="setting_revoke_other_installers_dialog_desc">這會停用其他應用程式安裝 APK 的能力，讓 Universal Installer 成為唯一的安裝程式。</string>
+    <string name="setting_revoke_other_installers_dialog_desc">這會停用其他應用程式安裝 APK 的能力，讓 Pixel Installer 成為唯一的安裝程式。</string>
     <string name="setting_revoke_other_installers_toast_success">已撤銷 %1$d 個應用程式的安裝權限</string>
     <string name="setting_revoke_other_installers_toast_none">沒有其他應用程式具有安裝權限</string>
     <string name="setting_lock_install_title">鎖定安裝</string>
@@ -362,7 +362,7 @@
     <string name="setting_vt_key_section_header">VirusTotal API 金鑰（選填）</string>
     <string name="setting_vt_key_label_64char">64 字元 API 金鑰</string>
     <string name="setting_appshield_quota_header">AppShield 配額（內建）</string>
-    <string name="setting_quota_pro_unlimited">無限次掃描（Universal Installer Pro 已啟用）</string>
+    <string name="setting_quota_pro_unlimited">無限次掃描（Pixel Installer Pro 已啟用）</string>
     <string name="setting_quota_used_format">今日已使用 %1$d/%2$d 次免費掃描</string>
     <string name="setting_quota_has_vt_backup">• VirusTotal 備援金鑰已啟用</string>
     <string name="setting_advanced_security_title">APK 安全性掃描</string>
@@ -378,7 +378,7 @@
     <string name="quota_unlock_key_label">API 金鑰（64 個字元）</string>
     <string name="quota_unlock_key_length_error">API 金鑰必須剛好為 64 個字元 (%1$d/64)</string>
     <string name="quota_unlock_btn_save_and_scan">儲存並立即掃描</string>
-    <string name="quota_unlock_pro_title">升級 Universal Installer Pro</string>
+    <string name="quota_unlock_pro_title">升級 Pixel Installer Pro</string>
     <string name="quota_unlock_pro_desc">無限次 AppShield 掃描、無需設定 API 金鑰，外加一對一專屬支援。</string>
     <string name="quota_unlock_unlimited_header">解鎖無限次掃描</string>
     <string name="quota_unlock_vt_key_option_title">使用個人 VirusTotal API 金鑰（免費）</string>

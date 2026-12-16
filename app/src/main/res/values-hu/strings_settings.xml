@@ -81,7 +81,7 @@
     <string name="setting_shizuku_permission_denied">A Shizuku-engedély megtagadva</string>
     <string name="setting_shizuku_start_service_hint">Előbb nyisd meg a Shizuku alkalmazást és indítsd el a szolgáltatást</string>
     <string name="setting_porter_start_service_hint">Előbb nyisd meg a Portert és indítsd el a szolgáltatását</string>
-    <string name="setting_shevery_grant_permission_hint">Add meg az engedélyt a Universal Installer számára a Shevery alkalmazásban</string>
+    <string name="setting_shevery_grant_permission_hint">Add meg az engedélyt a Pixel Installer számára a Shevery alkalmazásban</string>
     <string name="setting_shizuku_install_hint">Ennek a háttérmódnak a használatához telepítsd a Shizukut a Play Áruházból</string>
     <string name="setting_delete_apk_title">APK törlése telepítés után</string>
     <string name="setting_auto_open_title">Alkalmazás megnyitása telepítés után</string>
@@ -90,15 +90,15 @@
     <string name="setting_show_download_tab_title">Letöltés lap megjelenítése</string>
     <string name="setting_show_download_tab_subtitle">A Letöltés lap megjelenítése a főképernyőn távoli APK-telepítésekhez</string>
     <string name="setting_default_installer_title">Beállítás alapértelmezett telepítőként</string>
-    <string name="setting_default_installer_subtitle">A rendszertelepítő letiltása, hogy APK-fájlokhoz mindig a Universal Installer legyen használva (Shizuku, Porter vagy Root szükséges)</string>
+    <string name="setting_default_installer_subtitle">A rendszertelepítő letiltása, hogy APK-fájlokhoz mindig a Pixel Installer legyen használva (Shizuku, Porter vagy Root szükséges)</string>
     <string name="setting_default_installer_needs_backend">Az alapértelmezett telepítő módosításához előbb kapcsold be a Shizukut, a Portert vagy a Rootot</string>
-    <string name="setting_default_installer_enabled">Mostantól a Universal Installer az alapértelmezett</string>
+    <string name="setting_default_installer_enabled">Mostantól a Pixel Installer az alapértelmezett</string>
     <string name="setting_default_installer_disabled">Rendszertelepítő visszaállítva</string>
     <string name="setting_default_installer_failed">Nem sikerült módosítani az alapértelmezett telepítőt</string>
     <string name="setting_default_uninstaller_title">Beállítás alapértelmezett eltávolítóként</string>
-    <string name="setting_default_uninstaller_subtitle">A Universal Installer beállítása az eltávolítások alapértelmezett kezelőjeként (Shizuku, Porter vagy Root szükséges)</string>
+    <string name="setting_default_uninstaller_subtitle">A Pixel Installer beállítása az eltávolítások alapértelmezett kezelőjeként (Shizuku, Porter vagy Root szükséges)</string>
     <string name="setting_default_uninstaller_needs_backend">Az alapértelmezett eltávolító módosításához előbb kapcsold be a Shizukut vagy a Rootot</string>
-    <string name="setting_default_uninstaller_enabled">Mostantól a Universal Installer az alapértelmezett eltávolító</string>
+    <string name="setting_default_uninstaller_enabled">Mostantól a Pixel Installer az alapértelmezett eltávolító</string>
     <string name="setting_default_uninstaller_disabled">Alapértelmezett eltávolító beállítás törölve</string>
     <string name="setting_default_uninstaller_failed">Nem sikerült módosítani az alapértelmezett eltávolítót</string>
     <string name="setting_shizuku_options_install_group">Telepítés</string>
@@ -273,7 +273,7 @@
     <string name="setting_pin_lock_uninstall_title">PIN-kód kérése eltávolításkor</string>
     <string name="setting_pin_lock_uninstall_subtitle">PIN-kód kérése bármely csomag eltávolítása előtt</string>
     <string name="setting_pin_lock_app_open_title">Alkalmazás zárolása megnyitáskor</string>
-    <string name="setting_pin_lock_app_open_subtitle">PIN-kód kérése a Universal Installer minden megnyitásakor</string>
+    <string name="setting_pin_lock_app_open_subtitle">PIN-kód kérése a Pixel Installer minden megnyitásakor</string>
     <string name="setting_pin_lock_protect_settings_title">Biztonsági beállítások védelme</string>
     <string name="setting_pin_lock_protect_settings_subtitle">PIN-kód kérése a biztonsági beállítások megnyitásakor</string>
     <string name="setting_security_group_biometric">Biometrikus hitelesítés</string>
@@ -283,7 +283,7 @@
     <string name="pin_dialog_title_confirm">PIN-kód megerősítése</string>
     <string name="pin_dialog_desc_confirm">Add meg újra a 4 számjegyű PIN-kódot a megerősítéshez</string>
     <string name="pin_dialog_title_verify">PIN-kód megadása</string>
-    <string name="pin_dialog_desc_app_open">Add meg a PIN-kódot a Universal Installer megnyitásához</string>
+    <string name="pin_dialog_desc_app_open">Add meg a PIN-kódot a Pixel Installer megnyitásához</string>
     <string name="pin_dialog_desc_install">Add meg a PIN-kódot a telepítés engedélyezéséhez</string>
     <string name="pin_dialog_desc_uninstall">Add meg a PIN-kódot az eltávolítás engedélyezéséhez</string>
     <string name="pin_dialog_desc_settings">Add meg a PIN-kódot a biztonsági beállítások eléréséhez</string>
@@ -297,7 +297,7 @@
     <string name="parental_guidance_card_subtitle">Hogyan akadályozd meg, hogy a gyerekek eltávolítsák az alkalmazást vagy megkerüljék a védelmet</string>
     <string name="parental_guidance_card_btn">Útmutató megtekintése</string>
     <string name="parental_guidance_dialog_title">Átfogó szülői védelem</string>
-    <string name="parental_guidance_dialog_content">Hogy a gyerekek ne kerülhessék meg a Universal Installert:\n\n1. Az eltávolítás megakadályozása:\nAz Android engedi az eltávolítást a rendszer Beállításaiból. Használd a telefonod beépített alkalmazászárát (Samsung Biztonságos mappa / App Lock, Xiaomi App Lock) vagy a Google Family Linket a „Beállítások” alkalmazás zárolásához.\n\n2. Más telepítők megakadályozása:\nHasználd az alábbi „Rendszer csomagtelepítőjének fagyasztása” opciót (Shizuku, Porter vagy Root szükséges), hogy más alkalmazások (böngészők, fájlkezelők) ne indíthassák el a rendszertelepítőt.\n\n3. Engedélyek visszavonása:\nHasználd az alábbi „Telepítési engedélyek visszavonása más alkalmazásoktól” opciót, hogy csak a Universal Installer telepíthessen csomagokat.</string>
+    <string name="parental_guidance_dialog_content">Hogy a gyerekek ne kerülhessék meg a Pixel Installert:\n\n1. Az eltávolítás megakadályozása:\nAz Android engedi az eltávolítást a rendszer Beállításaiból. Használd a telefonod beépített alkalmazászárát (Samsung Biztonságos mappa / App Lock, Xiaomi App Lock) vagy a Google Family Linket a „Beállítások” alkalmazás zárolásához.\n\n2. Más telepítők megakadályozása:\nHasználd az alábbi „Rendszer csomagtelepítőjének fagyasztása” opciót (Shizuku, Porter vagy Root szükséges), hogy más alkalmazások (böngészők, fájlkezelők) ne indíthassák el a rendszertelepítőt.\n\n3. Engedélyek visszavonása:\nHasználd az alábbi „Telepítési engedélyek visszavonása más alkalmazásoktól” opciót, hogy csak a Pixel Installer telepíthessen csomagokat.</string>
     <string name="setting_security_group_privileged">Speciális védelem (Shizuku / Root)</string>
     <string name="setting_security_privileged_not_running">Ezekhez az opciókhoz Shizuku, Porter vagy Root szükséges</string>
     <string name="setting_disable_system_installer_title">Rendszer csomagtelepítőjének fagyasztása</string>
@@ -310,7 +310,7 @@
     <string name="setting_revoke_other_installers_title">Telepítési engedélyek visszavonása más alkalmazásoktól</string>
     <string name="setting_revoke_other_installers_subtitle">Visszavonja az APK-telepítési engedélyeket a Chrome-tól, a fájlkezelőktől és más alkalmazásoktól</string>
     <string name="setting_revoke_other_installers_dialog_title">Visszavonod a telepítési engedélyeket?</string>
-    <string name="setting_revoke_other_installers_dialog_desc">Ez letiltja, hogy más alkalmazások APK-kat telepítsenek, így a Universal Installer marad az egyetlen telepítő.</string>
+    <string name="setting_revoke_other_installers_dialog_desc">Ez letiltja, hogy más alkalmazások APK-kat telepítsenek, így a Pixel Installer marad az egyetlen telepítő.</string>
     <string name="setting_revoke_other_installers_toast_success">Telepítési engedélyek visszavonva %1$d alkalmazástól</string>
     <string name="setting_revoke_other_installers_toast_none">Egyetlen más alkalmazásnak sincs telepítési engedélye</string>
     <string name="setting_lock_install_title">Telepítések zárolása</string>
@@ -362,7 +362,7 @@
     <string name="setting_vt_key_section_header">VirusTotal API-kulcs (opcionális)</string>
     <string name="setting_vt_key_label_64char">64 karakteres API-kulcs</string>
     <string name="setting_appshield_quota_header">AppShield kvóta (Beépített)</string>
-    <string name="setting_quota_pro_unlimited">Korlátlan vizsgálat (Universal Installer Pro aktív)</string>
+    <string name="setting_quota_pro_unlimited">Korlátlan vizsgálat (Pixel Installer Pro aktív)</string>
     <string name="setting_quota_used_format">Ma felhasználva: %1$d/%2$d ingyenes vizsgálat</string>
     <string name="setting_quota_has_vt_backup">• VirusTotal tartalék kulcs aktív</string>
     <string name="setting_advanced_security_title">APK biztonsági vizsgálat</string>
@@ -378,7 +378,7 @@
     <string name="quota_unlock_key_label">API-kulcs (64 karakter)</string>
     <string name="quota_unlock_key_length_error">Az API-kulcsnak pontosan 64 karakterből kell állnia (%1$d/64)</string>
     <string name="quota_unlock_btn_save_and_scan">Mentés és vizsgálat most</string>
-    <string name="quota_unlock_pro_title">Váltás Universal Installer Pro verzióra</string>
+    <string name="quota_unlock_pro_title">Váltás Pixel Installer Pro verzióra</string>
     <string name="quota_unlock_pro_desc">Korlátlan AppShield vizsgálat, API-kulcs beállítása nélkül, plusz közvetlen privát támogatás.</string>
     <string name="quota_unlock_unlimited_header">Korlátlan vizsgálat feloldása</string>
     <string name="quota_unlock_vt_key_option_title">Saját VirusTotal API-kulcs használata (Ingyenes)</string>

@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Verdetto istantaneo, punteggio di rischio e badge di verifica firma</string>
     <string name="cloud_scan_history_preview_bullet_3">Condividi report di sicurezza verificati o elimina voci in qualsiasi momento</string>
     <string name="cloud_scan_history_unlock_pro_btn">Sblocca con Pro</string>
-    <string name="cloud_scan_history_foss_hint">Disponibile con Universal Installer Pro o tramite abbinamento dispositivi Cloud Sync.</string>
+    <string name="cloud_scan_history_foss_hint">Disponibile con Pixel Installer Pro o tramite abbinamento dispositivi Cloud Sync.</string>
     <string name="cloud_scan_history_empty_title">Nessuna scansione cloud</string>
     <string name="cloud_scan_history_empty_desc">Gli APK scansionati con AppShield mentre Pro è attivo appariranno automaticamente qui.</string>
     <string name="cloud_scan_history_offline_title">Impossibile caricare la cronologia</string>

@@ -103,9 +103,9 @@
     <string name="setting_shizuku_install_hint">قم بتثبيت Shizuku من متجر Play لاستخدام هذه الواجهة الخلفية</string>
     <string name="setting_auto_confirm_title">تأكيد التثبيتات الخارجية تلقائيًا</string>
     <string name="setting_default_installer_title">تعيين كمثبت افتراضي</string>
-    <string name="setting_default_installer_subtitle">قم بتعطيل مثبت النظام لاستخدام Universal Installer دائمًا لملفات APK (يتطلب Shizuku أو Root)</string>
+    <string name="setting_default_installer_subtitle">قم بتعطيل مثبت النظام لاستخدام Pixel Installer دائمًا لملفات APK (يتطلب Shizuku أو Root)</string>
     <string name="setting_default_installer_needs_backend">قم بتمكين Shizuku أو Root أولاً لتغيير المثبت الافتراضي</string>
-    <string name="setting_default_installer_enabled">Universal Installer هو المثبت الافتراضي الآن</string>
+    <string name="setting_default_installer_enabled">Pixel Installer هو المثبت الافتراضي الآن</string>
     <string name="setting_default_installer_disabled">تم استعادة مثبت النظام</string>
     <string name="setting_default_installer_failed">فشل تغيير المثبت الافتراضي</string>
     <string name="setting_section_profiles">ملفات تعريف المثبت</string>
@@ -274,7 +274,7 @@
     <string name="setting_pin_lock_uninstall_title">طلب رمز PIN لإلغاء التثبيت</string>
     <string name="setting_pin_lock_uninstall_subtitle">طلب رمز PIN قبل إزالة أي حزمة</string>
     <string name="setting_pin_lock_app_open_title">قفل التطبيق عند الفتح</string>
-    <string name="setting_pin_lock_app_open_subtitle">طلب رمز PIN في كل مرة يتم فيها فتح Universal Installer</string>
+    <string name="setting_pin_lock_app_open_subtitle">طلب رمز PIN في كل مرة يتم فيها فتح Pixel Installer</string>
     <string name="setting_pin_lock_protect_settings_title">حماية إعدادات الأمان</string>
     <string name="setting_pin_lock_protect_settings_subtitle">طلب رمز PIN عند فتح إعدادات الأمان</string>
     <string name="setting_security_group_biometric">المصادقة البيومترية</string>
@@ -284,7 +284,7 @@
     <string name="pin_dialog_title_confirm">تأكيد رمز PIN</string>
     <string name="pin_dialog_desc_confirm">أعد إدخال رمز PIN المكوّن من 4 أرقام للتأكيد</string>
     <string name="pin_dialog_title_verify">أدخل رمز PIN</string>
-    <string name="pin_dialog_desc_app_open">أدخل رمز PIN لفتح Universal Installer</string>
+    <string name="pin_dialog_desc_app_open">أدخل رمز PIN لفتح Pixel Installer</string>
     <string name="pin_dialog_desc_install">أدخل رمز PIN للسماح بالتثبيت</string>
     <string name="pin_dialog_desc_uninstall">أدخل رمز PIN للسماح بإلغاء التثبيت</string>
     <string name="pin_dialog_desc_settings">أدخل رمز PIN للوصول إلى إعدادات الأمان</string>
@@ -298,7 +298,7 @@
     <string name="parental_guidance_card_subtitle">كيفية منع الأطفال من إلغاء تثبيت التطبيق أو تجاوز الأمان</string>
     <string name="parental_guidance_card_btn">عرض الدليل</string>
     <string name="parental_guidance_dialog_title">حماية أبوية شاملة</string>
-    <string name="parental_guidance_dialog_content">لضمان عدم تمكن الأطفال من تجاوز Universal Installer:\n\n1. منع إلغاء التثبيت:\nيتيح Android إلغاء التثبيت عبر إعدادات النظام. استخدم ميزة قفل التطبيقات المدمجة بجهازك أو Google Family Link لقفل تطبيق «الإعدادات».\n\n2. منع أدوات التثبيت البديلة:\nاستخدم خيار «تجميد مثبت حزم النظام» أدناه (يتطلب Shizuku أو Root) حتى لا تتمكن التطبيقات الأخرى من تشغيل مثبت النظام.\n\n3. إلغاء الأذونات:\nاستخدم «إلغاء أذونات التثبيت من التطبيقات الأخرى» لضمان أن Universal Installer هو المثبت الوحيد المسموح له.</string>
+    <string name="parental_guidance_dialog_content">لضمان عدم تمكن الأطفال من تجاوز Pixel Installer:\n\n1. منع إلغاء التثبيت:\nيتيح Android إلغاء التثبيت عبر إعدادات النظام. استخدم ميزة قفل التطبيقات المدمجة بجهازك أو Google Family Link لقفل تطبيق «الإعدادات».\n\n2. منع أدوات التثبيت البديلة:\nاستخدم خيار «تجميد مثبت حزم النظام» أدناه (يتطلب Shizuku أو Root) حتى لا تتمكن التطبيقات الأخرى من تشغيل مثبت النظام.\n\n3. إلغاء الأذونات:\nاستخدم «إلغاء أذونات التثبيت من التطبيقات الأخرى» لضمان أن Pixel Installer هو المثبت الوحيد المسموح له.</string>
     <string name="setting_security_group_privileged">حماية متقدمة (Shizuku / Root)</string>
     <string name="setting_security_privileged_not_running">يلزم توفر Shizuku أو Root لتفعيل هذه الخيارات</string>
     <string name="setting_disable_system_installer_title">تجميد مثبت حزم النظام</string>
@@ -311,7 +311,7 @@
     <string name="setting_revoke_other_installers_title">إلغاء أذونات التثبيت من التطبيقات الأخرى</string>
     <string name="setting_revoke_other_installers_subtitle">يلغي أذونات تثبيت APK من Chrome ومديري الملفات والتطبيقات الأخرى</string>
     <string name="setting_revoke_other_installers_dialog_title">إلغاء أذونات التثبيت؟</string>
-    <string name="setting_revoke_other_installers_dialog_desc">سيؤدي هذا إلى تعطيل قدرة التطبيقات الأخرى على تثبيت ملفات APK، مما يبقي Universal Installer كمثبت وحيد.</string>
+    <string name="setting_revoke_other_installers_dialog_desc">سيؤدي هذا إلى تعطيل قدرة التطبيقات الأخرى على تثبيت ملفات APK، مما يبقي Pixel Installer كمثبت وحيد.</string>
     <string name="setting_revoke_other_installers_toast_success">تم إلغاء أذونات التثبيت من %1$d تطبيقًا</string>
     <string name="setting_revoke_other_installers_toast_none">لا توجد تطبيقات أخرى تملك أذونات التثبيت</string>
     <string name="setting_install_options_subtitle">أعلام الامتيازات، الرجوع إلى إصدار أقدم، الأذونات، مصدر التثبيت</string>
@@ -329,9 +329,9 @@
     <string name="setting_porter_not_running">Porter مثبت ولكنه لا يعمل</string>
     <string name="setting_porter_start_service_hint">افتح Porter وابدأ الخدمة أولاً</string>
     <string name="setting_default_uninstaller_title">تعيين كأداة إلغاء التثبيت الافتراضية</string>
-    <string name="setting_default_uninstaller_subtitle">تعيين Universal Installer كمعالج افتراضي لإلغاء التثبيت (يتطلب Shizuku أو Porter أو Root)</string>
+    <string name="setting_default_uninstaller_subtitle">تعيين Pixel Installer كمعالج افتراضي لإلغاء التثبيت (يتطلب Shizuku أو Porter أو Root)</string>
     <string name="setting_default_uninstaller_needs_backend">قم بتمكين Shizuku أو Root أولاً لتغيير الأداة الافتراضية</string>
-    <string name="setting_default_uninstaller_enabled">Universal Installer هو الآن أداة إلغاء التثبيت الافتراضية</string>
+    <string name="setting_default_uninstaller_enabled">Pixel Installer هو الآن أداة إلغاء التثبيت الافتراضية</string>
     <string name="setting_default_uninstaller_disabled">تم مسح تفضيل أداة إلغاء التثبيت الافتراضية</string>
     <string name="setting_default_uninstaller_failed">فشل تغيير أداة إلغاء التثبيت الافتراضية</string>
     <string name="about_section_more_apps">تطبيقاتنا</string>
@@ -357,7 +357,7 @@
     <string name="setting_manage_visible_tabs_subtitle">إدارة علامات التبويب المرئية في الواجهة الرئيسية</string>
     <string name="setting_manage_visible_tabs_always_on">مرئي دائماً</string>
     <string name="setting_group_defaults">إعدادات النظام الافتراضية</string>
-    <string name="setting_shevery_grant_permission_hint">يُرجى منح الإذن لتطبيق Universal Installer داخل Shevery</string>
+    <string name="setting_shevery_grant_permission_hint">يُرجى منح الإذن لتطبيق Pixel Installer داخل Shevery</string>
     <string name="setting_default_uninstaller_requires_root">أداة إلغاء التثبيت بالنظام لها أولوية أعلى على هذا الجهاز — يلزم Root (أو Shizuku عبر Root/Sui)</string>
     <string name="setting_security_scan_title">فحص أمان APK</string>
     <string name="setting_security_protection_title">الحماية من البرمجيات الضارة والأمان</string>
@@ -377,7 +377,7 @@
     <string name="setting_vt_key_section_header">مفتاح VirusTotal API (اختياري)</string>
     <string name="setting_vt_key_label_64char">مفتاح API من 64 حرفاً</string>
     <string name="setting_appshield_quota_header">حصة AppShield (مدمجة)</string>
-    <string name="setting_quota_pro_unlimited">فحوصات غير محدودة (Universal Installer Pro مفعّل)</string>
+    <string name="setting_quota_pro_unlimited">فحوصات غير محدودة (Pixel Installer Pro مفعّل)</string>
     <string name="setting_quota_used_format">تم استخدام %1$d/%2$d فحوصات مجانية اليوم</string>
     <string name="setting_quota_has_vt_backup">• مفتاح VirusTotal الاحتياطي نشط</string>
     <string name="setting_advanced_security_title">فحص أمان APK</string>
@@ -393,7 +393,7 @@
     <string name="quota_unlock_key_label">مفتاح API (64 حرفاً)</string>
     <string name="quota_unlock_key_length_error">يجب أن يتكون مفتاح API من 64 حرفاً بالضبط (%1$d/64)</string>
     <string name="quota_unlock_btn_save_and_scan">حفظ والفحص الآن</string>
-    <string name="quota_unlock_pro_title">الترقية إلى Universal Installer Pro</string>
+    <string name="quota_unlock_pro_title">الترقية إلى Pixel Installer Pro</string>
     <string name="quota_unlock_pro_desc">فحوصات AppShield غير محدودة، دون إعداد مفتاح API، مع دعم خاص مباشر.</string>
     <string name="quota_unlock_unlimited_header">افتح الفحوصات غير المحدودة</string>
     <string name="quota_unlock_vt_key_option_title">استخدام مفتاح VirusTotal API الشخصي (مجاني)</string>

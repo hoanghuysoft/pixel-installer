@@ -31,7 +31,7 @@ The file is **not** in the repository — it carries our Firebase project's app 
 this repo is public.
 
 1. In the [Firebase console](https://console.firebase.google.com/), open the project and add (or
-   select) an Android app with package name `app.pwhs.universalinstaller`. :app, :tv and :wearos all
+   select) an Android app with package name `com.techfox.pixelinstaller`. :app, :tv and :wearos all
    share it — one Play listing, three form factors — so one Firebase client covers all three.
 2. Download `google-services.json`.
 3. Put it at `app/src/play/google-services.json` and `tv/google-services.json`. They are gitignored; do not commit them.
@@ -55,7 +55,7 @@ The `opensource` flavor turns that upload off: it has no Firebase app id to uplo
 
 ## What the app reports
 
-The seam is `app.pwhs.universalinstaller.telemetry.Telemetry`. Code under `src/main` only ever
+The seam is `com.techfox.pixelinstaller.telemetry.Telemetry`. Code under `src/main` only ever
 calls that; each flavor's `src/<flavor>/…/TelemetrySinkFactory.kt` decides what it does — Firebase
 on `play`, nothing at all on `opensource`.
 

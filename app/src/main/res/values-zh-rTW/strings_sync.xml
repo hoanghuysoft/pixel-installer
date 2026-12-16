@@ -18,7 +18,7 @@
     <string name="download_history_file_missing_inline">找不到檔案</string>
     <string name="download_history_url_copied">已複製網址</string>
     <string name="download_history_clear_title">清除下載記錄？</string>
-    <string name="download_history_clear_message">這會移除所有項目，並刪除 Download/UniversalInstaller 中的所有檔案。</string>
+    <string name="download_history_clear_message">這會移除所有項目，並刪除 Download/PixelInstaller 中的所有檔案。</string>
     <string name="download_history_clear_confirm">清除</string>
     <string name="download_history_delete_title">刪除此下載項目？</string>
     <string name="download_history_delete_message">將 %s 從儲存空間和記錄中移除。</string>
@@ -35,7 +35,7 @@
     <string name="tv_sync_hero_title">將應用程式傳送到 Android TV</string>
     <string name="tv_sync_hero_subtitle">透過本地 Wi-Fi，輕鬆將 APK 套件傳輸並安裝到你的電視。</string>
     <string name="tv_sync_how_it_works">運作方式</string>
-    <string name="tv_sync_step_1">在電視上開啟 Universal Installer</string>
+    <string name="tv_sync_step_1">在電視上開啟 Pixel Installer</string>
     <string name="tv_sync_step_2">確認兩台裝置連上同一個 Wi-Fi</string>
     <string name="tv_sync_step_3">點選下方的電視，或掃描 QR Code</string>
     <string name="tv_sync_btn_scan">掃描電視 QR Code</string>
@@ -92,16 +92,16 @@
     <string name="watch_send_connecting">正在連線到手錶…</string>
     <string name="watch_send_sending">正在傳送 APK 到手錶（%1$d%%）…</string>
     <string name="watch_send_success_title">APK 已傳送</string>
-    <string name="watch_send_success_msg">APK 已傳輸到你的手錶。請在手錶上開啟 Universal Installer 進行安裝。</string>
+    <string name="watch_send_success_msg">APK 已傳輸到你的手錶。請在手錶上開啟 Pixel Installer 進行安裝。</string>
     <string name="watch_send_no_watch_title">未連線手錶</string>
-    <string name="watch_send_no_watch_msg">找不到安裝了 Universal Installer 的 Wear OS 手錶。請確認手錶已配對、透過藍牙連線，並已安裝手錶應用程式。</string>
+    <string name="watch_send_no_watch_msg">找不到安裝了 Pixel Installer 的 Wear OS 手錶。請確認手錶已配對、透過藍牙連線，並已安裝手錶應用程式。</string>
     <string name="watch_send_error_title">傳輸失敗</string>
     <string name="watch_send_not_watch_app_title">不是手錶應用程式</string>
     <string name="watch_send_not_watch_app_msg">%1$s 未宣告支援 Wear OS。它或許仍能在你的手錶上安裝並執行，但很可能是為手機打造的。仍要傳送嗎？</string>
     <string name="watch_send_anyway">仍要傳送</string>
     <string name="watch_status_ready">準備接收</string>
     <string name="watch_status_none">找不到手錶</string>
-    <string name="watch_status_none_hint">請配對手錶，並在手錶上安裝 Universal Installer。</string>
+    <string name="watch_status_none_hint">請配對手錶，並在手錶上安裝 Pixel Installer。</string>
     <string name="watch_status_retry">重試</string>
     <string name="watch_sheet_current">目前開啟的</string>
     <string name="watch_sheet_on_device">此裝置上的套件</string>

@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">즉시 판정 결과, 위험 점수 및 서명 검증 배지</string>
     <string name="cloud_scan_history_preview_bullet_3">검증된 보안 리포트 공유 및 기록 언제든 삭제 가능</string>
     <string name="cloud_scan_history_unlock_pro_btn">Pro로 잠금 해제</string>
-    <string name="cloud_scan_history_foss_hint">Universal Installer Pro 또는 클라우드 동기화 기기 페어링으로 이용할 수 있습니다.</string>
+    <string name="cloud_scan_history_foss_hint">Pixel Installer Pro 또는 클라우드 동기화 기기 페어링으로 이용할 수 있습니다.</string>
     <string name="cloud_scan_history_empty_title">클라우드 검사 기록 없음</string>
     <string name="cloud_scan_history_empty_desc">Pro가 활성화된 상태에서 AppShield로 검사한 APK가 여기에 자동으로 표시됩니다.</string>
     <string name="cloud_scan_history_offline_title">검사 기록을 불러올 수 없음</string>

@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Anlık sonuç, risk puanı ve imza doğrulama rozetleri</string>
     <string name="cloud_scan_history_preview_bullet_3">Doğrulanmış güvenlik raporlarını paylaşın veya kayıtları istediğiniz zaman silin</string>
     <string name="cloud_scan_history_unlock_pro_btn">Pro ile Kilidi Aç</string>
-    <string name="cloud_scan_history_foss_hint">Universal Installer Pro ile veya Bulut Senkronizasyonu cihaz eşleştirmesiyle kullanılabilir.</string>
+    <string name="cloud_scan_history_foss_hint">Pixel Installer Pro ile veya Bulut Senkronizasyonu cihaz eşleştirmesiyle kullanılabilir.</string>
     <string name="cloud_scan_history_empty_title">Henüz Bulut Taraması Yok</string>
     <string name="cloud_scan_history_empty_desc">Pro etkinken AppShield ile taranan APK\'lar otomatik olarak burada görünür.</string>
     <string name="cloud_scan_history_offline_title">Tarama Geçmişi Yüklenemedi</string>

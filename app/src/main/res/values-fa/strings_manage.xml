@@ -157,7 +157,7 @@
     <string name="uninstall_search_open_cd">جستجو</string>
     <string name="uninstall_search_close_cd">بستن جستجو</string>
     <string name="backup_output_path">مسیر خروجی</string>
-    <string name="backup_output_path_default">پیش‌فرض (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">پیش‌فرض (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">حافظه داخلی</string>
     <string name="backup_output_path_selected_folder">پوشه انتخاب‌شده</string>
     <string name="backup_filename_template">الگوی نام فایل</string>
@@ -272,7 +272,7 @@
     <string name="inspector_launch_activity_cd">اجرای اکتیویتی</string>
     <string name="inspector_launch_requires_privileged">اجرای اکتیویتی غیرصادرشده نیازمند Shizuku یا Root است.</string>
     <string name="inspector_launch_failed">اجرا ناموفق بود: %s</string>
-    <string name="inspector_toggle_self_blocked">غیرفعال کردن اجزای خود Universal Installer امکان‌پذیر نیست.</string>
+    <string name="inspector_toggle_self_blocked">غیرفعال کردن اجزای خود Pixel Installer امکان‌پذیر نیست.</string>
     <string name="inspector_component_enabled">%s فعال شد</string>
     <string name="inspector_component_disabled">%s غیرفعال شد</string>
     <string name="inspector_component_toggle_failed">تغییر وضعیت جزء ناموفق بود: %s</string>

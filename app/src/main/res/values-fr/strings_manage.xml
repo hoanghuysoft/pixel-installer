@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s n\'est plus bloqué.</string>
     <string name="manage_action_block">Bloquer l\'installation</string>
     <string name="manage_blocked_toast">%1$s est maintenant bloqué. Gérez la liste dans Paramètres → Paquets bloqués.</string>
-    <string name="backup_output_path_default">Par défaut (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Par défaut (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Stockage interne</string>
     <string name="backup_output_path_selected_folder">Dossier sélectionné</string>
     <string name="backup_export_sheet_title">Exporter la sauvegarde</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Lancer l\'activité</string>
     <string name="inspector_launch_requires_privileged">Une activité non exportée nécessite Shizuku ou Root pour être lancée.</string>
     <string name="inspector_launch_failed">Échec du lancement : %s</string>
-    <string name="inspector_toggle_self_blocked">Impossible de désactiver les composants d\'Universal Installer lui-même.</string>
+    <string name="inspector_toggle_self_blocked">Impossible de désactiver les composants d\'Pixel Installer lui-même.</string>
     <string name="inspector_component_enabled">%s activé</string>
     <string name="inspector_component_disabled">%s désactivé</string>
     <string name="inspector_component_toggle_failed">Impossible de basculer le composant : %s</string>

@@ -1,4 +1,4 @@
-package app.pwhs.tv.baselineprofile
+package com.techfox.pixelinstaller.tv.baselineprofile
 
 import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.test.uiautomator.By
@@ -58,8 +58,8 @@ class BaselineProfileGenerator {
 
     private companion object {
         // The applicationId, not the namespace: tv/build.gradle.kts sets
-        // applicationId is shared with :app for the Play listing; the namespace is app.pwhs.tv.
-        const val PACKAGE = "app.pwhs.universalinstaller"
+        // applicationId is shared with :app for the Play listing; the namespace is com.techfox.pixelinstaller.tv.
+        const val PACKAGE = "com.techfox.pixelinstaller"
         const val TIMEOUT_MS = 5_000L
     }
 }

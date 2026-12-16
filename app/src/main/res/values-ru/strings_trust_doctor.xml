@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Вердикт, уровень риска и значки проверки подписи</string>
     <string name="cloud_scan_history_preview_bullet_3">Делитесь отчётами или удаляйте записи в любое время</string>
     <string name="cloud_scan_history_unlock_pro_btn">Открыть с Pro</string>
-    <string name="cloud_scan_history_foss_hint">Доступно с Universal Installer Pro или при связывании устройств через Cloud Sync.</string>
+    <string name="cloud_scan_history_foss_hint">Доступно с Pixel Installer Pro или при связывании устройств через Cloud Sync.</string>
     <string name="cloud_scan_history_empty_title">Облачных проверок пока нет</string>
     <string name="cloud_scan_history_empty_desc">APK, проверенные через AppShield с активным Pro, автоматически появятся здесь.</string>
     <string name="cloud_scan_history_offline_title">Не удалось загрузить историю</string>

@@ -1,6 +1,6 @@
-# Kế hoạch Định giá & Mô hình Gói Pro (Universal Installer Pro)
+# Kế hoạch Định giá & Mô hình Gói Pro (Pixel Installer Pro)
 
-Tài liệu này tổng hợp chiến lược định giá, bài toán quota VirusTotal (Unit Economics), cấu trúc gói bán hàng trên Google Play Billing, và các lưu ý tuân thủ chính sách khi triển khai **Universal Installer Pro**.
+Tài liệu này tổng hợp chiến lược định giá, bài toán quota VirusTotal (Unit Economics), cấu trúc gói bán hàng trên Google Play Billing, và các lưu ý tuân thủ chính sách khi triển khai **Pixel Installer Pro**.
 
 ---
 
@@ -63,7 +63,7 @@ Nếu muốn có thêm dòng tiền định kỳ từ nhóm người dùng thử
 1. **Không bán trực tiếp "Lượt gọi API VirusTotal"**:
    - Điều khoản của VirusTotal Public API không cho phép bán lại (resell) quyền truy cập API miễn phí như một dịch vụ thương mại độc lập.
    - **Cách truyền thông chuẩn trên UI & Play Store**:
-     - Gói **Universal Installer Pro** là gói **Ủng hộ nhà phát triển & Mở khóa tiện ích cao cấp (Pro Supporter Pack)**, bao gồm:
+     - Gói **Pixel Installer Pro** là gói **Ủng hộ nhà phát triển & Mở khóa tiện ích cao cấp (Pro Supporter Pack)**, bao gồm:
        - Tích hợp quét bảo mật đám mây tự động không cần cấu hình (Zero-config Cloud Security Check).
        - Các quyền lợi Pro của ứng dụng (huy hiệu Pro, giao diện/chủ đề mở rộng, ưu tiên tính năng mới).
      - Luôn hiển thị công khai lựa chọn **1. Nhập API Key cá nhân (Miễn phí 100%)** ngay phía trên để người dùng thấy rõ tính năng VirusTotal hoàn toàn miễn phí nếu họ tự dùng key riêng.

@@ -211,7 +211,7 @@
     <string name="install_error_internal_title">Rendszertelepítő-hiba</string>
     <string name="install_error_internal_guidance">Az Android rendszer csomagtelepítője belső hibába ütközött. Az újrapróbálás vagy a Shizuku módra váltás a Beállításokban általában megoldja a problémát.</string>
     <string name="install_error_suggest_shizuku_action">Próbáld Shizukuval</string>
-    <string name="install_delete_source_failed">Telepítve, de az APK-fájlt nem sikerült törölni. Azok az alkalmazások, amelyek megosztanak egy fájlt a Universal Installerrel, gyakran nem engedik a törlését — töröld abból a fájlkezelőből, amellyel megnyitottad.</string>
+    <string name="install_delete_source_failed">Telepítve, de az APK-fájlt nem sikerült törölni. Azok az alkalmazások, amelyek megosztanak egy fájlt a Pixel Installerrel, gyakran nem engedik a törlését — töröld abból a fájlkezelőből, amellyel megnyitottad.</string>
     <string name="install_error_miui_hint">Xiaomi, Redmi és POCO eszközökön a MIUI/HyperOS-optimalizálás gyakran csendben blokkolja a telepítéseket. Nyisd meg a Beállítások &gt; További beállítások &gt; Fejlesztői beállítások menüt, kapcsold ki a „MIUI-optimalizálás” opciót, telepítsd az alkalmazást, majd kapcsold vissza. Amíg ki van kapcsolva, a rendszertéma torzulhat — a telefon újraindítása megoldja.</string>
     <string name="install_error_miui_shizuku_hint">Shizukut használó Xiaomi/HyperOS eszközökön kapcsold be a „Telepítés USB-n keresztül” és az „USB-hibakeresés (biztonsági beállítások)” opciót a Fejlesztői beállításokban (SIM-kártya és Mi-fiók szükséges). Ha a probléma továbbra is fennáll, válts Alapértelmezett telepítési módra a Beállításokban.</string>
     <string name="dialog_install_btn">Telepítés</string>
@@ -522,7 +522,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">A(z) %1$s nem szerepel az eszköz által támogatott ABI-k között (%2$s). Az Android valószínűleg elutasítja a telepítést.</string>
     <string name="dialog_menu_abi_override_rom_note">Csak erre a telepítésre vonatkozik Shizuku, Root vagy egyéni parancssor használatával. Egyes eszközök és gyári ROM-ok nem engedélyezik az ABI kényszerítését.</string>
     <string name="review_card_title">Simán ment a telepítés?</string>
-    <string name="review_card_subtitle">Támogassa a Universal Installert egy gyors értékeléssel a Google Playen.</string>
+    <string name="review_card_subtitle">Támogassa a Pixel Installert egy gyors értékeléssel a Google Playen.</string>
     <string name="review_card_rate_btn">Értékelés 5★</string>
     <string name="review_card_report_btn">Hiba jelentése</string>
     <string name="review_card_later_btn">Most nem</string>
@@ -537,6 +537,6 @@
     <string name="milestone_celebration_view_all">Mérföldkövek megtekintése</string>
     <string name="milestone_celebration_claimed_toast">+%1$d óra ingyenes Pro igényelve!</string>
     <string name="default_installer_prompt_title">Beállítás alapértelmezett APK-telepítőként</string>
-    <string name="default_installer_prompt_desc">Nyisd meg az .apk és .xapk fájlokat közvetlenül a Universal Installerrel egyetlen érintéssel.</string>
+    <string name="default_installer_prompt_desc">Nyisd meg az .apk és .xapk fájlokat közvetlenül a Pixel Installerrel egyetlen érintéssel.</string>
     <string name="default_installer_prompt_cta">Beállítás alapértelmezettként</string>
 </resources>

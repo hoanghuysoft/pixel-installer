@@ -33,7 +33,7 @@
 - **Summary:**
   User asked how to extract an `.apkm` file into a single `.apk` for their Android TV / media box which only supports standalone `.apk`.
 - **Analysis:**
-  This is a user support / Q&A inquiry rather than a bug. As community member @JohnSmit268 correctly noted, Universal Installer already supports installing `.apks` directly on Android TV, or standalone tools like AntiSplit can merge them.
+  This is a user support / Q&A inquiry rather than a bug. As community member @JohnSmit268 correctly noted, Pixel Installer already supports installing `.apks` directly on Android TV, or standalone tools like AntiSplit can merge them.
 - **Recommended Action:**
   Provide an official polite response pointing to our Android TV build (`:tv`) and close with label `question`.
 
@@ -55,7 +55,7 @@
 - **Author:** @Jaanyaar (Reopened ~10 days ago)
 - **Status:** OPEN (Assigned to @nqmgaming)
 - **Problem Statement:**
-  Universal Installer recently added full backup/restore for app settings, profiles, and metadata. However, the user pointed out that certain apps (e.g. dictionary apps like LDOCE) store large offline databases in `/storage/emulated/0/Android/obb/<package>` or `/Android/media/<package>`.
+  Pixel Installer recently added full backup/restore for app settings, profiles, and metadata. However, the user pointed out that certain apps (e.g. dictionary apps like LDOCE) store large offline databases in `/storage/emulated/0/Android/obb/<package>` or `/Android/media/<package>`.
 - **Feasibility & Recommendation:**
   Add an optional checkbox in the Backup Dialog: *"Include OBB and Media data"* (for Root / Shizuku modes with `All Files Access`), archiving `/Android/obb/<package>` alongside APK and data.
 

@@ -32,8 +32,8 @@ Data Layer resolve target trên node kia **theo package name**, và Google Play 
 **signing certificate**. Package khác nhau → `openChannel` vẫn trả về Channel (kênh tới node) nên
 phone ghi hết bytes và báo Success, nhưng watch không nhận event nào. Đây là nguyên nhân gốc.
 
-- `applicationId` = `app.pwhs.universalinstaller` cho cả hai module.
-- `namespace` giữ nguyên `app.pwhs.universalinstaller.wearos` → R class và package Kotlin không đổi,
+- `applicationId` = `com.techfox.pixelinstaller` cho cả hai module.
+- `namespace` giữ nguyên `com.techfox.pixelinstaller.wearos` → R class và package Kotlin không đổi,
   không phải sửa import nào.
 - `:app` không có `applicationIdSuffix` ở flavor hay buildType nào (`opensource`/`play` cùng
   applicationId, debug không suffix) → wear app duy nhất pair được với cả 4 variant của phone.
@@ -64,7 +64,7 @@ thứ nhất. Chốt mô hình phân phối trước rồi mới đặt số, đ
 ## Implementation Steps
 
 1. `wearos/build.gradle.kts` — `defaultConfig`:
-   - `applicationId = "app.pwhs.universalinstaller"`
+   - `applicationId = "com.techfox.pixelinstaller"`
    - `versionName = "1.12.0"` cho khớp phone. `versionCode`: chốt mô hình phân phối trước (xem
      Architecture) — multi-APK rời thì `1035`, một AAB / phone tự cài wear thì `35`
 2. `wearos/build.gradle.kts` — thêm signing config, copy đúng pattern của `:app` (đọc
@@ -85,7 +85,7 @@ thứ nhất. Chốt mô hình phân phối trước rồi mới đặt số, đ
 4. `dependencies`: thêm `implementation(project(":core"))`.
 5. `wearos/proguard-rules.pro` — keep rules tối thiểu:
    - Koin: giữ constructor của `WearApkRepository`, `HomeViewModel`, `DetailViewModel`
-     (`-keep class app.pwhs.universalinstaller.wearos.** { <init>(...); }` hoặc keep hẹp hơn từng class)
+     (`-keep class com.techfox.pixelinstaller.wearos.** { <init>(...); }` hoặc keep hẹp hơn từng class)
    - Ackpine (`:core` dùng cho split parsing) — kiểm tra `core/consumer-rules.pro` đã cover chưa,
      nếu có rồi thì không lặp lại
    - `WearableListenerService` là entry point từ manifest nên AGP tự keep, không cần rule
@@ -107,9 +107,9 @@ thứ nhất. Chốt mô hình phân phối trước rồi mới đặt số, đ
 
 - [x] `./gradlew :wearos:assembleDebug :wearos:assembleRelease` pass
 - [x] `aapt2 dump badging` (hoặc `./gradlew :wearos:assembleDebug` + `apkanalyzer manifest print`)
-      cho thấy `package: name='app.pwhs.universalinstaller'` và `versionCode` đúng theo mô hình đã chốt — ✅ `1035`
+      cho thấy `package: name='com.techfox.pixelinstaller'` và `versionCode` đúng theo mô hình đã chốt — ✅ `1035`
 - [ ] (chờ máy có keystore) `apksigner verify --print-certs` trên wearos release cho cùng SHA-256 với `:app` release
-- [ ] (chờ thiết bị) Sau khi **uninstall package cũ `app.pwhs.universalinstaller.wearos`** trên watch và cài bản mới:
+- [ ] (chờ thiết bị) Sau khi **uninstall package cũ `com.techfox.pixelinstaller.wearos`** trên watch và cài bản mới:
       gửi 1 APK từ phone → `adb logcat -s WearReceiverService` trên watch in
       `Receiving APK channel: <file>`
 - [ ] (chờ thiết bị) Bản release wearos mở được app, list render, không crash (R8 smoke test)
@@ -131,7 +131,7 @@ thứ nhất. Chốt mô hình phân phối trước rồi mới đặt số, đ
 | `:wearos:assembleDebug` | ✅ pass |
 | `:wearos:assembleRelease` (R8 + shrinkResources, lần đầu bật) | ✅ pass |
 | `:wearos:lintDebug` | ✅ pass, không lỗi mới |
-| `aapt2 dump badging` release APK | `package: name='app.pwhs.universalinstaller' versionCode='1035' versionName='1.12.0'`, `minSdkVersion:'30'` |
+| `aapt2 dump badging` release APK | `package: name='com.techfox.pixelinstaller' versionCode='1035' versionName='1.12.0'`, `minSdkVersion:'30'` |
 | Size release **không** có `:core` | 2 967 370 B (2.83 MB) |
 | Size release **có** `:core` | 3 556 746 B (3.39 MB) |
 | **Delta do `:core`** | **+0.56 MB** — dưới ngưỡng 3 MB rất xa, R8 cắt sạch nanohttpd + compose mobile |

@@ -211,7 +211,7 @@
     <string name="install_error_internal_title">系統安裝程式錯誤</string>
     <string name="install_error_internal_guidance">Android 系統套件安裝程式發生內部錯誤。重試或在設定中切換為 Shizuku 模式，通常即可解決此問題。</string>
     <string name="install_error_suggest_shizuku_action">改用 Shizuku 重試</string>
-    <string name="install_delete_source_failed">已安裝，但無法刪除 APK 檔案。與 Universal Installer 共用檔案的應用程式通常不允許刪除該檔案，請到你開啟檔案時使用的檔案管理員中移除。</string>
+    <string name="install_delete_source_failed">已安裝，但無法刪除 APK 檔案。與 Pixel Installer 共用檔案的應用程式通常不允許刪除該檔案，請到你開啟檔案時使用的檔案管理員中移除。</string>
     <string name="install_error_miui_hint">在 Xiaomi、Redmi 和 POCO 裝置上，MIUI/HyperOS 最佳化經常會無聲無息地封鎖安裝。請開啟「設定 &gt; 更多設定 &gt; 開發人員選項」，關閉「MIUI 最佳化」，安裝應用程式後再重新開啟。關閉期間系統主題可能會顯示異常，重新啟動手機即可修正。</string>
     <string name="install_error_miui_shizuku_hint">在使用 Shizuku 的 Xiaomi/HyperOS 裝置上，請在開發人員選項中啟用「透過 USB 安裝」和「USB 偵錯（安全性設定）」（需要 SIM 卡和 Mi 帳號）。如果問題仍然存在，請嘗試在設定中將安裝程式模式切換為「預設」。</string>
     <string name="dialog_install_btn">安裝</string>
@@ -521,7 +521,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">%1$s 不在此裝置支援的 ABI (%2$s) 清單中，Android 系統很可能會拒絕安裝。</string>
     <string name="dialog_menu_abi_override_rom_note">僅透過 Shizuku、Root 或自訂 Shell 套用於本次安裝。部分裝置與原廠 ROM 不允許強制指定 ABI。</string>
     <string name="review_card_title">安裝順利嗎？</string>
-    <string name="review_card_subtitle">在 Google Play 上為 Universal Installer 評分，給我們支持。</string>
+    <string name="review_card_subtitle">在 Google Play 上為 Pixel Installer 評分，給我們支持。</string>
     <string name="review_card_rate_btn">給予 5★ 評價</string>
     <string name="review_card_report_btn">回報問題</string>
     <string name="review_card_later_btn">稍後再說</string>
@@ -536,6 +536,6 @@
     <string name="milestone_celebration_view_all">查看里程碑</string>
     <string name="milestone_celebration_claimed_toast">已領取 +%1$d 小時免費 Pro！</string>
     <string name="default_installer_prompt_title">設為預設 APK 安裝程式</string>
-    <string name="default_installer_prompt_desc">輕觸一下即可直接使用 Universal Installer 開啟 .apk 與 .xapk 檔案。</string>
+    <string name="default_installer_prompt_desc">輕觸一下即可直接使用 Pixel Installer 開啟 .apk 與 .xapk 檔案。</string>
     <string name="default_installer_prompt_cta">設為預設</string>
 </resources>

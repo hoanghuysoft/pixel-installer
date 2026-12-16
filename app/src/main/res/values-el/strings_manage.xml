@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">Το %1$s δεν είναι πλέον αποκλεισμένο.</string>
     <string name="manage_action_block">Αποκλεισμός εγκατάστασης</string>
     <string name="manage_blocked_toast">Το %1$s είναι πλέον αποκλεισμένο. Διαχειριστείτε τη λίστα από τις Ρυθμίσεις → Αποκλεισμένα πακέτα.</string>
-    <string name="backup_output_path_default">Προεπιλογή (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Προεπιλογή (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Εσωτερικός χώρος αποθήκευσης</string>
     <string name="backup_output_path_selected_folder">Επιλεγμένος φάκελος</string>
     <string name="backup_export_sheet_title">Εξαγωγή αντιγράφου ασφαλείας</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Εκκίνηση activity</string>
     <string name="inspector_launch_requires_privileged">Μη εξαγόμενο activity απαιτεί Shizuku ή Root για εκκίνηση.</string>
     <string name="inspector_launch_failed">Αποτυχία εκκίνησης: %s</string>
-    <string name="inspector_toggle_self_blocked">Δεν είναι δυνατή η απενεργοποίηση στοιχείων του ίδιου του Universal Installer.</string>
+    <string name="inspector_toggle_self_blocked">Δεν είναι δυνατή η απενεργοποίηση στοιχείων του ίδιου του Pixel Installer.</string>
     <string name="inspector_component_enabled">Ενεργοποιήθηκε: %s</string>
     <string name="inspector_component_disabled">Απενεργοποιήθηκε: %s</string>
     <string name="inspector_component_toggle_failed">Αποτυχία εναλλαγής στοιχείου: %s</string>

@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Azonnali ítélet, kockázati pontszám és aláírás-ellenőrzési jelvények</string>
     <string name="cloud_scan_history_preview_bullet_3">Hitelesített biztonsági jelentések megosztása vagy bejegyzések törlése bármikor</string>
     <string name="cloud_scan_history_unlock_pro_btn">Feloldás Pro-val</string>
-    <string name="cloud_scan_history_foss_hint">Elérhető a Universal Installer Pro-val vagy Cloud Sync eszközpárosítással.</string>
+    <string name="cloud_scan_history_foss_hint">Elérhető a Pixel Installer Pro-val vagy Cloud Sync eszközpárosítással.</string>
     <string name="cloud_scan_history_empty_title">Még nincsenek felhős vizsgálatok</string>
     <string name="cloud_scan_history_empty_desc">Az aktív Pro mellett AppShielddel vizsgált APK-k automatikusan megjelennek itt.</string>
     <string name="cloud_scan_history_offline_title">Nem sikerült betölteni az előzményeket</string>

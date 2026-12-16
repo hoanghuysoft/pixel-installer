@@ -1,2 +1,2 @@
-package_name("app.pwhs.universalinstaller")
+package_name("com.techfox.pixelinstaller")
 json_key_file("fastlane/play-store-key.json")

@@ -258,7 +258,7 @@
     <string name="install_blocked_unblock">Entsperren</string>
     <string name="install_error_conflict_downgrade_guidance">Eine neuere Version ist bereits installiert. Android verweigert ein Downgrade, sofern du es nicht erlaubst — aktiviere „Downgrade zulassen“ in den Installationsoptionen oder deinstalliere zuerst die aktuelle Version. „Vorhandene ersetzen“ deckt das nicht ab.</string>
     <string name="install_error_conflict_signature_guidance">Die installierte App ist mit einem anderen Schlüssel signiert, deshalb behandelt Android diese Datei nicht als Update. Deinstalliere zuerst die vorhandene App — ihre Daten gehen dabei verloren. Keine Installationsoption kann das umgehen.</string>
-    <string name="install_delete_source_failed">Installiert, aber die APK-Datei konnte nicht gelöscht werden. Apps, die eine Datei mit Universal Installer teilen, erlauben oft kein Löschen — entferne sie in dem Dateimanager, mit dem du sie geöffnet hast.</string>
+    <string name="install_delete_source_failed">Installiert, aber die APK-Datei konnte nicht gelöscht werden. Apps, die eine Datei mit Pixel Installer teilen, erlauben oft kein Löschen — entferne sie in dem Dateimanager, mit dem du sie geöffnet hast.</string>
     <string name="install_error_miui_hint">Auf Geräten von Xiaomi, Redmi und POCO blockiert die MIUI/HyperOS-Optimierung Installationen oft stillschweigend. Öffne Einstellungen &gt; Weitere Einstellungen &gt; Entwickleroptionen, schalte „MIUI-Optimierung“ aus, installiere die App und schalte sie danach wieder ein. Solange sie aus ist, kann das Systemdesign verzerrt aussehen — ein Neustart des Telefons behebt das.</string>
     <string name="install_error_miui_shizuku_hint">Aktiviere auf Xiaomi/HyperOS-Geräten mit Shizuku in den Entwickleroptionen „Installation über USB“ und „USB-Debugging (Sicherheitseinstellungen)“ (erfordert SIM und Mi-Konto). Falls das Problem weiterhin besteht, wechsle in den Einstellungen zum Standard-Installationsmodus.</string>
     <string name="dialog_risk_signature_mismatch">Die installierte App ist mit einem anderen Schlüssel signiert. Android akzeptiert diese Datei nicht als Update — die vorhandene App muss zuerst deinstalliert werden, und ihre Daten gehen verloren.</string>
@@ -528,7 +528,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">%1$s gehört nicht zu den unterstützten ABIs dieses Geräts (%2$s). Die Installation wird von Android wahrscheinlich abgelehnt.</string>
     <string name="dialog_menu_abi_override_rom_note">Gilt nur für diese Installation über Shizuku, Root oder Custom Shell. Einige Geräte und OEM-ROMs erlauben das Erzwingen einer ABI nicht.</string>
     <string name="review_card_title">Reibungslos installiert?</string>
-    <string name="review_card_subtitle">Unterstütze Universal Installer mit einer kurzen Bewertung auf Google Play.</string>
+    <string name="review_card_subtitle">Unterstütze Pixel Installer mit einer kurzen Bewertung auf Google Play.</string>
     <string name="review_card_rate_btn">Mit 5★ bewerten</string>
     <string name="review_card_report_btn">Problem melden</string>
     <string name="review_card_later_btn">Nicht jetzt</string>
@@ -543,6 +543,6 @@
     <string name="milestone_celebration_view_all">Meilensteine ansehen</string>
     <string name="milestone_celebration_claimed_toast">+%1$dh Gratis-Pro erhalten!</string>
     <string name="default_installer_prompt_title">Als Standard-APK-Installer festlegen</string>
-    <string name="default_installer_prompt_desc">.apk- &amp; .xapk-Dateien mit einem Tipp direkt mit Universal Installer öffnen.</string>
+    <string name="default_installer_prompt_desc">.apk- &amp; .xapk-Dateien mit einem Tipp direkt mit Pixel Installer öffnen.</string>
     <string name="default_installer_prompt_cta">Als Standard festlegen</string>
 </resources>

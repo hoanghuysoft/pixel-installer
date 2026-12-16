@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">حكم فوري ودرجة المخاطر وشارات التحقق من التوقيع</string>
     <string name="cloud_scan_history_preview_bullet_3">شارك تقارير الأمان الموثّقة أو احذف السجلات في أي وقت</string>
     <string name="cloud_scan_history_unlock_pro_btn">الفتح عبر Pro</string>
-    <string name="cloud_scan_history_foss_hint">متاح مع Universal Installer Pro أو عبر إقران الأجهزة في المزامنة السحابية.</string>
+    <string name="cloud_scan_history_foss_hint">متاح مع Pixel Installer Pro أو عبر إقران الأجهزة في المزامنة السحابية.</string>
     <string name="cloud_scan_history_empty_title">لا توجد فحوصات سحابية بعد</string>
     <string name="cloud_scan_history_empty_desc">ستظهر ملفات APK التي يتم فحصها عبر AppShield أثناء تفعيل Pro هنا تلقائيًا.</string>
     <string name="cloud_scan_history_offline_title">تعذر تحميل سجل الفحوصات</string>

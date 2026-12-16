@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Universal Installer TV</string>
+    <string name="app_name">Pixel Installer TV</string>
     <string name="tv_receive_from_phone">從手機接收</string>
     <string name="tv_receive_code_label">代碼：</string>
     <string name="tv_receive_step_app">📱 Android 應用程式：開啟應用程式即可立即連線</string>
@@ -41,7 +41,7 @@
     <string name="tv_url_download_in_progress">下載中…</string>
     <string name="tv_settings_title">設定</string>
     <string name="tv_settings_section_about">關於</string>
-    <string name="tv_settings_app_name">Universal Installer</string>
+    <string name="tv_settings_app_name">Pixel Installer</string>
     <string name="tv_settings_app_tagline">隨時隨地，安裝任何東西</string>
     <string name="tv_settings_version">版本 %s</string>
     <string name="tv_settings_section_install">安裝</string>

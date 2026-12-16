@@ -18,7 +18,7 @@
     <string name="download_history_file_missing_inline">Hiányzó fájl</string>
     <string name="download_history_url_copied">URL másolva</string>
     <string name="download_history_clear_title">Törlöd a letöltési előzményeket?</string>
-    <string name="download_history_clear_message">Ez eltávolít minden bejegyzést és töröl minden fájlt a Download/UniversalInstaller mappából.</string>
+    <string name="download_history_clear_message">Ez eltávolít minden bejegyzést és töröl minden fájlt a Download/PixelInstaller mappából.</string>
     <string name="download_history_clear_confirm">Törlés</string>
     <string name="download_history_delete_title">Törlöd ezt a letöltést?</string>
     <string name="download_history_delete_message">A(z) %s törlése a lemezről és az előzményekből.</string>
@@ -35,7 +35,7 @@
     <string name="tv_sync_hero_title">Alkalmazások küldése Android TV-re</string>
     <string name="tv_sync_hero_subtitle">APK-csomagok egyszerű átvitele és telepítése a tévédre helyi Wi-Fi-n keresztül.</string>
     <string name="tv_sync_how_it_works">Hogyan működik</string>
-    <string name="tv_sync_step_1">Nyisd meg a Universal Installert a tévéden</string>
+    <string name="tv_sync_step_1">Nyisd meg a Pixel Installert a tévéden</string>
     <string name="tv_sync_step_2">Győződj meg róla, hogy mindkét eszköz ugyanazon a Wi-Fi-n van</string>
     <string name="tv_sync_step_3">Koppints alább a tévédre vagy olvasd be a QR-kódot</string>
     <string name="tv_sync_btn_scan">Tévé QR-kódjának beolvasása</string>
@@ -92,16 +92,16 @@
     <string name="watch_send_connecting">Csatlakozás az órához…</string>
     <string name="watch_send_sending">APK küldése az órára (%1$d%%)…</string>
     <string name="watch_send_success_title">APK elküldve</string>
-    <string name="watch_send_success_msg">Az APK átkerült az órádra. A telepítéshez nyisd meg a Universal Installert az órán.</string>
+    <string name="watch_send_success_msg">Az APK átkerült az órádra. A telepítéshez nyisd meg a Pixel Installert az órán.</string>
     <string name="watch_send_no_watch_title">Nincs csatlakoztatott óra</string>
-    <string name="watch_send_no_watch_msg">Nem található Wear OS óra Universal Installerrel. Győződj meg róla, hogy az óra párosítva van, Bluetooth-on csatlakozik, és telepítve van rajta az órás alkalmazás.</string>
+    <string name="watch_send_no_watch_msg">Nem található Wear OS óra Pixel Installerrel. Győződj meg róla, hogy az óra párosítva van, Bluetooth-on csatlakozik, és telepítve van rajta az órás alkalmazás.</string>
     <string name="watch_send_error_title">Sikertelen átvitel</string>
     <string name="watch_send_not_watch_app_title">Nem órás alkalmazás</string>
     <string name="watch_send_not_watch_app_msg">A(z) %1$s nem jelez Wear OS-támogatást. Lehet, hogy telepíthető és fut az órádon, de valószínűleg telefonra készült. Mégis elküldöd?</string>
     <string name="watch_send_anyway">Küldés mégis</string>
     <string name="watch_status_ready">Fogadásra kész</string>
     <string name="watch_status_none">Nem található óra</string>
-    <string name="watch_status_none_hint">Párosíts egy órát és telepítsd rá a Universal Installert.</string>
+    <string name="watch_status_none_hint">Párosíts egy órát és telepítsd rá a Pixel Installert.</string>
     <string name="watch_status_retry">Újra</string>
     <string name="watch_sheet_current">Jelenleg megnyitva</string>
     <string name="watch_sheet_on_device">Csomagok ezen az eszközön</string>

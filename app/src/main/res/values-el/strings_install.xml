@@ -258,7 +258,7 @@
     <string name="install_blocked_unblock">Άρση αποκλεισμού</string>
     <string name="install_error_conflict_downgrade_guidance">Υπάρχει ήδη εγκατεστημένη νεότερη έκδοση. Το Android αρνείται την εγκατάσταση παλαιότερης έκδοσης αν δεν την επιτρέψετε — ενεργοποιήστε την επιλογή «Να επιτρέπεται η εγκατάσταση παλαιότερης έκδοσης» στις επιλογές εγκατάστασης ή απεγκαταστήστε πρώτα την τρέχουσα έκδοση. Η «Αντικατάσταση υπάρχοντος» δεν καλύπτει αυτή την περίπτωση.</string>
     <string name="install_error_conflict_signature_guidance">Η εγκατεστημένη εφαρμογή είναι υπογεγραμμένη με διαφορετικό κλειδί, οπότε το Android δεν θα θεωρήσει αυτό το αρχείο ενημέρωση. Απεγκαταστήστε πρώτα την υπάρχουσα εφαρμογή — τα δεδομένα της θα χαθούν. Καμία επιλογή εγκατάστασης δεν το παρακάμπτει.</string>
-    <string name="install_delete_source_failed">Εγκαταστάθηκε, αλλά δεν ήταν δυνατή η διαγραφή του αρχείου APK. Οι εφαρμογές που μοιράζονται ένα αρχείο με το Universal Installer συχνά δεν επιτρέπουν τη διαγραφή του — αφαιρέστε το από τον διαχειριστή αρχείων με τον οποίο το ανοίξατε.</string>
+    <string name="install_delete_source_failed">Εγκαταστάθηκε, αλλά δεν ήταν δυνατή η διαγραφή του αρχείου APK. Οι εφαρμογές που μοιράζονται ένα αρχείο με το Pixel Installer συχνά δεν επιτρέπουν τη διαγραφή του — αφαιρέστε το από τον διαχειριστή αρχείων με τον οποίο το ανοίξατε.</string>
     <string name="install_error_miui_hint">Σε συσκευές Xiaomi, Redmi και POCO, η βελτιστοποίηση MIUI/HyperOS συχνά μπλοκάρει τις εγκαταστάσεις χωρίς καμία ένδειξη. Ανοίξτε Ρυθμίσεις &gt; Πρόσθετες ρυθμίσεις &gt; Επιλογές για προγραμματιστές, απενεργοποιήστε τη «Βελτιστοποίηση MIUI», εγκαταστήστε την εφαρμογή και ενεργοποιήστε την ξανά. Όσο είναι απενεργοποιημένη, το θέμα του συστήματος μπορεί να φαίνεται παραμορφωμένο — μια επανεκκίνηση του τηλεφώνου το διορθώνει.</string>
     <string name="install_error_miui_shizuku_hint">Σε συσκευές Xiaomi/HyperOS με Shizuku, ενεργοποιήστε την «Εγκατάσταση μέσω USB» και τον «Εντοπισμό σφαλμάτων USB (Ρυθμίσεις ασφαλείας)» στις Επιλογές προγραμματιστή (απαιτείται SIM και λογαριασμός Mi). Αν το πρόβλημα παραμένει, δοκιμάστε να αλλάξετε τη λειτουργία εγκατάστασης σε Προεπιλογή στις Ρυθμίσεις.</string>
     <string name="dialog_risk_signature_mismatch">Η εγκατεστημένη εφαρμογή είναι υπογεγραμμένη με διαφορετικό κλειδί. Το Android δεν θα δεχτεί αυτό το αρχείο ως ενημέρωση — η υπάρχουσα εφαρμογή πρέπει να απεγκατασταθεί πρώτα και τα δεδομένα της θα χαθούν.</string>
@@ -528,7 +528,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">Το %1$s δεν περιλαμβάνεται στα υποστηριζόμενα ABI της συσκευής (%2$s). Η εγκατάσταση πιθανότατα θα απορριφθεί από το Android.</string>
     <string name="dialog_menu_abi_override_rom_note">Ισχύει μόνο για αυτήν την εγκατάσταση μέσω Shizuku, Root ή Custom Shell. Ορισμένες συσκευές και OEM ROM δεν επιτρέπουν την επιβολή ABI.</string>
     <string name="review_card_title">Ομαλή εγκατάσταση;</string>
-    <string name="review_card_subtitle">Υποστηρίξτε το Universal Installer με μια γρήγορη αξιολόγηση στο Google Play.</string>
+    <string name="review_card_subtitle">Υποστηρίξτε το Pixel Installer με μια γρήγορη αξιολόγηση στο Google Play.</string>
     <string name="review_card_rate_btn">Βαθμολογία 5★</string>
     <string name="review_card_report_btn">Αναφορά προβλήματος</string>
     <string name="review_card_later_btn">Όχι τώρα</string>
@@ -543,6 +543,6 @@
     <string name="milestone_celebration_view_all">Προβολή οροσήμων</string>
     <string name="milestone_celebration_claimed_toast">Αποκτήσατε +%1$d ώρες Δωρεάν Pro!</string>
     <string name="default_installer_prompt_title">Ορισμός ως προεπιλεγμένος εγκαταστάτης APK</string>
-    <string name="default_installer_prompt_desc">Ανοίξτε αρχεία .apk &amp; .xapk απευθείας με το Universal Installer με ένα πάτημα.</string>
+    <string name="default_installer_prompt_desc">Ανοίξτε αρχεία .apk &amp; .xapk απευθείας με το Pixel Installer με ένα πάτημα.</string>
     <string name="default_installer_prompt_cta">Ορισμός ως προεπιλογή</string>
 </resources>

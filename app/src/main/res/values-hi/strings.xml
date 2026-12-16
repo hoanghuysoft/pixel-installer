@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">वैकल्पिक — अनइंस्टॉल स्क्रीन को अंतिम बार उपयोग किए गए ऐप्स को क्रमबद्ध करने दें और व्यक्तिगत ऐप उपयोग समय दिखाएं।</string>
     <string name="edit">संपादित करें</string>
     <string name="more_actions_cd">अधिक क्रियाएं</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">फ़ोल्डर का नाम</string>
     <string name="dir_picker_empty">यहाँ कोई सबफ़ोल्डर नहीं</string>
     <string name="dir_picker_grant_title">स्टोरेज एक्सेस आवश्यक</string>
-    <string name="dir_picker_grant_message">डाउनलोड जैसे फ़ोल्डर में सेव करने के लिए, Universal Installer को सभी फ़ाइलों की एक्सेस चाहिए। अनुमति दें, फिर पुनः प्रयास करें।</string>
+    <string name="dir_picker_grant_message">डाउनलोड जैसे फ़ोल्डर में सेव करने के लिए, Pixel Installer को सभी फ़ाइलों की एक्सेस चाहिए। अनुमति दें, फिर पुनः प्रयास करें।</string>
     <string name="dir_picker_grant_action">एक्सेस दें</string>
     <string name="error_cannot_open_app">ऐप खोलने में असमर्थ</string>
     <string name="error_no_file_picker">फ़ाइलें चुनने के लिए कोई फ़ाइल प्रबंधक ऐप नहीं मिला</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">प्रिविलेज्ड Pro</string>
     <string name="stats_rank_privileged_pro_sub">उन्नत इंस्टॉल टूल और सुरक्षा जांच में माहिर</string>
     <string name="stats_rank_sideload_master">साइडलोड मास्टर</string>
-    <string name="stats_rank_sideload_master_sub">शीर्ष स्तर के Universal Installer अनुभवी</string>
+    <string name="stats_rank_sideload_master_sub">शीर्ष स्तर के Pixel Installer अनुभवी</string>
     <string name="stats_next_rank_progress">%1$d / %2$d माइलस्टोन अनलॉक</string>
     <string name="stats_next_rank_hint">%2$s के लिए %1$d और अनलॉक करें</string>
     <string name="stats_max_rank_reached">अधिकतम रैंक प्राप्त!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">सुरक्षा रक्षक</string>
     <string name="milestone_security_guardian_desc">AppShield या ट्रैकर स्कैनर से 5 पैकेज स्कैन करें</string>
     <string name="milestone_pro_supporter_title">Pro समर्थक</string>
-    <string name="milestone_pro_supporter_desc">Universal Installer Pro अनलॉक करें और ओपन-सोर्स विकास का समर्थन करें</string>
+    <string name="milestone_pro_supporter_desc">Pixel Installer Pro अनलॉक करें और ओपन-सोर्स विकास का समर्थन करें</string>
     <string name="milestone_pro_vt_guardian_title">Pro AppShield रक्षक</string>
     <string name="milestone_pro_vt_guardian_desc">Pro सुविधाओं के साथ 20 AppShield सुरक्षा स्कैन करें</string>
     <string name="milestone_pro_unlimited_champion_title">Pro AppShield चैंपियन</string>

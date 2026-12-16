@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">তাৎক্ষণিক রায়, ঝুঁকির স্কোর ও সিগনেচার যাচাই ব্যাজ</string>
     <string name="cloud_scan_history_preview_bullet_3">যেকোনো সময় যাচাইকৃত নিরাপত্তা রিপোর্ট শেয়ার করুন বা এন্ট্রি মুছুন</string>
     <string name="cloud_scan_history_unlock_pro_btn">Pro দিয়ে আনলক করুন</string>
-    <string name="cloud_scan_history_foss_hint">Universal Installer Pro অথবা Cloud Sync ডিভাইস পেয়ারিংয়ের মাধ্যমে উপলব্ধ।</string>
+    <string name="cloud_scan_history_foss_hint">Pixel Installer Pro অথবা Cloud Sync ডিভাইস পেয়ারিংয়ের মাধ্যমে উপলব্ধ।</string>
     <string name="cloud_scan_history_empty_title">এখনো কোনো ক্লাউড স্ক্যান নেই</string>
     <string name="cloud_scan_history_empty_desc">Pro চালু থাকা অবস্থায় AppShield দিয়ে স্ক্যান করা APK-গুলো স্বয়ংক্রিয়ভাবে এখানে দেখা যাবে।</string>
     <string name="cloud_scan_history_offline_title">স্ক্যান ইতিহাস লোড করা যায়নি</string>

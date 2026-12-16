@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">선택 사항 — 제거 화면에서 최근에 사용한 순으로 앱을 정렬하고 개별 앱 사용 시간을 표시할 수 있습니다.</string>
     <string name="edit">편집</string>
     <string name="more_actions_cd">기타 작업</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">폴더 이름</string>
     <string name="dir_picker_empty">하위 폴더 없음</string>
     <string name="dir_picker_grant_title">저장소 접근 권한 필요</string>
-    <string name="dir_picker_grant_message">다운로드 등의 폴더에 저장하려면 Universal Installer에 모든 파일 접근 권한이 필요합니다. 권한을 허용한 후 다시 시도하세요.</string>
+    <string name="dir_picker_grant_message">다운로드 등의 폴더에 저장하려면 Pixel Installer에 모든 파일 접근 권한이 필요합니다. 권한을 허용한 후 다시 시도하세요.</string>
     <string name="dir_picker_grant_action">접근 허용</string>
     <string name="error_cannot_open_app">앱을 열 수 없습니다</string>
     <string name="error_no_file_picker">파일을 선택할 파일 관리자 앱을 찾을 수 없습니다</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">고급 권한 Pro</string>
     <string name="stats_rank_privileged_pro_sub">고급 설치 도구와 보안 검사를 숙달한 단계</string>
     <string name="stats_rank_sideload_master">사이드로드 마스터</string>
-    <string name="stats_rank_sideload_master_sub">최고 수준의 Universal Installer 베테랑</string>
+    <string name="stats_rank_sideload_master_sub">최고 수준의 Pixel Installer 베테랑</string>
     <string name="stats_next_rank_progress">마일스톤 %1$d / %2$d 달성</string>
     <string name="stats_next_rank_hint">%2$s 달성까지 %1$d개 남음</string>
     <string name="stats_max_rank_reached">최고 등급 달성!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">보안 수호자</string>
     <string name="milestone_security_guardian_desc">AppShield 또는 트래커 스캐너로 패키지 5개 검사</string>
     <string name="milestone_pro_supporter_title">Pro 후원자</string>
-    <string name="milestone_pro_supporter_desc">Universal Installer Pro를 잠금 해제하고 오픈소스 개발 후원</string>
+    <string name="milestone_pro_supporter_desc">Pixel Installer Pro를 잠금 해제하고 오픈소스 개발 후원</string>
     <string name="milestone_pro_vt_guardian_title">Pro AppShield 수호자</string>
     <string name="milestone_pro_vt_guardian_desc">Pro 기능으로 AppShield 보안 검사 20회 실행</string>
     <string name="milestone_pro_unlimited_champion_title">Pro AppShield 챔피언</string>

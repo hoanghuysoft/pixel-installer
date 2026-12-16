@@ -18,7 +18,7 @@
     <string name="download_history_file_missing_inline">ফাইল পাওয়া যায়নি</string>
     <string name="download_history_url_copied">URL কপি করা হয়েছে</string>
     <string name="download_history_clear_title">ডাউনলোডের ইতিহাস মুছবেন?</string>
-    <string name="download_history_clear_message">এটি সমস্ত এন্ট্রি সরিয়ে ফেলবে এবং Download/UniversalInstaller-এর প্রতিটি ফাইল মুছে ফেলবে।</string>
+    <string name="download_history_clear_message">এটি সমস্ত এন্ট্রি সরিয়ে ফেলবে এবং Download/PixelInstaller-এর প্রতিটি ফাইল মুছে ফেলবে।</string>
     <string name="download_history_clear_confirm">মুছুন</string>
     <string name="download_history_delete_title">এই ডাউনলোডটি মুছবেন?</string>
     <string name="download_history_delete_message">ডিস্ক এবং ইতিহাস থেকে %s মুছে ফেলে।</string>
@@ -34,7 +34,7 @@
     <string name="tv_sync_hero_title">Android TV-তে অ্যাপ পাঠান</string>
     <string name="tv_sync_hero_subtitle">লোকাল ওয়াই-ফাই-এর মাধ্যমে আপনার টিভিতে সহজেই APK প্যাকেজ স্থানান্তর এবং ইনস্টল করুন।</string>
     <string name="tv_sync_how_it_works">এটি যেভাবে কাজ করে</string>
-    <string name="tv_sync_step_1">আপনার টিভিতে Universal Installer খুলুন</string>
+    <string name="tv_sync_step_1">আপনার টিভিতে Pixel Installer খুলুন</string>
     <string name="tv_sync_step_2">উভয় ডিভাইস একই ওয়াই-ফাই নেটওয়ার্কে রয়েছে কিনা তা নিশ্চিত করুন</string>
     <string name="tv_sync_step_3">নীচে আপনার টিভিতে ট্যাপ করুন বা QR কোড স্ক্যান করুন</string>
     <string name="tv_sync_btn_scan">টিভির QR কোড স্ক্যান করুন</string>
@@ -91,16 +91,16 @@
     <string name="watch_send_connecting">ঘড়ির সাথে সংযোগ করা হচ্ছে…</string>
     <string name="watch_send_sending">ঘড়িতে APK পাঠানো হচ্ছে (%1$d%%)…</string>
     <string name="watch_send_success_title">APK পাঠানো হয়েছে</string>
-    <string name="watch_send_success_msg">APKটি আপনার ঘড়িতে স্থানান্তরিত হয়েছে। এটি ইনস্টল করতে আপনার ঘড়িতে Universal Installer খুলুন।</string>
+    <string name="watch_send_success_msg">APKটি আপনার ঘড়িতে স্থানান্তরিত হয়েছে। এটি ইনস্টল করতে আপনার ঘড়িতে Pixel Installer খুলুন।</string>
     <string name="watch_send_no_watch_title">কোনো ঘড়ি সংযুক্ত নেই</string>
-    <string name="watch_send_no_watch_msg">Universal Installer সহ কোনো Wear OS ঘড়ি পাওয়া যায়নি। আপনার ঘড়িটি পেয়ার করা, ব্লুটুথের মাধ্যমে সংযুক্ত এবং এতে ঘড়ির অ্যাপটি ইনস্টল করা আছে কিনা তা নিশ্চিত করুন।</string>
+    <string name="watch_send_no_watch_msg">Pixel Installer সহ কোনো Wear OS ঘড়ি পাওয়া যায়নি। আপনার ঘড়িটি পেয়ার করা, ব্লুটুথের মাধ্যমে সংযুক্ত এবং এতে ঘড়ির অ্যাপটি ইনস্টল করা আছে কিনা তা নিশ্চিত করুন।</string>
     <string name="watch_send_error_title">স্থানান্তর ব্যর্থ হয়েছে</string>
     <string name="watch_send_not_watch_app_title">ঘড়ির অ্যাপ নয়</string>
     <string name="watch_send_not_watch_app_msg">%1$s Wear OS সমর্থন ঘোষণা করে না। এটি এখনও আপনার ঘড়িতে ইনস্টল এবং চলতে পারে, তবে সম্ভবত এটি ফোনের জন্য তৈরি করা হয়েছিল। তবুও কি পাঠাবেন?</string>
     <string name="watch_send_anyway">তবুও পাঠান</string>
     <string name="watch_status_ready">গ্রহণের জন্য প্রস্তুত</string>
     <string name="watch_status_none">কোনো ঘড়ি পাওয়া যায়নি</string>
-    <string name="watch_status_none_hint">একটি ঘড়ি পেয়ার করুন এবং এতে Universal Installer ইনস্টল করুন।</string>
+    <string name="watch_status_none_hint">একটি ঘড়ি পেয়ার করুন এবং এতে Pixel Installer ইনস্টল করুন।</string>
     <string name="watch_status_retry">পুনরায় চেষ্টা করুন</string>
     <string name="watch_sheet_current">বর্তমানে খোলা আছে</string>
     <string name="watch_sheet_on_device">এই ডিভাইসের প্যাকেজসমূহ</string>

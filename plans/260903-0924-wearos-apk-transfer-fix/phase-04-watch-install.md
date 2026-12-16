@@ -62,7 +62,7 @@ một **ADB mode chỉ để grant quyền đó từ xa** — ADB ở đó là c
 đường truyền file. Đường lùi khi Settings ẩn toggle:
 
 ```
-adb shell appops set app.pwhs.universalinstaller REQUEST_INSTALL_PACKAGES allow
+adb shell appops set com.techfox.pixelinstaller REQUEST_INSTALL_PACKAGES allow
 ```
 
 user chạy một lần qua wireless debugging của watch. Màn `NeedsUnknownSourcesPermission` cần:

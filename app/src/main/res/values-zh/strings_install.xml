@@ -51,7 +51,7 @@
     <string name="install_error_failed_title">安装失败</string>
     <string name="install_error_unknown_guidance">发生未知错误。请点击“重试”以重新尝试。</string>
     <string name="install_error_unknown_guidance_short">发生未知错误。</string>
-    <string name="install_delete_source_failed">已安装，但无法删除 APK 文件。将文件分享给Universal Installer的应用通常不允许删除该文件 — 请在您打开它的文件管理器中删除。</string>
+    <string name="install_delete_source_failed">已安装，但无法删除 APK 文件。将文件分享给Pixel Installer的应用通常不允许删除该文件 — 请在您打开它的文件管理器中删除。</string>
     <string name="install_error_miui_hint">在小米、红米和 POCO 设备上，MIUI/HyperOS 优化经常会静默阻止安装。请打开设置 &gt; 更多设置 &gt; 开发者选项，关闭\"MIUI 优化\"，安装应用后再重新打开。关闭期间系统主题可能显示异常，重启手机即可恢复。</string>
     <string name="install_error_miui_shizuku_hint">在配合 Shizuku 使用的小米/HyperOS 设备上，请在开发者选项中开启“通过 USB 安装”和“USB 调试（安全设置）”（需要插入 SIM 卡并登录小米账号）。如果仍失败，请尝试在设置中将安装模式切换为“默认”。</string>
     <string name="apk_info_vt_uploading">正在上传至 VirusTotal… %d%%</string>
@@ -527,7 +527,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">%1$s 不在此设备支持的 ABI (%2$s) 列表中，安装很可能会被 Android 拒绝。</string>
     <string name="dialog_menu_abi_override_rom_note">仅通过 Shizuku、Root 或自定义 Shell 应用于本次安装。部分设备和 OEM ROM 不允许强制指定 ABI。</string>
     <string name="review_card_title">安装顺利吗？</string>
-    <string name="review_card_subtitle">在 Google Play 上给予好评，支持 Universal Installer。</string>
+    <string name="review_card_subtitle">在 Google Play 上给予好评，支持 Pixel Installer。</string>
     <string name="review_card_rate_btn">给 5★ 好评</string>
     <string name="review_card_report_btn">反馈问题</string>
     <string name="review_card_later_btn">暂不</string>
@@ -542,6 +542,6 @@
     <string name="milestone_celebration_view_all">查看里程碑</string>
     <string name="milestone_celebration_claimed_toast">已领取 +%1$d 小时免费 Pro 会员！</string>
     <string name="default_installer_prompt_title">设为默认 APK 安装器</string>
-    <string name="default_installer_prompt_desc">一键使用 Universal Installer 直接打开 .apk 和 .xapk 文件。</string>
+    <string name="default_installer_prompt_desc">一键使用 Pixel Installer 直接打开 .apk 和 .xapk 文件。</string>
     <string name="default_installer_prompt_cta">设为默认</string>
 </resources>

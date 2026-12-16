@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" height="128" alt="Universal Installer Icon">
-  <h1>Universal Installer</h1>
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" height="128" alt="Pixel Installer Icon">
+  <h1>Pixel Installer</h1>
   <p>A modern, powerful Android package manager and sideloading tool for Phones, Android TV, and Wear OS.</p>
 
   <p>
@@ -23,13 +23,13 @@
 
   <h4>Download</h4>
   <p>
-    <a href="https://play.google.com/store/apps/details?id=app.pwhs.universalinstaller">
+    <a href="https://play.google.com/store/apps/details?id=com.techfox.pixelinstaller">
       <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="55" alt="Google Play">
     </a>
-    <a href="https://f-droid.org/packages/app.pwhs.universalinstaller">
+    <a href="https://f-droid.org/packages/com.techfox.pixelinstaller">
       <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="55" alt="F-Droid">
     </a>
-    <a href="https://apt.izzysoft.de/fdroid/index/apk/app.pwhs.universalinstaller">
+    <a href="https://apt.izzysoft.de/fdroid/index/apk/com.techfox.pixelinstaller">
       <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png" height="55" alt="IzzyOnDroid">
     </a>
     <a href="https://github.com/pass-with-high-score/universal-installer/releases">

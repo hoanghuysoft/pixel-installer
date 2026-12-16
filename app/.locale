@@ -1,6 +1,6 @@
 # What this module is
 
-Main Phone and Tablet application for Universal Installer.
+Main Phone and Tablet application for Pixel Installer.
 An advanced package manager and APK sideloading tool supporting standard PackageInstaller,
 Shizuku, Dhizuku (Device Owner), and Root. Features include batch uninstallation, VirusTotal security analysis,
 split APK installation (APKS, XAPK, APKM), and TV/Watch sync.
@@ -25,8 +25,8 @@ Use direct register: `vi` uses "bạn" (never "quý khách"), `pt-BR` uses "voc�
 - Dhizuku
 - Dex2oat
 - VirusTotal
-- Universal Installer
-- UniversalInstaller
+- Pixel Installer
+- PixelInstaller
 - Google Play
 - microG Companion
 - APKM

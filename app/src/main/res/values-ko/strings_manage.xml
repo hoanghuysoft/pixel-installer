@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s의 차단이 해제되었습니다.</string>
     <string name="manage_action_block">설치 차단</string>
     <string name="manage_blocked_toast">%1$s이(가) 차단되었습니다. 목록은 설정 → 차단된 패키지에서 관리하세요.</string>
-    <string name="backup_output_path_default">기본 (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">기본 (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">내부 저장소</string>
     <string name="backup_output_path_selected_folder">선택한 폴더</string>
     <string name="backup_export_sheet_title">백업 내보내기</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">액티비티 실행</string>
     <string name="inspector_launch_requires_privileged">비노출 액티비티를 실행하려면 Shizuku 또는 Root 권한이 필요합니다.</string>
     <string name="inspector_launch_failed">실행 실패: %s</string>
-    <string name="inspector_toggle_self_blocked">Universal Installer 자체의 구성 요소는 사용 중지할 수 없습니다.</string>
+    <string name="inspector_toggle_self_blocked">Pixel Installer 자체의 구성 요소는 사용 중지할 수 없습니다.</string>
     <string name="inspector_component_enabled">%s 사용 설정됨</string>
     <string name="inspector_component_disabled">%s 사용 중지됨</string>
     <string name="inspector_component_toggle_failed">구성 요소 전환 실패: %s</string>

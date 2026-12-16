@@ -25,7 +25,7 @@ if (hasFirebaseConfig) {
 }
 
 android {
-    namespace = "app.pwhs.universalinstaller.wearos"
+    namespace = "com.techfox.pixelinstaller.wearos"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt()) {
             minorApiLevel = 0
@@ -46,7 +46,7 @@ android {
     defaultConfig {
         // Must match the phone app: the Wearable Data Layer only routes a channel to the app with
         // the same package name and signing certificate on the other node.
-        applicationId = "app.pwhs.universalinstaller"
+        applicationId = "com.techfox.pixelinstaller"
         minSdk = 30
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1046

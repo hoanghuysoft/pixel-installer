@@ -27,7 +27,7 @@
     <string name="dir_picker_folder_name">Nazwa folderu</string>
     <string name="dir_picker_empty">Brak podfolderów</string>
     <string name="dir_picker_grant_title">Wymagany dostęp do pamięci</string>
-    <string name="dir_picker_grant_message">Aby zapisywać w folderach takich jak Pobrane, Universal Installer potrzebuje dostępu do wszystkich plików. Przyznaj go, a następnie spróbuj ponownie.</string>
+    <string name="dir_picker_grant_message">Aby zapisywać w folderach takich jak Pobrane, Pixel Installer potrzebuje dostępu do wszystkich plików. Przyznaj go, a następnie spróbuj ponownie.</string>
     <string name="dir_picker_grant_action">Przyznaj dostęp</string>
     <string name="error_cannot_open_app">Nie można otworzyć aplikacji</string>
     <string name="error_no_file_picker">Nie znaleziono menedżera plików do wybrania plików</string>
@@ -45,7 +45,7 @@
     <string name="stats_rank_privileged_pro">Zaawansowany Pro</string>
     <string name="stats_rank_privileged_pro_sub">Biegłość w zaawansowanych narzędziach i testach bezpieczeństwa</string>
     <string name="stats_rank_sideload_master">Mistrz instalacji</string>
-    <string name="stats_rank_sideload_master_sub">Weteran aplikacji Universal Installer najwyższej klasy</string>
+    <string name="stats_rank_sideload_master_sub">Weteran aplikacji Pixel Installer najwyższej klasy</string>
     <string name="stats_next_rank_progress">Odblokowano %1$d / %2$d osiągnięć</string>
     <string name="stats_next_rank_hint">Odblokuj jeszcze %1$d dla rangi %2$s</string>
     <string name="stats_max_rank_reached">Osiągnięto maksymalną rangę!</string>
@@ -114,7 +114,7 @@
     <string name="milestone_security_guardian_title">Strażnik bezpieczeństwa</string>
     <string name="milestone_security_guardian_desc">Przeskanuj 5 pakietów w AppShield lub Skanerze trackerów</string>
     <string name="milestone_pro_supporter_title">Wspierający Pro</string>
-    <string name="milestone_pro_supporter_desc">Odblokuj Universal Installer Pro i wesprzyj rozwój open-source</string>
+    <string name="milestone_pro_supporter_desc">Odblokuj Pixel Installer Pro i wesprzyj rozwój open-source</string>
     <string name="milestone_pro_vt_guardian_title">Strażnik AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Wykonaj 20 skanów bezpieczeństwa AppShield z funkcjami Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Mistrz AppShield Pro</string>

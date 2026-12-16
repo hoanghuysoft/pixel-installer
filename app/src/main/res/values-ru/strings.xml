@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">Необязательно — позволяет экрану Удаления сортировать приложения по времени последнего использования и показывать время использования каждого приложения.</string>
     <string name="edit">Редактировать</string>
     <string name="more_actions_cd">Другие действия</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f ГБ</string>
     <string name="file_size_mb">%1$.1f МБ</string>
     <string name="file_size_kb">%1$.0f КБ</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Имя папки</string>
     <string name="dir_picker_empty">Подпапок нет</string>
     <string name="dir_picker_grant_title">Требуется доступ к хранилищу</string>
-    <string name="dir_picker_grant_message">Чтобы сохранять в папки вроде Загрузки, Universal Installer нужен доступ ко всем файлам. Предоставьте его и попробуйте снова.</string>
+    <string name="dir_picker_grant_message">Чтобы сохранять в папки вроде Загрузки, Pixel Installer нужен доступ ко всем файлам. Предоставьте его и попробуйте снова.</string>
     <string name="dir_picker_grant_action">Предоставить доступ</string>
     <string name="error_cannot_open_app">Не удалось открыть приложение</string>
     <string name="error_no_file_picker">Не найдено приложение файлового менеджера для выбора файлов</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Привилегированный Pro</string>
     <string name="stats_rank_privileged_pro_sub">Владеете продвинутыми инструментами установки и проверки</string>
     <string name="stats_rank_sideload_master">Мастер установки</string>
-    <string name="stats_rank_sideload_master_sub">Ветеран Universal Installer высшего уровня</string>
+    <string name="stats_rank_sideload_master_sub">Ветеран Pixel Installer высшего уровня</string>
     <string name="stats_next_rank_progress">%1$d / %2$d достижений открыто</string>
     <string name="stats_next_rank_hint">Откройте ещё %1$d до ранга «%2$s»</string>
     <string name="stats_max_rank_reached">Достигнут максимальный ранг!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Страж безопасности</string>
     <string name="milestone_security_guardian_desc">Проверьте 5 пакетов через AppShield или сканер трекеров</string>
     <string name="milestone_pro_supporter_title">Сторонник Pro</string>
-    <string name="milestone_pro_supporter_desc">Откройте Universal Installer Pro и поддержите разработку с открытым кодом</string>
+    <string name="milestone_pro_supporter_desc">Откройте Pixel Installer Pro и поддержите разработку с открытым кодом</string>
     <string name="milestone_pro_vt_guardian_title">Страж AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Выполните 20 проверок AppShield с функциями Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Чемпион AppShield Pro</string>

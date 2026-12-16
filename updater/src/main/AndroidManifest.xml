@@ -11,8 +11,8 @@
             android:exported="true"
             android:label="App Updates"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.UniversalInstaller">
-            <!-- Internal deep links: universalinstaller://updates (/add, /app, /check) -->
+            android:theme="@style/Theme.PixelInstaller">
+            <!-- Internal deep links: pixelinstaller://updates (/add, /app, /check) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -63,7 +63,7 @@
             </intent-filter>
 
             <!-- Share a repo/app link from Chrome, GitHub, F-Droid, Telegram, etc. -->
-            <intent-filter android:label="Track in Universal Installer">
+            <intent-filter android:label="Track in Pixel Installer">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />

@@ -258,7 +258,7 @@
     <string name="install_blocked_unblock">Разблокировать</string>
     <string name="install_error_conflict_downgrade_guidance">Уже установлена более новая версия. Android не даёт понизить версию, пока вы это не разрешите — включите «Разрешить Downgrade» в параметрах установщика или сначала удалите текущую версию. «Заменить существующие» этот случай не покрывает.</string>
     <string name="install_error_conflict_signature_guidance">Установленное приложение подписано другим ключом, поэтому Android не примет этот файл как обновление. Сначала удалите существующее приложение — его данные будут потеряны. Обойти это никакими параметрами установщика нельзя.</string>
-    <string name="install_delete_source_failed">Установлено, но удалить файл APK не удалось. Приложения, которые делятся файлом с Universal Installer, часто не разрешают его удаление — удалите его в том файловом менеджере, из которого открыли.</string>
+    <string name="install_delete_source_failed">Установлено, но удалить файл APK не удалось. Приложения, которые делятся файлом с Pixel Installer, часто не разрешают его удаление — удалите его в том файловом менеджере, из которого открыли.</string>
     <string name="install_error_miui_hint">На устройствах Xiaomi, Redmi и POCO оптимизация MIUI/HyperOS часто молча блокирует установку. Откройте «Настройки» &gt; «Расширенные настройки» &gt; «Для разработчиков», отключите «Оптимизацию MIUI», установите приложение и включите её обратно. Пока она отключена, системная тема может выглядеть искажённой — перезагрузка телефона это исправляет.</string>
     <string name="install_error_miui_shizuku_hint">На устройствах Xiaomi/HyperOS с Shizuku включите «Установка через USB» и «Отладка по USB (Настройки безопасности)» в параметрах разработчика (требуется SIM-карта и аккаунт Mi). Если ошибка повторяется, переключите режим установщика на «По умолчанию» в настройках.</string>
     <string name="dialog_risk_signature_mismatch">Установленное приложение подписано другим ключом. Android не примет этот файл как обновление — существующее приложение придётся сначала удалить, и его данные будут потеряны.</string>
@@ -530,7 +530,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">%1$s отсутствует среди поддерживаемых ABI этого устройства (%2$s). Установка, скорее всего, будет отклонена Android.</string>
     <string name="dialog_menu_abi_override_rom_note">Применяется только к этой установке через Shizuku, Root или Custom Shell. Некоторые устройства и прошивки OEM не позволяют принудительно задавать ABI.</string>
     <string name="review_card_title">Установка прошла гладко?</string>
-    <string name="review_card_subtitle">Поддержите Universal Installer оценкой в Google Play.</string>
+    <string name="review_card_subtitle">Поддержите Pixel Installer оценкой в Google Play.</string>
     <string name="review_card_rate_btn">Оценить на 5★</string>
     <string name="review_card_report_btn">Сообщить о проблеме</string>
     <string name="review_card_later_btn">Не сейчас</string>
@@ -545,6 +545,6 @@
     <string name="milestone_celebration_view_all">Все этапы</string>
     <string name="milestone_celebration_claimed_toast">Получено +%1$d ч. Pro бесплатно!</string>
     <string name="default_installer_prompt_title">Установщик APK по умолчанию</string>
-    <string name="default_installer_prompt_desc">Открывайте файлы .apk и .xapk напрямую в Universal Installer в одно касание.</string>
+    <string name="default_installer_prompt_desc">Открывайте файлы .apk и .xapk напрямую в Pixel Installer в одно касание.</string>
     <string name="default_installer_prompt_cta">Выбрать по умолчанию</string>
 </resources>

@@ -18,7 +18,7 @@
     <string name="download_history_file_missing_inline">Το αρχείο λείπει</string>
     <string name="download_history_url_copied">Το URL αντιγράφηκε</string>
     <string name="download_history_clear_title">Εκκαθάριση ιστορικού λήψεων;</string>
-    <string name="download_history_clear_message">Αυτό θα καταργήσει όλες τις καταχωρίσεις και θα διαγράψει κάθε αρχείο στο Download/UniversalInstaller.</string>
+    <string name="download_history_clear_message">Αυτό θα καταργήσει όλες τις καταχωρίσεις και θα διαγράψει κάθε αρχείο στο Download/PixelInstaller.</string>
     <string name="download_history_clear_confirm">Εκκαθάριση</string>
     <string name="download_history_delete_title">Διαγραφή αυτής της λήψης;</string>
     <string name="download_history_delete_message">Καταργεί το %s από τον δίσκο και από το ιστορικό.</string>
@@ -62,7 +62,7 @@
     <string name="sync_transfer_progress">%1$s / %2$s</string>
     <string name="tv_sync_hero_subtitle">Μεταφέρετε και εγκαταστήστε εύκολα πακέτα APK στην τηλεόρασή σας μέσω τοπικού Wi-Fi.</string>
     <string name="tv_sync_how_it_works">Πώς λειτουργεί</string>
-    <string name="tv_sync_step_1">Ανοίξτε το Universal Installer στην τηλεόρασή σας</string>
+    <string name="tv_sync_step_1">Ανοίξτε το Pixel Installer στην τηλεόρασή σας</string>
     <string name="tv_sync_step_2">Βεβαιωθείτε ότι και οι δύο συσκευές βρίσκονται στο ίδιο Wi-Fi</string>
     <string name="tv_sync_step_3">Πατήστε στην τηλεόρασή σας παρακάτω ή σαρώστε τον κωδικό QR</string>
     <string name="tv_sync_btn_enter_code">Εισαγωγή κωδικού / IP μη αυτόματα</string>
@@ -90,16 +90,16 @@
     <string name="watch_send_connecting">Σύνδεση με το ρολόι…</string>
     <string name="watch_send_sending">Αποστολή APK στο ρολόι (%1$d%%)…</string>
     <string name="watch_send_success_title">Το APK στάλθηκε</string>
-    <string name="watch_send_success_msg">Το APK μεταφέρθηκε στο ρολόι σας. Ανοίξτε το Universal Installer στο ρολόι για να το εγκαταστήσετε.</string>
+    <string name="watch_send_success_msg">Το APK μεταφέρθηκε στο ρολόι σας. Ανοίξτε το Pixel Installer στο ρολόι για να το εγκαταστήσετε.</string>
     <string name="watch_send_no_watch_title">Δεν έχει συνδεθεί ρολόι</string>
-    <string name="watch_send_no_watch_msg">Δεν βρέθηκε ρολόι Wear OS με το Universal Installer. Βεβαιωθείτε ότι το ρολόι έχει συζευχθεί, είναι συνδεδεμένο μέσω Bluetooth και έχει εγκατεστημένη την εφαρμογή ρολογιού.</string>
+    <string name="watch_send_no_watch_msg">Δεν βρέθηκε ρολόι Wear OS με το Pixel Installer. Βεβαιωθείτε ότι το ρολόι έχει συζευχθεί, είναι συνδεδεμένο μέσω Bluetooth και έχει εγκατεστημένη την εφαρμογή ρολογιού.</string>
     <string name="watch_send_error_title">Η μεταφορά απέτυχε</string>
     <string name="watch_send_not_watch_app_title">Δεν είναι εφαρμογή ρολογιού</string>
     <string name="watch_send_not_watch_app_msg">Το %1$s δεν δηλώνει υποστήριξη Wear OS. Μπορεί να εγκατασταθεί και να λειτουργήσει στο ρολόι σας, αλλά πιθανότατα φτιάχτηκε για κινητά. Αποστολή ούτως ή άλλως;</string>
     <string name="watch_send_anyway">Αποστολή ούτως ή άλλως</string>
     <string name="watch_status_ready">Έτοιμο για λήψη</string>
     <string name="watch_status_none">Δεν βρέθηκε ρολόι</string>
-    <string name="watch_status_none_hint">Συζεύξτε ένα ρολόι και εγκαταστήστε σε αυτό το Universal Installer.</string>
+    <string name="watch_status_none_hint">Συζεύξτε ένα ρολόι και εγκαταστήστε σε αυτό το Pixel Installer.</string>
     <string name="watch_status_retry">Επανάληψη</string>
     <string name="watch_sheet_current">Ανοιχτό τώρα</string>
     <string name="watch_sheet_on_device">Πακέτα σε αυτήν τη συσκευή</string>

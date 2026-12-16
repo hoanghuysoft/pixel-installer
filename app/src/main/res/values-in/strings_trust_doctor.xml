@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">Putusan instan, skor risiko &amp; lencana verifikasi tanda tangan</string>
     <string name="cloud_scan_history_preview_bullet_3">Bagikan laporan keamanan terverifikasi atau hapus entri kapan saja</string>
     <string name="cloud_scan_history_unlock_pro_btn">Buka dengan Pro</string>
-    <string name="cloud_scan_history_foss_hint">Tersedia dengan Universal Installer Pro atau melalui pemasangan perangkat Cloud Sync.</string>
+    <string name="cloud_scan_history_foss_hint">Tersedia dengan Pixel Installer Pro atau melalui pemasangan perangkat Cloud Sync.</string>
     <string name="cloud_scan_history_empty_title">Belum Ada Pemindaian Cloud</string>
     <string name="cloud_scan_history_empty_desc">APK yang dipindai dengan AppShield saat Pro aktif akan otomatis muncul di sini.</string>
     <string name="cloud_scan_history_offline_title">Tidak Dapat Memuat Riwayat Pemindaian</string>

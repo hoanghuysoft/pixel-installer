@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">ফোল্ডারের নাম</string>
     <string name="dir_picker_empty">এখানে কোনো সাবফোল্ডার নেই</string>
     <string name="dir_picker_grant_title">স্টোরেজ অ্যাক্সেস প্রয়োজন</string>
-    <string name="dir_picker_grant_message">Download এর মতো ফোল্ডারে সংরক্ষণ করতে Universal Installer-এর সমস্ত ফাইল অ্যাক্সেস প্রয়োজন। অনুমতি দিন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="dir_picker_grant_message">Download এর মতো ফোল্ডারে সংরক্ষণ করতে Pixel Installer-এর সমস্ত ফাইল অ্যাক্সেস প্রয়োজন। অনুমতি দিন, তারপর আবার চেষ্টা করুন।</string>
     <string name="dir_picker_grant_action">অনুমতি দিন</string>
     <string name="error_cannot_open_app">অ্যাপ খুলতে অক্ষম</string>
     <string name="error_no_file_picker">ফাইল নির্বাচনের জন্য কোনো ফাইল ম্যানেজার অ্যাপ পাওয়া যায়নি</string>
@@ -45,7 +45,7 @@
     <string name="stats_rank_privileged_pro">প্রিভিলেজড Pro</string>
     <string name="stats_rank_privileged_pro_sub">উন্নত ইনস্টল টুল ও নিরাপত্তা যাচাইয়ে দক্ষ</string>
     <string name="stats_rank_sideload_master">সাইডলোড মাস্টার</string>
-    <string name="stats_rank_sideload_master_sub">শীর্ষ পর্যায়ের Universal Installer অভিজ্ঞ ব্যবহারকারী</string>
+    <string name="stats_rank_sideload_master_sub">শীর্ষ পর্যায়ের Pixel Installer অভিজ্ঞ ব্যবহারকারী</string>
     <string name="stats_next_rank_progress">%1$d / %2$dটি মাইলফলক আনলক হয়েছে</string>
     <string name="stats_next_rank_hint">%2$s-এর জন্য আরও %1$dটি আনলক করুন</string>
     <string name="stats_max_rank_reached">সর্বোচ্চ র‍্যাঙ্ক অর্জিত হয়েছে!</string>
@@ -114,7 +114,7 @@
     <string name="milestone_security_guardian_title">নিরাপত্তা প্রহরী</string>
     <string name="milestone_security_guardian_desc">AppShield বা Tracker Scanner দিয়ে 5টি প্যাকেজ স্ক্যান করুন</string>
     <string name="milestone_pro_supporter_title">Pro সমর্থক</string>
-    <string name="milestone_pro_supporter_desc">Universal Installer Pro আনলক করুন এবং ওপেন-সোর্স ডেভেলপমেন্টে সহায়তা করুন</string>
+    <string name="milestone_pro_supporter_desc">Pixel Installer Pro আনলক করুন এবং ওপেন-সোর্স ডেভেলপমেন্টে সহায়তা করুন</string>
     <string name="milestone_pro_vt_guardian_title">Pro AppShield রক্ষক</string>
     <string name="milestone_pro_vt_guardian_desc">Pro ফিচার সহ 20টি AppShield নিরাপত্তা স্ক্যান সম্পন্ন করুন</string>
     <string name="milestone_pro_unlimited_champion_title">Pro AppShield চ্যাম্পিয়ন</string>

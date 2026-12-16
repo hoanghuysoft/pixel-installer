@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Mappa neve</string>
     <string name="dir_picker_empty">Itt nincsenek almappák</string>
     <string name="dir_picker_grant_title">Tárhely-hozzáférés szükséges</string>
-    <string name="dir_picker_grant_message">Az olyan mappákba való mentéshez, mint a Download, a Universal Installernek hozzáférés kell minden fájlhoz. Add meg, majd próbáld újra.</string>
+    <string name="dir_picker_grant_message">Az olyan mappákba való mentéshez, mint a Download, a Pixel Installernek hozzáférés kell minden fájlhoz. Add meg, majd próbáld újra.</string>
     <string name="dir_picker_grant_action">Hozzáférés megadása</string>
     <string name="error_cannot_open_app">Az alkalmazás nem nyitható meg</string>
     <string name="error_no_file_picker">Nem található fájlkezelő alkalmazás a fájlok kiválasztásához</string>
@@ -45,7 +45,7 @@
     <string name="stats_rank_privileged_pro">Kiváltságos profi</string>
     <string name="stats_rank_privileged_pro_sub">Mestere a haladó telepítőeszközöknek és biztonsági ellenőrzéseknek</string>
     <string name="stats_rank_sideload_master">Oldaltelepítő mester</string>
-    <string name="stats_rank_sideload_master_sub">A Universal Installer csúcskategóriás veteránja</string>
+    <string name="stats_rank_sideload_master_sub">A Pixel Installer csúcskategóriás veteránja</string>
     <string name="stats_next_rank_progress">%1$d / %2$d mérföldkő feloldva</string>
     <string name="stats_next_rank_hint">Még %1$d feloldása szükséges ehhez: %2$s</string>
     <string name="stats_max_rank_reached">Elérted a legmagasabb rangot!</string>
@@ -115,7 +115,7 @@
     <string name="app_functions_display_description">Telepített alkalmazások keresése, telepítési és eltávolítási előzmények, telepítési statisztikák megtekintése, és a tárhely átvizsgálása APK-csomagok után.</string>
     <string name="stats_category_premium">Pro &amp; Támogató</string>
     <string name="milestone_pro_supporter_title">Pro támogató</string>
-    <string name="milestone_pro_supporter_desc">Oldd fel a Universal Installer Pro verziót és támogasd a nyílt forráskódú fejlesztést</string>
+    <string name="milestone_pro_supporter_desc">Oldd fel a Pixel Installer Pro verziót és támogasd a nyílt forráskódú fejlesztést</string>
     <string name="milestone_pro_vt_guardian_title">Pro AppShield őrző</string>
     <string name="milestone_pro_vt_guardian_desc">Végezz 20 AppShield biztonsági vizsgálatot Pro funkciókkal</string>
     <string name="milestone_pro_unlimited_champion_title">Pro AppShield bajnok</string>

@@ -258,7 +258,7 @@
     <string name="install_blocked_unblock">Buka blokir</string>
     <string name="install_error_conflict_downgrade_guidance">Versi yang lebih baru sudah terpasang. Android menolak penurunan versi kecuali kamu mengizinkannya — aktifkan “Izinkan downgrade” di opsi pemasang, atau copot dulu versi saat ini. “Ganti yang ada” tidak mencakup hal ini.</string>
     <string name="install_error_conflict_signature_guidance">Aplikasi yang terpasang ditandatangani dengan kunci berbeda, jadi Android tidak akan menganggap file ini sebagai pembaruan. Copot dulu aplikasi yang ada — datanya akan hilang. Tidak ada opsi pemasang yang bisa melewati ini.</string>
-    <string name="install_delete_source_failed">Terpasang, tetapi file APK tidak bisa dihapus. Aplikasi yang membagikan file ke Universal Installer sering kali tidak mengizinkan penghapusan — hapus lewat pengelola file yang kamu pakai untuk membukanya.</string>
+    <string name="install_delete_source_failed">Terpasang, tetapi file APK tidak bisa dihapus. Aplikasi yang membagikan file ke Pixel Installer sering kali tidak mengizinkan penghapusan — hapus lewat pengelola file yang kamu pakai untuk membukanya.</string>
     <string name="install_error_miui_hint">Di perangkat Xiaomi, Redmi, dan POCO, optimasi MIUI/HyperOS sering memblokir pemasangan tanpa pemberitahuan. Buka Setelan &gt; Setelan tambahan &gt; Opsi pengembang, matikan “Optimasi MIUI”, pasang aplikasinya, lalu nyalakan kembali. Selama dimatikan, tema sistem bisa terlihat berantakan — memulai ulang ponsel akan memperbaikinya.</string>
     <string name="install_error_miui_shizuku_hint">Pada perangkat Xiaomi/HyperOS dengan Shizuku, aktifkan \"Instal melalui USB\" dan \"Debugging USB (Setelan keamanan)\" di Opsi pengembang (memerlukan SIM dan Akun Mi). Jika masalah berlanjut, coba ubah Mode Pemasang ke Default di Pengaturan.</string>
     <string name="dialog_risk_signature_mismatch">Aplikasi yang terpasang ditandatangani dengan kunci berbeda. Android tidak akan menerima file ini sebagai pembaruan — aplikasi yang ada harus dicopot dulu, dan datanya akan hilang.</string>
@@ -527,7 +527,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">%1$s tidak ada dalam ABI yang didukung perangkat ini (%2$s). Instalasi kemungkinan besar akan ditolak oleh Android.</string>
     <string name="dialog_menu_abi_override_rom_note">Hanya berlaku untuk instalasi ini melalui Shizuku, Root, atau Shell Kustom. Beberapa perangkat dan ROM OEM tidak mengizinkan pemaksaan ABI.</string>
     <string name="review_card_title">Instalasi berjalan lancar?</string>
-    <string name="review_card_subtitle">Dukung Universal Installer dengan rating cepat di Google Play.</string>
+    <string name="review_card_subtitle">Dukung Pixel Installer dengan rating cepat di Google Play.</string>
     <string name="review_card_rate_btn">Beri 5★</string>
     <string name="review_card_report_btn">Laporkan masalah</string>
     <string name="review_card_later_btn">Nanti saja</string>
@@ -542,6 +542,6 @@
     <string name="milestone_celebration_view_all">Lihat Pencapaian</string>
     <string name="milestone_celebration_claimed_toast">Berhasil klaim +%1$d jam Pro Gratis!</string>
     <string name="default_installer_prompt_title">Jadikan penginstal APK default</string>
-    <string name="default_installer_prompt_desc">Buka file .apk &amp; .xapk langsung dengan Universal Installer dalam satu ketukan.</string>
+    <string name="default_installer_prompt_desc">Buka file .apk &amp; .xapk langsung dengan Pixel Installer dalam satu ketukan.</string>
     <string name="default_installer_prompt_cta">Jadikan Default</string>
 </resources>

@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s більше не заблоковано.</string>
     <string name="manage_action_block">Заблокувати встановлення</string>
     <string name="manage_blocked_toast">%1$s тепер заблоковано. Керуйте списком у Налаштування → Заблоковані пакети.</string>
-    <string name="backup_output_path_default">За замовчуванням (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">За замовчуванням (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Внутрішня пам’ять</string>
     <string name="backup_output_path_selected_folder">Вибрана папка</string>
     <string name="backup_export_sheet_title">Експорт резервної копії</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Запустити активність</string>
     <string name="inspector_launch_requires_privileged">Для запуску неекспортованої активності потрібен Shizuku або Root.</string>
     <string name="inspector_launch_failed">Не вдалося запустити: %s</string>
-    <string name="inspector_toggle_self_blocked">Не можна вимкнути компоненти самого Universal Installer.</string>
+    <string name="inspector_toggle_self_blocked">Не можна вимкнути компоненти самого Pixel Installer.</string>
     <string name="inspector_component_enabled">Увімкнено %s</string>
     <string name="inspector_component_disabled">Вимкнено %s</string>
     <string name="inspector_component_toggle_failed">Не вдалося перемкнути компонент: %s</string>

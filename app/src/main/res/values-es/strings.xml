@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">Opcional — permite que la pantalla de Desinstalación ordene las aplicaciones por el último uso y muestre los tiempos de uso individuales de las aplicaciones.</string>
     <string name="edit">Editar</string>
     <string name="more_actions_cd">Más acciones</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Nombre de carpeta</string>
     <string name="dir_picker_empty">No hay subcarpetas aquí</string>
     <string name="dir_picker_grant_title">Acceso al almacenamiento necesario</string>
-    <string name="dir_picker_grant_message">Para guardar en carpetas como Descargas, Universal Installer necesita acceso a todos los archivos. Concede el permiso e inténtalo de nuevo.</string>
+    <string name="dir_picker_grant_message">Para guardar en carpetas como Descargas, Pixel Installer necesita acceso a todos los archivos. Concede el permiso e inténtalo de nuevo.</string>
     <string name="dir_picker_grant_action">Conceder acceso</string>
     <string name="error_cannot_open_app">No se puede abrir la aplicación</string>
     <string name="error_no_file_picker">No se encontró ninguna aplicación de administración de archivos para seleccionar archivos</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Pro con privilegios</string>
     <string name="stats_rank_privileged_pro_sub">Dominando herramientas de instalación avanzadas y análisis de seguridad</string>
     <string name="stats_rank_sideload_master">Maestro de instalación manual</string>
-    <string name="stats_rank_sideload_master_sub">Veterano de élite de Universal Installer</string>
+    <string name="stats_rank_sideload_master_sub">Veterano de élite de Pixel Installer</string>
     <string name="stats_next_rank_progress">%1$d / %2$d hitos desbloqueados</string>
     <string name="stats_next_rank_hint">Desbloquea %1$d más para %2$s</string>
     <string name="stats_max_rank_reached">¡Rango máximo alcanzado!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Guardián de seguridad</string>
     <string name="milestone_security_guardian_desc">Analiza 5 paquetes con AppShield o el escáner de rastreadores</string>
     <string name="milestone_pro_supporter_title">Colaborador Pro</string>
-    <string name="milestone_pro_supporter_desc">Desbloquea Universal Installer Pro y apoya el desarrollo de código abierto</string>
+    <string name="milestone_pro_supporter_desc">Desbloquea Pixel Installer Pro y apoya el desarrollo de código abierto</string>
     <string name="milestone_pro_vt_guardian_title">Guardián de AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">Realiza 20 análisis de seguridad de AppShield con funciones Pro</string>
     <string name="milestone_pro_unlimited_champion_title">Campeón de AppShield Pro</string>

@@ -41,7 +41,7 @@
     <string name="cloud_scan_history_preview_bullet_2">نتیجه فوری، امتیاز ریسک و نشان‌های تأیید امضا</string>
     <string name="cloud_scan_history_preview_bullet_3">اشتراک‌گذاری گزارش‌های امنیتی تأییدشده یا حذف موارد در هر زمان</string>
     <string name="cloud_scan_history_unlock_pro_btn">باز کردن با Pro</string>
-    <string name="cloud_scan_history_foss_hint">در Universal Installer Pro یا از طریق جفت‌سازی دستگاه همگام‌سازی ابری در دسترس است.</string>
+    <string name="cloud_scan_history_foss_hint">در Pixel Installer Pro یا از طریق جفت‌سازی دستگاه همگام‌سازی ابری در دسترس است.</string>
     <string name="cloud_scan_history_empty_title">هنوز اسکن ابری ثبت نشده است</string>
     <string name="cloud_scan_history_empty_desc">APKهایی که هنگام فعال بودن Pro با AppShield اسکن شوند، به‌طور خودکار اینجا نمایش داده می‌شوند.</string>
     <string name="cloud_scan_history_offline_title">بارگذاری تاریخچه اسکن انجام نشد</string>

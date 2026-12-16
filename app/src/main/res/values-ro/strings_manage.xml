@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s nu mai este blocat.</string>
     <string name="manage_action_block">Blochează instalarea</string>
     <string name="manage_blocked_toast">%1$s este acum blocat. Gestionează lista în Setări → Pachete blocate.</string>
-    <string name="backup_output_path_default">Implicit (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Implicit (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Stocare internă</string>
     <string name="backup_output_path_selected_folder">Dosar selectat</string>
     <string name="backup_export_sheet_title">Exportați backup-ul</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Lansează activitatea</string>
     <string name="inspector_launch_requires_privileged">Activitatea neexportată necesită Shizuku sau Root pentru lansare.</string>
     <string name="inspector_launch_failed">Lansarea a eșuat: %s</string>
-    <string name="inspector_toggle_self_blocked">Nu se pot dezactiva componentele proprii ale Universal Installer.</string>
+    <string name="inspector_toggle_self_blocked">Nu se pot dezactiva componentele proprii ale Pixel Installer.</string>
     <string name="inspector_component_enabled">Activat: %s</string>
     <string name="inspector_component_disabled">Dezactivat: %s</string>
     <string name="inspector_component_toggle_failed">Comutarea componentei a eșuat: %s</string>

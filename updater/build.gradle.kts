@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "app.pwhs.updater"
+    namespace = "com.techfox.pixelinstaller.updater"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt()) {
             minorApiLevel = 0

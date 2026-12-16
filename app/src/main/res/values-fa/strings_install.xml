@@ -198,7 +198,7 @@
     <string name="install_error_internal_title">خطای نصب‌کننده سیستم</string>
     <string name="install_error_internal_guidance">نصب‌کننده بسته سیستم اندروید با یک خطای داخلی مواجه شد. تلاش دوباره یا تغییر حالت به Shizuku در تنظیمات معمولاً این مشکل را برطرف می‌کند.</string>
     <string name="install_error_suggest_shizuku_action">تلاش با Shizuku</string>
-    <string name="install_delete_source_failed">نصب شد، اما فایل APK حذف نشد. برنامه‌هایی که فایلی را با Universal Installer به اشتراک می‌گذارند اغلب اجازه حذف آن را نمی‌دهند — آن را از برنامه مدیریت فایلی که با آن باز کرده‌اید حذف کنید.</string>
+    <string name="install_delete_source_failed">نصب شد، اما فایل APK حذف نشد. برنامه‌هایی که فایلی را با Pixel Installer به اشتراک می‌گذارند اغلب اجازه حذف آن را نمی‌دهند — آن را از برنامه مدیریت فایلی که با آن باز کرده‌اید حذف کنید.</string>
     <string name="install_error_miui_hint">در دستگاه‌های شیائومی، ردمی و پوکو، بهینه‌سازی MIUI/HyperOS اغلب نصب‌ها را بدون صدا مسدود می‌کند. به تنظیمات &gt; تنظیمات بیشتر &gt; گزینه‌های توسعه‌دهنده بروید، \"MIUI optimization\" را خاموش کنید، برنامه را نصب کنید و سپس دوباره آن را روشن کنید. هنگام خاموش بودن ممکن است پوسته سیستم نامرتب به نظر برسد — راه‌اندازی مجدد گوشی آن را رفع می‌کند.</string>
     <string name="install_error_miui_shizuku_hint">در دستگاه‌های Xiaomi/HyperOS با Shizuku، «نصب از طریق USB» و «اشکال‌زدایی USB (تنظیمات امنیتی)» را در گزینه‌های توسعه‌دهنده روشن کنید (نیازمند سیم‌کارت و حساب Mi است). اگر مشکل برطرف نشد، حالت نصب‌کننده را در تنظیمات روی پیش‌فرض قرار دهید.</string>
     <string name="dialog_install_btn">نصب</string>
@@ -522,7 +522,7 @@
     <string name="dialog_menu_abi_override_unsupported_warning">%1$s در فهرست ABIهای پشتیبانی‌شده این دستگاه (%2$s) نیست. نصب احتمالاً توسط اندروید رد می‌شود.</string>
     <string name="dialog_menu_abi_override_rom_note">فقط برای همین نصب از طریق Shizuku، Root یا Custom Shell اعمال می‌شود. برخی دستگاه‌ها و رام‌های سازنده اجازه اجبار ABI را نمی‌دهند.</string>
     <string name="review_card_title">نصب به‌خوبی انجام شد؟</string>
-    <string name="review_card_subtitle">با یک امتیاز سریع در Google Play از Universal Installer حمایت کنید.</string>
+    <string name="review_card_subtitle">با یک امتیاز سریع در Google Play از Pixel Installer حمایت کنید.</string>
     <string name="review_card_rate_btn">امتیاز ۵★</string>
     <string name="review_card_report_btn">گزارش مشکل</string>
     <string name="review_card_later_btn">الان نه</string>
@@ -537,6 +537,6 @@
     <string name="milestone_celebration_view_all">مشاهده دستاوردها</string>
     <string name="milestone_celebration_claimed_toast">+%1$d ساعت Pro رایگان دریافت شد!</string>
     <string name="default_installer_prompt_title">تنظیم به‌عنوان نصب‌کننده پیش‌فرض APK</string>
-    <string name="default_installer_prompt_desc">فایل‌های .apk و .xapk را با یک ضربه مستقیماً با Universal Installer باز کنید.</string>
+    <string name="default_installer_prompt_desc">فایل‌های .apk و .xapk را با یک ضربه مستقیماً با Pixel Installer باز کنید.</string>
     <string name="default_installer_prompt_cta">تنظیم به‌عنوان پیش‌فرض</string>
 </resources>

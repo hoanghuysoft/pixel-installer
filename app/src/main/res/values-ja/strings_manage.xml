@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s のブロックを解除しました。</string>
     <string name="manage_action_block">インストールをブロック</string>
     <string name="manage_blocked_toast">%1$s をブロックしました。リストは 設定 → ブロック済みパッケージ で管理できます。</string>
-    <string name="backup_output_path_default">デフォルト (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">デフォルト (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">内部ストレージ</string>
     <string name="backup_output_path_selected_folder">選択したフォルダ</string>
     <string name="backup_export_sheet_title">バックアップをエクスポート</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">アクティビティを起動</string>
     <string name="inspector_launch_requires_privileged">非公開アクティビティの起動にはShizukuまたはRootが必要です。</string>
     <string name="inspector_launch_failed">起動に失敗しました: %s</string>
-    <string name="inspector_toggle_self_blocked">Universal Installer自身のコンポーネントは無効化できません。</string>
+    <string name="inspector_toggle_self_blocked">Pixel Installer自身のコンポーネントは無効化できません。</string>
     <string name="inspector_component_enabled">%s を有効にしました</string>
     <string name="inspector_component_disabled">%s を無効にしました</string>
     <string name="inspector_component_toggle_failed">コンポーネントの切り替えに失敗しました: %s</string>

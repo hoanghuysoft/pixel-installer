@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">لم يعد %1$s محظورًا.</string>
     <string name="manage_action_block">حظر التثبيت</string>
     <string name="manage_blocked_toast">أصبح %1$s محظورًا الآن. يمكنك إدارة القائمة من الإعدادات → الحزم المحظورة.</string>
-    <string name="backup_output_path_default">افتراضي (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">افتراضي (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">وحدة التخزين الداخلية</string>
     <string name="backup_output_path_selected_folder">المجلد المحدد</string>
     <string name="backup_export_sheet_title">تصدير النسخة الاحتياطية</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">تشغيل النشاط</string>
     <string name="inspector_launch_requires_privileged">يتطلب تشغيل النشاط غير المُصدَّر استخدام Shizuku أو Root.</string>
     <string name="inspector_launch_failed">فشل التشغيل: %s</string>
-    <string name="inspector_toggle_self_blocked">لا يمكن تعطيل مكونات Universal Installer نفسه.</string>
+    <string name="inspector_toggle_self_blocked">لا يمكن تعطيل مكونات Pixel Installer نفسه.</string>
     <string name="inspector_component_enabled">تم تفعيل %s</string>
     <string name="inspector_component_disabled">تم تعطيل %s</string>
     <string name="inspector_component_toggle_failed">فشل تبديل حالة المكون: %s</string>

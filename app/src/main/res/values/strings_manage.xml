@@ -158,7 +158,7 @@
     <string name="uninstall_search_open_cd">Search</string>
     <string name="uninstall_search_close_cd">Close search</string>
     <string name="backup_output_path">Output Path</string>
-    <string name="backup_output_path_default">Default (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Default (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Internal storage</string>
     <string name="backup_output_path_selected_folder">Selected folder</string>
     <string name="backup_filename_template">Filename Template</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Launch activity</string>
     <string name="inspector_launch_requires_privileged">Non-exported activity requires Shizuku or Root to launch.</string>
     <string name="inspector_launch_failed">Launch failed: %s</string>
-    <string name="inspector_toggle_self_blocked">Cannot disable components of Universal Installer itself.</string>
+    <string name="inspector_toggle_self_blocked">Cannot disable components of Pixel Installer itself.</string>
     <string name="inspector_component_enabled">Enabled %s</string>
     <string name="inspector_component_disabled">Disabled %s</string>
     <string name="inspector_component_toggle_failed">Failed to toggle component: %s</string>

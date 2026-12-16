@@ -43,7 +43,7 @@ if (hasFirebaseConfig) {
 }
 
 android {
-    namespace = "app.pwhs.universalinstaller"
+    namespace = "com.techfox.pixelinstaller"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt()) {
             minorApiLevel = 0
@@ -62,7 +62,7 @@ android {
             .replace("\"", "\\\"")
 
     defaultConfig {
-        applicationId = "app.pwhs.universalinstaller"
+        applicationId = "com.techfox.pixelinstaller"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 54

@@ -18,7 +18,7 @@
     <string name="download_history_file_missing_inline">الملف مفقود</string>
     <string name="download_history_url_copied">تم نسخ الرابط</string>
     <string name="download_history_clear_title">مسح سجل التنزيلات؟</string>
-    <string name="download_history_clear_message">سيؤدي هذا إلى إزالة جميع الإدخالات وحذف كل ملف في Download/UniversalInstaller.</string>
+    <string name="download_history_clear_message">سيؤدي هذا إلى إزالة جميع الإدخالات وحذف كل ملف في Download/PixelInstaller.</string>
     <string name="download_history_clear_confirm">مسح</string>
     <string name="download_history_delete_title">حذف هذا التنزيل؟</string>
     <string name="download_history_delete_message">يزيل %s من الجهاز ومن السجل.</string>
@@ -62,7 +62,7 @@
     <string name="sync_transfer_progress">%1$s / %2$s</string>
     <string name="tv_sync_hero_subtitle">انقل حزم APK وثبتها بسهولة على جهاز التلفزيون عبر شبكة Wi-Fi المحلية.</string>
     <string name="tv_sync_how_it_works">كيف يعمل</string>
-    <string name="tv_sync_step_1">افتح Universal Installer على جهاز التلفزيون</string>
+    <string name="tv_sync_step_1">افتح Pixel Installer على جهاز التلفزيون</string>
     <string name="tv_sync_step_2">تأكد من وجود كلا الجهازين على نفس شبكة Wi-Fi</string>
     <string name="tv_sync_step_3">اضغط على التلفزيون أدناه أو امسح رمز الاستجابة السريعة</string>
     <string name="tv_sync_btn_enter_code">إدخال الرمز / IP يدوياً</string>
@@ -90,16 +90,16 @@
     <string name="watch_send_connecting">جارٍ الاتصال بالساعة…</string>
     <string name="watch_send_sending">جارٍ إرسال APK إلى الساعة (%1$d%%)…</string>
     <string name="watch_send_success_title">تم إرسال APK</string>
-    <string name="watch_send_success_msg">تم نقل ملف APK إلى ساعتك. افتح Universal Installer على الساعة لتثبيته.</string>
+    <string name="watch_send_success_msg">تم نقل ملف APK إلى ساعتك. افتح Pixel Installer على الساعة لتثبيته.</string>
     <string name="watch_send_no_watch_title">لا توجد ساعة متصلة</string>
-    <string name="watch_send_no_watch_msg">لم يتم العثور على ساعة Wear OS مثبَّت عليها Universal Installer. تأكد من إقران الساعة واتصالها عبر البلوتوث وتثبيت تطبيق الساعة عليها.</string>
+    <string name="watch_send_no_watch_msg">لم يتم العثور على ساعة Wear OS مثبَّت عليها Pixel Installer. تأكد من إقران الساعة واتصالها عبر البلوتوث وتثبيت تطبيق الساعة عليها.</string>
     <string name="watch_send_error_title">فشل النقل</string>
     <string name="watch_send_not_watch_app_title">ليس تطبيق ساعة</string>
     <string name="watch_send_not_watch_app_msg">لا يعلن %1$s دعم Wear OS. قد يُثبَّت ويعمل على ساعتك، لكنه على الأرجح مصمم للهواتف. هل تريد إرساله على أي حال؟</string>
     <string name="watch_send_anyway">إرسال على أي حال</string>
     <string name="watch_status_ready">جاهزة للاستقبال</string>
     <string name="watch_status_none">لم يتم العثور على ساعة</string>
-    <string name="watch_status_none_hint">أقرن ساعة وثبّت عليها Universal Installer.</string>
+    <string name="watch_status_none_hint">أقرن ساعة وثبّت عليها Pixel Installer.</string>
     <string name="watch_status_retry">إعادة المحاولة</string>
     <string name="watch_sheet_current">المفتوح حاليًا</string>
     <string name="watch_sheet_on_device">الحزم على هذا الجهاز</string>

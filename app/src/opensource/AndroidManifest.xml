@@ -7,7 +7,7 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:screenOrientation="sensorPortrait"
             android:stateNotNeeded="true"
-            android:theme="@style/Theme.UniversalInstaller.Scanner"
+            android:theme="@style/Theme.PixelInstaller.Scanner"
             android:windowSoftInputMode="stateAlwaysHidden" />
     </application>
 

@@ -18,7 +18,7 @@
     <string name="download_history_file_missing_inline">Datei fehlt</string>
     <string name="download_history_url_copied">URL kopiert</string>
     <string name="download_history_clear_title">Download-Verlauf löschen?</string>
-    <string name="download_history_clear_message">Dies entfernt alle Einträge und löscht jede Datei in Download/UniversalInstaller.</string>
+    <string name="download_history_clear_message">Dies entfernt alle Einträge und löscht jede Datei in Download/PixelInstaller.</string>
     <string name="download_history_clear_confirm">Löschen</string>
     <string name="download_history_delete_title">Diesen Download löschen?</string>
     <string name="download_history_delete_message">Entfernt %s vom Speicher und aus dem Verlauf.</string>
@@ -62,7 +62,7 @@
     <string name="sync_transfer_progress">%1$s / %2$s</string>
     <string name="tv_sync_hero_subtitle">Übertragen und installieren Sie APK-Pakete ganz einfach über lokales WLAN auf Ihren Fernseher.</string>
     <string name="tv_sync_how_it_works">So funktioniert es</string>
-    <string name="tv_sync_step_1">Öffnen Sie Universal Installer auf Ihrem Fernseher</string>
+    <string name="tv_sync_step_1">Öffnen Sie Pixel Installer auf Ihrem Fernseher</string>
     <string name="tv_sync_step_2">Stellen Sie sicher, dass beide Geräte im selben WLAN sind</string>
     <string name="tv_sync_step_3">Tippen Sie unten auf Ihren Fernseher oder scannen Sie den QR-Code</string>
     <string name="tv_sync_btn_enter_code">Code / IP manuell eingeben</string>
@@ -90,16 +90,16 @@
     <string name="watch_send_connecting">Verbindung zur Uhr wird hergestellt…</string>
     <string name="watch_send_sending">APK wird an die Uhr gesendet (%1$d%%)…</string>
     <string name="watch_send_success_title">APK gesendet</string>
-    <string name="watch_send_success_msg">Die APK wurde auf deine Uhr übertragen. Öffne Universal Installer auf der Uhr, um sie zu installieren.</string>
+    <string name="watch_send_success_msg">Die APK wurde auf deine Uhr übertragen. Öffne Pixel Installer auf der Uhr, um sie zu installieren.</string>
     <string name="watch_send_no_watch_title">Keine Uhr verbunden</string>
-    <string name="watch_send_no_watch_msg">Es wurde keine Wear OS-Uhr mit Universal Installer gefunden. Stelle sicher, dass die Uhr gekoppelt und über Bluetooth verbunden ist und die Uhren-App installiert hat.</string>
+    <string name="watch_send_no_watch_msg">Es wurde keine Wear OS-Uhr mit Pixel Installer gefunden. Stelle sicher, dass die Uhr gekoppelt und über Bluetooth verbunden ist und die Uhren-App installiert hat.</string>
     <string name="watch_send_error_title">Übertragung fehlgeschlagen</string>
     <string name="watch_send_not_watch_app_title">Keine Uhren-App</string>
     <string name="watch_send_not_watch_app_msg">%1$s gibt keine Wear OS-Unterstützung an. Die App lässt sich möglicherweise trotzdem installieren und ausführen, wurde aber wahrscheinlich für Smartphones entwickelt. Trotzdem senden?</string>
     <string name="watch_send_anyway">Trotzdem senden</string>
     <string name="watch_status_ready">Empfangsbereit</string>
     <string name="watch_status_none">Keine Uhr gefunden</string>
-    <string name="watch_status_none_hint">Koppele eine Uhr und installiere Universal Installer darauf.</string>
+    <string name="watch_status_none_hint">Koppele eine Uhr und installiere Pixel Installer darauf.</string>
     <string name="watch_status_retry">Wiederholen</string>
     <string name="watch_sheet_current">Aktuell geöffnet</string>
     <string name="watch_sheet_on_device">Pakete auf diesem Gerät</string>

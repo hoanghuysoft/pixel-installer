@@ -70,7 +70,7 @@
     <string name="install_error_internal_title">Lỗi trình cài đặt hệ thống</string>
     <string name="install_error_internal_guidance">Trình cài đặt của Android gặp sự cố nội bộ. Hãy thử lại hoặc chuyển sang chế độ Shizuku trong Cài đặt để khắc phục.</string>
     <string name="install_error_suggest_shizuku_action">Thử cài bằng Shizuku</string>
-    <string name="install_delete_source_failed">Đã cài đặt, nhưng không xoá được file APK. Ứng dụng chia sẻ file cho Universal Installer thường không cho phép xoá — hãy xoá trong trình quản lý file bạn đã mở nó.</string>
+    <string name="install_delete_source_failed">Đã cài đặt, nhưng không xoá được file APK. Ứng dụng chia sẻ file cho Pixel Installer thường không cho phép xoá — hãy xoá trong trình quản lý file bạn đã mở nó.</string>
     <string name="install_error_miui_hint">Trên thiết bị Xiaomi, Redmi và POCO, tính năng tối ưu hóa MIUI/HyperOS thường âm thầm chặn việc cài đặt. Hãy mở Cài đặt &gt; Cài đặt bổ sung &gt; Tùy chọn nhà phát triển, tắt \"Tối ưu hóa MIUI\", cài đặt ứng dụng rồi bật lại. Khi đang tắt, giao diện hệ thống có thể bị lỗi hiển thị — khởi động lại điện thoại sẽ khắc phục.</string>
     <string name="install_error_miui_shizuku_hint">Trên thiết bị Xiaomi/HyperOS dùng Shizuku, hãy bật \"Cài đặt qua USB\" và \"Gỡ lỗi USB (Cài đặt bảo mật)\" trong Tùy chọn nhà phát triển (cần SIM và tài khoản Mi). Nếu vẫn lỗi, hãy thử đổi Chế độ cài đặt sang Mặc định trong Cài đặt.</string>
     <string name="apk_info_vt_uploading">Đang tải lên phân tích… %d%%</string>
@@ -538,7 +538,7 @@
 
     <!-- Soft Review Card -->
     <string name="review_card_title">Cài đặt mượt mà chứ?</string>
-    <string name="review_card_subtitle">Ủng hộ Universal Installer bằng một đánh giá nhanh trên Google Play nhé!</string>
+    <string name="review_card_subtitle">Ủng hộ Pixel Installer bằng một đánh giá nhanh trên Google Play nhé!</string>
     <string name="review_card_rate_btn">Đánh giá 5★</string>
     <string name="review_card_report_btn">Báo lỗi</string>
     <string name="review_card_later_btn">Để sau</string>
@@ -555,6 +555,6 @@
     <string name="milestone_celebration_view_all">Xem thành tựu</string>
     <string name="milestone_celebration_claimed_toast">Đã nhận +%1$d giờ Pro miễn phí!</string>
     <string name="default_installer_prompt_title">Đặt làm trình cài đặt APK mặc định</string>
-    <string name="default_installer_prompt_desc">Mở trực tiếp tệp .apk &amp; .xapk bằng Universal Installer chỉ với 1 chạm.</string>
+    <string name="default_installer_prompt_desc">Mở trực tiếp tệp .apk &amp; .xapk bằng Pixel Installer chỉ với 1 chạm.</string>
     <string name="default_installer_prompt_cta">Đặt làm mặc định</string>
 </resources>

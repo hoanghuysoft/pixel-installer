@@ -173,7 +173,7 @@
     <string name="manage_action_add_to_server_sub">Chia sẻ qua Wi-Fi</string>
     <string name="manage_action_added_to_server">Đã thêm %s vào Sync &amp; Share</string>
     <string name="manage_action_open_sync">Mở Sync</string>
-    <string name="backup_output_path_default">Mặc định (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Mặc định (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Bộ nhớ trong</string>
     <string name="backup_output_path_selected_folder">Thư mục đã chọn</string>
     <string name="backup_export_sheet_title">Xuất bản sao lưu</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Mở Activity</string>
     <string name="inspector_launch_requires_privileged">Activity ẩn (không exported) cần Shizuku hoặc Root để mở.</string>
     <string name="inspector_launch_failed">Không thể mở Activity: %s</string>
-    <string name="inspector_toggle_self_blocked">Không thể tắt thành phần của chính Universal Installer.</string>
+    <string name="inspector_toggle_self_blocked">Không thể tắt thành phần của chính Pixel Installer.</string>
     <string name="inspector_component_enabled">Đã bật %s</string>
     <string name="inspector_component_disabled">Đã tắt %s</string>
     <string name="inspector_component_toggle_failed">Không thể đổi trạng thái thành phần: %s</string>

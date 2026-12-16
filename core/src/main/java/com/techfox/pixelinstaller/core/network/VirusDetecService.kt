@@ -1,0 +1,366 @@
+package com.techfox.pixelinstaller.core.network
+
+import com.techfox.pixelinstaller.core.domain.model.FalsePositiveRequest
+import com.techfox.pixelinstaller.core.domain.model.FalsePositiveResponse
+import com.techfox.pixelinstaller.core.domain.model.LookupRequest
+import com.techfox.pixelinstaller.core.domain.model.LookupResponse
+import com.techfox.pixelinstaller.core.domain.model.ScanReport
+import com.techfox.pixelinstaller.core.domain.model.ScanStepUpdate
+import com.techfox.pixelinstaller.core.domain.model.UploadTicketResponse
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.isSuccess
+import io.ktor.utils.io.readUTF8Line
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.io.InputStream
+import java.security.MessageDigest
+import java.util.Locale
+
+open class VirusDetecService(
+    private val client: HttpClient = defaultClient,
+    private val baseUrl: String = PRIMARY_BASE_URL,
+    private val apiKey: String = DEFAULT_CLIENT_API_KEY,
+    var deviceIdProvider: (suspend () -> String?)? = null,
+    var proTokenProvider: (suspend () -> String?)? = null,
+    var syncTokenProvider: (suspend () -> String?)? = null,
+    var appFlavorProvider: (() -> String?)? = { VirusDetecHttpHelper.defaultAppFlavor },
+) {
+    companion object {
+        const val PRIMARY_BASE_URL = "https://virusdetect.pwhs.app"
+        const val FALLBACK_BASE_URL = "https://virusdetec.nguyenquangminh623.workers.dev"
+        const val DEFAULT_CLIENT_API_KEY = "vd_client_live_u89b21f00a"
+        const val NETWORK_ERROR_TAG = "__NETWORK_ERROR__"
+
+        val defaultClient: HttpClient by lazy {
+            HttpClient(OkHttp) {
+                install(HttpTimeout) {
+                    requestTimeoutMillis = 60_000
+                    connectTimeoutMillis = 15_000
+                    socketTimeoutMillis = 60_000
+                }
+            }
+        }
+    }
+
+    private val httpHelper: VirusDetecHttpHelper = VirusDetecHttpHelper(
+        client = client,
+        baseUrl = baseUrl,
+        fallbackBaseUrl = FALLBACK_BASE_URL,
+        apiKey = apiKey,
+        deviceIdProvider = { deviceIdProvider?.invoke() },
+        proTokenProvider = { proTokenProvider?.invoke() },
+        syncTokenProvider = { syncTokenProvider?.invoke() },
+        appFlavorProvider = { appFlavorProvider?.invoke() },
+    )
+
+    suspend fun computeSha256(input: InputStream): String = withContext(Dispatchers.IO) {
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(8192)
+        var read: Int
+        while (input.read(buffer).also { read = it } != -1) {
+            digest.update(buffer, 0, read)
+        }
+        digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    suspend fun checkHealth(): Result<Boolean> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response: HttpResponse = client.get("$baseUrl/health")
+            response.status.isSuccess()
+        }
+    }
+
+    open suspend fun getServerTime(): Result<ServerTimeResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = httpHelper.executeWithFallback { url ->
+                client.get("$url/api/v1/time")
+            }
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+            val json = JSONObject(response.bodyAsText())
+            ServerTimeResponse(
+                timestamp = json.optLong("timestamp"),
+                iso = json.optSafeString("iso"),
+                dateUtc = json.optSafeString("date_utc"),
+            )
+        }
+    }
+
+    open suspend fun lookup(
+        request: LookupRequest,
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+    ): Result<LookupResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = JSONObject().apply {
+                put("sha256", request.sha256)
+                if (request.packageName.isNotBlank()) put("package_name", request.packageName)
+                if (request.appName.isNotBlank()) put("app_name", request.appName)
+                if (request.versionName.isNotBlank()) put("version_name", request.versionName)
+                if (request.versionCode > 0) put("version_code", request.versionCode)
+                if (request.minSdk > 0) put("min_sdk", request.minSdk)
+                if (request.targetSdk > 0) put("target_sdk", request.targetSdk)
+                if (request.certSha256.isNotBlank()) put("cert_sha256", request.certSha256)
+                if (request.permissions.isNotEmpty()) put("permissions", JSONArray(request.permissions))
+                if (request.services.isNotEmpty()) put("services", JSONArray(request.services))
+                if (request.receivers.isNotEmpty()) put("receivers", JSONArray(request.receivers))
+                if (request.installerPackage.isNotBlank()) put("installer_package", request.installerPackage)
+            }
+
+            val response = httpHelper.executeWithFallback { url ->
+                client.post("$url/api/v1/scan/lookup") {
+                    httpHelper.attachCommonHeaders(this, language)
+                    setBody(payload.toString())
+                }
+            }
+
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+
+            parseLookupResponse(JSONObject(response.bodyAsText()))
+        }
+    }
+
+    open suspend fun createUploadTicket(
+        sha256: String,
+        fileSize: Long,
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+    ): Result<UploadTicketResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = JSONObject().apply {
+                put("sha256", sha256)
+                put("file_size", fileSize)
+            }
+
+            val response = httpHelper.executeWithFallback { url ->
+                client.post("$url/api/v1/scan/upload-ticket") {
+                    httpHelper.attachCommonHeaders(this, language)
+                    setBody(payload.toString())
+                }
+            }
+
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+
+            val json = JSONObject(response.bodyAsText())
+            UploadTicketResponse(
+                jobId = json.optSafeString("job_id"),
+                uploadUrl = json.optSafeString("upload_url"),
+                method = json.optSafeString("method", "PUT"),
+                contentType = json.optSafeString("content_type", "application/vnd.android.package-archive"),
+                expiresInSeconds = json.optInt("expires_in_seconds", 900),
+            )
+        }
+    }
+
+    open suspend fun uploadBinary(
+        uploadUrl: String,
+        file: File,
+        onProgress: (Int) -> Unit = {},
+    ): Result<Unit> = BinaryUploadClient.putFile(
+        uploadUrl = uploadUrl,
+        file = file,
+        onProgress = onProgress,
+    )
+
+    open suspend fun startScan(
+        jobId: String,
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+        appName: String = "",
+    ): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = JSONObject().apply {
+                put("job_id", jobId)
+                if (appName.isNotBlank()) {
+                    put("app_name", appName.trim())
+                }
+            }
+            val response = httpHelper.executeWithFallback { url ->
+                client.post("$url/api/v1/scan/start") {
+                    httpHelper.attachCommonHeaders(this, language)
+                    setBody(payload.toString())
+                }
+            }
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+            JSONObject(response.bodyAsText()).optSafeString("status")
+        }
+    }
+
+    open fun watchScanStream(
+        jobId: String,
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+    ): Flow<ScanStepUpdate> = flow {
+        val streamUrl = "$baseUrl/api/v1/scan/jobs/$jobId/stream?lang=$language"
+        val response: HttpResponse = client.get(streamUrl) {
+            httpHelper.attachCommonHeaders(this, language, includeJsonContentType = false)
+        }
+
+        val channel = response.bodyAsChannel()
+        while (!channel.isClosedForRead) {
+            val line = channel.readUTF8Line() ?: break
+            val update = parseSseLine(line)
+            if (update != null) {
+                emit(update)
+                if (update.status == "COMPLETED" || update.status == "FAILED") {
+                    return@flow
+                }
+            }
+        }
+    }.flowOn(Dispatchers.IO)
+
+    suspend fun submitFalsePositive(
+        request: FalsePositiveRequest,
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+    ): Result<FalsePositiveResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = JSONObject().apply {
+                put("sha256", request.sha256)
+                if (request.packageName.isNotBlank()) put("package_name", request.packageName)
+                if (request.appName.isNotBlank()) put("app_name", request.appName)
+                put("reason", request.reason)
+                if (request.contactEmail.isNotBlank()) put("contact_email", request.contactEmail)
+                if (request.category.isNotBlank()) put("category", request.category)
+                if (request.sourceUrl.isNotBlank()) put("source_url", request.sourceUrl)
+                if (request.installSource.isNotBlank()) put("install_source", request.installSource)
+            }
+
+            val response = httpHelper.executeWithFallback { url ->
+                client.post("$url/api/v1/reports/false-positive") {
+                    httpHelper.attachCommonHeaders(this, language)
+                    setBody(payload.toString())
+                }
+            }
+
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+
+            val json = JSONObject(response.bodyAsText())
+            FalsePositiveResponse(
+                status = json.optSafeString("status"),
+                message = json.optSafeString("message"),
+                reportId = json.optSafeString("report_id"),
+                sha256 = json.optSafeString("sha256"),
+            )
+        }
+    }
+
+    open suspend fun getTrialStatus(
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+    ): Result<TrialStatusResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            val response = httpHelper.executeWithFallback { url ->
+                client.get("$url/api/v1/trial/status") {
+                    httpHelper.attachCommonHeaders(this, language)
+                }
+            }
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+            parseTrialStatusResponse(JSONObject(response.bodyAsText()))
+        }
+    }
+
+    open suspend fun claimTrial(
+        claimType: String,
+        durationHours: Int,
+        milestoneId: String = "",
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+    ): Result<TrialStatusResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = JSONObject().apply {
+                put("claim_type", claimType)
+                put("duration_hours", durationHours)
+                if (milestoneId.isNotBlank()) {
+                    put("milestone_id", milestoneId)
+                }
+            }
+            val response = httpHelper.executeWithFallback { url ->
+                client.post("$url/api/v1/trial/claim") {
+                    httpHelper.attachCommonHeaders(this, language)
+                    setBody(payload.toString())
+                }
+            }
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+            parseTrialStatusResponse(JSONObject(response.bodyAsText()))
+        }
+    }
+
+    open suspend fun verifyGooglePlayPurchase(
+        purchaseToken: String,
+        productId: String,
+        productType: String,
+        packageName: String,
+        language: String = Locale.getDefault().language.ifBlank { "vi" },
+    ): Result<ProVerifyResponse> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = JSONObject().apply {
+                put("purchase_token", purchaseToken)
+                put("product_id", productId)
+                put("product_type", productType)
+                put("package_name", packageName)
+            }
+            val response = httpHelper.executeWithFallback { url ->
+                client.post("$url/api/v1/billing/google/verify") {
+                    httpHelper.attachCommonHeaders(this, language)
+                    header("X-Client-Capabilities", "email-sync-v1")
+                    setBody(payload.toString())
+                }
+            }
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+            val json = JSONObject(response.bodyAsText())
+            ProVerifyResponse(
+                proToken = json.optSafeString("pro_token"),
+                expiresAt = json.optLong("expires_at", 0L),
+                orderId = json.optSafeString("order_id"),
+                productId = json.optSafeString("product_id"),
+                status = json.optSafeString("status"),
+                maskedEmail = json.optSafeString("masked_email"),
+                restoreTicket = json.optSafeString("restore_ticket"),
+                type = json.optSafeString("type"),
+                slotsAdded = json.optInt("slots_added", 0),
+                extraDeviceSlots = json.optInt("extra_device_slots", 0),
+                maxProDevices = json.optInt("max_pro_devices", 0),
+                shouldConsume = json.optBoolean("should_consume", false),
+            )
+        }
+    }
+
+    internal fun parseSseLine(line: String): ScanStepUpdate? =
+        VirusDetecJsonParser.parseSseLine(line)
+
+    internal fun parseTrialStatusResponse(json: JSONObject): TrialStatusResponse =
+        VirusDetecJsonParser.parseTrialStatusResponse(json)
+
+    internal fun parseLookupResponse(json: JSONObject): LookupResponse =
+        VirusDetecJsonParser.parseLookupResponse(json)
+
+    internal fun parseScanStepUpdate(json: JSONObject): ScanStepUpdate =
+        VirusDetecJsonParser.parseScanStepUpdate(json)
+
+    internal fun parseScanReport(json: JSONObject): ScanReport =
+        VirusDetecJsonParser.parseScanReport(json)
+}

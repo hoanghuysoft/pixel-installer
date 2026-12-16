@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">Optional — Ermöglicht es dem Deinstallationsbildschirm, Apps nach der letzten Nutzung zu sortieren und individuelle Nutzungszeiten anzuzeigen.</string>
     <string name="edit">Bearbeiten</string>
     <string name="more_actions_cd">Weitere Aktionen</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f GB</string>
     <string name="file_size_mb">%1$.1f MB</string>
     <string name="file_size_kb">%1$.0f KB</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">Ordnername</string>
     <string name="dir_picker_empty">Keine Unterordner vorhanden</string>
     <string name="dir_picker_grant_title">Speicherzugriff erforderlich</string>
-    <string name="dir_picker_grant_message">Um in Ordner wie Downloads zu speichern, benötigt Universal Installer Zugriff auf alle Dateien. Erteile die Berechtigung und versuche es erneut.</string>
+    <string name="dir_picker_grant_message">Um in Ordner wie Downloads zu speichern, benötigt Pixel Installer Zugriff auf alle Dateien. Erteile die Berechtigung und versuche es erneut.</string>
     <string name="dir_picker_grant_action">Zugriff gewähren</string>
     <string name="error_cannot_open_app">App kann nicht geöffnet werden</string>
     <string name="error_no_file_picker">Keine Dateimanager-App zum Auswählen von Dateien gefunden</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">Privilegierter Pro</string>
     <string name="stats_rank_privileged_pro_sub">Beherrscht erweiterte Installations-Tools und Sicherheitschecks</string>
     <string name="stats_rank_sideload_master">Sideload-Meister</string>
-    <string name="stats_rank_sideload_master_sub">Erstklassiger Veteran von Universal Installer</string>
+    <string name="stats_rank_sideload_master_sub">Erstklassiger Veteran von Pixel Installer</string>
     <string name="stats_next_rank_progress">%1$d / %2$d Meilensteine freigeschaltet</string>
     <string name="stats_next_rank_hint">Noch %1$d freischalten für %2$s</string>
     <string name="stats_max_rank_reached">Höchster Rang erreicht!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">Sicherheitswächter</string>
     <string name="milestone_security_guardian_desc">5 Pakete mit AppShield oder Tracker-Scanner scannen</string>
     <string name="milestone_pro_supporter_title">Pro-Unterstützer</string>
-    <string name="milestone_pro_supporter_desc">Universal Installer Pro freischalten und Open-Source-Entwicklung unterstützen</string>
+    <string name="milestone_pro_supporter_desc">Pixel Installer Pro freischalten und Open-Source-Entwicklung unterstützen</string>
     <string name="milestone_pro_vt_guardian_title">Pro AppShield-Wächter</string>
     <string name="milestone_pro_vt_guardian_desc">20 AppShield-Sicherheitsscans mit Pro-Funktionen durchführen</string>
     <string name="milestone_pro_unlimited_champion_title">Pro AppShield-Champion</string>

@@ -13632,9 +13632,9 @@ Lapp/pwhs/tv/ui/theme/ThemeKt;
 SPLapp/pwhs/tv/ui/theme/ThemeKt;->$r8$lambda$DNCpYIovnFSog2g3GE5IrkjmRAM(Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
 SPLapp/pwhs/tv/ui/theme/ThemeKt;->$r8$lambda$xpqY5g2FeIzieHsZ5AIpI35aOrE(Landroidx/tv/material3/ColorScheme;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
 SPLapp/pwhs/tv/ui/theme/ThemeKt;-><clinit>()V
-SPLapp/pwhs/tv/ui/theme/ThemeKt;->UniversalInstallerTheme$lambda$0$0(Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
-SPLapp/pwhs/tv/ui/theme/ThemeKt;->UniversalInstallerTheme$lambda$0(Landroidx/tv/material3/ColorScheme;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
-SPLapp/pwhs/tv/ui/theme/ThemeKt;->UniversalInstallerTheme(Lapp/pwhs/core/domain/ThemeMode;Lapp/pwhs/core/domain/AppThemePreset;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+SPLapp/pwhs/tv/ui/theme/ThemeKt;->PixelInstallerTheme$lambda$0$0(Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+SPLapp/pwhs/tv/ui/theme/ThemeKt;->PixelInstallerTheme$lambda$0(Landroidx/tv/material3/ColorScheme;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+SPLapp/pwhs/tv/ui/theme/ThemeKt;->PixelInstallerTheme(Lapp/pwhs/core/domain/ThemeMode;Lapp/pwhs/core/domain/AppThemePreset;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 SPLapp/pwhs/tv/ui/theme/ThemeKt;->withAccent(Landroidx/tv/material3/ColorScheme;ZLapp/pwhs/core/domain/AppThemePreset;)Landroidx/tv/material3/ColorScheme;
 Lapp/pwhs/tv/ui/theme/ThemeKt$$ExternalSyntheticLambda0;
 SPLapp/pwhs/tv/ui/theme/ThemeKt$$ExternalSyntheticLambda0;-><init>(Landroidx/tv/material3/ColorScheme;Lkotlin/jvm/functions/Function2;)V

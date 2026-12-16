@@ -8,13 +8,13 @@
     <string name="install_failed">설치 실패</string>
     <string name="loading">불러오는 중…</string>
     <string name="install_anyway">그래도 설치</string>
-    <string name="unknown_sources_msg">워치 설정에서 Universal Installer의 출처를 알 수 없는 앱 설치를 켜세요.</string>
+    <string name="unknown_sources_msg">워치 설정에서 Pixel Installer의 출처를 알 수 없는 앱 설치를 켜세요.</string>
     <string name="unknown_sources_open_settings">설정 열기</string>
     <string name="incompatible_min_sdk">Android API %1$d이(가) 필요하지만 이 워치는 API %2$d입니다.</string>
     <string name="incompatible_not_a_watch_app">워치 앱이 아니라 휴대전화용 앱입니다.</string>
     <string name="apk_received_title">APK 수신됨</string>
     <string name="home_empty_title">아직 아무것도 없습니다</string>
-    <string name="home_empty_hint">휴대전화에서 Universal Installer를 열고 이 워치로 패키지를 보내세요.</string>
+    <string name="home_empty_hint">휴대전화에서 Pixel Installer를 열고 이 워치로 패키지를 보내세요.</string>
     <string name="receiving">%1$s 수신 중…</string>
     <string name="receive_failed">전송 실패</string>
     <string name="badge_phone_app">휴대전화 앱</string>
@@ -26,7 +26,7 @@
     <string name="manage_hide_system">시스템 앱 숨기기</string>
     <string name="manage_empty">직접 설치한 앱이 없습니다.</string>
     <string name="uninstall">제거</string>
-    <string name="unknown_sources_hidden">이 워치는 해당 설정을 숨깁니다. 무선 디버깅으로 권한을 부여하세요:\nadb shell appops set app.pwhs.universalinstaller REQUEST_INSTALL_PACKAGES allow</string>
+    <string name="unknown_sources_hidden">이 워치는 해당 설정을 숨깁니다. 무선 디버깅으로 권한을 부여하세요:\nadb shell appops set com.techfox.pixelinstaller REQUEST_INSTALL_PACKAGES allow</string>
     <string name="more_title">더보기</string>
     <string name="settings_title">설정</string>
     <string name="settings_storage">저장공간</string>

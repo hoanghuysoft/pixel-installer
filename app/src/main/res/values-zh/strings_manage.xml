@@ -163,7 +163,7 @@
     <string name="manage_action_reinstall">重新安装</string>
     <string name="manage_action_check_vt">在 VirusTotal 检查</string>
     <string name="manage_action_installer_source">由 %1$s 安装</string>
-    <string name="backup_output_path_default">默认 (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">默认 (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">内部存储</string>
     <string name="backup_output_path_selected_folder">所选文件夹</string>
     <string name="backup_export_sheet_title">导出备份</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">启动 Activity</string>
     <string name="inspector_launch_requires_privileged">启动未导出的 Activity 需要 Shizuku 或 Root 权限。</string>
     <string name="inspector_launch_failed">启动失败：%s</string>
-    <string name="inspector_toggle_self_blocked">无法禁用 Universal Installer 自身的组件。</string>
+    <string name="inspector_toggle_self_blocked">无法禁用 Pixel Installer 自身的组件。</string>
     <string name="inspector_component_enabled">已启用 %s</string>
     <string name="inspector_component_disabled">已禁用 %s</string>
     <string name="inspector_component_toggle_failed">切换组件状态失败：%s</string>

@@ -16,7 +16,7 @@
     <string name="permission_usage_desc">اختياري — يتيح لشاشة \"إلغاء التثبيت\" ترتيب التطبيقات حسب آخر استخدام وعرض أوقات استخدام كل تطبيق على حدة.</string>
     <string name="edit">تحرير</string>
     <string name="more_actions_cd">المزيد من الإجراءات</string>
-    <string name="app_name">Universal Installer</string>
+    <string name="app_name">Pixel Installer</string>
     <string name="file_size_gb">%1$.1f جيجابايت</string>
     <string name="file_size_mb">%1$.1f ميجابايت</string>
     <string name="file_size_kb">%1$.0f كيلوبايت</string>
@@ -28,7 +28,7 @@
     <string name="dir_picker_folder_name">اسم المجلد</string>
     <string name="dir_picker_empty">لا توجد مجلدات فرعية هنا</string>
     <string name="dir_picker_grant_title">مطلوب إذن التخزين</string>
-    <string name="dir_picker_grant_message">للحفظ في مجلدات مثل التنزيلات، يحتاج Universal Installer إلى صلاحية الوصول لجميع الملفات. امنح الإذن ثم أعد المحاولة.</string>
+    <string name="dir_picker_grant_message">للحفظ في مجلدات مثل التنزيلات، يحتاج Pixel Installer إلى صلاحية الوصول لجميع الملفات. امنح الإذن ثم أعد المحاولة.</string>
     <string name="dir_picker_grant_action">منح الإذن</string>
     <string name="error_cannot_open_app">تعذر فتح التطبيق</string>
     <string name="error_no_file_picker">لم يتم العثور على تطبيق مدير ملفات لتحديد الملفات</string>
@@ -46,7 +46,7 @@
     <string name="stats_rank_privileged_pro">خبير الصلاحيات Pro</string>
     <string name="stats_rank_privileged_pro_sub">يتقن أدوات التثبيت المتقدمة وفحوصات الأمان</string>
     <string name="stats_rank_sideload_master">سيد التثبيت الخارجي</string>
-    <string name="stats_rank_sideload_master_sub">خبير متمرس من الطراز الأول في Universal Installer</string>
+    <string name="stats_rank_sideload_master_sub">خبير متمرس من الطراز الأول في Pixel Installer</string>
     <string name="stats_next_rank_progress">تم فتح %1$d / %2$d من الإنجازات</string>
     <string name="stats_next_rank_hint">افتح %1$d إضافية للوصول إلى %2$s</string>
     <string name="stats_max_rank_reached">تم الوصول إلى أعلى رتبة!</string>
@@ -115,7 +115,7 @@
     <string name="milestone_security_guardian_title">حارس الأمان</string>
     <string name="milestone_security_guardian_desc">افحص 5 حزم باستخدام AppShield أو ماسح أدوات التتبع</string>
     <string name="milestone_pro_supporter_title">داعم Pro</string>
-    <string name="milestone_pro_supporter_desc">افتح Universal Installer Pro وادعم التطوير مفتوح المصدر</string>
+    <string name="milestone_pro_supporter_desc">افتح Pixel Installer Pro وادعم التطوير مفتوح المصدر</string>
     <string name="milestone_pro_vt_guardian_title">حارس AppShield Pro</string>
     <string name="milestone_pro_vt_guardian_desc">أجرِ 20 فحص أمان عبر AppShield بميزات Pro</string>
     <string name="milestone_pro_unlimited_champion_title">بطل AppShield Pro</string>

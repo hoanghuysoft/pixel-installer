@@ -8,7 +8,7 @@ description: Automates the process of upgrading the app version. Bumps versionCo
 This skill automates the end-to-end process of releasing a new version across all application modules (`:app`, `:wearos`, `:tv`).
 
 ## Module Architecture & Version Code Bands
-The project has three form factors sharing the same package name (`app.pwhs.universalinstaller`) on Google Play Store:
+The project has three form factors sharing the same package name (`com.techfox.pixelinstaller`) on Google Play Store:
 - **Phone (`:app`):** `versionCode` band 1 - 999 (e.g. 36 -> 37)
 - **Wear OS (`:wearos`):** `versionCode` band 1000 - 1999 (e.g. 1036 -> 1037)
 - **Android TV (`:tv`):** `versionCode` band 2000 - 2999 (e.g. 2027 -> 2028)

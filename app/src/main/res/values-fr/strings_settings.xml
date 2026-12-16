@@ -103,9 +103,9 @@
     <string name="setting_shizuku_install_hint">Installez Shizuku depuis le Play Store pour utiliser ce backend</string>
     <string name="setting_auto_confirm_title">Confirmation automatique des installations externes</string>
     <string name="setting_default_installer_title">Définir comme installateur par défaut</string>
-    <string name="setting_default_installer_subtitle">Désactiver l\'installateur système pour toujours utiliser Universal Installer pour les fichiers APK (nécessite Shizuku ou Root)</string>
+    <string name="setting_default_installer_subtitle">Désactiver l\'installateur système pour toujours utiliser Pixel Installer pour les fichiers APK (nécessite Shizuku ou Root)</string>
     <string name="setting_default_installer_needs_backend">Activez Shizuku ou Root d\'abord pour changer l\'installateur par défaut</string>
-    <string name="setting_default_installer_enabled">Universal Installer est désormais l\'installateur par défaut</string>
+    <string name="setting_default_installer_enabled">Pixel Installer est désormais l\'installateur par défaut</string>
     <string name="setting_default_installer_disabled">Installateur système restauré</string>
     <string name="setting_default_installer_failed">Échec du changement de l\'installateur par défaut</string>
     <string name="setting_section_profiles">Profils d\'installateur</string>
@@ -133,7 +133,7 @@
     <string name="setting_shizuku_installer_preset_samsung">Samsung Galaxy Store</string>
     <string name="setting_shizuku_installer_preset_huawei">Huawei AppGallery</string>
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
-    <string name="setting_about_app_name">Universal Installer</string>
+    <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
     <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
@@ -274,7 +274,7 @@
     <string name="setting_pin_lock_uninstall_title">Exiger le PIN pour désinstaller</string>
     <string name="setting_pin_lock_uninstall_subtitle">Demander le code PIN avant de supprimer un paquet</string>
     <string name="setting_pin_lock_app_open_title">Verrouiller à l\'ouverture de l\'application</string>
-    <string name="setting_pin_lock_app_open_subtitle">Exiger le code PIN à chaque ouverture d\'Universal Installer</string>
+    <string name="setting_pin_lock_app_open_subtitle">Exiger le code PIN à chaque ouverture d\'Pixel Installer</string>
     <string name="setting_pin_lock_protect_settings_title">Protéger les paramètres de sécurité</string>
     <string name="setting_pin_lock_protect_settings_subtitle">Demander le code PIN pour accéder aux paramètres de sécurité</string>
     <string name="setting_security_group_biometric">Authentification biométrique</string>
@@ -284,7 +284,7 @@
     <string name="pin_dialog_title_confirm">Confirmer le code PIN</string>
     <string name="pin_dialog_desc_confirm">Entrez à nouveau le code PIN à 4 chiffres pour confirmer</string>
     <string name="pin_dialog_title_verify">Entrer le code PIN</string>
-    <string name="pin_dialog_desc_app_open">Entrez le code PIN pour ouvrir Universal Installer</string>
+    <string name="pin_dialog_desc_app_open">Entrez le code PIN pour ouvrir Pixel Installer</string>
     <string name="pin_dialog_desc_install">Entrez le code PIN pour autoriser l\'installation</string>
     <string name="pin_dialog_desc_uninstall">Entrez le code PIN pour autoriser la désinstallation</string>
     <string name="pin_dialog_desc_settings">Entrez le code PIN pour accéder aux paramètres de sécurité</string>
@@ -298,7 +298,7 @@
     <string name="parental_guidance_card_subtitle">Comment empêcher les enfants de désinstaller l\'application ou de contourner la sécurité</string>
     <string name="parental_guidance_card_btn">Consulter le guide</string>
     <string name="parental_guidance_dialog_title">Protection parentale complète</string>
-    <string name="parental_guidance_dialog_content">Pour éviter que les enfants ne contournent Universal Installer :\n\n1. Empêcher la désinstallation :\nAndroid permet la désinstallation via les paramètres système. Utilisez le verrouillage d\'applications intégré de votre appareil ou Google Family Link pour verrouiller l\'application « Paramètres ».\n\n2. Bloquer les autres installateurs :\nUtilisez l\'option « Geler l\'installateur de paquets système » ci-dessous (nécessite Shizuku ou Root) pour empêcher les autres applications de lancer l\'installateur système.\n\n3. Révoquer les autorisations :\nUtilisez « Révoquer les autorisations d\'installation des autres applications » ci-dessous pour faire d\'Universal Installer le seul installateur autorisé.</string>
+    <string name="parental_guidance_dialog_content">Pour éviter que les enfants ne contournent Pixel Installer :\n\n1. Empêcher la désinstallation :\nAndroid permet la désinstallation via les paramètres système. Utilisez le verrouillage d\'applications intégré de votre appareil ou Google Family Link pour verrouiller l\'application « Paramètres ».\n\n2. Bloquer les autres installateurs :\nUtilisez l\'option « Geler l\'installateur de paquets système » ci-dessous (nécessite Shizuku ou Root) pour empêcher les autres applications de lancer l\'installateur système.\n\n3. Révoquer les autorisations :\nUtilisez « Révoquer les autorisations d\'installation des autres applications » ci-dessous pour faire d\'Pixel Installer le seul installateur autorisé.</string>
     <string name="setting_security_group_privileged">Protection avancée (Shizuku / Root)</string>
     <string name="setting_security_privileged_not_running">Shizuku ou Root est requis pour activer ces options</string>
     <string name="setting_disable_system_installer_title">Geler l\'installateur de paquets système</string>
@@ -311,7 +311,7 @@
     <string name="setting_revoke_other_installers_title">Révoquer les autorisations d\'installation des autres applications</string>
     <string name="setting_revoke_other_installers_subtitle">Révoque les autorisations d\'installation d\'APK de Chrome, gestionnaires de fichiers et autres applis</string>
     <string name="setting_revoke_other_installers_dialog_title">Révoquer les autorisations d\'installation ?</string>
-    <string name="setting_revoke_other_installers_dialog_desc">Cela empêchera les autres applications d\'installer des fichiers APK, faisant d\'Universal Installer le seul installateur.</string>
+    <string name="setting_revoke_other_installers_dialog_desc">Cela empêchera les autres applications d\'installer des fichiers APK, faisant d\'Pixel Installer le seul installateur.</string>
     <string name="setting_revoke_other_installers_toast_success">Autorisations d\'installation révoquées pour %1$d applications</string>
     <string name="setting_revoke_other_installers_toast_none">Aucune autre application ne dispose de l\'autorisation d\'installation</string>
     <string name="setting_install_options_subtitle">Options avec privilèges, rétrogradation, autorisations, source d\'installation</string>
@@ -329,9 +329,9 @@
     <string name="setting_porter_not_running">Porter est installé mais n\'est pas en cours d\'exécution</string>
     <string name="setting_porter_start_service_hint">Ouvrez Porter et démarrez d\'abord son service</string>
     <string name="setting_default_uninstaller_title">Définir comme désinstallateur par défaut</string>
-    <string name="setting_default_uninstaller_subtitle">Définir Universal Installer comme gestionnaire de désinstallation par défaut (nécessite Shizuku, Porter ou Root)</string>
+    <string name="setting_default_uninstaller_subtitle">Définir Pixel Installer comme gestionnaire de désinstallation par défaut (nécessite Shizuku, Porter ou Root)</string>
     <string name="setting_default_uninstaller_needs_backend">Activez Shizuku ou Root d\'abord pour changer le désinstallateur par défaut</string>
-    <string name="setting_default_uninstaller_enabled">Universal Installer est désormais le désinstallateur par défaut</string>
+    <string name="setting_default_uninstaller_enabled">Pixel Installer est désormais le désinstallateur par défaut</string>
     <string name="setting_default_uninstaller_disabled">Préférence de désinstallateur par défaut effacée</string>
     <string name="setting_default_uninstaller_failed">Échec de la modification du désinstallateur par défaut</string>
     <string name="about_section_more_apps">Nos applications</string>
@@ -357,7 +357,7 @@
     <string name="setting_manage_visible_tabs_subtitle">Gérer les onglets visibles dans l\'interface principale</string>
     <string name="setting_manage_visible_tabs_always_on">Toujours visible</string>
     <string name="setting_group_defaults">Paramètres système par défaut</string>
-    <string name="setting_shevery_grant_permission_hint">Veuillez accorder l\'autorisation à Universal Installer dans Shevery</string>
+    <string name="setting_shevery_grant_permission_hint">Veuillez accorder l\'autorisation à Pixel Installer dans Shevery</string>
     <string name="setting_default_uninstaller_requires_root">Le désinstalleur système est prioritaire sur cet appareil — Root (ou Shizuku via Root/Sui) requis</string>
     <string name="setting_security_scan_title">Analyse sécurité APK</string>
     <string name="setting_security_protection_title">Protection sécurité &amp; malwares</string>
@@ -377,7 +377,7 @@
     <string name="setting_vt_key_section_header">Clé API VirusTotal (facultatif)</string>
     <string name="setting_vt_key_label_64char">Clé API à 64 caractères</string>
     <string name="setting_appshield_quota_header">Quota AppShield (intégré)</string>
-    <string name="setting_quota_pro_unlimited">Analyses illimitées (Universal Installer Pro actif)</string>
+    <string name="setting_quota_pro_unlimited">Analyses illimitées (Pixel Installer Pro actif)</string>
     <string name="setting_quota_used_format">%1$d/%2$d analyses gratuites utilisées aujourd\'hui</string>
     <string name="setting_quota_has_vt_backup">• Clé de secours VirusTotal active</string>
     <string name="setting_advanced_security_title">Analyse sécurité APK</string>
@@ -393,7 +393,7 @@
     <string name="quota_unlock_key_label">Clé API (64 caractères)</string>
     <string name="quota_unlock_key_length_error">La clé API doit contenir exactement 64 caractères (%1$d/64)</string>
     <string name="quota_unlock_btn_save_and_scan">Enregistrer &amp; analyser</string>
-    <string name="quota_unlock_pro_title">Passer à Universal Installer Pro</string>
+    <string name="quota_unlock_pro_title">Passer à Pixel Installer Pro</string>
     <string name="quota_unlock_pro_desc">Analyses AppShield illimitées, aucune clé API requise et assistance privée directe.</string>
     <string name="quota_unlock_unlimited_header">Débloquer les analyses illimitées</string>
     <string name="quota_unlock_vt_key_option_title">Clé API VirusTotal personnelle (gratuit)</string>

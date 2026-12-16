@@ -163,7 +163,7 @@
     <string name="manage_unblocked_toast">%1$s artık engelli değil.</string>
     <string name="manage_action_block">Yüklemeyi engelle</string>
     <string name="manage_blocked_toast">%1$s artık engellendi. Listeyi Ayarlar → Engellenen paketler bölümünden yönetin.</string>
-    <string name="backup_output_path_default">Varsayılan (Download/UniversalInstaller/Extracted)</string>
+    <string name="backup_output_path_default">Varsayılan (Download/PixelInstaller/Extracted)</string>
     <string name="backup_output_path_internal_storage">Dahili depolama</string>
     <string name="backup_output_path_selected_folder">Seçilen klasör</string>
     <string name="backup_export_sheet_title">Yedeği Dışa Aktar</string>
@@ -273,7 +273,7 @@
     <string name="inspector_launch_activity_cd">Etkinliği başlat</string>
     <string name="inspector_launch_requires_privileged">Dışa aktarılmayan etkinliği başlatmak için Shizuku veya Root gerekir.</string>
     <string name="inspector_launch_failed">Başlatılamadı: %s</string>
-    <string name="inspector_toggle_self_blocked">Universal Installer\'ın kendi bileşenleri devre dışı bırakılamaz.</string>
+    <string name="inspector_toggle_self_blocked">Pixel Installer\'ın kendi bileşenleri devre dışı bırakılamaz.</string>
     <string name="inspector_component_enabled">Etkinleştirildi: %s</string>
     <string name="inspector_component_disabled">Devre dışı bırakıldı: %s</string>
     <string name="inspector_component_toggle_failed">Bileşen durumu değiştirilemedi: %s</string>

@@ -129,7 +129,7 @@ Con trỏ code bên dưới chỉ ghi ở những issue đã thực sự mở fi
   profile cụ thể (`targetedUserId != null`, `InstallViewModel.kt:453`) nên không đụng luồng cài
   thường — hiện tại nó hỏng 100%, sửa không thể làm tệ hơn.
 
-- [ ] **#30** — Đổi installation source không ăn, app info vẫn hiện "Universal Installer"
+- [ ] **#30** — Đổi installation source không ăn, app info vẫn hiện "Pixel Installer"
 
   Điều tra lại 2026-08-01. Issue đã có comment cũ kết luận "on hold vì ackpine khoá
   `initiatingPackageName` vào `com.android.shell`, Android 14+ bỏ qua `installingPackageName`".
@@ -147,7 +147,7 @@ Con trỏ code bên dưới chỉ ghi ở những issue đã thực sự mở fi
   - `activeController()` (`InstallViewModel.kt:1578-1605`) tự nâng lên root/Shizuku khi bật
     spoof, nhưng nếu **không có backend nào READY** thì rơi về `defaultController` và chỉ
     `Timber.w(...)`. Mà Timber chỉ plant ở debug build → user bản release không thấy gì.
-  - Kết quả: cài bằng system installer, installer thật sự **là** Universal Installer, và không
+  - Kết quả: cài bằng system installer, installer thật sự **là** Pixel Installer, và không
     có gì báo rằng cài đặt vừa bị bỏ qua.
   - `SettingScreen.kt:365` mở section Shizuku theo `uiState.useShizuku`, **không** theo Shizuku
     có thật sự chạy được không — dòng 349 còn ghi rõ "Don't gate on shizukuAvailable here".
@@ -156,7 +156,7 @@ Con trỏ code bên dưới chỉ ghi ở những issue đã thực sự mở fi
   Hai trường khác nhau, chỉ một cái đổi được:
   - `installingPackageName` — shell đặt được (đã kiểm chứng ở trên).
   - `initiatingPackageName` — là process tạo session, không spoof được. Qua Shizuku sẽ là
-    `com.android.shell`; ở default mode là Universal Installer. Tuỳ ROM/app mà UI đọc trường nào.
+    `com.android.shell`; ở default mode là Pixel Installer. Tuỳ ROM/app mà UI đọc trường nào.
 
   Phần Play Store trong issue: **không sửa được**. Đặt đúng `installingPackageName` không làm Play
   coi app là được cài từ Play — Play có kiểm tra riêng phía nó. Nên tách ra và trả lời dứt khoát.
@@ -247,7 +247,7 @@ Con trỏ code bên dưới chỉ ghi ở những issue đã thực sự mở fi
     Tìm hiểu tại sao trước khi thêm `finishAndRemoveTask()`.
 
 - [ ] **#94** — Đăng ký file type cho bản TV
-  - Phone có "Open with" → Universal Installer, TV thì không. Thêm intent-filter vào
+  - Phone có "Open with" → Pixel Installer, TV thì không. Thêm intent-filter vào
     manifest của module `tv`.
 
 - [ ] **#70** — Shizuku cho bản Android TV

@@ -8,13 +8,13 @@
     <string name="install_failed">Falha na instalação</string>
     <string name="loading">Carregando…</string>
     <string name="install_anyway">Instalar mesmo assim</string>
-    <string name="unknown_sources_msg">Ative Instalar apps desconhecidos para o Universal Installer nas configurações do relógio.</string>
+    <string name="unknown_sources_msg">Ative Instalar apps desconhecidos para o Pixel Installer nas configurações do relógio.</string>
     <string name="unknown_sources_open_settings">Abrir configurações</string>
     <string name="incompatible_min_sdk">Requer a API %1$d do Android; este relógio é API %2$d.</string>
     <string name="incompatible_not_a_watch_app">Este é um app de celular, não um app Wear OS.</string>
     <string name="apk_received_title">APK recebido</string>
     <string name="home_empty_title">Ainda não há nada aqui</string>
-    <string name="home_empty_hint">Abra o Universal Installer no celular e envie um pacote para este relógio.</string>
+    <string name="home_empty_hint">Abra o Pixel Installer no celular e envie um pacote para este relógio.</string>
     <string name="receiving">Recebendo %1$s…</string>
     <string name="receive_failed">Falha na transferência</string>
     <string name="badge_phone_app">App de celular</string>
@@ -26,7 +26,7 @@
     <string name="manage_hide_system">Ocultar apps do sistema</string>
     <string name="manage_empty">Você ainda não instalou nenhum app.</string>
     <string name="uninstall">Desinstalar</string>
-    <string name="unknown_sources_hidden">Este relógio oculta essa configuração. Conceda pela depuração sem fio:\nadb shell appops set app.pwhs.universalinstaller REQUEST_INSTALL_PACKAGES allow</string>
+    <string name="unknown_sources_hidden">Este relógio oculta essa configuração. Conceda pela depuração sem fio:\nadb shell appops set com.techfox.pixelinstaller REQUEST_INSTALL_PACKAGES allow</string>
     <string name="more_title">Mais</string>
     <string name="settings_title">Configurações</string>
     <string name="settings_storage">Armazenamento</string>
