@@ -7,9 +7,6 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Shizuku & Shevery Privileged API permissions -->
-    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
-    <uses-permission android:name="com.hamondev.shevery.permission.PRIVILEGED_API" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -59,26 +56,14 @@
         android:name="android.permission.ENFORCE_UPDATE_OWNERSHIP"
         tools:node="remove" />
 
-    <!-- ackpine's Dhizuku plugin declares minSdk 26. Overriding beats raising the app's own
-         minSdk 24: that would drop Android 7.x users for a backend they could never use anyway,
-         since Dhizuku itself needs API 26. Every entry point is gated on Build.VERSION — see
-         DhizukuCompat.isSupported. -->
-    <uses-sdk tools:overrideLibrary="ru.solrudev.ackpine.dhizuku, ru.solrudev.ackpine.dhizuku.ktx, com.rosan.dhizuku.api" />
-
     <!-- Require QUERY_ALL_PACKAGES to see background services without launcher intents -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <queries>
         <!-- Khai báo package của Universal Anti-Split -->
         <package android:name="com.techfox.universalantisplit" />
-        <package android:name="moe.shizuku.privileged.api" />
-        <package android:name="com.hamondev.shevery" />
-        <package android:name="eu.darken.porter" />
         <intent>
             <action android:name="com.techfox.pixelinstaller.action.MERGE_SPLIT" />
-        </intent>
-        <intent>
-            <action android:name="moe.shizuku.manager.action.REQUEST_PERMISSION" />
         </intent>
     </queries>
 
@@ -419,11 +404,6 @@
             android:exported="false"
             android:theme="@style/Theme.PixelInstaller" />
         <activity
-            android:name=".presentation.install.controller.MicroGInstallActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <activity
             android:name=".presentation.setting.autoapprove.AutoApproveActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
@@ -433,14 +413,6 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
             android:theme="@style/Theme.PixelInstaller" />
-
-        <provider
-            android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="${applicationId}.shizuku;${applicationId}.shevery"
-            android:enabled="true"
-            android:exported="true"
-            android:multiprocess="false"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <!-- WorkManager foreground service type for Android 14+. Overrides the library's
              default declaration so our ObbCopyWorker can run as a DATA_SYNC foreground. -->
