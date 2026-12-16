@@ -41,7 +41,7 @@ class DefaultInstallController(
                     Toast.LENGTH_LONG
                 ).show()
             }
-            throw IllegalStateException("System package installer is frozen. Please start Shizuku or restore it in Security settings.")
+            throw IllegalStateException("System package installer is frozen. Please restore it in Security settings.")
         }
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
             withContext(Dispatchers.Main) {

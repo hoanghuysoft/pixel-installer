@@ -214,31 +214,7 @@ object Diagnostics {
     }
 
     private suspend fun buildPrivilegedSummary(context: Context): String = buildString {
-        val rootAvailable = runCatching { RootShell.isAvailable() }.getOrDefault(false)
-        appendLine("Root Available     : $rootAvailable")
-
-        val shizukuInstalled = ShizukuServices.isShizukuInstalled(context)
-        val porterInstalled = ShizukuServices.isPorterInstalled(context)
-        appendLine("Shizuku Installed  : $shizukuInstalled (Porter: $porterInstalled)")
-
-        val shizukuPing = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
-        appendLine("Shizuku Binder Ping: $shizukuPing")
-        if (shizukuPing) {
-            val version = runCatching { Shizuku.getVersion() }.getOrNull()
-            val perm = runCatching {
-                Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
-            }.getOrDefault(false)
-            appendLine("Shizuku Version    : $version")
-            appendLine("Shizuku Permission : ${if (perm) "GRANTED" else "NOT_GRANTED"}")
-        }
-
-        val dhizukuSupported = DhizukuCompat.isSupported
-        val dhizukuInstalled = runCatching {
-            context.packageManager.getPackageInfo(DhizukuCompat.PACKAGE_NAME, 0)
-            true
-        }.getOrDefault(false)
-        appendLine("Dhizuku Supported  : $dhizukuSupported (Installed: $dhizukuInstalled)")
-
+        appendLine("Install Backend    : Default (system installer only)")
         appendLine("Process UID / PID  : ${Process.myUid()} / ${Process.myPid()}")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             appendLine("User Handle Hash   : ${Process.myUserHandle().hashCode()}")
@@ -249,17 +225,12 @@ object Diagnostics {
         val prefs = context.dataStore.data.firstOrNull() ?: return "Preferences unavailable"
         buildString {
             appendLine("Install Backend Priority : ${prefs[PreferencesKeys.INSTALL_BACKEND_PRIORITY] ?: "Default"}")
-            appendLine("Use Root                 : ${prefs[PreferencesKeys.USE_ROOT] ?: false}")
-            appendLine("Use Shizuku              : ${prefs[PreferencesKeys.USE_SHIZUKU] ?: false}")
-            appendLine("Use Dhizuku              : ${prefs[PreferencesKeys.USE_DHIZUKU] ?: false}")
-            appendLine("Use Custom Authorizer    : ${prefs[PreferencesKeys.USE_CUSTOM_AUTHORIZER] ?: false}")
             appendLine("Install UI Style         : ${prefs[PreferencesKeys.INSTALL_UI_STYLE] ?: "Default"}")
             appendLine("External Open Mode       : ${prefs[PreferencesKeys.EXTERNAL_OPEN_MODE] ?: "Default"}")
             appendLine("Target User ID           : ${prefs[PreferencesKeys.INSTALL_USER_ID] ?: 0}")
             appendLine("Delete APK After Install : ${prefs[PreferencesKeys.DELETE_APK_AFTER_INSTALL] ?: false}")
             appendLine("Strict VirusTotal Check  : ${prefs[PreferencesKeys.STRICT_VIRUSTOTAL_CHECK] ?: false}")
             appendLine("Has VirusTotal Key       : ${!prefs[PreferencesKeys.VIRUSTOTAL_API_KEY].isNullOrBlank()}")
-            appendLine("Shizuku Bypass Low SDK   : ${prefs[PreferencesKeys.SHIZUKU_BYPASS_LOW_TARGET_SDK] ?: false}")
         }.trimEnd()
     } catch (e: Exception) {
         "Error reading preferences: ${e.message}"
