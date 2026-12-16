@@ -227,6 +227,7 @@ dependencies {
     implementation(libs.bottom.sheet)
 
     implementation(libs.timber)
+    compileOnly(libs.rikka.stub)
     implementation(libs.hiddenapibypass)
     implementation(libs.kotlinx.serialization.json)
 

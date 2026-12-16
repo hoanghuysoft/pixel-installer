@@ -81,6 +81,7 @@ class App : Application(), SingletonImageLoader.Factory {
                 // Ignore if platform denies exemption
             }
         }
+    }
 
     private val billingManager: com.techfox.pixelinstaller.core.billing.BillingManager by inject()
 
