@@ -18,14 +18,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -48,9 +45,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -61,12 +55,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.presentation.composable.InstallPriorityBottomSheet
-import com.techfox.pixelinstaller.presentation.install.controller.RootState
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
-import com.techfox.pixelinstaller.presentation.setting.components.InstallOptionsBottomSheet
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsCardGroup
-import com.techfox.pixelinstaller.presentation.setting.components.SettingsNavRow
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsSegmentedCard
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsSwitchRow
 import org.koin.androidx.compose.koinViewModel
@@ -79,20 +69,13 @@ fun InstallerSettingsScreen(
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
-    val useDhizuku by viewModel.useDhizuku.collectAsState()
     val downloadMaxConnections by viewModel.downloadMaxConnections.collectAsState()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-
-    var showInstallOptionsSheet by remember { mutableStateOf(false) }
-    var showInstallPrioritySheet by remember { mutableStateOf(false) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                viewModel.updateShizukuState()
-                viewModel.refreshDhizukuState()
-                viewModel.refreshRootState()
                 viewModel.updateDefaultInstallerStatus()
                 viewModel.updateDefaultUninstallerStatus()
             }
@@ -147,40 +130,6 @@ fun InstallerSettingsScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
-                item {
-                    val installingItems = buildList<@Composable () -> Unit> {
-                        add {
-                            SettingsNavRow(
-                                title = stringResource(R.string.setting_install_priority_title),
-                                subtitle = stringResource(R.string.setting_install_priority_subtitle),
-                                icon = Icons.Rounded.Tune,
-                                onClick = { showInstallPrioritySheet = true },
-                            )
-                        }
-                        if (uiState.rootSupported && uiState.useRoot && uiState.rootState == RootState.DENIED) {
-                            add {
-                                SettingsNavRow(
-                                    title = stringResource(R.string.setting_retry_root),
-                                    icon = Icons.Rounded.RocketLaunch,
-                                    onClick = viewModel::retryRoot,
-                                )
-                            }
-                        }
-                        add {
-                            SettingsNavRow(
-                                title = stringResource(R.string.setting_section_install_options),
-                                subtitle = stringResource(R.string.setting_install_options_subtitle),
-                                icon = Icons.Rounded.AdminPanelSettings,
-                                onClick = { showInstallOptionsSheet = true },
-                            )
-                        }
-                    }
-                    SettingsCardGroup(
-                        title = stringResource(R.string.setting_group_installing),
-                        items = installingItems,
-                    )
-                }
-
                 item {
                     SettingsCardGroup(
                         title = stringResource(R.string.setting_group_after_install),
@@ -247,23 +196,6 @@ fun InstallerSettingsScreen(
                 }
             }
         }
-    }
-
-    if (showInstallOptionsSheet) {
-        InstallOptionsBottomSheet(
-            uiState = uiState,
-            useDhizuku = useDhizuku,
-            onDismiss = { showInstallOptionsSheet = false },
-            onPrivilegedOptionChanged = viewModel::setPrivilegedOption,
-            onInstallerPackageChanged = viewModel::setInstallerPackageName,
-            onShizukuOptionChanged = viewModel::setShizukuOption,
-        )
-    }
-
-    if (showInstallPrioritySheet) {
-        InstallPriorityBottomSheet(
-            onDismissRequest = { showInstallPrioritySheet = false },
-        )
     }
 }
 

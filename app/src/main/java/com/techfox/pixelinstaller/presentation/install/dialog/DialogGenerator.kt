@@ -118,10 +118,6 @@ fun generateDialogParams(
                 DialogParams(
                     icon = DialogInnerParams("icon_${info.packageName}") {
                         Box(modifier = Modifier.fillMaxWidth()) {
-                            com.techfox.pixelinstaller.presentation.composable.InstallerModeBadge(
-                                compact = true,
-                                modifier = Modifier.align(Alignment.TopStart),
-                            )
                             androidx.compose.material3.Surface(
                                 onClick = onMenu,
                                 shape = androidx.compose.foundation.shape.CircleShape,

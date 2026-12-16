@@ -19,7 +19,6 @@ import java.util.UUID
 class InstallBatchDelegate(
     private val application: Application,
     private val scope: CoroutineScope,
-    private val backendFactory: com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory? = null,
     private val resolveController: suspend (String?) -> BaseInstallController,
     private val onStorageInsufficient: (Long) -> Unit = {},
     private val onSessionTracked: ((UUID, String, String, String?) -> Unit)? = null,
@@ -95,7 +94,6 @@ class InstallBatchDelegate(
                 scope = scope,
                 picked = picked,
                 currentProfileId = selectedProfileId,
-                backendFactory = backendFactory,
                 resolveActiveController = resolveController,
                 onSessionTracked = onSessionTracked,
             )

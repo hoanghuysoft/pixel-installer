@@ -60,11 +60,7 @@ import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.composable.UniversalSearchBar
-import com.techfox.pixelinstaller.presentation.install.controller.RootState
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.techfox.pixelinstaller.util.AppIconData
-import com.techfox.pixelinstaller.util.DhizukuState
-import androidx.datastore.preferences.core.Preferences
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import com.techfox.pixelinstaller.presentation.composable.CommunityActionButtons
@@ -87,20 +83,10 @@ fun SettingScreen(
     viewModel: SettingViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val dhizukuState by viewModel.dhizukuState.collectAsState()
-    val useDhizuku by viewModel.useDhizuku.collectAsState()
     val externalOpenMode by viewModel.externalOpenMode.collectAsState()
     val installUiStyle by viewModel.installUiStyle.collectAsState()
     val analyticsEnabled by viewModel.analyticsEnabled.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
-
-    // Privilege states can be granted or revoked in their own apps while we are backgrounded.
-    LifecycleResumeEffect(Unit) {
-        viewModel.refreshDhizukuState()
-        viewModel.refreshRootState()
-        viewModel.updateShizukuState()
-        onPauseOrDispose {}
-    }
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { stringRes ->
@@ -111,34 +97,21 @@ fun SettingScreen(
     SettingUi(
         modifier = modifier,
         uiState = uiState,
-        onInstallModeChanged = viewModel::setInstallMode,
         externalOpenMode = externalOpenMode,
         onExternalOpenModeChanged = viewModel::setExternalOpenMode,
         installUiStyle = installUiStyle,
         onInstallUiStyleChanged = viewModel::setInstallUiStyle,
-        onShizukuOptionChanged = viewModel::setShizukuOption,
-        dhizukuState = dhizukuState,
-        useDhizuku = useDhizuku,
-        onUseDhizukuChanged = viewModel::setUseDhizuku,
-        onPrivilegedOptionChanged = viewModel::setPrivilegedOption,
-        onInstallerPackageChanged = viewModel::setInstallerPackageName,
-        onCustomAuthorizerCommandChange = viewModel::setCustomAuthorizerCommand,
-        onTestCustomAuthorizerCommand = viewModel::testCustomAuthorizerCommand,
         onReplayTutorial = {
             context.startActivity(
                 android.content.Intent(context, com.techfox.pixelinstaller.MainActivity::class.java)
                     .putExtra(com.techfox.pixelinstaller.presentation.splash.SplashActivity.EXTRA_SHOW_ONBOARDING, true)
             )
         },
-        onShizukuInstallerChanged = viewModel::setShizukuInstallerPackageName,
         onDeleteApkChanged = viewModel::setDeleteApkAfterInstall,
         onAutoOpenAfterInstallChanged = viewModel::setAutoOpenAfterInstall,
         onLanguageClick = {
             context.startActivity(android.content.Intent(context, com.techfox.pixelinstaller.presentation.setting.language.LanguageActivity::class.java))
         },
-        onRootRetry = viewModel::retryRoot,
-        onRootOptionChanged = viewModel::setRootOption,
-        onRootInstallerChanged = viewModel::setRootInstallerPackageName,
         onSyncRequirePinChanged = viewModel::setSyncRequirePin,
         onSyncPinCodeChanged = viewModel::setSyncPinCode,
         onSyncServerPortChanged = viewModel::setSyncServerPort,
@@ -160,29 +133,14 @@ fun SettingScreen(
 private fun SettingUi(
     modifier: Modifier = Modifier,
     uiState: SettingUiState = SettingUiState(),
-    onInstallModeChanged: (InstallMode) -> Unit = {},
     externalOpenMode: ExternalOpenMode = ExternalOpenMode.Dialog,
     onExternalOpenModeChanged: (ExternalOpenMode) -> Unit = {},
     installUiStyle: InstallUiStyle = InstallUiStyle.Dialog,
     onInstallUiStyleChanged: (InstallUiStyle) -> Unit = {},
-    onShizukuOptionChanged: (Preferences.Key<Boolean>, Boolean) -> Unit = { _, _ -> },
     onReplayTutorial: () -> Unit = {},
-    // Not in SettingUiState: that is built by an index-based combine() and extending it means
-    // renumbering every cast in the block.
-    dhizukuState: DhizukuState = DhizukuState.NOT_INSTALLED,
-    useDhizuku: Boolean = false,
-    onUseDhizukuChanged: (Boolean) -> Unit = {},
-    onPrivilegedOptionChanged: (SettingViewModel.PrivilegedOption, Boolean) -> Unit = { _, _ -> },
-    onInstallerPackageChanged: (String) -> Unit = {},
-    onShizukuInstallerChanged: (String) -> Unit = {},
     onDeleteApkChanged: (Boolean) -> Unit = {},
     onAutoOpenAfterInstallChanged: (Boolean) -> Unit = {},
-    onCustomAuthorizerCommandChange: (String) -> Unit = {},
-    onTestCustomAuthorizerCommand: suspend (String) -> Result<String> = { Result.success("") },
     onLanguageClick: () -> Unit = {},
-    onRootRetry: () -> Unit = {},
-    onRootOptionChanged: (Preferences.Key<Boolean>, Boolean) -> Unit = { _, _ -> },
-    onRootInstallerChanged: (String) -> Unit = {},
     onSyncRequirePinChanged: (Boolean) -> Unit = {},
     onSyncPinCodeChanged: (String) -> Unit = {},
     onSyncServerPortChanged: (String) -> Unit = {},
@@ -198,8 +156,6 @@ private fun SettingUi(
     val context = androidx.compose.ui.platform.LocalContext.current
     val backupViewModel: BackupViewModel = koinViewModel()
     var openRestorePicker by remember { mutableStateOf<(() -> Unit)?>(null) }
-    var showInstallOptionsSheet by rememberSaveable { mutableStateOf(false) }
-    var showInstallPrioritySheet by rememberSaveable { mutableStateOf(false) }
     var showSyncOptionsSheet by rememberSaveable { mutableStateOf(false) }
     var showUpgradeProSheet by rememberSaveable { mutableStateOf(false) }
     var showManageVisibleTabsSheet by rememberSaveable { mutableStateOf(false) }
@@ -410,20 +366,12 @@ private fun SettingUi(
     SettingSheetsHost(
         backupViewModel = backupViewModel,
         onPickerReady = { openRestorePicker = it },
-        showInstallOptionsSheet = showInstallOptionsSheet,
-        onDismissInstallOptionsSheet = { showInstallOptionsSheet = false },
-        showInstallPrioritySheet = showInstallPrioritySheet,
-        onDismissInstallPrioritySheet = { showInstallPrioritySheet = false },
         showSyncOptionsSheet = showSyncOptionsSheet,
         onDismissSyncOptionsSheet = { showSyncOptionsSheet = false },
         showUpgradeProSheet = showUpgradeProSheet,
         onDismissUpgradeProSheet = { showUpgradeProSheet = false },
         billingManager = billingManager,
         uiState = uiState,
-        useDhizuku = useDhizuku,
-        onPrivilegedOptionChanged = onPrivilegedOptionChanged,
-        onInstallerPackageChanged = onInstallerPackageChanged,
-        onShizukuOptionChanged = onShizukuOptionChanged,
         onSyncServerPortChanged = onSyncServerPortChanged,
         onSyncRequirePinChanged = onSyncRequirePinChanged,
         onSyncPinCodeChanged = onSyncPinCodeChanged,

@@ -1,7 +1,6 @@
 package com.techfox.pixelinstaller.presentation.setting
 
 import android.app.Application
-import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techfox.pixelinstaller.core.data.local.dataStore
@@ -10,13 +9,10 @@ import com.techfox.pixelinstaller.core.domain.ThemeMode
 import com.techfox.pixelinstaller.domain.model.ExternalOpenMode
 import com.techfox.pixelinstaller.domain.model.InstallUiStyle
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
 import com.techfox.pixelinstaller.presentation.setting.util.SettingPreferencesDelegate
 import com.techfox.pixelinstaller.presentation.setting.util.SettingPrivilegeDelegate
 import com.techfox.pixelinstaller.presentation.setting.util.SettingProfilesDelegate
 import com.techfox.pixelinstaller.presentation.setting.util.SettingUiStateBuilder
-import com.techfox.pixelinstaller.util.CustomShellExecutor
-import com.techfox.pixelinstaller.util.DhizukuState
 import com.techfox.pixelinstaller.util.LocaleHelper
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -31,69 +27,7 @@ import kotlinx.coroutines.launch
 
 class SettingViewModel(
     private val application: Application,
-    backendFactory: InstallerBackendFactory,
 ) : ViewModel() {
-
-    enum class PrivilegedOption(
-        internal val shizukuKey: Preferences.Key<Boolean>,
-        internal val rootKey: Preferences.Key<Boolean>,
-        /** Dhizuku only supports downgrade; the rest have no equivalent there. */
-        internal val dhizukuKey: Preferences.Key<Boolean>? = null,
-    ) {
-        ReplaceExisting(
-            PreferencesKeys.SHIZUKU_REPLACE_EXISTING,
-            PreferencesKeys.ROOT_REPLACE_EXISTING,
-        ),
-        RequestDowngrade(
-            PreferencesKeys.SHIZUKU_REQUEST_DOWNGRADE,
-            PreferencesKeys.ROOT_REQUEST_DOWNGRADE,
-            PreferencesKeys.DHIZUKU_REQUEST_DOWNGRADE,
-        ),
-        GrantAllPermissions(
-            PreferencesKeys.SHIZUKU_GRANT_ALL_PERMISSIONS,
-            PreferencesKeys.ROOT_GRANT_ALL_PERMISSIONS,
-        ),
-        AllowTest(
-            PreferencesKeys.SHIZUKU_ALLOW_TEST,
-            PreferencesKeys.ROOT_ALLOW_TEST,
-        ),
-        BypassLowTargetSdk(
-            PreferencesKeys.SHIZUKU_BYPASS_LOW_TARGET_SDK,
-            PreferencesKeys.ROOT_BYPASS_LOW_TARGET_SDK,
-        ),
-        AllUsers(
-            PreferencesKeys.SHIZUKU_ALL_USERS,
-            PreferencesKeys.ROOT_ALL_USERS,
-        ),
-        AllowRestrictedPermissions(
-            PreferencesKeys.SHIZUKU_ALLOW_RESTRICTED_PERMISSIONS,
-            PreferencesKeys.ROOT_ALLOW_RESTRICTED_PERMISSIONS,
-        ),
-        DontKillApp(
-            PreferencesKeys.SHIZUKU_DONT_KILL_APP,
-            PreferencesKeys.ROOT_DONT_KILL_APP,
-        ),
-        DisableVerification(
-            PreferencesKeys.SHIZUKU_DISABLE_VERIFICATION,
-            PreferencesKeys.ROOT_DISABLE_VERIFICATION,
-        ),
-        EnableRollback(
-            PreferencesKeys.SHIZUKU_ENABLE_ROLLBACK,
-            PreferencesKeys.ROOT_ENABLE_ROLLBACK,
-        ),
-        RequestUpdateOwnership(
-            PreferencesKeys.SHIZUKU_REQUEST_UPDATE_OWNERSHIP,
-            PreferencesKeys.ROOT_REQUEST_UPDATE_OWNERSHIP,
-        ),
-        SetInstallSource(
-            PreferencesKeys.SHIZUKU_SET_INSTALL_SOURCE,
-            PreferencesKeys.ROOT_SET_INSTALL_SOURCE,
-        ),
-        Dex2oatOptimization(
-            PreferencesKeys.DEX2OAT_OPTIMIZATION,
-            PreferencesKeys.DEX2OAT_OPTIMIZATION,
-        ),
-    }
 
     private val dataStore = application.dataStore
 
@@ -109,20 +43,6 @@ class SettingViewModel(
     private val privilegeDelegate = SettingPrivilegeDelegate(
         application = application,
         scope = viewModelScope,
-        backendFactory = backendFactory,
-        emitEvent = { emitEvent(it) },
-    )
-
-    private val priorityDelegate = com.techfox.pixelinstaller.presentation.setting.util.SettingPriorityDelegate(
-        application = application,
-        scope = viewModelScope,
-        backendFactory = backendFactory,
-        shizukuState = { privilegeDelegate.shizukuState.value },
-        updateShizukuState = { privilegeDelegate.updateShizukuState() },
-        requestShizukuPermission = { privilegeDelegate.requestShizukuPermission() },
-        startShizukuService = { privilegeDelegate.startShizukuService() },
-        updateDhizukuState = { privilegeDelegate.updateDhizukuState(it) },
-        updateRootState = { privilegeDelegate.updateRootState(it) },
         emitEvent = { emitEvent(it) },
     )
 
@@ -137,8 +57,6 @@ class SettingViewModel(
         scope = viewModelScope,
     )
 
-    val dhizukuState: StateFlow<DhizukuState> = privilegeDelegate.dhizukuState
-    val useDhizuku: StateFlow<Boolean> = privilegeDelegate.useDhizuku
     val securityLevel: StateFlow<SecurityLevel> = preferencesDelegate.securityLevel
     val externalOpenMode: StateFlow<ExternalOpenMode> = preferencesDelegate.externalOpenMode
     val installUiStyle: StateFlow<InstallUiStyle> = preferencesDelegate.installUiStyle
@@ -159,53 +77,8 @@ class SettingViewModel(
             val preset = AppThemePreset.entries.find { it.name == presetName } ?: AppThemePreset.Orange
             SettingThemeState(mode, dynamicColor, amoledMode, preset)
         },
-        dataStore.data.map { it[PreferencesKeys.USE_SHIZUKU] ?: false },
         dataStore.data.map { it[PreferencesKeys.VIRUSTOTAL_API_KEY] ?: "" },
-        privilegeDelegate.shizukuState,
-        dataStore.data.map { prefs ->
-            ShizukuOptions(
-                bypassLowTargetSdk = prefs[PreferencesKeys.SHIZUKU_BYPASS_LOW_TARGET_SDK] ?: false,
-                allowTest = prefs[PreferencesKeys.SHIZUKU_ALLOW_TEST] ?: false,
-                replaceExisting = prefs[PreferencesKeys.SHIZUKU_REPLACE_EXISTING] ?: true,
-                requestDowngrade = prefs[PreferencesKeys.SHIZUKU_REQUEST_DOWNGRADE] ?: false,
-                grantAllPermissions = prefs[PreferencesKeys.SHIZUKU_GRANT_ALL_PERMISSIONS] ?: false,
-                allUsers = prefs[PreferencesKeys.SHIZUKU_ALL_USERS] ?: false,
-                setInstallSource = prefs[PreferencesKeys.SHIZUKU_SET_INSTALL_SOURCE] ?: false,
-                installerPackageName = prefs[PreferencesKeys.SHIZUKU_INSTALLER_PACKAGE_NAME]
-                    ?: DEFAULT_INSTALLER_PACKAGE_NAME,
-                allowRestrictedPermissions = prefs[PreferencesKeys.SHIZUKU_ALLOW_RESTRICTED_PERMISSIONS] ?: false,
-                dontKillApp = prefs[PreferencesKeys.SHIZUKU_DONT_KILL_APP] ?: false,
-                disableVerification = prefs[PreferencesKeys.SHIZUKU_DISABLE_VERIFICATION] ?: false,
-                enableRollback = prefs[PreferencesKeys.SHIZUKU_ENABLE_ROLLBACK] ?: false,
-                requestUpdateOwnership = prefs[PreferencesKeys.SHIZUKU_REQUEST_UPDATE_OWNERSHIP] ?: false,
-                uninstallKeepData = prefs[PreferencesKeys.SHIZUKU_UNINSTALL_KEEP_DATA] ?: false,
-                uninstallAllUsers = prefs[PreferencesKeys.SHIZUKU_UNINSTALL_ALL_USERS] ?: false,
-                uninstallDeleteSystemApp = prefs[PreferencesKeys.PRIVILEGED_UNINSTALL_DELETE_SYSTEM_APP] ?: false,
-                dex2oatOptimization = prefs[PreferencesKeys.DEX2OAT_OPTIMIZATION] ?: false,
-            )
-        },
         dataStore.data.map { it[PreferencesKeys.DELETE_APK_AFTER_INSTALL] ?: false },
-        dataStore.data.map { it[PreferencesKeys.USE_ROOT] ?: false },
-        privilegeDelegate.rootState,
-        dataStore.data.map { prefs ->
-            RootOptions(
-                bypassLowTargetSdk = prefs[PreferencesKeys.ROOT_BYPASS_LOW_TARGET_SDK] ?: false,
-                allowTest = prefs[PreferencesKeys.ROOT_ALLOW_TEST] ?: false,
-                replaceExisting = prefs[PreferencesKeys.ROOT_REPLACE_EXISTING] ?: true,
-                requestDowngrade = prefs[PreferencesKeys.ROOT_REQUEST_DOWNGRADE] ?: false,
-                grantAllPermissions = prefs[PreferencesKeys.ROOT_GRANT_ALL_PERMISSIONS] ?: false,
-                allUsers = prefs[PreferencesKeys.ROOT_ALL_USERS] ?: false,
-                setInstallSource = prefs[PreferencesKeys.ROOT_SET_INSTALL_SOURCE] ?: false,
-                installerPackageName = prefs[PreferencesKeys.ROOT_INSTALLER_PACKAGE_NAME]
-                    ?: DEFAULT_INSTALLER_PACKAGE_NAME,
-                allowRestrictedPermissions = prefs[PreferencesKeys.ROOT_ALLOW_RESTRICTED_PERMISSIONS] ?: false,
-                dontKillApp = prefs[PreferencesKeys.ROOT_DONT_KILL_APP] ?: false,
-                disableVerification = prefs[PreferencesKeys.ROOT_DISABLE_VERIFICATION] ?: false,
-                enableRollback = prefs[PreferencesKeys.ROOT_ENABLE_ROLLBACK] ?: false,
-                requestUpdateOwnership = prefs[PreferencesKeys.ROOT_REQUEST_UPDATE_OWNERSHIP] ?: false,
-                dex2oatOptimization = prefs[PreferencesKeys.DEX2OAT_OPTIMIZATION] ?: false,
-            )
-        },
         dataStore.data.map { prefs ->
             SyncOptions(
                 requirePin = prefs[PreferencesKeys.SYNC_REQUIRE_PIN] ?: true,
@@ -240,23 +113,14 @@ class SettingViewModel(
         },
         _selectedLanguage,
         privilegeDelegate.isDefaultInstaller,
-        privilegeDelegate.useCustomAuthorizer,
-        privilegeDelegate.customAuthorizerCommand,
-        privilegeDelegate.useMicroG,
         privilegeDelegate.isDefaultUninstaller,
-        priorityDelegate.backendPriority,
     ) { flows ->
-        SettingUiStateBuilder.build(application, backendFactory, flows)
+        SettingUiStateBuilder.build(application, flows)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = SettingUiState(),
     )
-
-    override fun onCleared() {
-        super.onCleared()
-        privilegeDelegate.cleanUp()
-    }
 
     // ── Theme Delegates ─────────────────────────────────────────────────────
 
@@ -265,29 +129,19 @@ class SettingViewModel(
     fun setAmoledMode(enabled: Boolean) = preferencesDelegate.setAmoledMode(enabled)
     fun setThemePreset(preset: AppThemePreset) = preferencesDelegate.setThemePreset(preset)
 
-    // ── Privilege Delegates ─────────────────────────────────────────────────
+    // ── Default installer / uninstaller role ──────────────────────────────
 
-    fun setInstallMode(mode: InstallMode) = privilegeDelegate.setInstallMode(mode)
-    fun updateShizukuState() = privilegeDelegate.updateShizukuState()
-    fun setUseShizuku(enabled: Boolean) = privilegeDelegate.setUseShizuku(enabled)
-    fun startShizukuService() = privilegeDelegate.startShizukuService()
-    fun requestShizukuPermission() = privilegeDelegate.requestShizukuPermission()
-    fun setUseRoot(enabled: Boolean) = privilegeDelegate.setUseRoot(enabled)
-    fun retryRoot(enableOnSuccess: Boolean = true) = privilegeDelegate.retryRoot(enableOnSuccess)
-    fun refreshRootState() = privilegeDelegate.refreshRootState()
-    fun setUseDhizuku(enabled: Boolean) = privilegeDelegate.setUseDhizuku(enabled)
-    fun refreshDhizukuState() = privilegeDelegate.refreshDhizukuState()
-    fun setPrivilegedOption(option: PrivilegedOption, enabled: Boolean) = privilegeDelegate.setPrivilegedOption(option, enabled)
-    fun setInstallerPackageName(packageName: String) = privilegeDelegate.setInstallerPackageName(packageName)
     fun toggleDefaultInstaller(enabled: Boolean) = privilegeDelegate.toggleDefaultInstaller(enabled)
     fun toggleDefaultUninstaller(enabled: Boolean) = privilegeDelegate.toggleDefaultUninstaller(enabled)
     fun updateDefaultInstallerStatus() = privilegeDelegate.updateDefaultInstallerStatus()
     fun updateDefaultUninstallerStatus() = privilegeDelegate.updateDefaultUninstallerStatus()
-    val useCustomAuthorizer: StateFlow<Boolean> = privilegeDelegate.useCustomAuthorizer
-    val customAuthorizerCommand: StateFlow<String> = privilegeDelegate.customAuthorizerCommand
-    fun setCustomAuthorizerCommand(command: String) = privilegeDelegate.setCustomAuthorizerCommand(command)
-    suspend fun testCustomAuthorizerCommand(command: String): Result<String> =
-        CustomShellExecutor.testCommand(command)
+
+    // No-op stubs kept for out-of-set callers (InstallActivity,
+    // InstallTipOverlay) that still refresh the old privilege states on
+    // resume. There is no Shizuku / Root state left to refresh.
+    fun updateShizukuState() {}
+    fun refreshRootState() {}
+    fun refreshDhizukuState() {}
 
     // ── Preferences Delegates ───────────────────────────────────────────────
 
@@ -312,10 +166,6 @@ class SettingViewModel(
         preferencesDelegate.toggleAutoApprovePackage(packageName, approved)
     fun setAutoApprovePackages(packages: Set<String>) = preferencesDelegate.setAutoApprovePackages(packages)
     fun setShowDownloadTab(enabled: Boolean) = preferencesDelegate.setShowDownloadTab(enabled)
-    fun setShizukuOption(key: Preferences.Key<Boolean>, value: Boolean) = preferencesDelegate.setShizukuOption(key, value)
-    fun setShizukuInstallerPackageName(name: String) = preferencesDelegate.setShizukuInstallerPackageName(name)
-    fun setRootOption(key: Preferences.Key<Boolean>, value: Boolean) = preferencesDelegate.setRootOption(key, value)
-    fun setRootInstallerPackageName(name: String) = preferencesDelegate.setRootInstallerPackageName(name)
     fun setSyncRequirePin(enabled: Boolean) = preferencesDelegate.setSyncRequirePin(enabled)
     fun setSyncPinCode(code: String) = preferencesDelegate.setSyncPinCode(code)
     fun setSyncServerPort(port: String) = preferencesDelegate.setSyncServerPort(port)
@@ -341,14 +191,4 @@ class SettingViewModel(
         LocaleHelper.setAppLanguage(application, tag)
         _selectedLanguage.value = tag
     }
-
-    // ── Install Priority Delegates ──────────────────────────────────────────
-
-    val backendPriority: StateFlow<List<com.techfox.pixelinstaller.domain.model.InstallBackend>> = priorityDelegate.backendPriority
-    fun moveBackendPriority(fromIndex: Int, toIndex: Int) = priorityDelegate.moveBackendPriority(fromIndex, toIndex)
-    fun resetBackendPriority() = priorityDelegate.resetBackendPriority()
-    fun setBackendEnabled(backend: com.techfox.pixelinstaller.domain.model.InstallBackend, enabled: Boolean) =
-        priorityDelegate.setBackendEnabled(backend, enabled)
-    fun promoteBackendToTop(backend: com.techfox.pixelinstaller.domain.model.InstallBackend) =
-        priorityDelegate.promoteToTop(backend)
 }

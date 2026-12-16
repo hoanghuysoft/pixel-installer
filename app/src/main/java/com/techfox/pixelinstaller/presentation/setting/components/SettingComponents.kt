@@ -5,10 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import android.widget.Toast
-import com.techfox.pixelinstaller.presentation.setting.InstallMode
 import com.techfox.pixelinstaller.presentation.setting.SecurityLevel
-import com.techfox.pixelinstaller.presentation.setting.ShizukuState
-import com.techfox.pixelinstaller.presentation.setting.security.util.SystemInstallerManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -112,10 +109,8 @@ import com.techfox.pixelinstaller.domain.model.InstallUiStyle
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
 import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.composable.UniversalSearchBar
-import com.techfox.pixelinstaller.presentation.install.controller.RootState
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.techfox.pixelinstaller.util.AppIconData
-import com.techfox.pixelinstaller.util.DhizukuState
 import com.techfox.pixelinstaller.presentation.setting.profile.PackageNamePickerDialog
 import androidx.datastore.preferences.core.Preferences
 import org.koin.androidx.compose.koinViewModel

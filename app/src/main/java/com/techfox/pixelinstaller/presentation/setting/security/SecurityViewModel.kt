@@ -7,13 +7,10 @@ import androidx.lifecycle.viewModelScope
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
 import com.techfox.pixelinstaller.core.telemetry.TelemetryEvents
-import com.techfox.pixelinstaller.presentation.install.controller.ShizukuShellExecutor
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import com.techfox.pixelinstaller.presentation.setting.security.util.PinCryptoHelper
 import com.techfox.pixelinstaller.presentation.setting.security.util.SystemInstallerManager
 import com.techfox.pixelinstaller.util.BiometricGate
-import com.topjohnwu.superuser.Shell
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +19,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
 
 data class SecurityUiState(
     val pinLockEnabled: Boolean = false,
@@ -76,9 +72,9 @@ class SecurityViewModel(
 
         val blacklist = com.techfox.pixelinstaller.domain.manager.InstallBlacklist.read(prefs)
 
-        val isRoot = runCatching { Shell.isAppGrantedRoot() == true }.getOrDefault(false)
-        val isShizuku = runCatching { ShizukuShellExecutor.isReady() }.getOrDefault(false)
-        val isPrivilege = isRoot || isShizuku
+        // No privileged backend (Shizuku / Root) remains, so privilege-gated
+        // actions are unavailable.
+        val isPrivilege = false
         val isInstallerDisabled = SystemInstallerManager.isSystemPackageInstallerDisabled(application)
 
         SecurityUiState(
@@ -259,51 +255,21 @@ class SecurityViewModel(
         isSettingsUnlockedState.value = true
     }
 
+    /**
+     * Freezing / unfreezing the system package installer required a privileged
+     * backend (Shizuku / Root), which Pixel Installer no longer ships — so
+     * this can no longer succeed. Kept for the SecurityScreen call site.
+     */
     fun toggleSystemInstaller(disable: Boolean, onResult: (Boolean) -> Unit) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val isRoot = runCatching { Shell.isAppGrantedRoot() == true }.getOrDefault(false)
-            val isShizuku = runCatching { ShizukuShellExecutor.isReady() }.getOrDefault(false)
-            val success = SystemInstallerManager.setSystemInstallerEnabled(
-                context = application,
-                enabled = !disable,
-                isRoot = isRoot,
-                isShizuku = isShizuku,
-            )
-            if (success) {
-                dataStore.edit { prefs ->
-                    prefs[PreferencesKeys.PIN_LOCK_DISABLE_SYSTEM_INSTALLER] = disable
-                    if (disable) {
-                        val hasElevated = prefs[PreferencesKeys.USE_SHIZUKU] == true ||
-                            prefs[PreferencesKeys.USE_ROOT] == true ||
-                            prefs[PreferencesKeys.USE_DHIZUKU] == true
-                        if (!hasElevated) {
-                            if (isShizuku) {
-                                prefs[PreferencesKeys.USE_SHIZUKU] = true
-                            } else if (isRoot) {
-                                prefs[PreferencesKeys.USE_ROOT] = true
-                            }
-                        }
-                    }
-                }
-            }
-            withContext(Dispatchers.Main) {
-                onResult(success)
-            }
-        }
+        onResult(false)
     }
 
+    /**
+     * Revoking other apps' install permission required a privileged backend,
+     * which Pixel Installer no longer ships — nothing can be revoked.
+     * Kept for the SecurityScreen call site.
+     */
     fun revokeOtherAppsInstallPermissions(onResult: (Int) -> Unit) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val isRoot = runCatching { Shell.isAppGrantedRoot() == true }.getOrDefault(false)
-            val isShizuku = runCatching { ShizukuShellExecutor.isReady() }.getOrDefault(false)
-            val count = SystemInstallerManager.revokeOtherAppsInstallPermission(
-                context = application,
-                isRoot = isRoot,
-                isShizuku = isShizuku,
-            )
-            withContext(Dispatchers.Main) {
-                onResult(count)
-            }
-        }
+        onResult(0)
     }
 }

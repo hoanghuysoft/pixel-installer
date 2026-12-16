@@ -6,15 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.domain.provider.PrivilegedExecutor
-import com.techfox.pixelinstaller.domain.provider.PrivilegedProvider
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
-import com.techfox.pixelinstaller.presentation.install.controller.ShizukuShellExecutor
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 import com.techfox.pixelinstaller.presentation.manage.PrivilegedActionResult
-import com.topjohnwu.superuser.Shell
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -101,68 +93,23 @@ object DebloatPresetManager {
         }
     }
 
+    /**
+     * Applying a debloat preset (disable / uninstall-for-user-0 / restore)
+     * required a Root/Shizuku backend, which no longer exists. The preset
+     * JSON import/export above is unaffected; applying always reports the
+     * privileged backend as unavailable.
+     */
     suspend fun applyPreset(
         context: Context,
         packages: List<String>,
         action: DebloatApplyAction,
-        privilegedProvider: PrivilegedProvider,
-        backendFactory: InstallerBackendFactory,
     ): PrivilegedActionResult {
-        val executor = privilegedProvider.resolveExecutor()
-            ?: return PrivilegedActionResult.Failure(context.getString(R.string.manage_privileged_unavailable))
-
         val protected = protectedPackages(context)
         val safePackages = packages.filter { it !in protected && it.matches(Regex("^[A-Za-z0-9._]+$")) }
         if (safePackages.isEmpty()) {
             return PrivilegedActionResult.Failure(context.getString(R.string.debloat_no_eligible_packages))
         }
-
-        var success = 0
-        var failed = 0
-        for (pkg in safePackages) {
-            val res = when (action) {
-                DebloatApplyAction.Disable -> when (executor) {
-                    PrivilegedExecutor.Root -> backendFactory.setEnabledViaRoot(pkg, false)
-                    PrivilegedExecutor.Shizuku -> ShizukuShellExecutor.setEnabled(pkg, false)
-                }
-                DebloatApplyAction.UninstallForUser0 -> when (executor) {
-                    PrivilegedExecutor.Root -> backendFactory.uninstallSystemAppViaRoot(pkg, SystemAppMethod.UninstallForUser0)
-                    PrivilegedExecutor.Shizuku -> ShizukuShellExecutor.uninstallSystemApp(pkg, SystemAppMethod.UninstallForUser0)
-                }
-                DebloatApplyAction.Restore -> {
-                    val enableRes = when (executor) {
-                        PrivilegedExecutor.Root -> backendFactory.setEnabledViaRoot(pkg, true)
-                        PrivilegedExecutor.Shizuku -> ShizukuShellExecutor.setEnabled(pkg, true)
-                    }
-                    if (enableRes.isSuccess) {
-                        enableRes
-                    } else {
-                        when (executor) {
-                            PrivilegedExecutor.Root -> withContext(Dispatchers.IO) {
-                                val r = Shell.cmd("pm install-existing --user 0 $pkg").exec()
-                                if (r.isSuccess) Result.success(r.out.joinToString("\n"))
-                                else Result.failure(RuntimeException(r.err.joinToString("\n")))
-                            }
-                            PrivilegedExecutor.Shizuku -> ShizukuShellExecutor.installExisting(pkg)
-                        }
-                    }
-                }
-            }
-            if (res.isSuccess) success++ else failed++
-        }
-
-        val label = context.getString(
-            when (action) {
-                DebloatApplyAction.Disable -> R.string.manage_action_disable
-                DebloatApplyAction.UninstallForUser0 -> R.string.debloat_action_uninstall
-                DebloatApplyAction.Restore -> R.string.debloat_action_restore
-            }
-        )
-        return if (failed == 0) {
-            PrivilegedActionResult.Success(context.getString(R.string.manage_batch_result_success, label, success))
-        } else {
-            PrivilegedActionResult.Failure(context.getString(R.string.manage_batch_result_partial, label, success, failed))
-        }
+        return PrivilegedActionResult.Failure(context.getString(R.string.manage_privileged_unavailable))
     }
 
     private fun JSONArray?.toStringList(): List<String> {

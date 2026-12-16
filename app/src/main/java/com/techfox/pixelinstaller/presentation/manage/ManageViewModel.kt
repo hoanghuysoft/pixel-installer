@@ -10,16 +10,11 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.data.local.UninstallLogDao
 import com.techfox.pixelinstaller.domain.manager.InstallBlacklist
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.domain.provider.PrivilegedExecutor
-import com.techfox.pixelinstaller.domain.provider.PrivilegedProvider
 import android.content.Context
 import android.os.Environment
 import com.techfox.pixelinstaller.core.domain.model.VtResult
 import com.techfox.pixelinstaller.core.domain.model.VtStatus
 import com.techfox.pixelinstaller.core.domain.scanner.SecurityScannerOrchestrator
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
-import com.techfox.pixelinstaller.presentation.install.controller.ShizukuShellExecutor
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
 import com.techfox.pixelinstaller.presentation.manage.export.DebloatApplyAction
 import com.techfox.pixelinstaller.presentation.manage.export.DebloatPresetManager
@@ -51,8 +46,6 @@ class ManageViewModel(
     private val application: Application,
     private val packageUninstaller: PackageUninstaller,
     private val uninstallLogDao: UninstallLogDao,
-    private val backendFactory: InstallerBackendFactory,
-    private val privilegedProvider: PrivilegedProvider,
     private val scannerOrchestrator: SecurityScannerOrchestrator,
     private val virusTotalNotifier: VirusTotalNotifier,
 ) : ViewModel() {
@@ -202,7 +195,7 @@ class ManageViewModel(
     fun dismissBatchExtractResult() { _batchExtractState.value = BatchExtractState.Idle }
     fun dismissSystemAppPrompt() { _systemAppPrompt.value = null }
     fun refreshApps() = loadInstalledApps(isRefresh = true)
-    fun refreshPrivilegedReady() { viewModelScope.launch { _privilegedReady.value = privilegedProvider.isPrivilegedAvailable() } }
+    fun refreshPrivilegedReady() { _privilegedReady.value = false }
 
     fun extractSelected() {
         val packages = _selectedPackages.value.toList()
@@ -216,27 +209,27 @@ class ManageViewModel(
     }
 
     fun openAppPrivileged(packageName: String, appName: String) = launchPriv {
-        ManagePrivilegedActionHelper.openAppPrivileged(application, packageName, appName, privilegedProvider, backendFactory)
+        ManagePrivilegedActionHelper.openAppPrivileged(application, packageName, appName)
     }
 
     fun forceStop(packageName: String, appName: String) = launchPriv {
-        ManagePrivilegedActionHelper.forceStop(application, packageName, appName, privilegedProvider, backendFactory)
+        ManagePrivilegedActionHelper.forceStop(application, packageName, appName)
     }
 
     fun setEnabled(packageName: String, appName: String, enabled: Boolean) = launchPriv(reloadOnSuccess = true) {
-        ManagePrivilegedActionHelper.setEnabled(application, packageName, appName, enabled, privilegedProvider, backendFactory)
+        ManagePrivilegedActionHelper.setEnabled(application, packageName, appName, enabled)
     }
 
     fun installToSecureFolder(packageName: String, appName: String, userId: Int) = launchPriv {
-        ManagePrivilegedActionHelper.installToSecureFolder(application, packageName, appName, userId, backendFactory)
+        ManagePrivilegedActionHelper.installToSecureFolder(application, packageName, appName, userId)
     }
 
     fun clearAllData(packageName: String, appName: String) = launchPriv {
-        ManagePrivilegedActionHelper.clearAllData(application, packageName, appName, privilegedProvider, backendFactory)
+        ManagePrivilegedActionHelper.clearAllData(application, packageName, appName)
     }
 
     fun applyDebloatPreset(packages: List<String>, action: DebloatApplyAction) = launchPriv(reloadAlways = true) {
-        DebloatPresetManager.applyPreset(application, packages, action, privilegedProvider, backendFactory)
+        DebloatPresetManager.applyPreset(application, packages, action)
     }
 
     private fun launchPriv(
@@ -255,32 +248,27 @@ class ManageViewModel(
 
     fun dismissPrivilegedActionResult() { _privilegedActionResult.value = null }
 
-    fun enableSelected() = runPrivilegedBatch(R.string.manage_batch_action_enable, reloadAfter = true) { e, p ->
-        if (e == PrivilegedExecutor.Root) backendFactory.setEnabledViaRoot(p, true) else ShizukuShellExecutor.setEnabled(p, true)
-    }
+    // Privileged batch actions (force-stop / enable / disable / clear data over
+    // the selection) no longer exist without a Root/Shizuku backend. The
+    // functions stay so the Manage UI's batch menu keeps compiling; each one
+    // just reports the action as unavailable.
+    fun enableSelected() = runPrivilegedBatch(R.string.manage_batch_action_enable, reloadAfter = true)
 
-    fun disableSelected() = runPrivilegedBatch(R.string.manage_batch_action_disable, reloadAfter = true) { e, p ->
-        if (e == PrivilegedExecutor.Root) backendFactory.setEnabledViaRoot(p, false) else ShizukuShellExecutor.setEnabled(p, false)
-    }
+    fun disableSelected() = runPrivilegedBatch(R.string.manage_batch_action_disable, reloadAfter = true)
 
-    fun forceStopSelected() = runPrivilegedBatch(R.string.manage_batch_action_force_stop, reloadAfter = false) { e, p ->
-        if (e == PrivilegedExecutor.Root) backendFactory.forceStopViaRoot(p) else ShizukuShellExecutor.forceStop(p)
-    }
+    fun forceStopSelected() = runPrivilegedBatch(R.string.manage_batch_action_force_stop, reloadAfter = false)
 
-    fun clearDataSelected() = runPrivilegedBatch(R.string.manage_batch_action_clear_data, reloadAfter = false) { e, p ->
-        if (e == PrivilegedExecutor.Root) backendFactory.clearAppDataViaRoot(p) else ShizukuShellExecutor.clearAppData(p)
-    }
+    fun clearDataSelected() = runPrivilegedBatch(R.string.manage_batch_action_clear_data, reloadAfter = false)
 
     private fun runPrivilegedBatch(
         actionLabelRes: Int,
         reloadAfter: Boolean,
-        op: suspend (PrivilegedExecutor, String) -> Result<*>,
     ) {
         val packages = _selectedPackages.value.toList()
         if (packages.isEmpty()) return
         _selectedPackages.value = emptySet()
         launchPriv(reloadAlways = reloadAfter) {
-            ManagePrivilegedActionHelper.runPrivilegedBatch(application, packages, actionLabelRes, privilegedProvider, op)
+            ManagePrivilegedActionHelper.runPrivilegedBatch(application, packages, actionLabelRes)
         }
     }
 
@@ -418,11 +406,7 @@ class ManageViewModel(
             return
         }
         viewModelScope.launch {
-            _systemAppPrompt.value = if (privilegedProvider.resolveExecutor() == null) {
-                SystemAppPrompt.PrivilegedRequired(systemApps = systemApps, userAppsAvailable = userApps.map { it.first })
-            } else {
-                SystemAppPrompt.Batch(systemApps = systemApps, userApps = userApps)
-            }
+            _systemAppPrompt.value = SystemAppPrompt.Batch(systemApps = systemApps, userApps = userApps)
         }
     }
 
@@ -431,16 +415,9 @@ class ManageViewModel(
         AnalyticsHelper.logAppManagementAction(com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.ACTION_UNINSTALL_APP)
         val app = _apps.value.firstOrNull { it.packageName == packageName }
         if (app != null && app.isSystemApp) {
-            viewModelScope.launch {
-                _systemAppPrompt.value = if (privilegedProvider.resolveExecutor() == null) {
-                    SystemAppPrompt.PrivilegedRequired(
-                        systemApps = listOf(packageName to app.appName),
-                        userAppsAvailable = emptyList(),
-                    )
-                } else {
-                    SystemAppPrompt.Single(pkg = packageName, appName = app.appName)
-                }
-            }
+            // No privileged backend exists, so a system app always goes
+            // through the standard user-confirmed uninstall dialog.
+            _systemAppPrompt.value = SystemAppPrompt.Single(pkg = packageName, appName = app.appName)
             return
         }
 
@@ -457,7 +434,7 @@ class ManageViewModel(
         }
     }
 
-    fun confirmSystemAppPrompt(systemMethod: SystemAppMethod?) {
+    fun confirmSystemAppPrompt() {
         val prompt = _systemAppPrompt.value ?: return
         _systemAppPrompt.value = null
         _selectedPackages.value = emptySet()
@@ -465,11 +442,8 @@ class ManageViewModel(
             ManageUninstallHelper.handleSystemAppPromptConfirmation(
                 context = application,
                 prompt = prompt,
-                systemMethod = systemMethod,
-                privilegedProvider = privilegedProvider,
                 packageUninstaller = packageUninstaller,
                 uninstallLogDao = uninstallLogDao,
-                backendFactory = backendFactory,
                 notifier = notifier,
                 apps = _apps.value,
                 onAppRemoved = { removedPkg -> _apps.value = _apps.value.filter { it.packageName != removedPkg } },

@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.composable.CommunityActionButtons
-import com.techfox.pixelinstaller.presentation.composable.InstallerModeBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -171,7 +170,6 @@ internal fun ManageHeader(
                             text = stringResource(R.string.screen_title_uninstall),
                             style = MaterialTheme.typography.headlineMedium,
                         )
-                        InstallerModeBadge()
                         Spacer(modifier = Modifier.height(12.dp))
                     }
                 } else {

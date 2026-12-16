@@ -192,9 +192,6 @@ internal object InstallViewModelHelper {
                 attachedObbs = attachedObbs,
                 currentProfileId = selectedProfileId,
                 abiOverride = abiOverride,
-                rootController = controllers.rootController,
-                backendFactory = controllers.backendFactory,
-                manualController = controllers.manualController,
                 resolveActiveController = { controllers.activeController(it) },
                 onDialogTargetCreated = { dialogDelegate.setTarget(it) },
                 onCopyObbs = { src, obbs, attached, pkg, name ->

@@ -19,7 +19,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import com.topjohnwu.superuser.Shell
 import timber.log.Timber
 import java.io.File
 
@@ -153,8 +152,7 @@ object ApkScanner {
 
         // 2. Comprehensive filesystem walk across all volume roots (excluding heavy media folders).
         val roots = collectVolumeRoots(context)
-        val hasRoot = RootApkScanner.isRootAvailable()
-        val walkMaxProgress = if (hasRoot) 0.35f else 0.40f
+        val walkMaxProgress = 0.40f
 
         val topDirs = roots.flatMap { root ->
             root.listFiles { f -> f.isDirectory && !isExcludedDir(f.name) }?.toList() ?: emptyList()
@@ -185,12 +183,6 @@ object ApkScanner {
                     onProgress(context.getString(R.string.find_auto_scanning_folder, subDir.name), foundMap.size, walkMaxProgress)
                 }
             }
-        }
-
-        // 3. If Root is available, scan restricted Android/data, Android/obb, and app cache folders via high-speed native shell
-        if (hasRoot) {
-            onProgress(context.getString(R.string.find_auto_scanning_root), foundMap.size, 0.38f)
-            RootApkScanner.scanRootRestrictedDirs(context, roots, SUPPORTED_EXTENSIONS, foundMap)
         }
 
         if (foundMap.isEmpty()) {

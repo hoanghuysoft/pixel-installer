@@ -1,31 +1,26 @@
 package com.techfox.pixelinstaller.presentation.manage.util
 
 import android.content.Context
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.data.local.UninstallLogDao
 import com.techfox.pixelinstaller.data.local.UninstallLogEntity
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.domain.provider.PrivilegedExecutor
-import com.techfox.pixelinstaller.domain.provider.PrivilegedProvider
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
-import com.techfox.pixelinstaller.presentation.install.controller.ShizukuShellExecutor
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 import com.techfox.pixelinstaller.presentation.manage.SystemAppPrompt
 import com.techfox.pixelinstaller.presentation.manage.UninstallNotifier
-import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import com.techfox.pixelinstaller.telemetry.Telemetry
 import com.techfox.pixelinstaller.telemetry.TelemetryEvents
-import kotlinx.coroutines.flow.first
-import ru.solrudev.ackpine.libsu.libsu
-import ru.solrudev.ackpine.privileged.TargetUser
 import ru.solrudev.ackpine.session.Session
 import ru.solrudev.ackpine.session.await
 import ru.solrudev.ackpine.session.parameters.Confirmation
-import ru.solrudev.ackpine.shizuku.shizuku
 import ru.solrudev.ackpine.uninstaller.PackageUninstaller
 import ru.solrudev.ackpine.uninstaller.createSession
 import timber.log.Timber
 
+/**
+ * Uninstall options for the standard system installer. The privileged
+ * Shizuku/Root options (keep-data, all-users, silent system-app removal)
+ * are gone with those backends; the fields remain only so existing
+ * [UninstallOptions] construction sites keep compiling, and are ignored.
+ */
 data class UninstallOptions(
     val useShizuku: Boolean = false,
     val useRoot: Boolean = false,
@@ -35,22 +30,7 @@ data class UninstallOptions(
 
 object ManageUninstallHelper {
 
-    suspend fun readUninstallOptions(context: Context): UninstallOptions {
-        return try {
-            val prefs = context.dataStore.data.first()
-            val useShizuku = prefs[PreferencesKeys.USE_SHIZUKU] ?: false
-            val useRoot = prefs[PreferencesKeys.USE_ROOT] ?: false
-            val isPrivileged = useShizuku || useRoot
-            UninstallOptions(
-                useShizuku = useShizuku,
-                useRoot = useRoot,
-                keepData = isPrivileged && (prefs[PreferencesKeys.SHIZUKU_UNINSTALL_KEEP_DATA] ?: false),
-                allUsers = isPrivileged && (prefs[PreferencesKeys.SHIZUKU_UNINSTALL_ALL_USERS] ?: false),
-            )
-        } catch (_: Exception) {
-            UninstallOptions(useShizuku = false, useRoot = false, keepData = false, allUsers = false)
-        }
-    }
+    suspend fun readUninstallOptions(context: Context): UninstallOptions = UninstallOptions()
 
     suspend fun uninstallSingle(
         context: Context,
@@ -99,70 +79,43 @@ object ManageUninstallHelper {
         notifier.notifyBatchDone(notifId, successful = successful, failed = failed)
     }
 
+    /**
+     * System-app prompts now only ever run the standard user-confirmed
+     * uninstall flow: the system installer shows its own confirmation, and
+     * system apps it cannot remove simply fail and are logged. The
+     * privileged silent-removal method choice is gone.
+     */
     suspend fun handleSystemAppPromptConfirmation(
         context: Context,
         prompt: SystemAppPrompt,
-        systemMethod: SystemAppMethod?,
-        privilegedProvider: PrivilegedProvider,
         packageUninstaller: PackageUninstaller,
         uninstallLogDao: UninstallLogDao,
-        backendFactory: InstallerBackendFactory,
         notifier: UninstallNotifier,
         apps: List<InstalledApp>,
         onAppRemoved: (String) -> Unit,
     ) {
-        val executor = privilegedProvider.resolveExecutor()
+        val opts = readUninstallOptions(context)
         when (prompt) {
             is SystemAppPrompt.Single -> {
-                if (systemMethod == null || executor == null) return
                 val notifId = notifier.notifySingleStart(prompt.appName)
-                val ok = performSystemUninstall(
-                    prompt.pkg, prompt.appName, systemMethod, executor, backendFactory, packageUninstaller, uninstallLogDao
-                )
+                val ok = performUninstall(prompt.pkg, prompt.appName, opts, packageUninstaller, uninstallLogDao)
                 if (ok) onAppRemoved(prompt.pkg)
                 notifier.notifySingleResult(notifId, prompt.appName, success = ok)
             }
             is SystemAppPrompt.Batch -> {
-                val userPkgs = prompt.userApps.map { it.first }
-                val systemPkgs = prompt.systemApps
-                val runSystem = systemMethod != null && executor != null
-                val totalToRun = userPkgs.size + (if (runSystem) systemPkgs.size else 0)
-                if (totalToRun == 0) return
-                val notifId = notifier.notifyBatchStart(totalToRun)
-                var successful = 0
-                var failed = 0
-                var processed = 0
-
-                val opts = readUninstallOptions(context)
-                val lookup = apps.associateBy { it.packageName }
-                for (pkg in userPkgs) {
-                    val name = lookup[pkg]?.appName ?: pkg
-                    notifier.notifyBatchProgress(notifId, completed = processed, total = totalToRun, currentAppName = name)
-                    val ok = performUninstall(pkg, name, opts, packageUninstaller, uninstallLogDao)
-                    if (ok) {
-                        successful++
-                        onAppRemoved(pkg)
-                    } else {
-                        failed++
-                    }
-                    processed++
-                }
-                if (runSystem) {
-                    for ((pkg, name) in systemPkgs) {
-                        notifier.notifyBatchProgress(notifId, completed = processed, total = totalToRun, currentAppName = name)
-                        val ok = performSystemUninstall(pkg, name, systemMethod, executor, backendFactory, packageUninstaller, uninstallLogDao)
-                        if (ok) {
-                            successful++
-                            onAppRemoved(pkg)
-                        } else {
-                            failed++
-                        }
-                        processed++
-                    }
-                }
-                notifier.notifyBatchDone(notifId, successful = successful, failed = failed)
+                runBatchUninstall(
+                    context,
+                    prompt.userApps.map { it.first } + prompt.systemApps.map { it.first },
+                    apps,
+                    packageUninstaller,
+                    uninstallLogDao,
+                    notifier,
+                    onAppRemoved,
+                )
             }
             is SystemAppPrompt.PrivilegedRequired -> {
+                // No privileged backend exists, so only the regular user apps
+                // can be uninstalled; system apps are skipped.
                 if (prompt.userAppsAvailable.isNotEmpty()) {
                     runBatchUninstall(
                         context, prompt.userAppsAvailable, apps, packageUninstaller, uninstallLogDao, notifier, onAppRemoved
@@ -178,130 +131,28 @@ object ManageUninstallHelper {
         opts: UninstallOptions,
         packageUninstaller: PackageUninstaller,
         uninstallLogDao: UninstallLogDao,
-        backendFactory: InstallerBackendFactory? = null,
     ): Boolean {
-        try {
+        return try {
             val session = packageUninstaller.createSession(packageName) {
                 confirmation = Confirmation.IMMEDIATE
-                if (opts.useShizuku) {
-                    shizuku {
-                        keepData = opts.keepData
-                        allUsers = opts.allUsers
-                    }
-                } else if (opts.useRoot) {
-                    libsu {
-                        keepData = opts.keepData
-                        allUsers = opts.allUsers
-                    }
-                }
             }
             when (val result = session.await()) {
                 Session.State.Succeeded -> {
                     Timber.d("Uninstalled $packageName successfully")
                     saveLog(uninstallLogDao, packageName, appName, success = true, errorMessage = null)
-                    return true
+                    true
                 }
                 is Session.State.Failed -> {
                     val reason = result.failure.message?.takeIf { it.isNotBlank() }
                         ?: "Uninstall failed (no reason reported)"
-                    Timber.w("Ackpine uninstall failed for $packageName: $reason. Trying privileged shell fallback...")
-                    return fallbackPrivilegedUninstall(packageName, appName, opts, backendFactory, uninstallLogDao, reason)
+                    Timber.w("Ackpine uninstall failed for $packageName: $reason")
+                    saveLog(uninstallLogDao, packageName, appName, success = false, errorMessage = reason)
+                    false
                 }
             }
         } catch (e: Exception) {
-            Timber.w(e, "Ackpine session error for $packageName. Trying privileged shell fallback...")
-            return fallbackPrivilegedUninstall(packageName, appName, opts, backendFactory, uninstallLogDao, e.message ?: "Exception")
-        }
-    }
-
-    private suspend fun fallbackPrivilegedUninstall(
-        packageName: String,
-        appName: String,
-        opts: UninstallOptions,
-        backendFactory: InstallerBackendFactory?,
-        uninstallLogDao: UninstallLogDao,
-        previousError: String,
-    ): Boolean {
-        if (!opts.useRoot && !opts.useShizuku) {
-            saveLog(uninstallLogDao, packageName, appName, success = false, errorMessage = previousError)
-            return false
-        }
-        val shellResult = if (opts.useRoot && backendFactory != null) {
-            backendFactory.uninstallPackageViaRoot(packageName, opts.keepData, opts.allUsers)
-        } else if (opts.useShizuku) {
-            ShizukuShellExecutor.uninstallPackage(packageName, opts.keepData, opts.allUsers)
-        } else {
-            Result.failure(IllegalStateException("No privileged backend available"))
-        }
-
-        return if (shellResult.isSuccess) {
-            Timber.d("Privileged shell fallback uninstalled $packageName successfully")
-            saveLog(uninstallLogDao, packageName, appName, success = true, errorMessage = null)
-            true
-        } else {
-            val err = shellResult.exceptionOrNull()?.message ?: previousError
-            Timber.e("Privileged shell fallback failed for $packageName: $err")
-            saveLog(uninstallLogDao, packageName, appName, success = false, errorMessage = err)
-            false
-        }
-    }
-
-    suspend fun performSystemUninstall(
-        packageName: String,
-        appName: String,
-        method: SystemAppMethod,
-        executor: PrivilegedExecutor,
-        backendFactory: InstallerBackendFactory,
-        packageUninstaller: PackageUninstaller,
-        uninstallLogDao: UninstallLogDao,
-    ): Boolean {
-        if (method == SystemAppMethod.UninstallForUser0) {
-            try {
-                val session = packageUninstaller.createSession(packageName) {
-                    confirmation = Confirmation.IMMEDIATE
-                    when (executor) {
-                        PrivilegedExecutor.Shizuku -> {
-                            shizuku {
-                                systemApp = true
-                                targetUser = TargetUser(0)
-                            }
-                        }
-                        PrivilegedExecutor.Root -> {
-                            libsu {
-                                systemApp = true
-                                targetUser = TargetUser(0)
-                            }
-                        }
-                    }
-                }
-                when (val ackResult = session.await()) {
-                    Session.State.Succeeded -> {
-                        Timber.d("System app removed via Ackpine $executor/$method: $packageName")
-                        saveLog(uninstallLogDao, packageName, appName, success = true, errorMessage = null)
-                        return true
-                    }
-                    is Session.State.Failed -> {
-                        val reason = ackResult.failure.message?.takeIf { it.isNotBlank() }
-                        Timber.w("Ackpine system app uninstall failed ($executor/$method) for $packageName: $reason, falling back to shell")
-                    }
-                }
-            } catch (e: Exception) {
-                Timber.w(e, "Ackpine system app uninstall error for $packageName, falling back to shell")
-            }
-        }
-
-        val result = when (executor) {
-            PrivilegedExecutor.Root -> backendFactory.uninstallSystemAppViaRoot(packageName, method)
-            PrivilegedExecutor.Shizuku -> ShizukuShellExecutor.uninstallSystemApp(packageName, method)
-        }
-        return if (result.isSuccess) {
-            Timber.d("System app removed via shell $executor/$method: $packageName")
-            saveLog(uninstallLogDao, packageName, appName, success = true, errorMessage = null)
-            true
-        } else {
-            val err = result.exceptionOrNull()?.message ?: "Privileged shell command failed"
-            Timber.e("System app removal failed ($executor/$method) for $packageName: $err")
-            saveLog(uninstallLogDao, packageName, appName, success = false, errorMessage = err)
+            Timber.w(e, "Ackpine session error for $packageName")
+            saveLog(uninstallLogDao, packageName, appName, success = false, errorMessage = e.message ?: "Exception")
             false
         }
     }

@@ -3,7 +3,6 @@ package com.techfox.pixelinstaller.presentation.setting
 import com.techfox.pixelinstaller.core.domain.AppThemePreset
 import com.techfox.pixelinstaller.core.domain.ThemeMode
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
-import com.techfox.pixelinstaller.presentation.install.controller.RootState
 
 const val DEFAULT_INSTALLER_PACKAGE_NAME = "com.android.vending"
 
@@ -37,40 +36,6 @@ data class CommonInstallOptions(
     val dex2oatOptimization: Boolean = false,
 )
 
-fun ShizukuOptions.asCommon() = CommonInstallOptions(
-    replaceExisting = replaceExisting,
-    requestDowngrade = requestDowngrade,
-    grantAllPermissions = grantAllPermissions,
-    allowTest = allowTest,
-    bypassLowTargetSdk = bypassLowTargetSdk,
-    allUsers = allUsers,
-    setInstallSource = setInstallSource,
-    installerPackageName = installerPackageName,
-    allowRestrictedPermissions = allowRestrictedPermissions,
-    dontKillApp = dontKillApp,
-    disableVerification = disableVerification,
-    enableRollback = enableRollback,
-    requestUpdateOwnership = requestUpdateOwnership,
-    dex2oatOptimization = dex2oatOptimization,
-)
-
-fun RootOptions.asCommon() = CommonInstallOptions(
-    replaceExisting = replaceExisting,
-    requestDowngrade = requestDowngrade,
-    grantAllPermissions = grantAllPermissions,
-    allowTest = allowTest,
-    bypassLowTargetSdk = bypassLowTargetSdk,
-    allUsers = allUsers,
-    setInstallSource = setInstallSource,
-    installerPackageName = installerPackageName,
-    allowRestrictedPermissions = allowRestrictedPermissions,
-    dontKillApp = dontKillApp,
-    disableVerification = disableVerification,
-    enableRollback = enableRollback,
-    requestUpdateOwnership = requestUpdateOwnership,
-    dex2oatOptimization = dex2oatOptimization,
-)
-
 enum class SecurityLevel {
     Normal,
     Strict;
@@ -82,57 +47,6 @@ enum class SecurityLevel {
     }
 }
 
-enum class InstallMode {
-    DEFAULT,
-    SHIZUKU,
-    DHIZUKU,
-    ROOT,
-    CUSTOM,
-    MICROG;
-
-    companion object {
-        fun from(
-            useShizuku: Boolean,
-            useRoot: Boolean,
-            useDhizuku: Boolean = false,
-            useCustomAuthorizer: Boolean = false,
-            useMicroG: Boolean = false,
-        ): InstallMode = when {
-            useCustomAuthorizer -> CUSTOM
-            useDhizuku -> DHIZUKU
-            useRoot -> ROOT
-            useShizuku -> SHIZUKU
-            useMicroG -> MICROG
-            else -> DEFAULT
-        }
-
-        fun resolveEffective(
-            configuredMode: InstallMode,
-            shizukuState: ShizukuState,
-            rootState: RootState,
-            dhizukuState: com.techfox.pixelinstaller.util.DhizukuState,
-            isMicroGAvailable: Boolean,
-            isSystemInstallerFrozen: Boolean,
-        ): InstallMode {
-            return when {
-                configuredMode == MICROG && isMicroGAvailable -> MICROG
-                configuredMode == CUSTOM -> CUSTOM
-                configuredMode == ROOT && (rootState == RootState.READY || rootState == RootState.UNKNOWN) -> ROOT
-                configuredMode == SHIZUKU && shizukuState == ShizukuState.READY -> SHIZUKU
-                configuredMode == DHIZUKU && dhizukuState == com.techfox.pixelinstaller.util.DhizukuState.READY -> DHIZUKU
-                configuredMode == DEFAULT && !isSystemInstallerFrozen -> DEFAULT
-                isSystemInstallerFrozen -> when {
-                    shizukuState == ShizukuState.READY -> SHIZUKU
-                    rootState == RootState.READY || rootState == RootState.UNKNOWN -> ROOT
-                    dhizukuState == com.techfox.pixelinstaller.util.DhizukuState.READY -> DHIZUKU
-                    else -> DEFAULT
-                }
-                else -> DEFAULT
-            }
-        }
-    }
-}
-
 enum class ShizukuState {
     NOT_INSTALLED,   // no Shizuku app and no Sui — nothing to talk to
     NOT_RUNNING,     // Shizuku app installed but service not started (binder dead)
@@ -141,61 +55,16 @@ enum class ShizukuState {
     READY,           // binder alive, permission granted
 }
 
-data class ShizukuOptions(
-    val bypassLowTargetSdk: Boolean = false,
-    val allowTest: Boolean = false,
-    val replaceExisting: Boolean = true,
-    val requestDowngrade: Boolean = false,
-    val grantAllPermissions: Boolean = false,
-    val allUsers: Boolean = false,
-    val setInstallSource: Boolean = false,
-    val installerPackageName: String = DEFAULT_INSTALLER_PACKAGE_NAME,
-    val allowRestrictedPermissions: Boolean = false,
-    val dontKillApp: Boolean = false,
-    val disableVerification: Boolean = false,
-    val enableRollback: Boolean = false,
-    val requestUpdateOwnership: Boolean = false,
-    val uninstallKeepData: Boolean = false,
-    val uninstallAllUsers: Boolean = false,
-    val uninstallDeleteSystemApp: Boolean = false,
-    val dex2oatOptimization: Boolean = false,
-)
-
-data class RootOptions(
-    val bypassLowTargetSdk: Boolean = false,
-    val allowTest: Boolean = false,
-    val replaceExisting: Boolean = true,
-    val requestDowngrade: Boolean = false,
-    val grantAllPermissions: Boolean = false,
-    val allUsers: Boolean = false,
-    val setInstallSource: Boolean = false,
-    val installerPackageName: String = DEFAULT_INSTALLER_PACKAGE_NAME,
-    val allowRestrictedPermissions: Boolean = false,
-    val dontKillApp: Boolean = false,
-    val disableVerification: Boolean = false,
-    val enableRollback: Boolean = false,
-    val requestUpdateOwnership: Boolean = false,
-    val dex2oatOptimization: Boolean = false,
-)
-
 data class SettingUiState(
     val isLoading: Boolean = true,
     val themeMode: ThemeMode = ThemeMode.System,
     val dynamicColor: Boolean = false,
     val amoledMode: Boolean = false,
     val themePreset: AppThemePreset = AppThemePreset.Orange,
-    val useShizuku: Boolean = false,
-    val useRoot: Boolean = false,
     val virusTotalApiKey: String = "",
     val virusTotalDisabled: Boolean = false,
     val deleteApkAfterInstall: Boolean = false,
     val autoOpenAfterInstall: Boolean = false,
-    val shizukuState: ShizukuState = ShizukuState.NOT_INSTALLED,
-    val shizukuAvailable: Boolean = false,
-    val shizukuOptions: ShizukuOptions = ShizukuOptions(),
-    val rootSupported: Boolean = false,
-    val rootState: RootState = RootState.UNAVAILABLE,
-    val rootOptions: RootOptions = RootOptions(),
     val syncOptions: SyncOptions = SyncOptions(),
     val appVersion: String = "",
     val biometricLockInstall: Boolean = false,
@@ -213,10 +82,6 @@ data class SettingUiState(
     val isDefaultInstaller: Boolean = false,
     val isDefaultUninstaller: Boolean = false,
     val selectedLanguage: String = "",
-    val useCustomAuthorizer: Boolean = false,
-    val customAuthorizerCommand: String = "",
-    val useMicroG: Boolean = false,
-    val backendPriority: List<com.techfox.pixelinstaller.domain.model.InstallBackend> = com.techfox.pixelinstaller.domain.model.InstallBackend.DEFAULT_ORDER,
     /**
      * True when the device has at least one biometric or device-credential enrolled.
      * Used to inform the user that the toggles will be no-ops until they

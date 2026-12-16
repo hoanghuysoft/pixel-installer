@@ -60,7 +60,6 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallActivityHelper
 import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallFallbackDialog
-import com.techfox.pixelinstaller.util.ShizukuServices
 import androidx.fragment.app.FragmentActivity
 import timber.log.Timber
 import java.io.FileNotFoundException
@@ -468,15 +467,7 @@ class DialogInstallActivity : FragmentActivity() {
                             viewModel.confirmInstall(trackDialogTarget = true, keepApk = keepApk)
                         }
                     },
-                    onOpenApp = if (backendName == "Shizuku") {
-                        {
-                            pendingFallbackBackend = null
-                            context.packageManager.getLaunchIntentForPackage(ShizukuServices.SHIZUKU_PACKAGE)?.let {
-                                it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                runCatching { context.startActivity(it) }
-                            }
-                        }
-                    } else null,
+                    onOpenApp = null,
                     onDismiss = {
                         pendingFallbackBackend = null
                     },

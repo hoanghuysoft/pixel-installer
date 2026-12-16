@@ -3,8 +3,6 @@ package com.techfox.pixelinstaller.domain.backup
 import android.content.Context
 import androidx.biometric.BiometricManager
 import androidx.datastore.preferences.core.edit
-import com.topjohnwu.superuser.Shell
-import rikka.shizuku.Shizuku
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.BuildConfig
@@ -259,12 +257,6 @@ class BackupRestoreManager(
                     BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK,
                 ) == BiometricManager.BIOMETRIC_SUCCESS
             }.getOrDefault(false)
-            val canUseShizuku = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
-            val canUseRoot = runCatching { Shell.isAppGrantedRoot() == true }.getOrDefault(false)
-            val canUseDhizuku = runCatching {
-                context.packageManager.getPackageInfo("com.rosan.dhizuku", 0)
-                true
-            }.getOrDefault(false)
             context.dataStore.edit { prefs ->
                 s.themeMode?.let { prefs[PreferencesKeys.THEME_MODE] = it; prefs[SharedPrefsKeys.THEME_MODE] = it }
                 s.dynamicColor?.let { prefs[PreferencesKeys.DYNAMIC_COLOR] = it; prefs[SharedPrefsKeys.DYNAMIC_COLOR] = it }
@@ -274,12 +266,6 @@ class BackupRestoreManager(
                 s.strictVirusTotalCheck?.let { prefs[PreferencesKeys.STRICT_VIRUSTOTAL_CHECK] = it; prefs[SharedPrefsKeys.STRICT_VIRUSTOTAL_CHECK] = it }
                 s.virusTotalDisabled?.let { prefs[PreferencesKeys.DISABLE_VIRUSTOTAL] = it }
                 s.securityLevel?.let { prefs[PreferencesKeys.SECURITY_LEVEL] = it; prefs[SharedPrefsKeys.SECURITY_LEVEL] = it }
-                s.useShizuku?.let { prefs[PreferencesKeys.USE_SHIZUKU] = it && canUseShizuku }
-                s.useRoot?.let { prefs[PreferencesKeys.USE_ROOT] = it && canUseRoot }
-                s.useDhizuku?.let { prefs[PreferencesKeys.USE_DHIZUKU] = it && canUseDhizuku }
-                s.useCustomAuthorizer?.let { prefs[PreferencesKeys.USE_CUSTOM_AUTHORIZER] = it }
-                s.useMicrog?.let { prefs[PreferencesKeys.USE_MICROG] = it }
-                s.customAuthorizerCommand?.let { prefs[PreferencesKeys.CUSTOM_AUTHORIZER_COMMAND] = it }
                 s.installUserId?.let { prefs[PreferencesKeys.INSTALL_USER_ID] = it }
                 s.deleteApkAfterInstall?.let { prefs[PreferencesKeys.DELETE_APK_AFTER_INSTALL] = it }
                 s.autoOpenAfterInstall?.let { prefs[PreferencesKeys.AUTO_OPEN_AFTER_INSTALL] = it }
@@ -290,39 +276,6 @@ class BackupRestoreManager(
                 s.autoApproveCallerApps?.let { prefs[PreferencesKeys.AUTO_APPROVE_CALLER_APPS] = it }
                 s.autoApprovePackages?.let { prefs[PreferencesKeys.AUTO_APPROVE_PACKAGES] = it }
                 s.showDownloadTab?.let { prefs[PreferencesKeys.SHOW_DOWNLOAD_TAB] = it }
-
-                // Shizuku
-                s.shizukuBypassLowTargetSdk?.let { prefs[PreferencesKeys.SHIZUKU_BYPASS_LOW_TARGET_SDK] = it }
-                s.shizukuAllowTest?.let { prefs[PreferencesKeys.SHIZUKU_ALLOW_TEST] = it }
-                s.shizukuReplaceExisting?.let { prefs[PreferencesKeys.SHIZUKU_REPLACE_EXISTING] = it }
-                s.shizukuRequestDowngrade?.let { prefs[PreferencesKeys.SHIZUKU_REQUEST_DOWNGRADE] = it }
-                s.shizukuGrantAllPermissions?.let { prefs[PreferencesKeys.SHIZUKU_GRANT_ALL_PERMISSIONS] = it }
-                s.shizukuAllUsers?.let { prefs[PreferencesKeys.SHIZUKU_ALL_USERS] = it }
-                s.shizukuSetInstallSource?.let { prefs[PreferencesKeys.SHIZUKU_SET_INSTALL_SOURCE] = it }
-                s.shizukuInstallerPackageName?.let { prefs[PreferencesKeys.SHIZUKU_INSTALLER_PACKAGE_NAME] = it }
-                s.shizukuAllowRestrictedPermissions?.let { prefs[PreferencesKeys.SHIZUKU_ALLOW_RESTRICTED_PERMISSIONS] = it }
-                s.shizukuDontKillApp?.let { prefs[PreferencesKeys.SHIZUKU_DONT_KILL_APP] = it }
-                s.shizukuDisableVerification?.let { prefs[PreferencesKeys.SHIZUKU_DISABLE_VERIFICATION] = it }
-                s.shizukuEnableRollback?.let { prefs[PreferencesKeys.SHIZUKU_ENABLE_ROLLBACK] = it }
-                s.shizukuRequestUpdateOwnership?.let { prefs[PreferencesKeys.SHIZUKU_REQUEST_UPDATE_OWNERSHIP] = it }
-                s.shizukuUninstallKeepData?.let { prefs[PreferencesKeys.SHIZUKU_UNINSTALL_KEEP_DATA] = it }
-                s.shizukuUninstallAllUsers?.let { prefs[PreferencesKeys.SHIZUKU_UNINSTALL_ALL_USERS] = it }
-                s.dhizukuRequestDowngrade?.let { prefs[PreferencesKeys.DHIZUKU_REQUEST_DOWNGRADE] = it }
-
-                // Root
-                s.rootBypassLowTargetSdk?.let { prefs[PreferencesKeys.ROOT_BYPASS_LOW_TARGET_SDK] = it }
-                s.rootAllowTest?.let { prefs[PreferencesKeys.ROOT_ALLOW_TEST] = it }
-                s.rootReplaceExisting?.let { prefs[PreferencesKeys.ROOT_REPLACE_EXISTING] = it }
-                s.rootRequestDowngrade?.let { prefs[PreferencesKeys.ROOT_REQUEST_DOWNGRADE] = it }
-                s.rootGrantAllPermissions?.let { prefs[PreferencesKeys.ROOT_GRANT_ALL_PERMISSIONS] = it }
-                s.rootAllUsers?.let { prefs[PreferencesKeys.ROOT_ALL_USERS] = it }
-                s.rootSetInstallSource?.let { prefs[PreferencesKeys.ROOT_SET_INSTALL_SOURCE] = it }
-                s.rootInstallerPackageName?.let { prefs[PreferencesKeys.ROOT_INSTALLER_PACKAGE_NAME] = it }
-                s.rootAllowRestrictedPermissions?.let { prefs[PreferencesKeys.ROOT_ALLOW_RESTRICTED_PERMISSIONS] = it }
-                s.rootDontKillApp?.let { prefs[PreferencesKeys.ROOT_DONT_KILL_APP] = it }
-                s.rootDisableVerification?.let { prefs[PreferencesKeys.ROOT_DISABLE_VERIFICATION] = it }
-                s.rootEnableRollback?.let { prefs[PreferencesKeys.ROOT_ENABLE_ROLLBACK] = it }
-                s.rootRequestUpdateOwnership?.let { prefs[PreferencesKeys.ROOT_REQUEST_UPDATE_OWNERSHIP] = it }
 
                 // Overrides, Profiles & Blacklist
                 s.installerOverrides?.let { prefs[PreferencesKeys.INSTALLER_OVERRIDES] = it }

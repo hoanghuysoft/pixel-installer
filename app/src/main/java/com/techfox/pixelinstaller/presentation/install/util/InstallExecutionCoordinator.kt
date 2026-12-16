@@ -13,9 +13,6 @@ import com.techfox.pixelinstaller.presentation.install.BatchApkEntry
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
 import com.techfox.pixelinstaller.presentation.install.ObbEntry
 import com.techfox.pixelinstaller.presentation.install.controller.BaseInstallController
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
-import com.techfox.pixelinstaller.presentation.install.controller.ManualInstallController
-import com.techfox.pixelinstaller.presentation.install.controller.ShizukuShellExecutor
 import com.techfox.pixelinstaller.presentation.install.dialog.isDowngrade
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import com.techfox.pixelinstaller.telemetry.Telemetry
@@ -24,7 +21,6 @@ import com.techfox.pixelinstaller.util.extension.getDisplayName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.UUID
@@ -45,9 +41,6 @@ object InstallExecutionCoordinator {
         attachedObbs: List<AttachedObb>,
         currentProfileId: String?,
         abiOverride: String? = null,
-        rootController: BaseInstallController?,
-        backendFactory: InstallerBackendFactory,
-        manualController: ManualInstallController,
         resolveActiveController: suspend (String?) -> BaseInstallController,
         onDialogTargetCreated: (DialogTarget) -> Unit,
         onCopyObbs: suspend (Uri?, List<ObbEntry>, List<AttachedObb>, String, String) -> Unit,
@@ -62,29 +55,17 @@ object InstallExecutionCoordinator {
         val iconPath = InstallSessionManager.cacheIcon(application, apkInfo)
         val deleteAfterInstall = InstallSessionManager.readDeleteApkPref(application) && !keepApk
         val controller = resolveActiveController(currentProfileId)
-        val configuredBackend = profile?.preferredBackend ?: when {
-            prefs?.get(PreferencesKeys.USE_SHIZUKU) == true || prefs?.get(PreferencesKeys.SHIZUKU_SET_INSTALL_SOURCE) == true -> "Shizuku"
-            prefs?.get(PreferencesKeys.USE_ROOT) == true || prefs?.get(PreferencesKeys.ROOT_SET_INSTALL_SOURCE) == true -> "Root"
-            prefs?.get(PreferencesKeys.USE_DHIZUKU) == true -> "Dhizuku"
-            prefs?.get(PreferencesKeys.USE_CUSTOM_AUTHORIZER) == true -> "Custom"
-            prefs?.get(PreferencesKeys.USE_MICROG) == true -> "MicroG"
-            else -> "Default"
-        }
-        if (configuredBackend != "Default" && controller is com.techfox.pixelinstaller.presentation.install.controller.DefaultInstallController) {
+        // Only the default system installer remains; a stored profile preference
+        // for a removed backend is ignored.
+        val backendName = "Default"
+        if (profile?.preferredBackend != null && profile.preferredBackend != "Default") {
             withContext(Dispatchers.Main) {
                 android.widget.Toast.makeText(
                     application,
-                    application.getString(R.string.install_engine_fallback_toast, configuredBackend),
+                    application.getString(R.string.install_engine_fallback_toast, profile.preferredBackend),
                     android.widget.Toast.LENGTH_LONG,
                 ).show()
             }
-        }
-        val backendName = profile?.preferredBackend ?: when (controller) {
-            rootController -> "Root"
-            is com.techfox.pixelinstaller.presentation.install.controller.ShizukuInstallController -> "Shizuku"
-            is com.techfox.pixelinstaller.presentation.install.controller.DhizukuInstallController -> "Dhizuku"
-            is com.techfox.pixelinstaller.presentation.install.controller.ManualInstallController -> "Manual"
-            else -> "Default"
         }
         val opType = when {
             apkInfo?.installedVersionCode == null || apkInfo.installedVersionCode == 0L -> "INSTALL"
@@ -113,21 +94,13 @@ object InstallExecutionCoordinator {
         )
         val hasZipObbs = obbEntries.isNotEmpty() && originalUri != null
         val hasAttachedObbs = attachedObbs.isNotEmpty()
-        val dex2oatEnabled = prefs?.get(PreferencesKeys.DEX2OAT_OPTIMIZATION) ?: false
         val pkg = apkInfo?.packageName
         val appName = apkInfo?.appName?.ifBlank { pkg.orEmpty() } ?: pkg.orEmpty()
-        val isPrivilegedBackend = backendName == "Shizuku" || backendName == "Root"
-
-        val onSuccess: (suspend () -> Unit)? = if (apkInfo != null && (hasZipObbs || hasAttachedObbs || (dex2oatEnabled && isPrivilegedBackend))) {
+        val onSuccess: (suspend () -> Unit)? = if (apkInfo != null && (hasZipObbs || hasAttachedObbs)) {
             val callback: suspend () -> Unit = {
-                if (hasZipObbs || hasAttachedObbs) {
-                    com.techfox.pixelinstaller.domain.stats.UserStatsTracker.recordObbInstall(application)
-                    com.techfox.pixelinstaller.review.ReviewGate.markComplexInstall(application)
-                    onCopyObbs(originalUri, obbEntries, attachedObbs, pkg.orEmpty(), appName)
-                }
-                if (dex2oatEnabled && isPrivilegedBackend && !pkg.isNullOrBlank()) {
-                    triggerDex2oatOptimization(application, pkg, appName, backendName, backendFactory, appScope)
-                }
+                com.techfox.pixelinstaller.domain.stats.UserStatsTracker.recordObbInstall(application)
+                com.techfox.pixelinstaller.review.ReviewGate.markComplexInstall(application)
+                onCopyObbs(originalUri, obbEntries, attachedObbs, pkg.orEmpty(), appName)
             }
             callback
         } else {
@@ -138,54 +111,23 @@ object InstallExecutionCoordinator {
         val nameForTarget = apkInfo?.appName.orEmpty().ifBlank { fileName }
         val targetedUserId = profile?.targetUserId ?: prefs?.get(PreferencesKeys.INSTALL_USER_ID)
         if (targetedUserId != null) {
-            val targetedBackend = InstallSessionManager.resolveTargetedBackend(
-                preferred = profile?.preferredBackend,
-                rootController = rootController,
-                backendFactory = backendFactory,
-                targetUserId = targetedUserId,
-                context = application,
-            )
-            if (targetedBackend == null) {
-                val errorRes = if (com.techfox.pixelinstaller.presentation.install.isKnoxOrSecureFolder(targetedUserId)) {
-                    R.string.install_targeted_knox_requires_root
-                } else {
-                    R.string.install_targeted_no_backend
-                }
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(application, application.getString(errorRes), Toast.LENGTH_LONG).show()
-                }
-                if (onFailed != null) {
-                    onFailed(application.getString(errorRes))
-                } else {
-                    onAbort?.invoke()
-                }
-                return
+            // Installing into a specific user/profile needs a privileged backend,
+            // and all of them were removed. Fail with the same message as before
+            // instead of silently installing into the current user.
+            val errorRes = if (com.techfox.pixelinstaller.presentation.install.isKnoxOrSecureFolder(targetedUserId)) {
+                R.string.install_targeted_knox_requires_root
+            } else {
+                R.string.install_targeted_no_backend
             }
-            onStarted?.invoke()
-            manualController.installTargeted(
-                uris = uris,
-                sessionData = sessionData,
-                userId = targetedUserId,
-                backend = targetedBackend,
-                scope = appScope,
-                originalUri = originalUri,
-                deleteAfterInstall = deleteAfterInstall,
-                onSessionCreated = { realId ->
-                    if (trackDialogTarget) {
-                        onDialogTargetCreated(
-                            DialogTarget(
-                                sessionId = realId,
-                                packageName = pkgForTarget,
-                                appName = nameForTarget,
-                                iconPath = iconPath,
-                                apkUri = originalUri,
-                                deleteAfterInstall = deleteAfterInstall,
-                            )
-                        )
-                    }
-                    onSessionTracked?.invoke(realId, pkgForTarget, nameForTarget, iconPath)
-                },
-            )
+            withContext(Dispatchers.Main) {
+                Toast.makeText(application, application.getString(errorRes), Toast.LENGTH_LONG).show()
+            }
+            if (onFailed != null) {
+                onFailed(application.getString(errorRes))
+            } else {
+                onAbort?.invoke()
+            }
+            return
         } else {
             InstallSessionManager.writeProfileFlags(application, profile)
             onStarted?.invoke()
@@ -222,7 +164,6 @@ object InstallExecutionCoordinator {
         scope: CoroutineScope,
         picked: List<BatchApkEntry>,
         currentProfileId: String?,
-        backendFactory: InstallerBackendFactory? = null,
         resolveActiveController: suspend (String?) -> BaseInstallController,
         onSessionTracked: ((UUID, String, String, String?) -> Unit)? = null,
     ) {
@@ -233,13 +174,7 @@ object InstallExecutionCoordinator {
         val profile = ProfileManager.parseProfiles(prefs?.get(PreferencesKeys.INSTALLER_PROFILES)).find { it.id == currentProfileId }
         InstallSessionManager.writeProfileFlags(application, profile)
         val controller = resolveActiveController(currentProfileId)
-        val backendName = profile?.preferredBackend ?: when (controller) {
-            is com.techfox.pixelinstaller.presentation.install.controller.ShizukuInstallController -> "Shizuku"
-            is com.techfox.pixelinstaller.presentation.install.controller.RootInstallController -> "Root"
-            else -> "Default"
-        }
-        val dex2oatEnabled = prefs?.get(PreferencesKeys.DEX2OAT_OPTIMIZATION) ?: false
-        val isPrivilegedBackend = backendName == "Shizuku" || backendName == "Root"
+        val backendName = "Default"
 
         for (entry in picked) {
             val iconPath = InstallSessionManager.cacheIcon(application, entry.apkInfo)
@@ -266,18 +201,7 @@ object InstallExecutionCoordinator {
                 filePath = entry.uri.path,
                 sha256 = entry.apkInfo.sha256,
             )
-            val batchOnSuccess: (suspend () -> Unit)? = if (dex2oatEnabled && isPrivilegedBackend && backendFactory != null) {
-                {
-                    triggerDex2oatOptimization(
-                        application = application,
-                        packageName = entry.apkInfo.packageName,
-                        appName = entry.apkInfo.appName,
-                        backendName = backendName,
-                        backendFactory = backendFactory,
-                        scope = scope,
-                    )
-                }
-            } else null
+            val batchOnSuccess: (suspend () -> Unit)? = null
 
             val pkgName = entry.apkInfo.packageName
             val appLabel = entry.apkInfo.appName.ifBlank { entry.fileName }
@@ -351,40 +275,4 @@ object InstallExecutionCoordinator {
         }
     }
 
-    private fun triggerDex2oatOptimization(
-        application: Application,
-        packageName: String,
-        appName: String,
-        backendName: String,
-        backendFactory: InstallerBackendFactory,
-        scope: CoroutineScope,
-    ) {
-        scope.launch(Dispatchers.IO) {
-            Timber.i("Triggering dex2oat optimization for $packageName ($backendName)")
-            withContext(Dispatchers.Main) {
-                Toast.makeText(
-                    application,
-                    application.getString(R.string.install_optimizing_dex2oat, appName),
-                    Toast.LENGTH_SHORT,
-                ).show()
-            }
-            val result = if (backendName == "Shizuku") {
-                ShizukuShellExecutor.compilePackage(packageName)
-            } else {
-                backendFactory.compilePackageViaRoot(packageName)
-            }
-            result.onSuccess {
-                Timber.i("Dex2oat optimization completed for $packageName: $it")
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(
-                        application,
-                        application.getString(R.string.install_optimized_dex2oat, appName),
-                        Toast.LENGTH_SHORT,
-                    ).show()
-                }
-            }.onFailure { e ->
-                Timber.w(e, "Dex2oat optimization failed for $packageName")
-            }
-        }
-    }
 }

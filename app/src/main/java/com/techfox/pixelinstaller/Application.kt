@@ -7,8 +7,6 @@ import coil3.SingletonImageLoader
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import com.techfox.pixelinstaller.di.appModule
 import com.techfox.pixelinstaller.di.flavorModule
-import com.techfox.pixelinstaller.presentation.install.controller.BackendSelfHeal
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.network.VirusDetecHttpHelper
@@ -22,8 +20,6 @@ import com.techfox.pixelinstaller.telemetry.createTelemetrySink
 import com.techfox.pixelinstaller.core.ui.ApkFileIconFetcher
 import com.techfox.pixelinstaller.util.AppIconFetcher
 import com.techfox.pixelinstaller.util.CrashHandler
-import com.topjohnwu.superuser.Shell
-import eu.darken.porter.bridge.PorterShizukuBridge
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -86,21 +82,6 @@ class App : Application(), SingletonImageLoader.Factory {
             }
         }
 
-        // libsu setup MUST run before the first Shell.getShell() (ackpine's libsu plugin and
-        // our RootServices both rely on it). A companion init runs at class-load, before
-        // onCreate and any shell use. MOUNT_MASTER so install/uninstall changes apply in the
-        // global mount namespace; without an explicit builder libsu's first shell could be
-        // created non-root and cached, making root installs silently fall back to the system
-        // PackageInstaller (the "shows a confirm dialog like PackageInstaller" bug). #82
-        Shell.enableVerboseLogging = BuildConfig.DEBUG
-        Shell.setDefaultBuilder(
-            Shell.Builder.create()
-                .setFlags(Shell.FLAG_MOUNT_MASTER)
-                .setTimeout(10),
-        )
-    }
-
-    private val backendFactory: InstallerBackendFactory by inject()
     private val billingManager: com.techfox.pixelinstaller.core.billing.BillingManager by inject()
 
     override fun onCreate() {
@@ -126,17 +107,12 @@ class App : Application(), SingletonImageLoader.Factory {
             modules(appModule, flavorModule)
         }
         billingManager.startConnection()
-        // Once connected, a running Porter serves the Shizuku API, so the self-heal below and every
-        // Shizuku backend see it as their Shizuku server.
-        PorterShizukuBridge.start(CoroutineScope(SupervisorJob() + Dispatchers.Default))
-        // Self-heal stale install-method prefs (Root revoked, Shizuku not running). Runs
-        // once per process on a background dispatcher; never blocks app start.
+        // Runs once per process on a background dispatcher; never blocks app start.
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             applyTelemetryPreference()
             // Stamps the install date on first run — the review gate refuses to ask
             // anyone who has had the app for less than a few days.
             ReviewGate.rememberFirstLaunch(this@App)
-            BackendSelfHeal.runOnce(this@App, backendFactory)
             com.techfox.pixelinstaller.domain.scanner.DexTrackerScanner.getOrLoadRules(this@App)
             com.techfox.pixelinstaller.domain.pro.ProTrialManager.checkAndGrantNewUserTrial(this@App)
             com.techfox.pixelinstaller.core.network.sync.CloudSyncSessionRefresher.refreshIfSignedIn(this@App)
@@ -150,8 +126,8 @@ class App : Application(), SingletonImageLoader.Factory {
      * is what makes the *preference* authoritative, including after a restore onto a new device
      * where the preference travelled but Firebase's own state did not. Absent means on.
      *
-     * Runs before [BackendSelfHeal] in the same coroutine deliberately: self-heal is the first
-     * thing that reports, and it must not report on a build the user opted out of.
+     * Runs first in the same coroutine deliberately: nothing here reports before the
+     * user's telemetry preference is applied.
      */
     private suspend fun applyTelemetryPreference() {
         if (!Telemetry.isCollecting) return

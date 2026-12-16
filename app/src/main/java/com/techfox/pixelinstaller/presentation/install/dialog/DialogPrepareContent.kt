@@ -59,7 +59,6 @@ import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.ApkInfo
-import com.techfox.pixelinstaller.presentation.composable.InstallerModeBadge
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
 import com.techfox.pixelinstaller.presentation.install.components.UpdateDiffDialogPill
 import com.techfox.pixelinstaller.presentation.install.dialog.AbiIncompatibleDialog

@@ -11,14 +11,12 @@ import android.os.StatFs
 import android.util.Log
 import androidx.core.content.FileProvider
 import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.core.util.RootShell
 import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext
-import rikka.shizuku.Shizuku
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date

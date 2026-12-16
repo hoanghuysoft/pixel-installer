@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.AdminPanelSettings
@@ -28,16 +26,10 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.DriveFileRenameOutline
 import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Storefront
-import com.techfox.pixelinstaller.domain.model.BackendIcon
-import com.techfox.pixelinstaller.domain.model.InstallBackend
 import com.techfox.pixelinstaller.presentation.setting.profile.PackageNamePickerDialog
-import com.techfox.pixelinstaller.util.DhizukuCompat
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -87,7 +79,6 @@ fun ProfileEditScreen(
     
     var name by remember { mutableStateOf("") }
     var installerPkg by remember { mutableStateOf("") }
-    var backend by remember { mutableStateOf("Default") }
     var flags by remember { mutableStateOf(ProfileFlagsState()) }
     var showInstallerPicker by remember { mutableStateOf(false) }
 
@@ -104,7 +95,6 @@ fun ProfileEditScreen(
         originalProfile?.let {
             name = it.name
             installerPkg = it.installerPackageName ?: ""
-            backend = it.preferredBackend ?: "Default"
             flags = ProfileFlagsState(
                 replaceExisting = it.replaceExisting,
                 allowTest = it.allowTest,
@@ -131,10 +121,6 @@ fun ProfileEditScreen(
         installerPkg = installerPkg,
         onInstallerPkgChange = { installerPkg = it },
         onOpenInstallerPicker = { showInstallerPicker = true },
-        backend = backend,
-        onBackendChange = { backend = it },
-        rootSupported = uiState.rootSupported,
-        rootState = uiState.rootState,
         flags = flags,
         onFlagsChange = { flags = it },
         onBack = { (context as? android.app.Activity)?.finish() },
@@ -144,7 +130,7 @@ fun ProfileEditScreen(
                 val profile = (originalProfile ?: InstallerProfile(id = UUID.randomUUID().toString(), name = "")).copy(
                     name = name,
                     installerPackageName = installerPkg.ifBlank { null },
-                    preferredBackend = if (backend == "Default") null else backend,
+                    preferredBackend = null,
                     replaceExisting = flags.replaceExisting,
                     allowTest = flags.allowTest,
                     requestDowngrade = flags.requestDowngrade,
@@ -189,10 +175,6 @@ private fun ProfileEditUi(
     installerPkg: String,
     onInstallerPkgChange: (String) -> Unit,
     onOpenInstallerPicker: () -> Unit,
-    backend: String,
-    onBackendChange: (String) -> Unit,
-    rootSupported: Boolean,
-    rootState: com.techfox.pixelinstaller.presentation.install.controller.RootState,
     flags: ProfileFlagsState,
     onFlagsChange: (ProfileFlagsState) -> Unit,
     onBack: () -> Unit,
@@ -287,79 +269,6 @@ private fun ProfileEditUi(
                             },
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)
                         )
-                    }
-                }
-            }
-
-            item {
-                SettingsSection(
-                    title = stringResource(R.string.setting_install_mode_title),
-                    icon = Icons.Rounded.Layers
-                ) {
-                    // Mirrors the main Settings install-mode picker: segmented row, Root
-                    // dimmed when no su binary on this device, hidden entirely on store
-                    // flavor (which has no libsu).
-                    val rootSelectable = rootState == com.techfox.pixelinstaller.presentation.install.controller.RootState.READY ||
-                        rootState == com.techfox.pixelinstaller.presentation.install.controller.RootState.DENIED ||
-                        rootState == com.techfox.pixelinstaller.presentation.install.controller.RootState.UNKNOWN
-                    val options = buildList {
-                        add("Default")
-                        add("Shizuku")
-                        if (DhizukuCompat.isSupported) {
-                            add("Dhizuku")
-                        }
-                        if (rootSupported) add("Root")
-                        add("Custom")
-                        add("MicroG")
-                    }
-                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            options.forEach { b ->
-                                val enabled = b != "Root" || rootSelectable
-                                val selected = backend == b
-                                FilterChip(
-                                    selected = selected,
-                                    onClick = { if (backend != b) onBackendChange(b) },
-                                    enabled = enabled,
-                                    label = {
-                                        Text(
-                                            text = when (b) {
-                                                "Default" -> stringResource(R.string.setting_install_mode_default)
-                                                "Shizuku" -> stringResource(R.string.setting_install_mode_shizuku)
-                                                "Dhizuku" -> stringResource(R.string.setting_install_mode_dhizuku)
-                                                "Root" -> stringResource(R.string.setting_install_mode_root)
-                                                "MicroG" -> stringResource(R.string.installer_mode_microg)
-                                                else -> stringResource(R.string.setting_install_mode_custom)
-                                            },
-                                        )
-                                    },
-                                    leadingIcon = {
-                                        val installBackend = when (b) {
-                                            "Default" -> InstallBackend.DEFAULT
-                                            "Shizuku" -> InstallBackend.SHIZUKU
-                                            "Dhizuku" -> InstallBackend.DHIZUKU
-                                            "Root" -> InstallBackend.ROOT
-                                            "MicroG" -> InstallBackend.MICROG
-                                            else -> InstallBackend.CUSTOM
-                                        }
-                                        BackendIcon(
-                                            backend = installBackend,
-                                            modifier = Modifier.size(FilterChipDefaults.IconSize),
-                                        )
-                                    },
-                                    shape = RoundedCornerShape(12.dp),
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    ),
-                                )
-                            }
-                        }
                     }
                 }
             }

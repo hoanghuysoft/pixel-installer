@@ -7,11 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.datastore.preferences.core.Preferences
-import com.techfox.pixelinstaller.domain.manager.ProfileManager
 import com.techfox.pixelinstaller.presentation.install.InstallViewModel
-import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
-import com.techfox.pixelinstaller.util.DhizukuCompat
-import com.techfox.pixelinstaller.util.MicroGCompat
 import com.techfox.pixelinstaller.core.util.PermissionMonitor
 import com.techfox.pixelinstaller.core.util.PermissionSettingsHelper
 import com.techfox.pixelinstaller.presentation.install.util.InstallSessionManager
@@ -42,32 +38,21 @@ object DialogInstallActivityHelper {
         context: Context,
         prefs: Preferences?,
         profileId: String? = null,
-    ): Boolean = !InstallSessionManager.requiresInstallPermission(context, prefs, profileId) ||
+    ): Boolean = !InstallSessionManager.requiresInstallPermission(context) ||
         Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
         context.packageManager.canRequestPackageInstalls()
 
+    /**
+     * Only the Default backend exists, and it is always ready. The profile
+     * / preference backend selection is gone; the return shape is kept so
+     * [DialogInstallActivity] keeps compiling.
+     */
     fun resolveBackendAndReadiness(
         context: Context,
         prefs: Preferences?,
         selectedProfileId: String?,
     ): Pair<String, Boolean> {
-        val profiles = ProfileManager.parseProfiles(prefs?.get(PreferencesKeys.INSTALLER_PROFILES))
-        val profile = profiles.find { it.id == selectedProfileId }
-        val configuredBackend = profile?.preferredBackend ?: when {
-            prefs?.get(PreferencesKeys.USE_SHIZUKU) == true -> "Shizuku"
-            prefs?.get(PreferencesKeys.USE_ROOT) == true -> "Root"
-            prefs?.get(PreferencesKeys.USE_DHIZUKU) == true -> "Dhizuku"
-            prefs?.get(PreferencesKeys.USE_CUSTOM_AUTHORIZER) == true -> "Custom"
-            prefs?.get(PreferencesKeys.USE_MICROG) == true -> "MicroG"
-            else -> "Default"
-        }
-        val isBackendReady = when (configuredBackend) {
-            "Shizuku" -> InstallSessionManager.isShizukuReadyForInstall(context)
-            "Dhizuku" -> DhizukuCompat.isReady(context)
-            "MicroG" -> MicroGCompat.isAvailable(context)
-            else -> true
-        }
-        return configuredBackend to isBackendReady
+        return "Default" to true
     }
 
     fun openInstallPermissionSettings(activity: Activity) {

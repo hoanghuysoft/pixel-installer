@@ -1,8 +1,6 @@
 package com.techfox.pixelinstaller.presentation.manage
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.Button
@@ -26,10 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,29 +35,33 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 import com.techfox.pixelinstaller.util.AppIconData
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 
 
+/**
+ * System-app uninstall now only ever runs the standard user-confirmed
+ * uninstall flow (the system installer shows its own confirmation per app).
+ * The privileged per-user-0 removal / disable method choice is gone, so
+ * confirming here just proceeds with that standard flow.
+ */
 @Composable
 internal fun SystemAppDialog(
     prompt: SystemAppPrompt,
-    onConfirm: (SystemAppMethod?) -> Unit,
+    onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     when (prompt) {
-        is SystemAppPrompt.Single -> SystemAppMethodDialog(
+        is SystemAppPrompt.Single -> SystemAppConfirmDialog(
             title = stringResource(R.string.uninstall_system_dialog_title_single),
             warning = stringResource(R.string.uninstall_system_warning_single, prompt.appName),
             singlePackage = prompt.pkg,
             singleAppName = prompt.appName,
-            allowSkip = false,
             onConfirm = onConfirm,
             onDismiss = onDismiss,
         )
-        is SystemAppPrompt.Batch -> SystemAppMethodDialog(
+        is SystemAppPrompt.Batch -> SystemAppConfirmDialog(
             title = stringResource(R.string.uninstall_system_dialog_title_batch),
             warning = stringResource(
                 R.string.uninstall_system_warning_batch,
@@ -73,7 +70,6 @@ internal fun SystemAppDialog(
                 prompt.systemApps.size,
             ),
             systemAppsPreview = prompt.systemApps,
-            allowSkip = prompt.userApps.isNotEmpty(),
             onConfirm = onConfirm,
             onDismiss = onDismiss,
         )
@@ -85,22 +81,16 @@ internal fun SystemAppDialog(
     }
 }
 
-/**
- * Modern shared dialog for Single and Batch system app removal.
- */
 @Composable
-internal fun SystemAppMethodDialog(
+internal fun SystemAppConfirmDialog(
     title: String,
     warning: String,
-    allowSkip: Boolean,
-    onConfirm: (SystemAppMethod?) -> Unit,
+    onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     singlePackage: String? = null,
     singleAppName: String? = null,
     systemAppsPreview: List<Pair<String, String>> = emptyList(),
 ) {
-    var selection by remember { mutableStateOf<Choice>(Choice.Method(SystemAppMethod.UninstallForUser0)) }
-
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             modifier = Modifier
@@ -204,48 +194,6 @@ internal fun SystemAppMethodDialog(
                     }
                 }
 
-                Spacer(Modifier.height(16.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.uninstall_system_method_header),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-
-                Spacer(Modifier.height(8.dp))
-
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    SystemMethodOptionCard(
-                        title = stringResource(R.string.uninstall_system_method_per_user_title),
-                        subtitle = stringResource(R.string.uninstall_system_method_per_user_sub),
-                        selected = selection == Choice.Method(SystemAppMethod.UninstallForUser0),
-                        onClick = { selection = Choice.Method(SystemAppMethod.UninstallForUser0) },
-                    )
-                    SystemMethodOptionCard(
-                        title = stringResource(R.string.uninstall_system_method_disable_title),
-                        subtitle = stringResource(R.string.uninstall_system_method_disable_sub),
-                        selected = selection == Choice.Method(SystemAppMethod.Disable),
-                        onClick = { selection = Choice.Method(SystemAppMethod.Disable) },
-                    )
-                    if (allowSkip) {
-                        SystemMethodOptionCard(
-                            title = stringResource(R.string.uninstall_system_method_skip_title),
-                            subtitle = stringResource(R.string.uninstall_system_method_skip_sub),
-                            selected = selection == Choice.Skip,
-                            onClick = { selection = Choice.Skip },
-                        )
-                    }
-                }
-
                 Spacer(Modifier.height(20.dp))
 
                 Row(
@@ -271,12 +219,7 @@ internal fun SystemAppMethodDialog(
                     }
 
                     Button(
-                        onClick = {
-                            onConfirm(when (val c = selection) {
-                                is Choice.Method -> c.method
-                                Choice.Skip -> null
-                            })
-                        },
+                        onClick = onConfirm,
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp),
@@ -298,84 +241,10 @@ internal fun SystemAppMethodDialog(
     }
 }
 
-private sealed interface Choice {
-    data class Method(val method: SystemAppMethod) : Choice
-    data object Skip : Choice
-}
-
-@Composable
-internal fun SystemMethodOptionCard(
-    title: String,
-    subtitle: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        color = if (selected) {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
-        },
-        border = if (selected) {
-            BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
-        } else {
-            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-        },
-    ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 12.dp),
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .size(24.dp)
-                    .background(
-                        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
-                        shape = CircleShape,
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (selected) {
-                    Icon(
-                        imageVector = Icons.Rounded.Check,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(16.dp),
-                    )
-                }
-            }
-        }
-    }
-}
-
 @Composable
 internal fun SystemAppPrivilegedRequiredDialog(
     prompt: SystemAppPrompt.PrivilegedRequired,
-    onConfirm: (SystemAppMethod?) -> Unit,
+    onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val hasRegular = prompt.userAppsAvailable.isNotEmpty()
@@ -468,7 +337,7 @@ internal fun SystemAppPrivilegedRequiredDialog(
 
                     if (hasRegular) {
                         Button(
-                            onClick = { onConfirm(null) },
+                            onClick = onConfirm,
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp),
@@ -481,7 +350,7 @@ internal fun SystemAppPrivilegedRequiredDialog(
                             Text(
                                 text = stringResource(R.string.uninstall_system_proceed_user_only),
                                 style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )

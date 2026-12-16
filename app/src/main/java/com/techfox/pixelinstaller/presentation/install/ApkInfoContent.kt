@@ -61,7 +61,6 @@ import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorContributeCard
-import com.techfox.pixelinstaller.presentation.composable.InstallerModeBadge
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
 import com.techfox.pixelinstaller.presentation.install.components.AbisCard
 import com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection
@@ -157,18 +156,6 @@ internal fun ApkInfoContent(
         apkInfo.versionCode < apkInfo.installedVersionCode
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        // Engine badge pinned cleanly at top-left of the sheet.
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.Start,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            InstallerModeBadge()
-        }
-
         // Pinned top header + section action chips when expanded so users toggle
         // only the detail lens they want instead of scrolling through 10+ stacked cards.
         if (isExpanded) {

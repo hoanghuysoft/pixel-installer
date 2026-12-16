@@ -45,7 +45,6 @@ import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.manage.sheets.UninstallConfirmDialog
 import com.techfox.pixelinstaller.presentation.manage.BatchExtractState
 import com.techfox.pixelinstaller.presentation.manage.ExtractState
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,7 +64,7 @@ internal fun ManageDialogHost(
     onConfirmBatchClearData: () -> Unit,
     onDismissBatchClearDataConfirm: () -> Unit,
     systemAppPrompt: SystemAppPrompt?,
-    onConfirmSystemApp: (SystemAppMethod?) -> Unit,
+    onConfirmSystemApp: () -> Unit,
     onDismissSystemApp: () -> Unit,
     selectedPackagesCount: Int,
 ) {

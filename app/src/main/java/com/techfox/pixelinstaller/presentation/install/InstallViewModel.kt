@@ -22,7 +22,6 @@ import com.techfox.pixelinstaller.domain.manager.InstallBlacklist
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.domain.repository.SessionDataRepository
 import com.techfox.pixelinstaller.presentation.install.controller.BaseInstallController
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
 import com.techfox.pixelinstaller.presentation.install.dialog.StorageWarningInfo
 import com.techfox.pixelinstaller.presentation.install.util.AbiOverrideUtil
 import com.techfox.pixelinstaller.presentation.install.util.InstallActionDelegate
@@ -62,7 +61,6 @@ class InstallViewModel(
     packageDownloadService: PackageDownloadService,
     private val historyDao: InstallHistoryDao,
     downloadHistoryDao: DownloadHistoryDao,
-    backendFactory: InstallerBackendFactory,
     packageUninstaller: PackageUninstaller,
     private val appScope: CoroutineScope,
     private val installNotifier: InstallProgressNotifier,
@@ -77,7 +75,6 @@ class InstallViewModel(
         packageDownloadService: PackageDownloadService,
         historyDao: InstallHistoryDao,
         downloadHistoryDao: DownloadHistoryDao,
-        backendFactory: InstallerBackendFactory,
         packageUninstaller: PackageUninstaller,
         appScope: CoroutineScope,
         installNotifier: InstallProgressNotifier,
@@ -92,7 +89,6 @@ class InstallViewModel(
         packageDownloadService = packageDownloadService,
         historyDao = historyDao,
         downloadHistoryDao = downloadHistoryDao,
-        backendFactory = backendFactory,
         packageUninstaller = packageUninstaller,
         appScope = appScope,
         installNotifier = installNotifier,
@@ -103,7 +99,6 @@ class InstallViewModel(
         packageInstaller = packageInstaller,
         sessionDataRepository = sessionDataRepository,
         historyDao = historyDao,
-        backendFactory = backendFactory,
         packageUninstaller = packageUninstaller,
     )
 
@@ -112,7 +107,6 @@ class InstallViewModel(
     private val batchDelegate = InstallBatchDelegate(
         application = application,
         scope = appScope,
-        backendFactory = backendFactory,
         resolveController = { activeController(it) },
         onStorageInsufficient = { showStorageWarning(it) },
         onSessionTracked = { id, pkg, app, icon ->

@@ -278,16 +278,6 @@ fun DialogInstallContent(
             )
         }
 
-        var showEnginePicker by remember { mutableStateOf(false) }
-
-        if (showEnginePicker) {
-            val settingViewModel: com.techfox.pixelinstaller.presentation.setting.SettingViewModel = org.koin.androidx.compose.koinViewModel()
-            com.techfox.pixelinstaller.presentation.composable.InstallPriorityBottomSheet(
-                onDismissRequest = { showEnginePicker = false },
-                settingViewModel = settingViewModel,
-            )
-        }
-
         if (uiState.dialogStage == DialogStage.None) return@PixelInstallerTheme
 
         val isSheet = uiStyle == InstallUiStyle.Sheet
@@ -417,7 +407,6 @@ fun DialogInstallContent(
                             onMergeSplits = onMergeSplits,
                             onSubmitToApkMirror = onSubmitToApkMirror,
                             uiStyle = uiStyle,
-                            onChangeEngine = { showEnginePicker = true },
                             onOpenSecurity = { viewModel.dialogShowMenu(initialTab = 1) },
                             onOpenAdvanced = { viewModel.dialogShowMenu(initialTab = 2) },
                             onOpenDetails = { viewModel.dialogShowMenu(initialTab = 0) },

@@ -129,8 +129,6 @@ import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.composable.UniversalSearchBar
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
 import com.techfox.pixelinstaller.presentation.composable.ShimmerBox
-import com.techfox.pixelinstaller.presentation.composable.InstallerModeBadge
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsActivity
 import com.techfox.pixelinstaller.presentation.manage.permissions.AppPermissionsActivity
 import com.techfox.pixelinstaller.core.data.local.dataStore

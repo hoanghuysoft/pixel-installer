@@ -1,48 +1,29 @@
 package com.techfox.pixelinstaller.presentation.setting.util
 
 import android.app.Application
-import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
-import com.techfox.pixelinstaller.presentation.install.controller.RootState
-import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
-import com.techfox.pixelinstaller.presentation.setting.ShizukuState
-import com.techfox.pixelinstaller.telemetry.Telemetry
-import com.techfox.pixelinstaller.telemetry.TelemetryEvents
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
+/**
+ * Tracks whether this app is the default installer / uninstaller handler and
+ * reports the toggle attempts. Pixel Installer ships no privileged backend
+ * (Shizuku / Root were removed), so the default roles can no longer be set
+ * programmatically — toggling only explains that to the user. The status
+ * probes below are plain PackageManager intent resolution and still work.
+ */
 class SettingDefaultRoleDelegate(
     private val application: Application,
     private val scope: CoroutineScope,
-    private val backendFactory: InstallerBackendFactory,
-    private val shizukuState: () -> ShizukuState,
-    private val rootState: () -> RootState,
-    private val updateShizukuState: () -> Unit,
-    private val requestShizukuPermission: () -> Unit,
-    private val startShizukuService: () -> Unit,
-    private val onRootStateUpdated: (RootState) -> Unit,
     private val emitEvent: (Int) -> Unit,
 ) {
-    private val dataStore = application.dataStore
-    @Volatile
-    private var pendingShizukuAction: (() -> Unit)? = null
-
-    fun onShizukuPermissionGranted() {
-        val action = pendingShizukuAction ?: return
-        pendingShizukuAction = null
-        action()
-    }
-
     private val _isDefaultInstaller = MutableStateFlow(false)
     val isDefaultInstaller: StateFlow<Boolean> = _isDefaultInstaller.asStateFlow()
 
@@ -50,94 +31,11 @@ class SettingDefaultRoleDelegate(
     val isDefaultUninstaller: StateFlow<Boolean> = _isDefaultUninstaller.asStateFlow()
 
     fun toggleDefaultInstaller(enabled: Boolean) {
-        scope.launch(Dispatchers.IO) {
-            updateShizukuState()
-            val prefs = dataStore.data.first()
-            val useRoot = prefs[PreferencesKeys.USE_ROOT] ?: false
-            val currentShizukuState = shizukuState()
-            val currentRootState = rootState()
-            val shizukuReady = currentShizukuState == ShizukuState.READY
-            val shouldProbeRoot = useRoot ||
-                (!shizukuReady && currentShizukuState != ShizukuState.NO_PERMISSION && backendFactory.rootSupportCompiledIn && currentRootState == RootState.UNKNOWN)
-            val rootReady = when {
-                currentRootState == RootState.READY -> true
-                shouldProbeRoot -> {
-                    val requested = backendFactory.requestRoot()
-                    onRootStateUpdated(requested)
-                    requested == RootState.READY
-                }
-                else -> false
-            }
-
-            val method = if (useRoot && rootReady) "root" else if (shizukuReady) "shizuku" else if (rootReady) "root" else "none"
-
-            if (!shizukuReady && !rootReady) {
-                reportDefaultInstaller("none", enabled, TelemetryEvents.RESULT_BLOCKED)
-                when {
-                    currentShizukuState == ShizukuState.NO_PERMISSION && !useRoot -> {
-                        pendingShizukuAction = { toggleDefaultInstaller(enabled) }
-                        requestShizukuPermission()
-                    }
-                    currentShizukuState == ShizukuState.NOT_RUNNING && !useRoot -> startShizukuService()
-                    else -> emitEvent(R.string.setting_default_installer_needs_backend)
-                }
-                return@launch
-            }
-
-            val useRootForCall = (useRoot && rootReady) || (!shizukuReady && rootReady)
-            val keepUninstaller = !enabled && resolveIsDefaultUninstaller()
-            val component = defaultInstallerComponent()
-            val result = if (useRootForCall) {
-                backendFactory.setDefaultInstallerViaRoot(application, component, enabled)
-            } else {
-                com.techfox.pixelinstaller.util.ShizukuDefaultInstaller.setDefaultInstaller(component, enabled)
-            }
-            result
-                .onSuccess {
-                    if (keepUninstaller) {
-                        val uninstallerComponent = defaultUninstallerComponent()
-                        if (useRootForCall) {
-                            backendFactory.setDefaultUninstallerViaRoot(application, uninstallerComponent, true)
-                        } else {
-                            com.techfox.pixelinstaller.util.ShizukuDefaultInstaller.setDefaultUninstaller(uninstallerComponent, true)
-                        }
-                    }
-                    reportDefaultInstaller(method, enabled, TelemetryEvents.RESULT_SUCCESS)
-                    refreshBothRoleStatuses()
-                    emitEvent(
-                        if (enabled) R.string.setting_default_installer_enabled
-                        else R.string.setting_default_installer_disabled,
-                    )
-                }
-                .onFailure { e ->
-                    Timber.e(e, "Failed to toggle default installer")
-                    reportDefaultInstaller(method, enabled, TelemetryEvents.RESULT_FAILURE)
-                    emitEvent(R.string.setting_default_installer_failed)
-                }
-        }
+        // No privileged backend remains to write the default-installer setting.
+        // The user picks the default handler in the system chooser instead.
+        emitEvent(R.string.setting_default_installer_needs_backend)
+        updateDefaultInstallerStatus()
     }
-
-    private fun reportDefaultInstaller(method: String, enabled: Boolean, result: String) {
-        Telemetry.event(
-            TelemetryEvents.DEFAULT_INSTALLER_SET,
-            TelemetryEvents.PARAM_METHOD to method,
-            TelemetryEvents.PARAM_ENABLED to enabled,
-            TelemetryEvents.PARAM_RESULT to result,
-        )
-        val action = if (result == TelemetryEvents.RESULT_SUCCESS) {
-            com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.DEFAULT_INSTALLER_SET_SUCCESS
-        } else {
-            com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.DEFAULT_INSTALLER_CANCELLED
-        }
-        com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logDefaultInstallerAction(action)
-        com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.updateIsDefaultInstaller(enabled && result == TelemetryEvents.RESULT_SUCCESS)
-    }
-
-    private fun defaultInstallerComponent(): ComponentName =
-        ComponentName(
-            application,
-            "com.techfox.pixelinstaller.presentation.install.DialogInstallActivity",
-        )
 
     private fun resolveIsDefaultInstaller(): Boolean {
         val probe = Intent(Intent.ACTION_VIEW).apply {
@@ -162,82 +60,11 @@ class SettingDefaultRoleDelegate(
         }
     }
 
-    private fun refreshBothRoleStatuses() {
-        _isDefaultInstaller.value = resolveIsDefaultInstaller()
-        _isDefaultUninstaller.value = resolveIsDefaultUninstaller()
-    }
-
     fun toggleDefaultUninstaller(enabled: Boolean) {
-        scope.launch(Dispatchers.IO) {
-            updateShizukuState()
-            val prefs = dataStore.data.first()
-            val useRoot = prefs[PreferencesKeys.USE_ROOT] ?: false
-            val currentShizukuState = shizukuState()
-            val currentRootState = rootState()
-            val shizukuReady = currentShizukuState == ShizukuState.READY
-            val shouldProbeRoot = useRoot ||
-                (!shizukuReady && currentShizukuState != ShizukuState.NO_PERMISSION && backendFactory.rootSupportCompiledIn && currentRootState == RootState.UNKNOWN)
-            val rootReady = when {
-                currentRootState == RootState.READY -> true
-                shouldProbeRoot -> {
-                    val requested = backendFactory.requestRoot()
-                    onRootStateUpdated(requested)
-                    requested == RootState.READY
-                }
-                else -> false
-            }
-
-            if (!shizukuReady && !rootReady) {
-                when {
-                    currentShizukuState == ShizukuState.NO_PERMISSION && !useRoot -> {
-                        pendingShizukuAction = { toggleDefaultUninstaller(enabled) }
-                        requestShizukuPermission()
-                    }
-                    currentShizukuState == ShizukuState.NOT_RUNNING && !useRoot -> startShizukuService()
-                    else -> emitEvent(R.string.setting_default_uninstaller_needs_backend)
-                }
-                return@launch
-            }
-
-            val useRootForCall = (useRoot && rootReady) || (!shizukuReady && rootReady)
-            val keepInstaller = !enabled && resolveIsDefaultInstaller()
-            val usingSystemLevel = useRootForCall ||
-                runCatching { rikka.shizuku.Shizuku.getUid() == 0 }.getOrDefault(false)
-            val component = defaultUninstallerComponent()
-            val result = if (useRootForCall) {
-                backendFactory.setDefaultUninstallerViaRoot(application, component, enabled)
-            } else {
-                com.techfox.pixelinstaller.util.ShizukuDefaultInstaller.setDefaultUninstaller(component, enabled)
-            }
-            result
-                .onSuccess {
-                    if (keepInstaller) {
-                        val installerComponent = defaultInstallerComponent()
-                        if (useRootForCall) {
-                            backendFactory.setDefaultInstallerViaRoot(application, installerComponent, true)
-                        } else {
-                            com.techfox.pixelinstaller.util.ShizukuDefaultInstaller.setDefaultInstaller(installerComponent, true)
-                        }
-                    }
-                    refreshBothRoleStatuses()
-                    val eventRes = when {
-                        !enabled -> R.string.setting_default_uninstaller_disabled
-                        _isDefaultUninstaller.value -> R.string.setting_default_uninstaller_enabled
-                        !usingSystemLevel -> R.string.setting_default_uninstaller_requires_root
-                        else -> R.string.setting_default_uninstaller_failed
-                    }
-                    emitEvent(eventRes)
-                }
-                .onFailure { e ->
-                    Timber.e(e, "Failed to toggle default uninstaller")
-                    refreshBothRoleStatuses()
-                    emitEvent(R.string.setting_default_uninstaller_failed)
-                }
-        }
+        // No privileged backend remains to write the default-uninstaller setting.
+        emitEvent(R.string.setting_default_uninstaller_needs_backend)
+        updateDefaultUninstallerStatus()
     }
-
-    private fun defaultUninstallerComponent(): ComponentName =
-        ComponentName(application, "com.techfox.pixelinstaller.presentation.manage.uninstall.DialogUninstallActivity")
 
     private fun resolveIsDefaultUninstaller(): Boolean {
         val uri = android.net.Uri.parse("package:com.techfox.pixelinstaller.test")

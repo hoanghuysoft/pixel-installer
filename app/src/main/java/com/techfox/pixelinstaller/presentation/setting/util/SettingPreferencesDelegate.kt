@@ -2,7 +2,6 @@ package com.techfox.pixelinstaller.presentation.setting.util
 
 import android.app.Application
 import android.net.Uri
-import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
@@ -255,30 +254,6 @@ class SettingPreferencesDelegate(
     fun setShowDownloadTab(enabled: Boolean) {
         scope.launch {
             dataStore.edit { it[PreferencesKeys.SHOW_DOWNLOAD_TAB] = enabled }
-        }
-    }
-
-    fun setShizukuOption(key: Preferences.Key<Boolean>, value: Boolean) {
-        scope.launch {
-            dataStore.edit { prefs -> prefs[key] = value }
-        }
-    }
-
-    fun setShizukuInstallerPackageName(name: String) {
-        scope.launch {
-            dataStore.edit { prefs -> prefs[PreferencesKeys.SHIZUKU_INSTALLER_PACKAGE_NAME] = name }
-        }
-    }
-
-    fun setRootOption(key: Preferences.Key<Boolean>, value: Boolean) {
-        scope.launch {
-            dataStore.edit { prefs -> prefs[key] = value }
-        }
-    }
-
-    fun setRootInstallerPackageName(name: String) {
-        scope.launch {
-            dataStore.edit { prefs -> prefs[PreferencesKeys.ROOT_INSTALLER_PACKAGE_NAME] = name }
         }
     }
 

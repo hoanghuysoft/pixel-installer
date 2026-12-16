@@ -52,7 +52,6 @@ import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorTarget
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorSubmitSheet
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 import com.techfox.pixelinstaller.presentation.manage.export.DebloatApplyAction
 import com.techfox.pixelinstaller.presentation.manage.export.ManageExportSheet
 import kotlinx.coroutines.launch
@@ -106,7 +105,7 @@ internal fun UninstallUi(
     onResetFilters: () -> Unit = {},
     onRequestUsageAccess: () -> Unit = {},
     onRefreshUsageAccess: () -> Unit = {},
-    onConfirmSystemApp: (SystemAppMethod?) -> Unit = {},
+    onConfirmSystemApp: () -> Unit = {},
     onDismissSystemApp: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }

@@ -61,12 +61,9 @@ import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.install.wear.WearApkSender
 import com.techfox.pixelinstaller.presentation.manage.ManageActivity
-import com.techfox.pixelinstaller.presentation.setting.InstallMode
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
-import com.techfox.pixelinstaller.presentation.setting.ShizukuState
 import com.techfox.pixelinstaller.presentation.setting.security.util.SystemInstallerManager
-import com.techfox.pixelinstaller.util.MicroGCompat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -133,9 +130,6 @@ fun InstallTipOverlay(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val settingState by settingViewModel.uiState.collectAsState()
-    val useDhizuku by settingViewModel.useDhizuku.collectAsState()
-    val dhizukuState by settingViewModel.dhizukuState.collectAsState()
 
     var isSystemInstallerFrozen by remember {
         mutableStateOf(SystemInstallerManager.isSystemPackageInstallerDisabled(context))
@@ -182,85 +176,14 @@ fun InstallTipOverlay(
 
     LifecycleResumeEffect(Unit) {
         isSystemInstallerFrozen = SystemInstallerManager.isSystemPackageInstallerDisabled(context)
-        settingViewModel.updateShizukuState()
         onPauseOrDispose {}
     }
-
-    val isShizukuDismissed by remember(context) {
-        context.dataStore.data.map {
-            it[PreferencesKeys.DISMISS_SHIZUKU_PROMO_BANNER] ?: false
-        }
-    }.collectAsState(initial = true)
 
     val dismissedFeatureTips by remember(context) {
         context.dataStore.data.map {
             it[PreferencesKeys.DISMISSED_FEATURE_TIPS] ?: emptySet()
         }
     }.collectAsState(initial = emptySet())
-
-    val microGAvailable = remember(context) { MicroGCompat.isAvailable(context) }
-
-    val configuredMode = remember(
-        settingState.useShizuku,
-        settingState.useRoot,
-        useDhizuku,
-        settingState.useCustomAuthorizer,
-        settingState.useMicroG,
-    ) {
-        InstallMode.from(
-            useShizuku = settingState.useShizuku,
-            useRoot = settingState.useRoot,
-            useDhizuku = useDhizuku,
-            useCustomAuthorizer = settingState.useCustomAuthorizer,
-            useMicroG = settingState.useMicroG,
-        )
-    }
-
-    val effectiveMode = remember(
-        configuredMode,
-        settingState.shizukuState,
-        settingState.rootState,
-        dhizukuState,
-        microGAvailable,
-        isSystemInstallerFrozen,
-    ) {
-        InstallMode.resolveEffective(
-            configuredMode = configuredMode,
-            shizukuState = settingState.shizukuState,
-            rootState = settingState.rootState,
-            dhizukuState = dhizukuState,
-            isMicroGAvailable = microGAvailable,
-            isSystemInstallerFrozen = isSystemInstallerFrozen,
-        )
-    }
-
-    val shizukuState = settingState.shizukuState
-
-    val shouldShowShizuku = !isShizukuDismissed &&
-        effectiveMode == InstallMode.DEFAULT &&
-        shizukuState != ShizukuState.READY &&
-        shizukuState != ShizukuState.UNSUPPORTED
-
-    var wasShizukuShownThisSession by rememberSaveable { mutableStateOf(false) }
-
-    LaunchedEffect(shouldShowShizuku, isSessionEligible, isTipDismissedInSession) {
-        if (shouldShowShizuku && isSessionEligible && !isTipDismissedInSession) {
-            wasShizukuShownThisSession = true
-        }
-    }
-
-    if (wasShizukuShownThisSession) {
-        if (isSessionEligible) {
-            ShizukuPromoBanner(
-                modifier = modifier,
-                settingViewModel = settingViewModel,
-                onDismissed = {
-                    isTipDismissedInSession = true
-                },
-            )
-        }
-        return
-    }
 
     val availableTips = remember { InstallFeatureTipType.availableTips() }
     val unDismissedTips = remember(availableTips, dismissedFeatureTips) {

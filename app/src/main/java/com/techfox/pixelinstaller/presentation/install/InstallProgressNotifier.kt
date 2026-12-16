@@ -38,10 +38,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * destroyed.
  *
  * Observes [SessionDataRepository] (process-wide singleton) — that's the source of
- * truth both ackpine-backed controllers and [controller.ManualInstallController]
- * (targeted-user installs) push to, so this single observer covers all install paths.
- * Doesn't try to talk to ackpine's session API directly because manual targeted
- * installs use UUIDs that ackpine has never seen.
+ * truth the ackpine-backed [controller.DefaultInstallController] pushes to, so this
+ * single observer covers all install paths.
  *
  * Mapping:
  *  - session present in repo, error blank → Installing (update progress notif)

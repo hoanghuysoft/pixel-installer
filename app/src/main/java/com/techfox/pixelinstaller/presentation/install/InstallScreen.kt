@@ -85,12 +85,10 @@ import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorTarget
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorSubmitSheet
 import com.techfox.pixelinstaller.presentation.composable.CommunityActionButtons
-import com.techfox.pixelinstaller.presentation.composable.InstallerModeBadge
 import com.techfox.pixelinstaller.presentation.composable.SessionCard
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.presentation.install.components.InstallTipOverlay
 import com.techfox.pixelinstaller.presentation.install.components.PackageDropZone
-import com.techfox.pixelinstaller.presentation.install.components.ShizukuPromoBanner
 import com.techfox.pixelinstaller.util.extension.getDisplayName
 import org.koin.androidx.compose.koinViewModel
 import ru.solrudev.ackpine.splits.ApkSplits.validate
@@ -853,7 +851,6 @@ private fun InstallUi(
                                     text = stringResource(R.string.fab_install),
                                     style = MaterialTheme.typography.headlineMedium,
                                 )
-                                InstallerModeBadge()
                                 Spacer(modifier = Modifier.height(12.dp))
                             }
                             Image(

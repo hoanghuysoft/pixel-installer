@@ -49,9 +49,7 @@ import com.techfox.pixelinstaller.domain.stats.MilestoneId
 import com.techfox.pixelinstaller.domain.stats.UserStatsTracker
 import com.techfox.pixelinstaller.presentation.composable.AntiSplitPromptDialog
 import com.techfox.pixelinstaller.presentation.install.components.DefaultInstallerPromptCard
-import com.techfox.pixelinstaller.presentation.install.controller.RootState
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
-import com.techfox.pixelinstaller.presentation.setting.ShizukuState
 import com.techfox.pixelinstaller.presentation.stats.StatsActivity
 import com.techfox.pixelinstaller.presentation.stats.components.MilestoneCelebrationSheet
 import com.techfox.pixelinstaller.presentation.stats.components.MilestoneUnlockBanner
@@ -300,27 +298,11 @@ class InstallActivity : BaseActivity() {
     }
 
     private suspend fun maybeShowDefaultInstallerPrompt() {
-        if (promptClaimedInSession || celebrationTier != null) return
-        val prefs = runCatching { dataStore.data.first() }.getOrNull() ?: return
-        if (prefs[SharedPrefsKeys.DEFAULT_INSTALLER_PROMPT_DISMISSED] == true) return
-        val successInstalls = maxOf(
-            prefs[UserStatsTracker.KEY_SUCCESS_INSTALLS] ?: 0,
-            ReviewGate.getSuccessfulInstallCount(this),
-        )
-        if (successInstalls < 1) return
-        settingViewModel.updateShizukuState()
-        settingViewModel.refreshRootState()
-        settingViewModel.updateDefaultInstallerStatus()
-        delay(400L)
-        val settings = settingViewModel.uiState.value
-        val privilegedReady = settings.shizukuState == ShizukuState.READY || settings.rootState == RootState.READY
-        if (!privilegedReady || settings.isDefaultInstaller) return
-        if (promptClaimedInSession || celebrationTier != null) return
-        promptClaimedInSession = true
-        showDefaultInstallerPrompt = true
-        com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logDefaultInstallerAction(
-            com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.DEFAULT_INSTALLER_PROMPT_SHOWN,
-        )
+        // The default-installer prompt only fired when a privileged backend
+        // (Shizuku/Root) was ready but Pixel Installer was not the default
+        // installer. With only the Default backend there is no privileged
+        // state to prompt about, so the prompt never shows.
+        return
     }
 
     private fun observeReviewOpportunities() {

@@ -154,9 +154,6 @@ val appModule = module {
     }
     single { InstallProgressNotifier(get(), get(), get()) }
     single { com.techfox.pixelinstaller.presentation.install.InstallPromptNotifier(get()) }
-    single<com.techfox.pixelinstaller.domain.provider.PrivilegedProvider> {
-        com.techfox.pixelinstaller.domain.provider.PrivilegedProviderImpl(get(), get())
-    }
 
     single { com.techfox.pixelinstaller.domain.backup.BackupRestoreManager(get(), get(), get()) }
 
@@ -164,7 +161,7 @@ val appModule = module {
         InstallViewModel(
             get(), get(), get(),
             get<SecurityScannerOrchestrator>(),
-            get(), get(), get(), get(), get(), get(),
+            get(), get(), get(), get(), get(),
             get(qualifier = org.koin.core.qualifier.named("appScope")),
             get(),
         )

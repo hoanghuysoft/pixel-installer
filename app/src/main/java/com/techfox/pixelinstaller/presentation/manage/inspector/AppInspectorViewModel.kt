@@ -6,21 +6,14 @@ import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.domain.provider.PrivilegedExecutor
-import com.techfox.pixelinstaller.domain.provider.PrivilegedProvider
-import com.techfox.pixelinstaller.presentation.install.controller.ShizukuShellExecutor
-import com.topjohnwu.superuser.Shell
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class AppInspectorViewModel(
     private val application: Application,
-    private val privilegedProvider: PrivilegedProvider,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AppInspectorUiState())
@@ -33,8 +26,9 @@ class AppInspectorViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
             val loaded = AppInspectorLoader.load(application, packageName)
-            val privilegedReady = privilegedProvider.isPrivilegedAvailable()
-            _uiState.value = loaded.copy(privilegedReady = privilegedReady)
+            // No privileged backend exists, so component actions that
+            // needed Root/Shizuku are unavailable.
+            _uiState.value = loaded.copy(privilegedReady = false)
         }
     }
 
@@ -52,34 +46,8 @@ class AppInspectorViewModel(
                 if (directOk) return@launch
             }
 
-            val executor = privilegedProvider.resolveExecutor()
-            if (executor == null) {
-                _uiState.update {
-                    it.copy(actionMessage = application.getString(R.string.inspector_launch_requires_privileged))
-                }
-                return@launch
-            }
-
-            val result = when (executor) {
-                PrivilegedExecutor.Shizuku -> ShizukuShellExecutor.startActivity(
-                    component.packageName,
-                    component.className,
-                )
-                PrivilegedExecutor.Root -> withContext(Dispatchers.IO) {
-                    val res = Shell.cmd("am start -n ${component.packageName}/${component.className}").exec()
-                    if (res.isSuccess) Result.success(res.out.joinToString("\n"))
-                    else Result.failure(RuntimeException(res.err.joinToString("\n").ifBlank { "am start failed" }))
-                }
-            }
-            if (result.isFailure) {
-                _uiState.update {
-                    it.copy(
-                        actionMessage = application.getString(
-                            R.string.inspector_launch_failed,
-                            result.exceptionOrNull()?.message ?: "unknown",
-                        )
-                    )
-                }
+            _uiState.update {
+                it.copy(actionMessage = application.getString(R.string.inspector_launch_requires_privileged))
             }
         }
     }
@@ -91,52 +59,11 @@ class AppInspectorViewModel(
             }
             return
         }
-        viewModelScope.launch {
-            val executor = privilegedProvider.resolveExecutor()
-            if (executor == null) {
-                _uiState.update {
-                    it.copy(actionMessage = application.getString(R.string.manage_privileged_unavailable))
-                }
-                return@launch
-            }
-            val result = when (executor) {
-                PrivilegedExecutor.Shizuku -> ShizukuShellExecutor.setComponentEnabled(
-                    component.packageName,
-                    component.className,
-                    enable,
-                )
-                PrivilegedExecutor.Root -> withContext(Dispatchers.IO) {
-                    val cmd = if (enable) "pm enable ${component.packageName}/${component.className}"
-                    else "pm disable ${component.packageName}/${component.className}"
-                    val res = Shell.cmd(cmd).exec()
-                    if (res.isSuccess) Result.success(res.out.joinToString("\n"))
-                    else Result.failure(RuntimeException(res.err.joinToString("\n").ifBlank { "pm failed" }))
-                }
-            }
-            if (result.isSuccess) {
-                _uiState.update { state ->
-                    state.copy(
-                        components = state.components.map { item ->
-                            if (item.className == component.className && item.type == component.type) {
-                                item.copy(enabled = enable)
-                            } else item
-                        },
-                        actionMessage = application.getString(
-                            if (enable) R.string.inspector_component_enabled else R.string.inspector_component_disabled,
-                            component.shortName,
-                        ),
-                    )
-                }
-            } else {
-                _uiState.update {
-                    it.copy(
-                        actionMessage = application.getString(
-                            R.string.inspector_component_toggle_failed,
-                            result.exceptionOrNull()?.message ?: "unknown",
-                        )
-                    )
-                }
-            }
+        // Enabling/disabling another app's components required a
+        // Root/Shizuku shell; with only the system installer there is no
+        // privileged path to do it.
+        _uiState.update {
+            it.copy(actionMessage = application.getString(R.string.manage_privileged_unavailable))
         }
     }
 

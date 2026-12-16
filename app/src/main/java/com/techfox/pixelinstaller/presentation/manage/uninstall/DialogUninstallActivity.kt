@@ -13,17 +13,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.lifecycle.lifecycleScope
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.domain.AppThemePreset
 import com.techfox.pixelinstaller.core.domain.ThemeMode
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.data.local.UninstallLogDao
-import com.techfox.pixelinstaller.domain.provider.PrivilegedExecutor
-import com.techfox.pixelinstaller.domain.provider.PrivilegedProvider
-import com.techfox.pixelinstaller.presentation.install.controller.InstallerBackendFactory
-import com.techfox.pixelinstaller.presentation.install.controller.SystemAppMethod
 import com.techfox.pixelinstaller.presentation.manage.util.ManageUninstallHelper
 import com.techfox.pixelinstaller.presentation.manage.util.UninstallOptions
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
@@ -43,8 +38,6 @@ class DialogUninstallActivity : ComponentActivity() {
 
     private val packageUninstaller: PackageUninstaller by inject()
     private val uninstallLogDao: UninstallLogDao by inject()
-    private val privilegedProvider: PrivilegedProvider by inject()
-    private val backendFactory: InstallerBackendFactory by inject()
 
     companion object {
         private const val EXTRA_UNINSTALL_ALL_USERS_FALLBACK = "android.intent.extra.UNINSTALL_ALL_USERS"
@@ -111,12 +104,10 @@ class DialogUninstallActivity : ComponentActivity() {
             val defaultKeepData = prefs?.get(PreferencesKeys.SHIZUKU_UNINSTALL_KEEP_DATA) ?: false
             val defaultAllUsers = prefs?.get(PreferencesKeys.SHIZUKU_UNINSTALL_ALL_USERS) ?: allUsersInitial
             val defaultDeleteSystemApp = prefs?.get(PreferencesKeys.PRIVILEGED_UNINSTALL_DELETE_SYSTEM_APP) ?: isSystemApp
-            val useShizukuPref = prefs?.get(PreferencesKeys.USE_SHIZUKU) ?: false
-            val useRootPref = prefs?.get(PreferencesKeys.USE_ROOT) ?: false
 
-            val isPrivileged by produceState(initialValue = useShizukuPref || useRootPref) {
-                value = useShizukuPref || useRootPref || (privilegedProvider.resolveExecutor(requestIfNeeded = false) != null)
-            }
+            // No privileged backend exists, so the dialog never runs in
+            // privileged mode; the sheet keeps its toggle for compatibility.
+            val isPrivileged = false
 
             val darkTheme = when (themeMode) {
                 ThemeMode.Light -> false
@@ -147,12 +138,8 @@ class DialogUninstallActivity : ComponentActivity() {
                         executeUninstall(
                             packageName = targetPackage,
                             appName = appName,
-                            isSystemApp = isSystemApp,
-                            deleteSystemApp = deleteSystemApp,
                             keepData = keepData,
                             allUsers = allUsers,
-                            useShizuku = useShizukuPref,
-                            useRoot = useRootPref,
                             returnResult = returnResult,
                         )
                     },
@@ -164,55 +151,28 @@ class DialogUninstallActivity : ComponentActivity() {
     private fun executeUninstall(
         packageName: String,
         appName: String,
-        isSystemApp: Boolean,
-        deleteSystemApp: Boolean,
         keepData: Boolean,
         allUsers: Boolean,
-        useShizuku: Boolean,
-        useRoot: Boolean,
         returnResult: Boolean,
     ) {
         lifecycleScope.launch {
-            val executor = privilegedProvider.resolveExecutor()
-            val effectiveUseShizuku = useShizuku || executor == PrivilegedExecutor.Shizuku
-            val effectiveUseRoot = useRoot || executor == PrivilegedExecutor.Root
-
-            val success = if (isSystemApp && executor != null) {
-                if (!deleteSystemApp) {
-                    Toast.makeText(
-                        this@DialogUninstallActivity,
-                        getString(R.string.uninstall_notif_single_failed),
-                        Toast.LENGTH_SHORT,
-                    ).show()
-                    if (returnResult) setResult(RESULT_CANCELED)
-                    finish()
-                    return@launch
-                }
-                ManageUninstallHelper.performSystemUninstall(
-                    packageName = packageName,
-                    appName = appName,
-                    method = SystemAppMethod.UninstallForUser0,
-                    executor = executor,
-                    backendFactory = backendFactory,
-                    packageUninstaller = packageUninstaller,
-                    uninstallLogDao = uninstallLogDao,
-                )
-            } else {
-                val opts = UninstallOptions(
-                    useShizuku = effectiveUseShizuku,
-                    useRoot = effectiveUseRoot,
-                    keepData = keepData,
-                    allUsers = allUsers,
-                )
-                ManageUninstallHelper.performUninstall(
-                    packageName = packageName,
-                    appName = appName,
-                    opts = opts,
-                    packageUninstaller = packageUninstaller,
-                    uninstallLogDao = uninstallLogDao,
-                    backendFactory = backendFactory,
-                )
-            }
+            // Standard user-confirmed uninstall only. The keep-data /
+            // all-users options are privileged-only and are ignored; a
+            // system app goes through the same flow and the system
+            // installer decides what it can remove.
+            val opts = UninstallOptions(
+                useShizuku = false,
+                useRoot = false,
+                keepData = keepData,
+                allUsers = allUsers,
+            )
+            val success = ManageUninstallHelper.performUninstall(
+                packageName = packageName,
+                appName = appName,
+                opts = opts,
+                packageUninstaller = packageUninstaller,
+                uninstallLogDao = uninstallLogDao,
+            )
 
             if (success) {
                 Toast.makeText(
