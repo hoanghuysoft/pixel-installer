@@ -1,7 +1,7 @@
 <div align="center">
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" height="128" alt="Pixel Installer Icon">
   <h1>Pixel Installer</h1>
-  <p>A modern, powerful Android package manager and sideloading tool for Phones, Android TV, and Wear OS.</p>
+  <p>A modern, powerful Android package manager and sideloading tool for Phones and Tablets.</p>
 
   <p>
     <a href="https://github.com/pass-with-high-score/universal-installer/releases">
@@ -51,8 +51,6 @@
 | Platform | Module | Description |
 | :--- | :--- | :--- |
 | 📱 **Phone & Tablet** | `:app` | Material 3 UI, dynamic colors & spring animations |
-| 📺 **Android TV** | `:tv` | D-pad navigation, 10-foot UI with QR code pairing & remote receive |
-| ⌚ **Wear OS** | `:wearos` | Wear Compose UI for smartwatch package management & install |
 
 ---
 
@@ -100,7 +98,7 @@
 
 ## Tech Stack
 
-- **UI**: [Jetpack Compose](https://developer.android.com/jetpack/compose), [Wear Compose](https://developer.android.com/training/wearables/compose), Material 3
+- **UI**: [Jetpack Compose](https://developer.android.com/jetpack/compose), Material 3
 - **Installer Engine**: [Ackpine](https://ackpine.solrudev.ru/) & [Shizuku](https://shizuku.rikka.app/) (or [Porter](https://porter.darken.eu/) through its Shizuku-API bridge)
 - **Networking**: [Ktor](https://ktor.io/)
 - **Storage & Async**: [Room](https://developer.android.com/training/data-storage/room), [DataStore](https://developer.android.com/topic/libraries/architecture/datastore), [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager)
@@ -112,8 +110,6 @@
 
 ```text
 ├── app/        # Android Phone & Tablet application
-├── tv/         # Android TV application
-├── wearos/     # Wear OS smartwatch application
 ├── core/       # Shared engine (package parsing, installers, storage, networking)
 └── updater/    # In-app update checking logic
 ```
@@ -132,11 +128,6 @@
 # Build Phone app (open-source flavor)
 ./gradlew :app:assembleOpensourceDebug
 
-# Build Android TV app
-./gradlew :tv:assembleDebug
-
-# Build Wear OS app
-./gradlew :wearos:assembleDebug
 
 # Build all debug variants
 ./gradlew assembleDebug

@@ -41,7 +41,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
-    // Coroutines/Flow — api so consumers (:tv) see the StateFlow/SharedFlow types core exposes.
+    // Coroutines/Flow — api so consumers see the StateFlow/SharedFlow types core exposes.
     api(libs.kotlinx.coroutines.android)
     // LAN receiver server (reused from the mobile sync feature's stack).
     implementation(libs.nanohttpd)
@@ -53,7 +53,7 @@ dependencies {
     api(libs.androidx.datastore.preferences)
     api(libs.androidx.documentfile)
 
-    // Coil — api so :app and :wearos can register ApkFileIconFetcher on their image loaders.
+    // Coil — api so :app can register ApkFileIconFetcher on its image loader.
     api(libs.coil.compose)
 
     // Ktor for network services

@@ -34,8 +34,8 @@ class VirusDetecHttpHelper(
         const val HEADER_APP_FLAVOR = "X-App-Flavor"
 
         /**
-         * Process-wide app flavor identifier (e.g. `"play"`, `"opensource"`, `"wearos"`),
-         * set once at startup by each application module (`:app`, `:tv`, `:wearos`).
+         * Process-wide app flavor identifier (e.g. `"play"`, `"opensource"`),
+         * set once at startup by the `:app` module.
          */
         @Volatile
         var defaultAppFlavor: String? = null

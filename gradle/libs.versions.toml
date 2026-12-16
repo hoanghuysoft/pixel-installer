@@ -31,23 +31,18 @@ shizuku = "13.1.5"
 porter = "0.9.0"
 dhizuku = "2.7.0"
 rikka-stub = "4.4.0"
-benchmark = "1.5.0"
 libsu = "6.0.0"
 timber = "5.0.1"
 coreSplashscreen = "1.2.0"
 kotlinx-serialization = "1.12.0"
 appcompat = "1.8.0"
 material = "1.14.0"
-tvFoundation = "1.0.0"
-tvMaterial = "1.1.0"
 navigationCompose = "2.10.2"
 firebaseBom = "35.1.0"
 googleServices = "4.5.0"
 firebaseCrashlyticsPlugin = "3.0.8"
 playReview = "2.0.2"
 playBilling = "8.0.0"
-wearCompose = "1.7.1"
-wearToolingPreview = "1.0.0"
 playServicesWearable = "20.0.1"
 playServicesCodeScanner = "16.1.0"
 appfunctions = "1.0.0-beta01"
@@ -129,9 +124,7 @@ ackpine-libsu = { module = "ru.solrudev.ackpine:ackpine-libsu", version.ref = "a
 # optional - Kotlin extensions for libsu plugin
 ackpine-libsu-ktx = { module = "ru.solrudev.ackpine:ackpine-libsu-ktx", version.ref = "ackpine" }
 
-# Baseline profile generation — used only by the :tv-baselineprofile module.
 androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version = "1.4.1" }
-androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "benchmark" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version = "2.4.0" }
 
@@ -159,8 +152,6 @@ zxing-core = { module = "com.google.zxing:core", version.ref = "coreVersion" }
 zxing-android-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxingEmbedded" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
-androidx-tv-foundation = { group = "androidx.tv", name = "tv-foundation", version.ref = "tvFoundation" }
-androidx-tv-material = { group = "androidx.tv", name = "tv-material", version.ref = "tvMaterial" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 
 # Firebase — pulled in by the `play` flavor only. The `opensource` flavor must stay free of
@@ -176,12 +167,7 @@ play-review-ktx = { module = "com.google.android.play:review-ktx", version.ref =
 play-billing = { module = "com.android.billingclient:billing-ktx", version.ref = "playBilling" }
 play-services-code-scanner = { module = "com.google.android.gms:play-services-code-scanner", version.ref = "playServicesCodeScanner" }
 
-# Wear OS
-androidx-wear-compose-foundation = { module = "androidx.wear.compose:compose-foundation", version.ref = "wearCompose" }
-androidx-wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", version.ref = "wearCompose" }
-androidx-wear-compose-navigation = { module = "androidx.wear.compose:compose-navigation", version.ref = "wearCompose" }
-androidx-wear-compose-ui-tooling = { module = "androidx.wear.compose:compose-ui-tooling", version.ref = "wearCompose" }
-androidx-wear-tooling-preview = { module = "androidx.wear:wear-tooling-preview", version.ref = "wearToolingPreview" }
+# Wear OS Data Layer (phone-side Send to watch, play flavor only)
 play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
 
 [plugins]
@@ -189,7 +175,6 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "benchmark" }
 android-test = { id = "com.android.test" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

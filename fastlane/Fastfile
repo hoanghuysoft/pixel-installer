@@ -1,16 +1,11 @@
 default_platform(:android)
 
-# :app, :wearos and :tv all share one applicationId, so Play sees a single listing with three
-# form factors and every release has to carry all three artifacts — shipping one alone drops the
-# other two from that track. Play routes them by uses-feature: leanback to TV, watch to Wear OS,
-# and the phone build to everything else.
+# Pixel Installer is a phone/tablet app only (TV and Wear OS modules were removed).
 #
-# Smart deploy: if a module's versionCode hasn't changed since the last git tag, its AAB is NOT
+# Smart deploy: if the app's versionCode hasn't changed since the last git tag, its AAB is NOT
 # rebuilt. Instead, version_codes_to_retain tells the Play Store API to keep the existing version
-# on the target track. This cuts CI time significantly when only one or two modules have changes.
+# on the target track.
 PHONE_AAB = "app/build/outputs/bundle/playRelease/app-play-release.aab"
-WEAR_AAB  = "wearos/build/outputs/bundle/release/wearos-release.aab"
-TV_AAB    = "tv/build/outputs/bundle/playRelease/tv-play-release.aab"
 
 platform :android do
 
@@ -70,32 +65,6 @@ platform :android do
     UI.success("✅ App bumped to versionCode=#{new_code}, versionName=#{version_name}")
   end
 
-  desc "Increment WearOS versionCode and set versionName"
-  lane :bump_version_wear do |options|
-    version_name = options[:version] || "1.0"
-    build_gradle = File.read("../wearos/build.gradle.kts")
-    current_code = build_gradle.match(/versionCode = (\d+)/)[1].to_i
-    new_code     = current_code + 1
-    new_content  = build_gradle
-                     .gsub(/versionCode = \d+/, "versionCode = #{new_code}")
-                     .gsub(/versionName = ".*"/, "versionName = \"#{version_name}\"")
-    File.write("../wearos/build.gradle.kts", new_content)
-    UI.success("✅ WearOS bumped to versionCode=#{new_code}, versionName=#{version_name}")
-  end
-
-  desc "Increment TV versionCode and set versionName"
-  lane :bump_version_tv do |options|
-    version_name = options[:version] || "1.0"
-    build_gradle = File.read("../tv/build.gradle.kts")
-    current_code = build_gradle.match(/versionCode = (\d+)/)[1].to_i
-    new_code     = current_code + 1
-    new_content  = build_gradle
-                     .gsub(/versionCode = \d+/, "versionCode = #{new_code}")
-                     .gsub(/versionName = ".*"/, "versionName = \"#{version_name}\"")
-    File.write("../tv/build.gradle.kts", new_content)
-    UI.success("✅ TV bumped to versionCode=#{new_code}, versionName=#{version_name}")
-  end
-
   # ---------------------------------------------------------------------------
   # Private helpers
   # ---------------------------------------------------------------------------
@@ -133,8 +102,7 @@ platform :android do
     end
   end
 
-  # Smart deploy: build and upload only modules whose versionCode changed since the previous tag.
-  # Uploads each changed form factor independently to avoid combining them into a single release payload.
+  # Smart deploy: build and upload the phone AAB only when its versionCode changed since the previous tag.
   private_lane :smart_deploy do |options|
     uploaded_any = false
 
@@ -149,48 +117,6 @@ platform :android do
         track:                   options[:track],
         package_name:            "com.techfox.pixelinstaller",
         aab:                     PHONE_AAB,
-        json_key:                "fastlane/play-store-key.json",
-        skip_upload_metadata:    true,
-        skip_upload_images:      true,
-        skip_upload_screenshots: true,
-        skip_upload_changelogs:  false,
-        release_status:          options[:release_status],
-      )
-      uploaded_any = true
-    end
-
-    # --- WearOS ---
-    wear_now     = read_version_code(module: "wearos")
-    wear_last    = tagged_version_code(module: "wearos")
-    wear_changed = wear_now != wear_last
-    UI.message("⌚ WearOS versionCode: last=#{wear_last} now=#{wear_now} → #{wear_changed ? 'BUILDING & UPLOADING' : 'SKIPPING (no change)'}")
-    if wear_changed
-      gradle(task: ":wearos:bundleRelease")
-      upload_to_play_store(
-        track:                   "wear:#{options[:track]}",
-        package_name:            "com.techfox.pixelinstaller",
-        aab:                     WEAR_AAB,
-        json_key:                "fastlane/play-store-key.json",
-        skip_upload_metadata:    true,
-        skip_upload_images:      true,
-        skip_upload_screenshots: true,
-        skip_upload_changelogs:  false,
-        release_status:          options[:release_status],
-      )
-      uploaded_any = true
-    end
-
-    # --- TV ---
-    tv_now     = read_version_code(module: "tv")
-    tv_last    = tagged_version_code(module: "tv")
-    tv_changed = tv_now != tv_last
-    UI.message("📺 TV versionCode: last=#{tv_last} now=#{tv_now} → #{tv_changed ? 'BUILDING & UPLOADING' : 'SKIPPING (no change)'}")
-    if tv_changed
-      gradle(task: ":tv:bundlePlayRelease")
-      upload_to_play_store(
-        track:                   "tv:#{options[:track]}",
-        package_name:            "com.techfox.pixelinstaller",
-        aab:                     TV_AAB,
         json_key:                "fastlane/play-store-key.json",
         skip_upload_metadata:    true,
         skip_upload_images:      true,

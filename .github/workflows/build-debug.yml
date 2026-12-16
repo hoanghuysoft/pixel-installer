@@ -31,7 +31,7 @@ jobs:
         env:
           APKMIRROR_API_USER: ${{ secrets.APKMIRROR_API_USER }}
           APKMIRROR_API_PASS: ${{ secrets.APKMIRROR_API_PASS }}
-        run: ./gradlew :app:assembleOpensourceDebug :tv:assembleDebug :wearos:assembleDebug
+        run: ./gradlew :app:assembleOpensourceDebug
 
       - name: Upload debug APKs
         uses: actions/upload-artifact@v5
@@ -39,6 +39,4 @@ jobs:
           name: debug-apks
           path: |
             app/build/outputs/apk/opensource/debug/*.apk
-            tv/build/outputs/apk/debug/*.apk
-            wearos/build/outputs/apk/debug/*.apk
           retention-days: 14

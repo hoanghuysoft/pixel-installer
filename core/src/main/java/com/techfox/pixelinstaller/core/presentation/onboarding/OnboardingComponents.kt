@@ -378,9 +378,7 @@ private fun OnboardingSecurityPicker(
 private fun DeviceSupportGrid(modifier: Modifier = Modifier) {
     val devices = listOf(
         Pair(Icons.Rounded.PhoneAndroid, R.string.onboarding_device_android),
-        Pair(Icons.Rounded.Tv, R.string.onboarding_device_tv),
         Pair(Icons.Rounded.DirectionsCar, R.string.onboarding_device_auto),
-        Pair(Icons.Rounded.Watch, R.string.onboarding_device_wearos),
     )
 
     Column(
@@ -402,21 +400,6 @@ private fun DeviceSupportGrid(modifier: Modifier = Modifier) {
                 modifier = Modifier.weight(1f),
                 icon = devices[1].first,
                 label = stringResource(devices[1].second),
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            DeviceBadgeCard(
-                modifier = Modifier.weight(1f),
-                icon = devices[2].first,
-                label = stringResource(devices[2].second),
-            )
-            DeviceBadgeCard(
-                modifier = Modifier.weight(1f),
-                icon = devices[3].first,
-                label = stringResource(devices[3].second),
             )
         }
     }

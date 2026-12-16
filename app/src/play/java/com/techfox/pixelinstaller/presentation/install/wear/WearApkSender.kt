@@ -37,7 +37,7 @@ object WearApkSender {
 
     private const val TAG = "WearApkSender"
 
-    /** Declared by the watch in `wearos/src/main/res/values/wear.xml`. */
+    /** Capability advertised by the companion watch app (removed in Pixel Installer; no receiver remains). */
     const val CAPABILITY_APK_RECEIVER = "apk_receiver"
 
     /**
