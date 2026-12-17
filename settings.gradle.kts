@@ -16,6 +16,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // JitPack — hosts jeziellago/compose-markdown (release-notes renderer).
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

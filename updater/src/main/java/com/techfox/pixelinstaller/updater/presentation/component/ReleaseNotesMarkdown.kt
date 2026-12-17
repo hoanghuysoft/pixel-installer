@@ -5,27 +5,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import com.mikepenz.markdown.coil3.Coil3ImageTransformerImpl
-import com.mikepenz.markdown.compose.components.markdownComponents
-import com.mikepenz.markdown.compose.elements.MarkdownHighlightedCodeBlock
-import com.mikepenz.markdown.compose.elements.MarkdownHighlightedCodeFence
-import com.mikepenz.markdown.m3.Markdown
-import com.mikepenz.markdown.m3.markdownTypography
-import dev.snipme.highlights.Highlights
-import dev.snipme.highlights.model.SyntaxThemes
+import androidx.compose.ui.platform.LocalContext
+import com.techfox.pixelinstaller.core.util.openUriSafely
+import dev.jeziellago.compose.markdowntext.MarkdownText
 
 /**
  * GitHub release notes often contain raw HTML (`<p align="center">`, `<br />`,
- * `<strong>`, …) which the markdown renderer does not support: an HTML block is
- * dropped entirely, so its text silently disappears from the changelog. Convert
- * the common cases to Markdown (or plain text) before rendering so nothing is
- * lost. Only known tag names are touched, so Markdown autolinks (`<https://…>`)
- * and `<…>` inside code spans are left alone. `<br>` becomes a space on purpose:
- * a raw newline could split a table row in half.
+ * `<strong>`, …). The renderer handles HTML natively, but its treatment of e.g.
+ * a centered intro paragraph is unverified and raw HTML inside tables can
+ * misbehave — so the common cases are converted to Markdown (or plain text)
+ * first as a safety net, keeping the rendered layout predictable. Only known
+ * tag names are touched, so Markdown autolinks (`<https://…>`) and `<…>` inside
+ * code spans are left alone. `<br>` becomes a space on purpose: a raw newline
+ * could split a table row in half.
  */
 private fun sanitizeReleaseNotesHtml(markdown: String): String {
     var text = markdown
@@ -81,18 +73,19 @@ private fun sanitizeReleaseNotesHtml(markdown: String): String {
 /**
  * Renders release notes / changelog Markdown (GitHub, GitLab and Codeberg release bodies).
  *
- * Uses mikepenz multiplatform-markdown-renderer (M3), GFM flavour by default: headings,
- * lists, bold/italic, links (open in browser via the default link handling), code blocks
- * with syntax highlighting, tables and task lists. Images load through Coil 3.
- * Typography is scaled down to match the dense Updates UI (previously plain bodySmall text).
+ * Uses jeziellago/compose-markdown (Markwon-based TextView renderer): headings, lists,
+ * bold/italic, links (open in the browser), tables, task lists, HTML and images/GIFs
+ * (Coil 3, default image loader). Typography is scaled down to match the dense
+ * Updates UI (previously plain bodySmall text).
  *
- * Raw HTML in the notes is converted first ([sanitizeReleaseNotesHtml]): the renderer
- * drops HTML blocks entirely, so without this step e.g. a `<p align="center">` intro
- * line would vanish from the changelog.
+ * Code blocks render as plain monospace: this library has no per-language syntax
+ * highlighting — its "syntax highlight styling" is only a uniform code-block
+ * background/text color, so the mikepenz + highlights coloring is lost with the swap.
  *
- * The highlight theme follows the app's resolved theme: the app lets the user force
- * Light/Dark mode, so the system dark state would be wrong here — it is derived from
- * the MaterialTheme background instead.
+ * Raw HTML in the notes is converted first ([sanitizeReleaseNotesHtml]) as a safety
+ * net (see its doc comment); the renderer also handles raw HTML natively, which is
+ * what fixes the old blank-changelog issue where an HTML block swallowed the rest
+ * of the notes.
  */
 @Composable
 fun ReleaseNotesMarkdown(
@@ -100,50 +93,15 @@ fun ReleaseNotesMarkdown(
     modifier: Modifier = Modifier,
 ) {
     val safeMarkdown = remember(markdown) { sanitizeReleaseNotesHtml(markdown) }
-    val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val highlightsBuilder = remember(isDarkTheme) {
-        Highlights.Builder().theme(SyntaxThemes.atom(darkMode = isDarkTheme))
-    }
-    Markdown(
-        content = safeMarkdown,
-        typography = markdownTypography(
-            h1 = MaterialTheme.typography.titleLarge,
-            h2 = MaterialTheme.typography.titleMedium,
-            h3 = MaterialTheme.typography.titleSmall,
-            h4 = MaterialTheme.typography.titleSmall,
-            h5 = MaterialTheme.typography.bodyMedium,
-            h6 = MaterialTheme.typography.bodyMedium,
-            text = MaterialTheme.typography.bodySmall,
-            paragraph = MaterialTheme.typography.bodySmall,
-            ordered = MaterialTheme.typography.bodySmall,
-            bullet = MaterialTheme.typography.bodySmall,
-            list = MaterialTheme.typography.bodySmall,
-            textLink = TextLinkStyles(
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    textDecoration = TextDecoration.Underline,
-                ).toSpanStyle(),
-            ),
-        ),
-        components = markdownComponents(
-            codeBlock = {
-                MarkdownHighlightedCodeBlock(
-                    content = it.content,
-                    node = it.node,
-                    highlightsBuilder = highlightsBuilder,
-                    showHeader = true,
-                )
-            },
-            codeFence = {
-                MarkdownHighlightedCodeFence(
-                    content = it.content,
-                    node = it.node,
-                    highlightsBuilder = highlightsBuilder,
-                    showHeader = true,
-                )
-            },
-        ),
-        imageTransformer = Coil3ImageTransformerImpl,
+    val context = LocalContext.current
+    MarkdownText(
+        markdown = safeMarkdown,
         modifier = modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.bodySmall.copy(
+            color = MaterialTheme.colorScheme.onSurface,
+        ),
+        linkColor = MaterialTheme.colorScheme.primary,
+        enableUnderlineForLink = true,
+        onLinkClicked = { url -> context.openUriSafely(url) },
     )
 }
