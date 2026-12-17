@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">デバイスのすべてのユーザーにパッケージをインストールします</string>
     <string name="setting_section_about">概要</string>
     <string name="setting_github_subtitle">ソースコードとコントリビューション</string>
-    <string name="splash_tagline">何でも、どこでもインストール</string>
     <string name="setting_language_title">言語</string>
     <string name="setting_language_subtitle">アプリの言語を変更</string>
     <string name="language_screen_title">言語</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">診断</string>
     <string name="theme_preset_title">カラーテーマ</string>
     <string name="theme_preset_subtitle">アプリのアクセントカラーを選択</string>
-    <string name="theme_preset_orange">オレンジ（デフォルト）</string>
     <string name="theme_preset_blue">オーシャンブルー</string>
     <string name="theme_preset_green">フォレストグリーン</string>
     <string name="theme_preset_red">クリムゾンレッド</string>

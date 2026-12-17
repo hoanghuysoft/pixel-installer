@@ -85,7 +85,6 @@
     <string name="diagnostics_clear_confirm_body">Усі збережені журнали збоїв будуть видалені назавжди.</string>
     <string name="diagnostics_clear">Очистити</string>
     <string name="diagnostics_cancel">Скасувати</string>
-    <string name="splash_tagline">Встановлюйте будь-що, будь-де</string>
     <string name="setting_section_sync">Синхронізація та спільний доступ</string>
     <string name="theme_screen_title">Тема додатка</string>
     <string name="theme_mode_title">Режим теми</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Діагностика</string>
     <string name="theme_preset_title">Колірна тема</string>
     <string name="theme_preset_subtitle">Оберіть основну колірну схему для акцентів додатка</string>
-    <string name="theme_preset_orange">Помаранчевий (За замовчуванням)</string>
     <string name="theme_preset_blue">Океанський синій</string>
     <string name="theme_preset_green">Лісовий зелений</string>
     <string name="theme_preset_red">Темно-червоний</string>

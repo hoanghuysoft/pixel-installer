@@ -233,7 +233,6 @@
     <string name="setting_auto_approve_custom_dialog_title">新增應用程式</string>
     <string name="setting_auto_approve_custom_dialog_hint">例如 org.fdroid.fdroid</string>
     <string name="setting_auto_approve_custom_dialog_add">新增</string>
-    <string name="splash_tagline">隨時隨地，安裝任何東西</string>
     <string name="setting_section_sync">同步與分享</string>
     <string name="theme_screen_title">應用程式主題</string>
     <string name="theme_mode_title">主題模式</string>
@@ -246,7 +245,6 @@
     <string name="theme_amoled_mode_subtitle">在深色模式下使用純黑背景</string>
     <string name="theme_preset_title">色彩主題預設</string>
     <string name="theme_preset_subtitle">為應用程式強調色選擇主色調配色</string>
-    <string name="theme_preset_orange">橘色（預設）</string>
     <string name="theme_preset_blue">海洋藍</string>
     <string name="theme_preset_green">森林綠</string>
     <string name="theme_preset_red">緋紅</string>

@@ -23,16 +23,6 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <!-- Cold-start splash. AndroidX core-splashscreen handles the system-level splash on
-         all API levels, so MainActivity launches straight onto the branded background +
-         icon instead of the Material default grey. installSplashScreen() in onCreate
-         swaps to Theme.PixelInstaller for the rest of the Activity lifetime. -->
-    <style name="Theme.PixelInstaller.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
-        <item name="postSplashScreenTheme">@style/Theme.PixelInstaller</item>
-    </style>
-
     <style name="Theme.PixelInstaller.Scanner" parent="Theme.PixelInstaller">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:textColor">@android:color/white</item>

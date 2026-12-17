@@ -108,7 +108,6 @@
     <string name="diagnostics_clear_confirm_body">Toate jurnalele de eroare salvate vor fi eliminate definitiv.</string>
     <string name="diagnostics_clear">Șterge</string>
     <string name="diagnostics_cancel">Anulează</string>
-    <string name="splash_tagline">Instalează orice, oriunde</string>
     <string name="setting_section_sync">Sincronizare și Partajare</string>
     <string name="theme_screen_title">Tema aplicației</string>
     <string name="theme_mode_title">Mod temă</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Diagnosticare</string>
     <string name="theme_preset_title">Temă de culori</string>
     <string name="theme_preset_subtitle">Selectați o schemă de culori principale pentru accentele aplicației</string>
-    <string name="theme_preset_orange">Portocaliu (Implicit)</string>
     <string name="theme_preset_blue">Albastru ocean</string>
     <string name="theme_preset_green">Verde pădure</string>
     <string name="theme_preset_red">Roșu carmin</string>

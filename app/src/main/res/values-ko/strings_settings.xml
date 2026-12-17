@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">기기의 모든 사용자를 위해 패키지를 설치합니다</string>
     <string name="setting_section_about">정보</string>
     <string name="setting_github_subtitle">소스 코드 및 기여</string>
-    <string name="splash_tagline">어디서나 무엇이든 설치하세요</string>
     <string name="setting_language_title">언어</string>
     <string name="setting_language_subtitle">앱 언어 변경</string>
     <string name="language_screen_title">언어</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">진단</string>
     <string name="theme_preset_title">색상 테마</string>
     <string name="theme_preset_subtitle">앱 강조 색상의 기본 색 구성표 선택</string>
-    <string name="theme_preset_orange">오렌지 (기본값)</string>
     <string name="theme_preset_blue">오션 블루</string>
     <string name="theme_preset_green">포레스트 그린</string>
     <string name="theme_preset_red">크림슨 레드</string>

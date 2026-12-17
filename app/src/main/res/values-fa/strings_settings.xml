@@ -232,7 +232,6 @@
     <string name="setting_auto_approve_custom_dialog_title">افزودن برنامه</string>
     <string name="setting_auto_approve_custom_dialog_hint">مانند org.fdroid.fdroid</string>
     <string name="setting_auto_approve_custom_dialog_add">افزودن</string>
-    <string name="splash_tagline">نصب هر چیزی، در هر کجا</string>
     <string name="setting_section_sync">همگام‌سازی و اشتراک‌گذاری</string>
     <string name="theme_screen_title">پوسته برنامه</string>
     <string name="theme_mode_title">حالت پوسته</string>
@@ -245,7 +244,6 @@
     <string name="theme_amoled_mode_subtitle">استفاده از پس‌زمینه کاملاً سیاه در حالت تاریک</string>
     <string name="theme_preset_title">پیش‌تنظیم رنگ پوسته</string>
     <string name="theme_preset_subtitle">انتخاب طرح رنگ اصلی برای رنگ‌های تاکیدی برنامه</string>
-    <string name="theme_preset_orange">نارنجی (پیش‌فرض)</string>
     <string name="theme_preset_blue">آبی اقیانوسی</string>
     <string name="theme_preset_green">سبز جنگلی</string>
     <string name="theme_preset_red">قرمز زرشکی</string>

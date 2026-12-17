@@ -85,7 +85,6 @@
     <string name="diagnostics_clear_confirm_body">Όλα τα μόνιμα αρχεία καταγραφής σφαλμάτων θα καταργηθούν οριστικά.</string>
     <string name="diagnostics_clear">Εκκαθάριση</string>
     <string name="diagnostics_cancel">Ακύρωση</string>
-    <string name="splash_tagline">Εγκαταστήστε οτιδήποτε, οπουδήποτε</string>
     <string name="setting_section_sync">Συγχρονισμός &amp; Κοινοποίηση</string>
     <string name="theme_screen_title">Θέμα εφαρμογής</string>
     <string name="theme_mode_title">Λειτουργία θέματος</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Διαγνωστικά</string>
     <string name="theme_preset_title">Χρωματικό θέμα</string>
     <string name="theme_preset_subtitle">Επιλέξτε ένα κύριο χρωματικό σχήμα για τις εμφάσεις της εφαρμογής</string>
-    <string name="theme_preset_orange">Πορτοκαλί (Προεπιλογή)</string>
     <string name="theme_preset_blue">Ωκεάνιο μπλε</string>
     <string name="theme_preset_green">Πράσινο δάσους</string>
     <string name="theme_preset_red">Βαθύ κόκκινο</string>

@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">सभी डिवाइस उपयोगकर्ताओं के लिए पैकेज इंस्टॉल करें</string>
     <string name="setting_section_about">के बारे में</string>
     <string name="setting_github_subtitle">सोर्स कोड और योगदान</string>
-    <string name="splash_tagline">कुछ भी इंस्टॉल करें, कहीं भी</string>
     <string name="setting_language_title">भाषा</string>
     <string name="setting_language_subtitle">ऐप की भाषा बदलें</string>
     <string name="language_screen_title">भाषा</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">डायग्नोस्टिक्स</string>
     <string name="theme_preset_title">रंग थीम</string>
     <string name="theme_preset_subtitle">ऐप एक्सेंट के लिए प्राथमिक रंग योजना चुनें</string>
-    <string name="theme_preset_orange">नारंगी (डिफ़ॉल्ट)</string>
     <string name="theme_preset_blue">ओशन ब्लू</string>
     <string name="theme_preset_green">फ़ॉरेस्ट ग्रीन</string>
     <string name="theme_preset_red">क्रिमसन रेड</string>

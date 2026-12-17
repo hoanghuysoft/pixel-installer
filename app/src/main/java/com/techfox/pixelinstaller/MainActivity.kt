@@ -14,7 +14,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -36,7 +38,8 @@ import com.techfox.pixelinstaller.telemetry.Telemetry
 import org.koin.compose.koinInject
 import com.techfox.pixelinstaller.core.util.DeviceCompat
 import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.presentation.splash.SplashActivity
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.domain.certs.OfficialCertContributor
 import com.techfox.pixelinstaller.ui.theme.PixelInstallerTheme
 import com.techfox.pixelinstaller.util.LocaleHelper
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -69,21 +72,20 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Shortcuts (pixelinstaller://sync, ://uninstall) cold-launch this Activity
-        // directly, bypassing SplashActivity. installSplashScreen keeps the system splash
-        // window in place until the first Compose frame so we don't flash the Material
-        // default grey on slower devices.
-        installSplashScreen()
+        // No splash screen: this Activity is the launcher and decides onboarding
+        // itself from DataStore (see setContent below). Shortcuts
+        // (pixelinstaller://sync, ://uninstall) cold-launch here directly.
         super.onCreate(savedInstanceState)
+        OfficialCertContributor.contributeIfEligible(applicationContext)
         enableEdgeToEdge()
         setupShortcuts()
 
-        // SplashActivity owns the cold-start splash and tells us whether onboarding
-        // still needs to run via EXTRA_SHOW_ONBOARDING. Deep links (shortcuts) target
-        // this Activity directly without that extra and skip onboarding entirely.
+        // Deep links (shortcuts) skip onboarding entirely; "Replay tutorial" from
+        // Settings forces it via EXTRA_SHOW_ONBOARDING. Otherwise onboarding is
+        // decided from DataStore once it loads (see onboardingCompleted below).
         val isDeepLink = intent?.data?.scheme == "universalinstaller"
-        val showOnboarding = !isDeepLink &&
-            intent?.getBooleanExtra(SplashActivity.EXTRA_SHOW_ONBOARDING, false) == true
+        val forceOnboarding =
+            intent?.getBooleanExtra(EXTRA_SHOW_ONBOARDING, false) == true
         setContent {
             val themeStateFlow = remember {
                 dataStore.data.map { prefs ->
@@ -127,8 +129,16 @@ class MainActivity : ComponentActivity() {
             }
 
             var currentRoute by rememberSaveable {
-                mutableStateOf(if (showOnboarding) AppRoute.Onboarding else AppRoute.Main)
+                mutableStateOf(if (forceOnboarding) AppRoute.Onboarding else AppRoute.Main)
             }
+
+            // Onboarding state loads async; null until the first DataStore value
+            // arrives. Nothing routes until it does, so a fresh install never
+            // flashes Main before onboarding.
+            val onboardingCompleted by remember {
+                dataStore.data.map { prefs -> prefs[SharedPrefsKeys.ONBOARDING_COMPLETED] ?: false }
+            }.collectAsState(initial = null)
+            val onboardingLoaded = forceOnboarding || isDeepLink || onboardingCompleted != null
 
             var onboardingStartTime by rememberSaveable { mutableLongStateOf(System.currentTimeMillis()) }
 
@@ -139,6 +149,14 @@ class MainActivity : ComponentActivity() {
                 themePreset = themeState.themePreset,
             ) {
                 ProvideAdaptiveLayoutInfo(activity = this@MainActivity) {
+                    LaunchedEffect(onboardingCompleted) {
+                        if (!forceOnboarding && !isDeepLink && onboardingCompleted == false) {
+                            currentRoute = AppRoute.Onboarding
+                        }
+                    }
+                    if (!onboardingLoaded) {
+                        Box(Modifier.fillMaxSize()) {}
+                    } else {
                 when (currentRoute) {
                     AppRoute.Onboarding -> {
                         val backupViewModel: com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel = org.koin.androidx.compose.koinViewModel()
@@ -230,6 +248,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+                    }
                 }
             }
         }
@@ -272,5 +291,9 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+    }
+
+    companion object {
+        const val EXTRA_SHOW_ONBOARDING = "show_onboarding"
     }
 }

@@ -233,7 +233,6 @@
     <string name="setting_auto_approve_custom_dialog_title">Alkalmazás hozzáadása</string>
     <string name="setting_auto_approve_custom_dialog_hint">pl. org.fdroid.fdroid</string>
     <string name="setting_auto_approve_custom_dialog_add">Hozzáadás</string>
-    <string name="splash_tagline">Telepíts bármit, bárhol</string>
     <string name="setting_section_sync">Szinkron és megosztás</string>
     <string name="theme_screen_title">Alkalmazás témája</string>
     <string name="theme_mode_title">Témamód</string>
@@ -246,7 +245,6 @@
     <string name="theme_amoled_mode_subtitle">Koromfekete háttér sötét módban</string>
     <string name="theme_preset_title">Színtéma</string>
     <string name="theme_preset_subtitle">Válassz elsődleges színsémát az alkalmazás kiemelőszíneihez</string>
-    <string name="theme_preset_orange">Narancs (alapértelmezett)</string>
     <string name="theme_preset_blue">Óceánkék</string>
     <string name="theme_preset_green">Erdőzöld</string>
     <string name="theme_preset_red">Bíborvörös</string>

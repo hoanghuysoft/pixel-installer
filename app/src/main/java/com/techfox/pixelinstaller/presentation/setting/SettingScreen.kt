@@ -104,7 +104,7 @@ fun SettingScreen(
         onReplayTutorial = {
             context.startActivity(
                 android.content.Intent(context, com.techfox.pixelinstaller.MainActivity::class.java)
-                    .putExtra(com.techfox.pixelinstaller.presentation.splash.SplashActivity.EXTRA_SHOW_ONBOARDING, true)
+                    .putExtra(com.techfox.pixelinstaller.MainActivity.EXTRA_SHOW_ONBOARDING, true)
             )
         },
         onDeleteApkChanged = viewModel::setDeleteApkAfterInstall,

@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Instal paket untuk semua pengguna perangkat</string>
     <string name="setting_section_about">Tentang</string>
     <string name="setting_github_subtitle">Kode sumber &amp; kontribusi</string>
-    <string name="splash_tagline">Instal apa saja, di mana saja</string>
     <string name="setting_language_title">Bahasa</string>
     <string name="setting_language_subtitle">Ubah bahasa aplikasi</string>
     <string name="language_screen_title">Bahasa</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Diagnostik</string>
     <string name="theme_preset_title">Tema Warna</string>
     <string name="theme_preset_subtitle">Pilih skema warna utama untuk aksen aplikasi</string>
-    <string name="theme_preset_orange">Oranye (Default)</string>
     <string name="theme_preset_blue">Biru Laut</string>
     <string name="theme_preset_green">Hijau Hutan</string>
     <string name="theme_preset_red">Merah Crimson</string>

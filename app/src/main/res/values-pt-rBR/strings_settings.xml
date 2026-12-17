@@ -123,7 +123,6 @@
     <string name="diagnostics_clear_confirm_body">Todos os logs de erros persistidos serão removidos permanentemente.</string>
     <string name="diagnostics_clear">Limpar</string>
     <string name="diagnostics_cancel">Cancelar</string>
-    <string name="splash_tagline">Instale qualquer coisa, em qualquer lugar</string>
     <string name="setting_section_sync">Sincronizar e Compartilhar</string>
     <string name="theme_screen_title">Tema do App</string>
     <string name="theme_mode_title">Modo de Tema</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Diagnósticos</string>
     <string name="theme_preset_title">Tema de cores</string>
     <string name="theme_preset_subtitle">Selecione um esquema de cores primário para os destaques do app</string>
-    <string name="theme_preset_orange">Laranja (Padrão)</string>
     <string name="theme_preset_blue">Azul oceano</string>
     <string name="theme_preset_green">Verde floresta</string>
     <string name="theme_preset_red">Vermelho carmesim</string>

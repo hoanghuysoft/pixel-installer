@@ -199,7 +199,6 @@
     <string name="setting_auto_approve_custom_dialog_title">অ্যাপ্লিকেশন যোগ করুন</string>
     <string name="setting_auto_approve_custom_dialog_hint">যেমন org.fdroid.fdroid</string>
     <string name="setting_auto_approve_custom_dialog_add">যোগ করুন</string>
-    <string name="splash_tagline">যেকোনো কিছু ইনস্টল করুন, যেকোনো জায়গায়</string>
     <string name="setting_section_sync">সিঙ্ক এবং শেয়ার</string>
     <string name="theme_screen_title">অ্যাপ থিম</string>
     <string name="theme_mode_title">থিম মোড</string>
@@ -212,7 +211,6 @@
     <string name="theme_amoled_mode_subtitle">ডার্ক মোডে সম্পূর্ণ কালো ব্যাকগ্রাউন্ড ব্যবহার করুন</string>
     <string name="theme_preset_title">রঙের থিম প্রিসেট</string>
     <string name="theme_preset_subtitle">অ্যাপের অ্যাকসেন্টের জন্য একটি প্রাথমিক রঙের স্কিম নির্বাচন করুন</string>
-    <string name="theme_preset_orange">কমলা (ডিফল্ট)</string>
     <string name="theme_preset_blue">সমুদ্রের নীল</string>
     <string name="theme_preset_green">বন সবুজ</string>
     <string name="theme_preset_red">লালচে লাল</string>

@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Paket für alle Gerätenutzer installieren</string>
     <string name="setting_section_about">Über</string>
     <string name="setting_github_subtitle">Quellcode &amp; Mitwirkung</string>
-    <string name="splash_tagline">Installiere alles, überall</string>
     <string name="setting_language_title">Sprache</string>
     <string name="setting_language_subtitle">App-Sprache ändern</string>
     <string name="language_screen_title">Sprache</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Diagnose</string>
     <string name="theme_preset_title">Farbschema</string>
     <string name="theme_preset_subtitle">Wähle ein primäres Farbschema für App-Akzente</string>
-    <string name="theme_preset_orange">Orange (Standard)</string>
     <string name="theme_preset_blue">Ozeanblau</string>
     <string name="theme_preset_green">Waldgrün</string>
     <string name="theme_preset_red">Karmesinrot</string>

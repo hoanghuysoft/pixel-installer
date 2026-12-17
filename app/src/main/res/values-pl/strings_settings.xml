@@ -110,7 +110,6 @@
     <string name="diagnostics_clear_confirm_body">Wszystkie zapisane dzienniki awarii zostaną trwale usunięte.</string>
     <string name="diagnostics_clear">Wyczyść</string>
     <string name="diagnostics_cancel">Anuluj</string>
-    <string name="splash_tagline">Instaluj cokolwiek, gdziekolwiek</string>
     <string name="setting_section_sync">Synchronizacja i udostępnianie</string>
     <string name="theme_screen_title">Motyw aplikacji</string>
     <string name="theme_mode_title">Tryb motywu</string>
@@ -123,7 +122,6 @@
     <string name="theme_amoled_mode_subtitle">Użyj całkowicie czarnego tła w trybie ciemnym</string>
     <string name="theme_preset_title">Gotowy motyw kolorystyczny</string>
     <string name="theme_preset_subtitle">Wybierz podstawowy schemat kolorów dla akcentów aplikacji</string>
-    <string name="theme_preset_orange">Pomarańczowy (domyślny)</string>
     <string name="theme_preset_blue">Oceaniczny błękit</string>
     <string name="theme_preset_green">Leśna zieleń</string>
     <string name="theme_preset_red">Karmazynowa czerwień</string>

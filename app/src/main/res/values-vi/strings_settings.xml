@@ -103,7 +103,6 @@
     <string name="setting_auto_approve_custom_dialog_title">Thêm ứng dụng</string>
     <string name="setting_auto_approve_custom_dialog_hint">vd: org.fdroid.fdroid</string>
     <string name="setting_auto_approve_custom_dialog_add">Thêm</string>
-    <string name="splash_tagline">Cài đặt mọi thứ, ở mọi nơi</string>
     <string name="setting_language_title">Ngôn ngữ</string>
     <string name="setting_language_subtitle">Thay đổi ngôn ngữ ứng dụng</string>
     <string name="language_screen_title">Ngôn ngữ</string>
@@ -139,9 +138,8 @@
     <string name="theme_amoled_mode_subtitle">Sử dụng nền đen tuyền trong chế độ tối</string>
     <string name="theme_preset_title">Tông màu ứng dụng</string>
     <string name="theme_preset_subtitle">Chọn tông màu chủ đạo cho các điểm nhấn của ứng dụng</string>
-    <string name="theme_preset_orange">Cam (Mặc định)</string>
     <string name="theme_preset_blue">Xanh dương</string>
-    <string name="theme_preset_green">Xanh lá cây</string>
+    <string name="theme_preset_green">Xanh lá (Mặc định)</string>
     <string name="theme_preset_red">Đỏ</string>
     <string name="theme_preset_purple">Tím</string>
     <string name="setting_auto_open_title">Mở ứng dụng sau khi cài đặt</string>

@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Установить пакет для всех пользователей устройства</string>
     <string name="setting_section_about">О приложении</string>
     <string name="setting_github_subtitle">Исходный код и участие</string>
-    <string name="splash_tagline">Устанавливайте что угодно и где угодно</string>
     <string name="setting_language_title">Язык</string>
     <string name="setting_language_subtitle">Изменить язык приложения</string>
     <string name="language_screen_title">Язык</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Диагностика</string>
     <string name="theme_preset_title">Цветовая тема</string>
     <string name="theme_preset_subtitle">Выберите основную цветовую схему для акцентов приложения</string>
-    <string name="theme_preset_orange">Оранжевый (По умолчанию)</string>
     <string name="theme_preset_blue">Океанский синий</string>
     <string name="theme_preset_green">Лесной зелёный</string>
     <string name="theme_preset_red">Тёмно-красный</string>

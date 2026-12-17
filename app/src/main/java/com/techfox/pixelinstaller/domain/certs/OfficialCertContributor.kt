@@ -38,7 +38,7 @@ object OfficialCertContributor {
     private val isRunning = AtomicBoolean(false)
 
     /**
-     * Non-blocking fire-and-forget entry point safe to call from [com.techfox.pixelinstaller.presentation.splash.SplashActivity].
+     * Non-blocking fire-and-forget entry point safe to call from [com.techfox.pixelinstaller.MainActivity].
      */
     fun contributeIfEligible(context: Context) {
         val appContext = context.applicationContext

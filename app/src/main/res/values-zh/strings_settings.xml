@@ -56,7 +56,6 @@
     <string name="setting_blacklist_empty_hint">要屏蔽某个应用，请打开\"管理\"，点击该应用，然后选择\"禁止安装\"。</string>
     <string name="setting_blacklist_remove">取消屏蔽</string>
     <string name="setting_blacklist_count">已屏蔽 %1$d 个</string>
-    <string name="splash_tagline">随时随地，安装一切</string>
     <string name="setting_language_title">语言</string>
     <string name="setting_language_subtitle">更改应用语言</string>
     <string name="language_screen_title">语言</string>
@@ -182,7 +181,6 @@
     <string name="setting_diagnostics_title">诊断</string>
     <string name="theme_preset_title">颜色主题</string>
     <string name="theme_preset_subtitle">选择应用强调色的主配色方案</string>
-    <string name="theme_preset_orange">橙色（默认）</string>
     <string name="theme_preset_blue">海洋蓝</string>
     <string name="theme_preset_green">森林绿</string>
     <string name="theme_preset_red">深红色</string>

@@ -85,7 +85,6 @@
     <string name="diagnostics_clear_confirm_body">Tutti i log degli arresti anomali salvati verranno rimossi definitivamente.</string>
     <string name="diagnostics_clear">Cancella</string>
     <string name="diagnostics_cancel">Annulla</string>
-    <string name="splash_tagline">Installa qualsiasi cosa, ovunque</string>
     <string name="setting_section_sync">Sincronizza e Condividi</string>
     <string name="theme_screen_title">Tema App</string>
     <string name="theme_mode_title">Modalità Tema</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Diagnostica</string>
     <string name="theme_preset_title">Tema colore</string>
     <string name="theme_preset_subtitle">Seleziona una combinazione di colori primaria per gli accenti dell\'app</string>
-    <string name="theme_preset_orange">Arancione (Predefinito)</string>
     <string name="theme_preset_blue">Blu oceano</string>
     <string name="theme_preset_green">Verde foresta</string>
     <string name="theme_preset_red">Rosso cremisi</string>

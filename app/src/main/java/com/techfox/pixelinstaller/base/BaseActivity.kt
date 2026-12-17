@@ -54,9 +54,7 @@ abstract class BaseActivity : FragmentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (this !is com.techfox.pixelinstaller.presentation.splash.SplashActivity) {
-            com.techfox.pixelinstaller.domain.pro.ProTrialManager.triggerTrialSyncAsync(applicationContext)
-        }
+        com.techfox.pixelinstaller.domain.pro.ProTrialManager.triggerTrialSyncAsync(applicationContext)
     }
 
     override fun onNewIntent(intent: android.content.Intent) {
@@ -144,9 +142,7 @@ abstract class BaseActivity : FragmentActivity() {
                 themePreset = themeState.themePreset
             ) {
                 ProvideAdaptiveLayoutInfo(activity = this@BaseActivity) {
-                    if (this@BaseActivity !is com.techfox.pixelinstaller.presentation.splash.SplashActivity) {
-                        com.techfox.pixelinstaller.presentation.setting.security.components.AppLockGate()
-                    }
+                    com.techfox.pixelinstaller.presentation.setting.security.components.AppLockGate()
                     content()
                     val apkMirrorManager = remember {
                         GlobalContext.getOrNull()?.getOrNull<ApkMirrorUploadManager>()

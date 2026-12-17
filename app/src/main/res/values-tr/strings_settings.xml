@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Paketi cihazdaki tüm kullanıcılar için yükle</string>
     <string name="setting_section_about">Hakkında</string>
     <string name="setting_github_subtitle">Kaynak kodu ve katkılar</string>
-    <string name="splash_tagline">Her şeyi, her yere yükle</string>
     <string name="setting_language_title">Dil</string>
     <string name="setting_language_subtitle">Uygulama dilini değiştir</string>
     <string name="language_screen_title">Dil</string>
@@ -152,7 +151,6 @@
     <string name="setting_diagnostics_title">Teşhis</string>
     <string name="theme_preset_title">Renk teması</string>
     <string name="theme_preset_subtitle">Uygulama vurguları için bir ana renk şeması seçin</string>
-    <string name="theme_preset_orange">Turuncu (Varsayılan)</string>
     <string name="theme_preset_blue">Okyanus Mavisi</string>
     <string name="theme_preset_green">Orman Yeşili</string>
     <string name="theme_preset_red">Koyu Kırmızı</string>

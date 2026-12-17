@@ -262,7 +262,6 @@
     <string name="setting_auto_approve_custom_dialog_title">Add application</string>
     <string name="setting_auto_approve_custom_dialog_hint">e.g. org.fdroid.fdroid</string>
     <string name="setting_auto_approve_custom_dialog_add">Add</string>
-    <string name="splash_tagline">Install anything, anywhere</string>
     <string name="setting_section_sync">Sync &amp; Share</string>
     <string name="theme_screen_title">App Theme</string>
     <string name="theme_mode_title">Theme Mode</string>
@@ -275,9 +274,8 @@
     <string name="theme_amoled_mode_subtitle">Use pitch black background in dark mode</string>
     <string name="theme_preset_title">Color ThemePreset</string>
     <string name="theme_preset_subtitle">Select a primary color scheme for app accents</string>
-    <string name="theme_preset_orange">Orange (Default)</string>
     <string name="theme_preset_blue">Ocean Blue</string>
-    <string name="theme_preset_green">Forest Green</string>
+    <string name="theme_preset_green">Green (Default)</string>
     <string name="theme_preset_red">Crimson Red</string>
     <string name="theme_preset_purple">Lavender Purple</string>
     <string name="setting_microg_not_available">microG Companion is not available on this device</string>

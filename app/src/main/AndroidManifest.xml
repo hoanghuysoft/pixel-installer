@@ -80,30 +80,21 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PixelInstaller">
-        <!-- Launcher entry. SplashActivity owns the cold-start splash and decides whether
-             to show onboarding before handing control to MainActivity. File-open intents
-             land directly in DialogInstallActivity below so external installs never flash
-             through the launcher activity. -->
-        <activity
-            android:name=".presentation.splash.SplashActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.PixelInstaller.Splash">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- Deep-link target for shortcuts (pixelinstaller://sync, ://uninstall) and
-             post-splash hand-off from SplashActivity. Kept on the Splash theme so cold
-             launches via shortcuts still get a polished system splash. -->
+        <!-- Launcher entry. No splash screen: MainActivity decides onboarding itself
+             from DataStore and routes straight to InstallActivity (or onboarding).
+             File-open intents land directly in DialogInstallActivity below so external
+             installs never flash through the launcher activity. -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.PixelInstaller.Splash" />
+            android:theme="@style/Theme.PixelInstaller">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".presentation.install.InstallActivity"

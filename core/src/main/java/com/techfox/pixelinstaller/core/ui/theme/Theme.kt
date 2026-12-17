@@ -86,9 +86,6 @@ val DarkColorScheme = darkColorScheme(
     surfaceContainerHighest = SurfaceContainerHighestDark,
 )
 
-val OrangeLightColorScheme = LightColorScheme
-val OrangeDarkColorScheme = DarkColorScheme
-
 val BlueLightColorScheme = LightColorScheme.copy(
     primary = Color(0xFF0284C7),
     primaryContainer = Color(0xFFE0F2FE),
@@ -163,7 +160,6 @@ val PurpleDarkColorScheme = DarkColorScheme.copy(
 
 fun getPresetColorScheme(darkTheme: Boolean, preset: AppThemePreset): ColorScheme {
     return when (preset) {
-        AppThemePreset.Orange -> if (darkTheme) OrangeDarkColorScheme else OrangeLightColorScheme
         AppThemePreset.Blue -> if (darkTheme) BlueDarkColorScheme else BlueLightColorScheme
         AppThemePreset.Green -> if (darkTheme) GreenDarkColorScheme else GreenLightColorScheme
         AppThemePreset.Red -> if (darkTheme) RedDarkColorScheme else RedLightColorScheme

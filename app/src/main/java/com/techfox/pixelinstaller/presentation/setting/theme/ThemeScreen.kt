@@ -300,7 +300,6 @@ private fun ThemeColorSwatch(
 ) {
     val scheme = remember(preset, isDark) { getPresetColorScheme(isDark, preset) }
     val nameRes = when (preset) {
-        AppThemePreset.Orange -> R.string.theme_preset_orange
         AppThemePreset.Blue -> R.string.theme_preset_blue
         AppThemePreset.Green -> R.string.theme_preset_green
         AppThemePreset.Red -> R.string.theme_preset_red
