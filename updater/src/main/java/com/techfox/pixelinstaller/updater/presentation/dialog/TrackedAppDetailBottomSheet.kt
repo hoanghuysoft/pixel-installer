@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.techfox.pixelinstaller.core.ui.component.verticalScrollbar
 import com.techfox.pixelinstaller.core.util.openUriSafely
+import com.techfox.pixelinstaller.updater.presentation.component.ReleaseNotesMarkdown
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Launch
 import androidx.compose.material.icons.rounded.Block
@@ -357,11 +358,15 @@ fun TrackedAppDetailContent(
                             .verticalScrollbar(changelogScrollState)
                             .padding(Spacing.M),
                     ) {
-                        Text(
-                            text = app.releaseNotes?.takeIf { it.isNotBlank() } ?: "No release notes provided for this version.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
+                        if (!app.releaseNotes.isNullOrBlank()) {
+                            ReleaseNotesMarkdown(markdown = app.releaseNotes)
+                        } else {
+                            Text(
+                                text = "No release notes provided for this version.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                     }
                 }
 

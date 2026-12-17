@@ -79,6 +79,11 @@ dependencies {
 
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+
+    // Markdown rendering for release notes / changelogs (mikepenz multiplatform-markdown-renderer)
+    implementation(libs.mikepenz.markdown.renderer)
+    implementation(libs.mikepenz.markdown.renderer.m3)
+    implementation(libs.mikepenz.markdown.renderer.coil3)
     implementation(libs.timber)
 
     testImplementation(libs.junit)

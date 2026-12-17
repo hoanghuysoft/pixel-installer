@@ -338,10 +338,8 @@ fun TrackedAppCard(
                                     .verticalScroll(cardNotesScroll)
                                     .verticalScrollbar(cardNotesScroll),
                             ) {
-                                Text(
-                                    text = app.releaseNotes.orEmpty(),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                ReleaseNotesMarkdown(
+                                    markdown = app.releaseNotes.orEmpty(),
                                 )
                             }
                         }
