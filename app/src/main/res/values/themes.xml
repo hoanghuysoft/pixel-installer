@@ -29,7 +29,7 @@
          swaps to Theme.PixelInstaller for the rest of the Activity lifetime. -->
     <style name="Theme.PixelInstaller.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
         <item name="postSplashScreenTheme">@style/Theme.PixelInstaller</item>
     </style>
 

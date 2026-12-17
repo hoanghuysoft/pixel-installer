@@ -71,7 +71,7 @@ fun SplashScreen(
             verticalArrangement = Arrangement.Center,
         ) {
             Image(
-                painter = painterResource(R.mipmap.ic_launcher),
+                painter = painterResource(R.drawable.ic_splash_icon),
                 contentDescription = null,
                 modifier = Modifier.size(108.dp),
             )
