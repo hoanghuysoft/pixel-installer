@@ -405,10 +405,6 @@
     <string name="dialog_failed_get_support">¿Necesitas ayuda?</string>
     <string name="dialog_support_sheet_title">Ayuda y soporte</string>
     <string name="dialog_support_sheet_subtitle">Resuelve problemas de instalación o reporta errores</string>
-    <string name="dialog_support_telegram_title">Soporte de la comunidad de Telegram</string>
-    <string name="dialog_support_telegram_sub">Respuesta más rápida • Copia automática del informe de error</string>
-    <string name="dialog_support_telegram_badge">Rápido</string>
-    <string name="dialog_support_telegram_copied">Detalles del error copiados al portapapeles. ¡Pégalos en Telegram!</string>
     <string name="dialog_support_github_title">Informar de un problema en GitHub</string>
     <string name="dialog_support_github_sub">Incidencia prerrellenada con registros del dispositivo y errores</string>
     <string name="dialog_support_share_title">Compartir detalles del error</string>
@@ -537,12 +533,6 @@
     <string name="pro_trial_expired_banner_title">Tu prueba gratuita de Pro ha terminado</string>
     <string name="pro_trial_expired_banner_desc">Conserva el escaneo automático ilimitado y las funciones Pro: desbloquea Pro en cualquier momento.</string>
     <string name="pro_trial_expired_banner_cta">Mejorar a Pro</string>
-    <string name="milestone_celebration_title">¡Hito %1$d desbloqueado!</string>
-    <string name="milestone_celebration_subtitle">Desbloqueaste %1$d hitos y ganaste +%2$dh de Pro gratis.</string>
-    <string name="milestone_celebration_reward_badge">Recompensa: +%1$dh de Pro gratis</string>
-    <string name="milestone_celebration_claim_cta">Reclamar Pro gratis</string>
-    <string name="milestone_celebration_view_all">Ver hitos</string>
-    <string name="milestone_celebration_claimed_toast">¡+%1$dh de Pro gratis reclamadas!</string>
     <string name="default_installer_prompt_title">Establecer como instalador de APK predeterminado</string>
     <string name="default_installer_prompt_desc">Abre archivos .apk y .xapk directamente con Pixel Installer con un solo toque.</string>
     <string name="default_installer_prompt_cta">Fijar como predeterminado</string>

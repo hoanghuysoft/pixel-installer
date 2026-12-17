@@ -87,7 +87,6 @@ private val TOPICS = listOf(
 )
 
 private const val GITHUB_ISSUES_URL = "https://github.com/pass-with-high-score/universal-installer/issues/new"
-private const val TELEGRAM_SUPPORT_URL = "https://t.me/blockads_android_chat"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -189,11 +188,6 @@ fun HelpScreen(modifier: Modifier = Modifier) {
             item(key = "footer") {
                 Spacer(modifier = Modifier.height(4.dp))
                 HelpFooterCard(
-                    onOpenTelegram = {
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(TELEGRAM_SUPPORT_URL)))
-                        }
-                    },
                     onReportBug = {
                         runCatching {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_ISSUES_URL)))
@@ -333,7 +327,6 @@ private fun TopicCard(
 
 @Composable
 private fun HelpFooterCard(
-    onOpenTelegram: () -> Unit,
     onReportBug: () -> Unit,
     onCopyDeviceInfo: () -> Unit,
 ) {
@@ -359,22 +352,6 @@ private fun HelpFooterCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
             )
-            Button(
-                onClick = onOpenTelegram,
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_telegram),
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.setting_telegram_title),
-                    maxLines = 1,
-                )
-            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),

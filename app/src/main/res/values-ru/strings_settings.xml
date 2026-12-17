@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Установить пакет для всех пользователей устройства</string>
     <string name="setting_section_about">О приложении</string>
     <string name="setting_github_subtitle">Исходный код и участие</string>
-    <string name="setting_telegram_subtitle">Присоединяйтесь к нашему сообществу</string>
     <string name="splash_tagline">Устанавливайте что угодно и где угодно</string>
     <string name="setting_language_title">Язык</string>
     <string name="setting_language_subtitle">Изменить язык приложения</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">Удалить для всех пользователей</string>
     <string name="setting_shizuku_uninstall_all_users_sub">Удалить пакет у всех пользователей на устройстве</string>
     <string name="setting_section_sync">Синхронизация и обмен</string>
-    <string name="setting_rate_subtitle">Оцените нас в Google Play</string>
     <string name="theme_screen_title">Тема приложения</string>
     <string name="theme_mode_title">Режим темы</string>
     <string name="theme_mode_system">Как в системе</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Оценить приложение</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">ОК</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Загрузки</string>
     <string name="setting_download_threads_title">Потоки загрузки</string>
     <string name="setting_download_threads_subtitle">Макс. число параллельных подключений на одну загрузку по URL. Ускоряет скачивание крупных файлов (по умолчанию: 4x).</string>
-    <string name="setting_telegram_channel_title">Канал Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Обновления и анонсы</string>
     <string name="help_search_placeholder">Поиск по разделам справки…</string>
     <string name="help_search_empty">Подходящих тем не найдено</string>
     <string name="help_footer_title">Всё ещё нужна помощь?</string>

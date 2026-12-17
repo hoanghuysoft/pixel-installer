@@ -405,10 +405,6 @@
     <string name="dialog_failed_get_support">Aveți nevoie de ajutor?</string>
     <string name="dialog_support_sheet_title">Ajutor și asistență</string>
     <string name="dialog_support_sheet_subtitle">Rezolvați problemele de instalare sau raportați erori</string>
-    <string name="dialog_support_telegram_title">Asistență comunitate Telegram</string>
-    <string name="dialog_support_telegram_sub">Cel mai rapid răspuns • Copiază automat raportul de eroare</string>
-    <string name="dialog_support_telegram_badge">Rapid</string>
-    <string name="dialog_support_telegram_copied">Detaliile erorii au fost copiate în clipboard. Vă rugăm să le lipiți în Telegram!</string>
     <string name="dialog_support_github_title">Raportați o problemă pe GitHub</string>
     <string name="dialog_support_github_sub">Problemă precompletată cu jurnalele dispozitivului și erorilor</string>
     <string name="dialog_support_share_title">Partajare detalii eroare</string>
@@ -537,12 +533,6 @@
     <string name="pro_trial_expired_banner_title">Perioada ta de probă Pro s-a încheiat</string>
     <string name="pro_trial_expired_banner_desc">Păstrează scanarea automată nelimitată și funcțiile Pro — deblochează Pro oricând.</string>
     <string name="pro_trial_expired_banner_cta">Treci la Pro</string>
-    <string name="milestone_celebration_title">Etapa %1$d deblocată!</string>
-    <string name="milestone_celebration_subtitle">Ai deblocat %1$d etape și ai câștigat +%2$dh de Pro gratuit.</string>
-    <string name="milestone_celebration_reward_badge">+%1$dh recompensă Pro gratuit</string>
-    <string name="milestone_celebration_claim_cta">Revendică Pro gratuit</string>
-    <string name="milestone_celebration_view_all">Vezi etapele</string>
-    <string name="milestone_celebration_claimed_toast">Ai revendicat +%1$dh de Pro gratuit!</string>
     <string name="default_installer_prompt_title">Setează ca instalator APK implicit</string>
     <string name="default_installer_prompt_desc">Deschide fișierele .apk și .xapk direct cu Pixel Installer dintr-o singură atingere.</string>
     <string name="default_installer_prompt_cta">Setează ca implicit</string>

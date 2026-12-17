@@ -250,10 +250,6 @@
     <string name="dialog_failed_get_support">Segítség kell?</string>
     <string name="dialog_support_sheet_title">Súgó és támogatás</string>
     <string name="dialog_support_sheet_subtitle">Telepítési problémák megoldása vagy hibák jelentése</string>
-    <string name="dialog_support_telegram_title">Telegram közösségi támogatás</string>
-    <string name="dialog_support_telegram_sub">Leggyorsabb válasz • Automatikusan másolja a hibajelentést</string>
-    <string name="dialog_support_telegram_badge">Gyors</string>
-    <string name="dialog_support_telegram_copied">A hiba részletei a vágólapra másolva. Illeszd be őket a Telegramon!</string>
     <string name="dialog_support_github_title">Hiba jelentése a GitHubon</string>
     <string name="dialog_support_github_sub">Előre kitöltött hibajegy eszköz- és hibanaplókkal</string>
     <string name="dialog_support_share_title">Hiba részleteinek megosztása</string>
@@ -530,12 +526,6 @@
     <string name="pro_trial_expired_banner_title">Az ingyenes Pro próbaidőszaka lejárt</string>
     <string name="pro_trial_expired_banner_desc">Tartsa meg a korlátlan automatikus vizsgálatot és a Pro funkciókat — oldja fel a Pro-t bármikor.</string>
     <string name="pro_trial_expired_banner_cta">Frissítés Pro-ra</string>
-    <string name="milestone_celebration_title">%1$d. mérföldkő feloldva!</string>
-    <string name="milestone_celebration_subtitle">%1$d mérföldkövet oldott fel, és +%2$d óra ingyenes Pro-t szerzett.</string>
-    <string name="milestone_celebration_reward_badge">+%1$d óra ingyenes Pro jutalom</string>
-    <string name="milestone_celebration_claim_cta">Ingyenes Pro jutalom igénylése</string>
-    <string name="milestone_celebration_view_all">Mérföldkövek megtekintése</string>
-    <string name="milestone_celebration_claimed_toast">+%1$d óra ingyenes Pro igényelve!</string>
     <string name="default_installer_prompt_title">Beállítás alapértelmezett APK-telepítőként</string>
     <string name="default_installer_prompt_desc">Nyisd meg az .apk és .xapk fájlokat közvetlenül a Pixel Installerrel egyetlen érintéssel.</string>
     <string name="default_installer_prompt_cta">Beállítás alapértelmezettként</string>

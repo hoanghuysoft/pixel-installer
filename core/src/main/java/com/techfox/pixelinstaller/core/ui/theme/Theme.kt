@@ -108,18 +108,18 @@ val BlueDarkColorScheme = DarkColorScheme.copy(
 )
 
 val GreenLightColorScheme = LightColorScheme.copy(
-    primary = Color(0xFF16A34A),
-    primaryContainer = Color(0xFFDCFCE7),
-    onPrimaryContainer = Color(0xFF14532D),
+    primary = Color(0xFF34A853),
+    primaryContainer = Color(0xFFC8E6C9),
+    onPrimaryContainer = Color(0xFF0B3D1E),
     secondary = Color(0xFF0891B2),
     secondaryContainer = Color(0xFFECFEFF),
     tertiary = Color(0xFFCA8A04),
 )
 
 val GreenDarkColorScheme = DarkColorScheme.copy(
-    primary = Color(0xFF4ADE80),
-    primaryContainer = Color(0xFF15803D),
-    onPrimaryContainer = Color(0xFFDCFCE7),
+    primary = Color(0xFF81C995),
+    primaryContainer = Color(0xFF1E6B3A),
+    onPrimaryContainer = Color(0xFFC8E6C9),
     secondary = Color(0xFF22D3EE),
     secondaryContainer = Color(0xFF0891B2),
     tertiary = Color(0xFFFDE047),
@@ -210,7 +210,7 @@ fun PixelInstallerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     amoledMode: Boolean = false,
-    themePreset: AppThemePreset = AppThemePreset.Orange,
+    themePreset: AppThemePreset = AppThemePreset.Green,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

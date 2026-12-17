@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">تثبيت الحزمة لجميع مستخدمي الجهاز</string>
     <string name="setting_section_about">حول</string>
     <string name="setting_github_subtitle">كود المصدر والمساهمات</string>
-    <string name="setting_telegram_subtitle">انضم إلى مجتمعنا</string>
     <string name="splash_tagline">قم بتثبيت أي شيء، في أي مكان</string>
     <string name="setting_language_title">اللغة</string>
     <string name="setting_language_subtitle">تغيير لغة التطبيق</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">إلغاء التثبيت لجميع المستخدمين</string>
     <string name="setting_shizuku_uninstall_all_users_sub">إزالة الحزمة من كل مستخدم على الجهاز</string>
     <string name="setting_section_sync">المزامنة والمشاركة</string>
-    <string name="setting_rate_subtitle">قيّمنا على Google Play</string>
     <string name="theme_screen_title">سمة التطبيق</string>
     <string name="theme_mode_title">وضع السمة</string>
     <string name="theme_mode_system">اتباع النظام</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">المثبت العالمي</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">قيم التطبيق</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">موافق</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">التنزيلات</string>
     <string name="setting_download_threads_title">اتصالات التنزيل</string>
     <string name="setting_download_threads_subtitle">الحد الأقصى للاتصالات المتوازية لكل تنزيل عبر الرابط. القيم الأعلى تسرّع تنزيل الملفات الكبيرة (الافتراضي: 4x).</string>
-    <string name="setting_telegram_channel_title">قناة Telegram</string>
-    <string name="setting_telegram_channel_subtitle">التحديثات والإعلانات</string>
     <string name="help_search_placeholder">البحث في مواضيع المساعدة…</string>
     <string name="help_search_empty">لم يتم العثور على مواضيع مطابقة</string>
     <string name="help_footer_title">هل ما زلت بحاجة إلى مساعدة؟</string>

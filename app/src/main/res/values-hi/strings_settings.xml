@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">सभी डिवाइस उपयोगकर्ताओं के लिए पैकेज इंस्टॉल करें</string>
     <string name="setting_section_about">के बारे में</string>
     <string name="setting_github_subtitle">सोर्स कोड और योगदान</string>
-    <string name="setting_telegram_subtitle">हमारे समुदाय में शामिल हों</string>
     <string name="splash_tagline">कुछ भी इंस्टॉल करें, कहीं भी</string>
     <string name="setting_language_title">भाषा</string>
     <string name="setting_language_subtitle">ऐप की भाषा बदलें</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">सभी उपयोगकर्ताओं के लिए अनइंस्टॉल करें</string>
     <string name="setting_shizuku_uninstall_all_users_sub">डिवाइस के हर उपयोगकर्ता से पैकेज हटाएँ</string>
     <string name="setting_section_sync">सिंक और शेयर (Sync &amp; Share)</string>
-    <string name="setting_rate_subtitle">Google Play पर हमारी समीक्षा करें</string>
     <string name="theme_screen_title">ऐप थीम</string>
     <string name="theme_mode_title">थीम मोड</string>
     <string name="theme_mode_system">सिस्टम का पालन करें</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">यूनिवर्सल इंस्टालर</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">ऐप को रेट करें</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">ठीक है</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">डाउनलोड</string>
     <string name="setting_download_threads_title">डाउनलोड कनेक्शन</string>
     <string name="setting_download_threads_subtitle">प्रति URL डाउनलोड अधिकतम समानांतर कनेक्शन। अधिक मान बड़ी फ़ाइलों को तेज़ करते हैं (डिफ़ॉल्ट: 4x)।</string>
-    <string name="setting_telegram_channel_title">Telegram चैनल</string>
-    <string name="setting_telegram_channel_subtitle">अपडेट और घोषणाएँ</string>
     <string name="help_search_placeholder">सहायता विषय खोजें…</string>
     <string name="help_search_empty">कोई मिलता-जुलता विषय नहीं मिला</string>
     <string name="help_footer_title">अभी भी मदद चाहिए?</string>

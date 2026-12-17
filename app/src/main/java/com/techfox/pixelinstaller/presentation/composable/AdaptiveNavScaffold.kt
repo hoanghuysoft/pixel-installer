@@ -110,25 +110,6 @@ private fun AppNavigationRail(
         }
     }
 
-    val isStoreUser = remember(context) {
-        InstallationSourceHelper.isInstalledFromStore(
-            context,
-            isStoreFlavor = BuildConfig.FLAVOR == "play",
-        )
-    }
-
-    val unseenMilestoneCount by produceState(initialValue = 0, context, isStoreUser) {
-        if (!isStoreUser) {
-            value = 0
-            return@produceState
-        }
-        runCatching {
-            context.dataStore.data.collect { prefs ->
-                value = prefs[SharedPrefsKeys.UNSEEN_MILESTONE_COUNT] ?: 0
-            }
-        }
-    }
-
     val hiddenTabs by produceState(initialValue = HiddenTabsCache.current, context) {
         runCatching {
             context.dataStore.data.collect { prefs ->
@@ -173,7 +154,6 @@ private fun AppNavigationRail(
                     icon = {
                         val badgeCount = when (destination) {
                             BottomBarItem.Updates -> updateCount
-                            BottomBarItem.Stats -> unseenMilestoneCount
                             else -> 0
                         }
                         if (badgeCount > 0) {

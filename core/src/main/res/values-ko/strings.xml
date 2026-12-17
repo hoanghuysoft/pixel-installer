@@ -103,7 +103,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">통계</string>
     <string name="error_cannot_open_settings">시스템 설정을 열 수 없습니다. 권한을 부여하려면 설정 &gt; 앱 &gt; Pixel Installer를 수동으로 여세요.</string>
     <string name="onboarding_xiaomi_dev_options_hint">개발자 옵션이 잠금 해제되지 않았습니다. 설정 &gt; 휴대전화 정보로 이동하여 빌드 번호를 7번 탭하세요.</string>
     <string name="vt_quota_unlimited_pro">무제한 (Pixel Installer Pro 활성화됨)</string>

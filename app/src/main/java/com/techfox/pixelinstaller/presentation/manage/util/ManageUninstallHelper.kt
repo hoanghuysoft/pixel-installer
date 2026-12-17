@@ -191,7 +191,6 @@ object ManageUninstallHelper {
             if (success) {
                 runCatching {
                     val appContext = org.koin.java.KoinJavaComponent.get<Context>(Context::class.java)
-                    com.techfox.pixelinstaller.domain.stats.UserStatsTracker.recordUninstallSuccess(appContext)
                 }
             }
         } catch (e: Exception) {

@@ -48,11 +48,9 @@
     <string name="language_screen_title">Lingua</string>
     <string name="setting_section_about">Informazioni</string>
     <string name="setting_github_subtitle">Codice sorgente e contributi</string>
-    <string name="setting_telegram_subtitle">Unisciti alla nostra community</string>
     <string name="setting_sponsor_title">Sponsorizza</string>
     <string name="setting_sponsor_subtitle">Sostieni lo sviluppo su GitHub Sponsors</string>
     <string name="setting_website_title">Sito web</string>
-    <string name="setting_rate_subtitle">Recensiscici su Google Play</string>
     <string name="setting_privacy_title">Informativa sulla privacy</string>
     <string name="setting_privacy_subtitle">Come gestiamo i tuoi dati</string>
     <string name="setting_terms_title">Termini di servizio</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Valuta l\'app</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">OK</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Download</string>
     <string name="setting_download_threads_title">Connessioni di download</string>
     <string name="setting_download_threads_subtitle">Connessioni parallele massime per ogni download da URL. Valori più alti velocizzano i file grandi (predefinito: 4x).</string>
-    <string name="setting_telegram_channel_title">Canale Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Aggiornamenti e annunci</string>
     <string name="help_search_placeholder">Cerca argomenti di aiuto…</string>
     <string name="help_search_empty">Nessun argomento corrispondente trovato</string>
     <string name="help_footer_title">Hai ancora bisogno di aiuto?</string>

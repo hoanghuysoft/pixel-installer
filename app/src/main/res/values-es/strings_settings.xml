@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Instalar el paquete para todos los usuarios del dispositivo</string>
     <string name="setting_section_about">Acerca de</string>
     <string name="setting_github_subtitle">Código fuente y contribuciones</string>
-    <string name="setting_telegram_subtitle">Únete a nuestra comunidad</string>
     <string name="splash_tagline">Instala cualquier cosa, en cualquier lugar</string>
     <string name="setting_language_title">Idioma</string>
     <string name="setting_language_subtitle">Cambiar el idioma de la aplicación</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">Desinstalar para todos los usuarios</string>
     <string name="setting_shizuku_uninstall_all_users_sub">Eliminar el paquete de todos los usuarios en el dispositivo</string>
     <string name="setting_section_sync">Sincronizar y compartir</string>
-    <string name="setting_rate_subtitle">Califícanos en Google Play</string>
     <string name="theme_screen_title">Tema de la App</string>
     <string name="theme_mode_title">Modo de Tema</string>
     <string name="theme_mode_system">Seguir al Sistema</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Calificar aplicación</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">Aceptar</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Descargas</string>
     <string name="setting_download_threads_title">Conexiones de descarga</string>
     <string name="setting_download_threads_subtitle">Máximo de conexiones paralelas por descarga de URL. Valores más altos aceleran archivos grandes (predeterminado: 4x).</string>
-    <string name="setting_telegram_channel_title">Canal de Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Actualizaciones y anuncios</string>
     <string name="help_search_placeholder">Buscar temas de ayuda…</string>
     <string name="help_search_empty">No se encontraron temas coincidentes</string>
     <string name="help_footer_title">¿Todavía necesitas ayuda?</string>

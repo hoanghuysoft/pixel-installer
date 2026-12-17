@@ -105,7 +105,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">آمار</string>
     <string name="error_cannot_open_settings">امکان باز کردن تنظیمات سیستم وجود ندارد. لطفاً تنظیمات را به صورت دستی باز کنید &gt; برنامه‌ها &gt; Pixel Installer تا مجوز را اعطا کنید.</string>
     <string name="onboarding_xiaomi_dev_options_hint">گزینه‌های برنامه‌نویس باز نشده است. لطفاً تنظیمات &gt; درباره تلفن را باز کرده و ۷ بار روی شماره ساخت ضربه بزنید.</string>
     <string name="vt_quota_unlimited_pro">نامحدود (Pixel Installer Pro فعال است)</string>

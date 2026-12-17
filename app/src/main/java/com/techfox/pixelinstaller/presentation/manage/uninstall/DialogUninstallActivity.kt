@@ -98,8 +98,8 @@ class DialogUninstallActivity : ComponentActivity() {
             val themeMode = ThemeMode.entries.find { it.name == themeModeName } ?: ThemeMode.System
             val dynamicColor = prefs?.get(PreferencesKeys.DYNAMIC_COLOR) ?: false
             val amoledMode = prefs?.get(PreferencesKeys.AMOLED_MODE) ?: false
-            val presetName = prefs?.get(PreferencesKeys.THEME_PRESET) ?: AppThemePreset.Orange.name
-            val themePreset = AppThemePreset.entries.find { it.name == presetName } ?: AppThemePreset.Orange
+            val presetName = prefs?.get(PreferencesKeys.THEME_PRESET) ?: AppThemePreset.Green.name
+            val themePreset = AppThemePreset.entries.find { it.name == presetName } ?: AppThemePreset.Green
 
             val defaultKeepData = prefs?.get(PreferencesKeys.SHIZUKU_UNINSTALL_KEEP_DATA) ?: false
             val defaultAllUsers = prefs?.get(PreferencesKeys.SHIZUKU_UNINSTALL_ALL_USERS) ?: allUsersInitial

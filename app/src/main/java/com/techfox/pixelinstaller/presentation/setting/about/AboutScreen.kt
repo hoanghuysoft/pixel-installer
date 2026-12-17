@@ -143,7 +143,7 @@ private fun AboutUi(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.logo),
+                        painter = painterResource(R.mipmap.ic_launcher),
                         contentDescription = null,
                         modifier = Modifier.size(72.dp),
                         tint = androidx.compose.ui.graphics.Color.Unspecified,
@@ -169,18 +169,6 @@ private fun AboutUi(
 
             // ── APP ──
             item { AboutSectionLabel(stringResource(R.string.about_section_app)) }
-            item {
-                AboutRowPainter(
-                    iconPainter = painterResource(R.drawable.ic_google_play_circle),
-                    title = stringResource(R.string.setting_rate_title),
-                    subtitle = stringResource(R.string.setting_rate_subtitle),
-                    onClick = {
-                        com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logManualRateClicked("settings_menu")
-                        uriHandler.openUriSafely(context, "https://play.google.com/store/apps/details?id=com.techfox.pixelinstaller")
-                    },
-                )
-            }
-            item { AboutRowDivider() }
             item {
                 AboutRow(
                     icon = Icons.Rounded.Favorite,
@@ -213,24 +201,6 @@ private fun AboutUi(
                     title = stringResource(R.string.setting_github_title),
                     subtitle = stringResource(R.string.setting_github_subtitle),
                     onClick = { uriHandler.openUriSafely(context, "https://github.com/pass-with-high-score/universal-installer") },
-                )
-            }
-            item { AboutRowDivider() }
-            item {
-                AboutRowPainter(
-                    iconPainter = painterResource(R.drawable.ic_telegram),
-                    title = stringResource(R.string.setting_telegram_channel_title),
-                    subtitle = stringResource(R.string.setting_telegram_channel_subtitle),
-                    onClick = { uriHandler.openUriSafely(context, "https://t.me/blockads_android") },
-                )
-            }
-            item { AboutRowDivider() }
-            item {
-                AboutRowPainter(
-                    iconPainter = painterResource(R.drawable.ic_telegram),
-                    title = stringResource(R.string.setting_telegram_title),
-                    subtitle = stringResource(R.string.setting_telegram_subtitle),
-                    onClick = { uriHandler.openUriSafely(context, "https://t.me/blockads_android_chat") },
                 )
             }
             item { AboutRowDivider() }

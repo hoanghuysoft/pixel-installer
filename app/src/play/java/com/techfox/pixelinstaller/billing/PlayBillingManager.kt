@@ -14,7 +14,6 @@ import com.techfox.pixelinstaller.core.network.DeviceIdProvider
 import com.techfox.pixelinstaller.core.network.ProTokenStore
 import com.techfox.pixelinstaller.core.network.VirusDetecService
 import com.techfox.pixelinstaller.core.network.VirusTotalQuotaStore
-import com.techfox.pixelinstaller.domain.stats.UserStatsTracker
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -432,7 +431,6 @@ private class PlayBillingManager(
         scope.launch {
             val effectivePro = ProStatusStore.updatePlayPro(context, isPro, planType)
             if (effectivePro) {
-                UserStatsTracker.recordProStatusChanged(context)
             }
             if (!isPro) {
                 ProTokenStore.clearToken(context)

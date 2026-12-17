@@ -82,14 +82,10 @@
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
     <string name="setting_github_subtitle">Código fonte e contribuições</string>
-    <string name="setting_telegram_title">Telegram</string>
-    <string name="setting_telegram_subtitle">Junte-se à nossa comunidade</string>
     <string name="setting_sponsor_title">Patrocinar</string>
     <string name="setting_sponsor_subtitle">Apoie o desenvolvimento no GitHub Sponsors</string>
     <string name="setting_website_title">Site</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Rate App</string>
-    <string name="setting_rate_subtitle">Avalie-nos no Google Play</string>
     <string name="setting_privacy_title">Política de privacidade</string>
     <string name="setting_privacy_subtitle">Como lidamos com seus dados</string>
     <string name="setting_terms_title">Termos de serviço</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Downloads</string>
     <string name="setting_download_threads_title">Conexões de download</string>
     <string name="setting_download_threads_subtitle">Máximo de conexões paralelas por download de URL. Valores maiores aceleram arquivos grandes (padrão: 4x).</string>
-    <string name="setting_telegram_channel_title">Canal do Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Atualizações e anúncios</string>
     <string name="help_search_placeholder">Pesquisar tópicos de ajuda…</string>
     <string name="help_search_empty">Nenhum tópico correspondente encontrado</string>
     <string name="help_footer_title">Ainda precisa de ajuda?</string>

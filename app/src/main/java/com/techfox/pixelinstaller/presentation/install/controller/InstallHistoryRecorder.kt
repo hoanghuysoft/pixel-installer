@@ -7,7 +7,6 @@ import com.techfox.pixelinstaller.data.local.InstallHistoryDao
 import com.techfox.pixelinstaller.data.local.InstallHistoryEntity
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.domain.model.SessionData
-import com.techfox.pixelinstaller.domain.stats.UserStatsTracker
 import com.techfox.pixelinstaller.presentation.install.InstallErrorHelper
 import com.techfox.pixelinstaller.presentation.install.util.AbiCompatibilityHelper
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
@@ -86,18 +85,8 @@ internal object InstallHistoryRecorder {
                 )
             )
             if (rowId != -1L) {
-                val isSplitBundle = sessionData.uris.size > 1 ||
-                    UserStatsTracker.isSplitFileName(sessionData.name)
+                val isSplitBundle = sessionData.uris.size > 1
                 if (success) ReviewGate.recordSuccessfulInstall(context, isComplexInstall = isSplitBundle)
-                UserStatsTracker.recordInstallResult(
-                    context = context,
-                    fileName = sessionData.name,
-                    fileSizeBytes = sessionData.fileSizeBytes,
-                    success = success,
-                    operationType = sessionData.operationType,
-                    installerMode = sessionData.installerMode,
-                    isSplitBundle = isSplitBundle,
-                )
                 if (sessionData.sha256.isNotBlank() && sessionData.packageName.isNotBlank()) {
                     TrustDoctorServiceProvider.reportInstallOutcomeAsync(
                         context = context,

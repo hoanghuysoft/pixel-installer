@@ -405,10 +405,6 @@
     <string name="dialog_failed_get_support">Besoin d\'aide ?</string>
     <string name="dialog_support_sheet_title">Aide et assistance</string>
     <string name="dialog_support_sheet_subtitle">Résoudre les problèmes d\'installation ou signaler des bugs</string>
-    <string name="dialog_support_telegram_title">Assistance de la communauté Telegram</string>
-    <string name="dialog_support_telegram_sub">Réponse la plus rapide • Copie automatique du rapport d\'erreur</string>
-    <string name="dialog_support_telegram_badge">Rapide</string>
-    <string name="dialog_support_telegram_copied">Détails de l\'erreur copiés dans le presse-papiers. Veuillez les coller dans Telegram !</string>
     <string name="dialog_support_github_title">Signaler un problème sur GitHub</string>
     <string name="dialog_support_github_sub">Ticket pré-rempli avec les journaux de l\'appareil et d\'erreurs</string>
     <string name="dialog_support_share_title">Partager les détails de l\'erreur</string>
@@ -537,12 +533,6 @@
     <string name="pro_trial_expired_banner_title">Votre essai Pro gratuit est terminé</string>
     <string name="pro_trial_expired_banner_desc">Conservez l\'analyse auto illimitée et les fonctions Pro — débloquez Pro à tout moment.</string>
     <string name="pro_trial_expired_banner_cta">Passer à Pro</string>
-    <string name="milestone_celebration_title">Palier %1$d débloqué !</string>
-    <string name="milestone_celebration_subtitle">Vous avez débloqué %1$d paliers et gagné +%2$dh de Pro gratuit.</string>
-    <string name="milestone_celebration_reward_badge">Récompense : +%1$dh Pro gratuit</string>
-    <string name="milestone_celebration_claim_cta">Réclamer Pro gratuit</string>
-    <string name="milestone_celebration_view_all">Voir les paliers</string>
-    <string name="milestone_celebration_claimed_toast">+%1$dh de Pro gratuit obtenues !</string>
     <string name="default_installer_prompt_title">Définir comme installateur d\'APK par défaut</string>
     <string name="default_installer_prompt_desc">Ouvrez les fichiers .apk et .xapk directement avec Pixel Installer en un geste.</string>
     <string name="default_installer_prompt_cta">Définir par défaut</string>

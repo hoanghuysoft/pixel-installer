@@ -260,10 +260,6 @@
     <string name="dialog_failed_get_support">Need help?</string>
     <string name="dialog_support_sheet_title">Help &amp; Support</string>
     <string name="dialog_support_sheet_subtitle">Resolve install issues or report bugs</string>
-    <string name="dialog_support_telegram_title">Telegram Community Support</string>
-    <string name="dialog_support_telegram_sub">Fastest response • Auto-copies error report</string>
-    <string name="dialog_support_telegram_badge">Fast</string>
-    <string name="dialog_support_telegram_copied">Error details copied to clipboard. Please paste them in Telegram!</string>
     <string name="dialog_support_github_title">Report Issue on GitHub</string>
     <string name="dialog_support_github_sub">Pre-filled issue with device &amp; error logs</string>
     <string name="dialog_support_share_title">Share Error Details</string>
@@ -548,12 +544,6 @@
     <string name="pro_trial_expired_banner_title">Your free Pro trial has ended</string>
     <string name="pro_trial_expired_banner_desc">Keep unlimited Auto-scan &amp; Pro features — unlock Pro anytime.</string>
     <string name="pro_trial_expired_banner_cta">Upgrade Pro</string>
-    <string name="milestone_celebration_title">Milestone %1$d Unlocked!</string>
-    <string name="milestone_celebration_subtitle">You unlocked %1$d milestones and earned +%2$dh of Free Pro.</string>
-    <string name="milestone_celebration_reward_badge">+%1$dh Free Pro Reward</string>
-    <string name="milestone_celebration_claim_cta">Claim Free Pro Reward</string>
-    <string name="milestone_celebration_view_all">View Milestones</string>
-    <string name="milestone_celebration_claimed_toast">Claimed +%1$dh of Free Pro!</string>
     <string name="default_installer_prompt_title">Set as default APK installer</string>
     <string name="default_installer_prompt_desc">Open .apk &amp; .xapk files directly with Pixel Installer in one tap.</string>
     <string name="default_installer_prompt_cta">Set as Default</string>

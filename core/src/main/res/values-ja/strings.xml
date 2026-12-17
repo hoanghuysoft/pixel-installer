@@ -103,7 +103,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">統計</string>
     <string name="error_cannot_open_settings">システム設定を開けません。手動で「設定」&gt;「アプリ」&gt;「Pixel Installer」を開いて権限を付与してください。</string>
     <string name="onboarding_xiaomi_dev_options_hint">開発者向けオプションがロック解除されていません。「設定」&gt;「デバイス情報」を開き、「ビルド番号」を7回タップしてください。</string>
     <string name="vt_quota_unlimited_pro">無制限 (Pixel Installer Pro 有効)</string>

@@ -398,10 +398,6 @@
     <string name="dialog_failed_get_support">সাহায্য প্রয়োজন?</string>
     <string name="dialog_support_sheet_title">সাহায্য ও সমর্থন</string>
     <string name="dialog_support_sheet_subtitle">ইনস্টলেশন সমস্যা সমাধান করুন বা বাগ রিপোর্ট করুন</string>
-    <string name="dialog_support_telegram_title">Telegram কমিউনিটি সহায়তা</string>
-    <string name="dialog_support_telegram_sub">দ্রুততম প্রতিক্রিয়া • ত্রুটি রিপোর্ট স্বয়ংক্রিয়ভাবে অনুলিপি হয়</string>
-    <string name="dialog_support_telegram_badge">দ্রুত</string>
-    <string name="dialog_support_telegram_copied">ত্রুটির বিবরণ ক্লিপবোর্ডে অনুলিপি করা হয়েছে। অনুগ্রহ করে Telegram-এ পেস্ট করুন!</string>
     <string name="dialog_support_github_title">GitHub-এ সমস্যা রিপোর্ট করুন</string>
     <string name="dialog_support_github_sub">ডিভাইস ও ত্রুটি লগ সহ প্রাক-পূর্ণ সমস্যা</string>
     <string name="dialog_support_share_title">ত্রুটির বিবরণ শেয়ার করুন</string>
@@ -530,12 +526,6 @@
     <string name="pro_trial_expired_banner_title">আপনার ফ্রি Pro ট্রায়াল শেষ হয়েছে</string>
     <string name="pro_trial_expired_banner_desc">সীমাহীন অটো-স্ক্যান ও Pro ফিচার চালু রাখুন — যেকোনো সময় Pro আনলক করুন।</string>
     <string name="pro_trial_expired_banner_cta">Pro আপগ্রেড করুন</string>
-    <string name="milestone_celebration_title">মাইলস্টোন %1$d আনলক হয়েছে!</string>
-    <string name="milestone_celebration_subtitle">আপনি %1$dটি মাইলস্টোন আনলক করেছেন এবং +%2$d ঘণ্টার ফ্রি Pro অর্জন করেছেন।</string>
-    <string name="milestone_celebration_reward_badge">+%1$d ঘণ্টা ফ্রি Pro পুরস্কার</string>
-    <string name="milestone_celebration_claim_cta">ফ্রি Pro পুরস্কার দাবি করুন</string>
-    <string name="milestone_celebration_view_all">মাইলস্টোন দেখুন</string>
-    <string name="milestone_celebration_claimed_toast">+%1$d ঘণ্টা ফ্রি Pro পাওয়া গেছে!</string>
     <string name="default_installer_prompt_title">ডিফল্ট APK ইনস্টলার হিসেবে সেট করুন</string>
     <string name="default_installer_prompt_desc">এক ট্যাপেই Pixel Installer দিয়ে সরাসরি .apk ও .xapk ফাইল খুলুন।</string>
     <string name="default_installer_prompt_cta">ডিফল্ট হিসেবে সেট করুন</string>

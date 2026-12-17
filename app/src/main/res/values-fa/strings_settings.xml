@@ -154,11 +154,9 @@
     <string name="help_source_body">به Shizuku، Porter یا Root نیاز دارد؛ در Package Installer این تنظیم نادیده گرفته می‌شود. این تنظیم، نصب‌کننده‌ای را که این برنامه تحت آن ثبت شده تغییر می‌دهد که همان چیزی است که بیشتر صفحات اطلاعات برنامه نشان می‌دهند. نمی‌تواند تعیین‌کننده شروع‌کننده نصب را تغییر دهد و باعث نمی‌شود Google Play برنامه را طوری در نظر بگیرد که از Play نصب شده است.</string>
     <string name="setting_section_about">درباره</string>
     <string name="setting_github_subtitle">کد منبع و مشارکت‌ها</string>
-    <string name="setting_telegram_subtitle">به انجمن ما بپیوندید</string>
     <string name="setting_sponsor_title">حمایت مالی</string>
     <string name="setting_sponsor_subtitle">حمایت از توسعه در GitHub Sponsors</string>
     <string name="setting_website_title">وب‌سایت</string>
-    <string name="setting_rate_subtitle">به ما در Google Play امتیاز دهید</string>
     <string name="setting_privacy_title">سیاست حفظ حریم خصوصی</string>
     <string name="setting_privacy_subtitle">نحوه رفتار ما با داده‌های شما</string>
     <string name="setting_terms_title">شرایط خدمات</string>
@@ -390,8 +388,6 @@
     <string name="setting_group_downloads">دانلودها</string>
     <string name="setting_download_threads_title">اتصال‌های دانلود</string>
     <string name="setting_download_threads_subtitle">حداکثر اتصال همزمان برای هر دانلود از لینک. مقادیر بیشتر سرعت فایل‌های حجیم را افزایش می‌دهد (پیش‌فرض: 4x).</string>
-    <string name="setting_telegram_channel_title">کانال تلگرام</string>
-    <string name="setting_telegram_channel_subtitle">به‌روزرسانی‌ها و اطلاعیه‌ها</string>
     <string name="help_search_placeholder">جستجوی موضوعات راهنما…</string>
     <string name="help_search_empty">موضوع مطابقی پیدا نشد</string>
     <string name="help_footer_title">هنوز به کمک نیاز دارید؟</string>

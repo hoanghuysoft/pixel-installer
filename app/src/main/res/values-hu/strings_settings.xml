@@ -155,11 +155,9 @@
     <string name="help_source_body">Shizuku, Porter vagy Root szükséges; a Csomagtelepítővel ezt a beállítást figyelmen kívül hagyja. Azt a telepítőt módosítja, amely alatt az alkalmazás nyilván van tartva — ezt mutatja a legtöbb alkalmazásinfó-képernyő. Azt nem tudja megváltoztatni, ki indította a telepítést, és a Play Áruház sem fogja Playből telepítettnek tekinteni az alkalmazást.</string>
     <string name="setting_section_about">Névjegy</string>
     <string name="setting_github_subtitle">Forráskód és közreműködés</string>
-    <string name="setting_telegram_subtitle">Csatlakozz a közösségünkhöz</string>
     <string name="setting_sponsor_title">Támogatás</string>
     <string name="setting_sponsor_subtitle">Támogasd a fejlesztést a GitHub Sponsorson</string>
     <string name="setting_website_title">Weboldal</string>
-    <string name="setting_rate_subtitle">Értékelj minket a Google Playen</string>
     <string name="setting_privacy_title">Adatvédelmi irányelvek</string>
     <string name="setting_privacy_subtitle">Hogyan kezeljük az adataidat</string>
     <string name="setting_terms_title">Felhasználási feltételek</string>
@@ -390,8 +388,6 @@
     <string name="setting_group_downloads">Letöltések</string>
     <string name="setting_download_threads_title">Letöltési kapcsolatok</string>
     <string name="setting_download_threads_subtitle">Párhuzamos kapcsolatok max. száma URL-letöltésenként. A magasabb érték gyorsítja a nagy fájlokat (alapértelmezett: 4x).</string>
-    <string name="setting_telegram_channel_title">Telegram-csatorna</string>
-    <string name="setting_telegram_channel_subtitle">Frissítések és közlemények</string>
     <string name="help_search_placeholder">Keresés a súgótémák között…</string>
     <string name="help_search_empty">Nem található megfelelő téma</string>
     <string name="help_footer_title">További segítségre van szükséged?</string>

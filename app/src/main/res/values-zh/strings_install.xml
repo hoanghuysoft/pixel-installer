@@ -403,10 +403,6 @@
     <string name="dialog_failed_get_support">需要帮助？</string>
     <string name="dialog_support_sheet_title">帮助与支持</string>
     <string name="dialog_support_sheet_subtitle">解决安装问题或报告错误</string>
-    <string name="dialog_support_telegram_title">Telegram 社区支持</string>
-    <string name="dialog_support_telegram_sub">响应最快 • 自动复制错误报告</string>
-    <string name="dialog_support_telegram_badge">快速</string>
-    <string name="dialog_support_telegram_copied">错误详情已复制到剪贴板。请将其粘贴到 Telegram 中！</string>
     <string name="dialog_support_github_title">在 GitHub 上反馈问题</string>
     <string name="dialog_support_github_sub">预填设备信息及错误日志的 issue</string>
     <string name="dialog_support_share_title">分享错误详情</string>
@@ -535,12 +531,6 @@
     <string name="pro_trial_expired_banner_title">您的免费 Pro 试用已结束</string>
     <string name="pro_trial_expired_banner_desc">保留无限自动扫描与 Pro 功能 — 随时解锁 Pro。</string>
     <string name="pro_trial_expired_banner_cta">升级 Pro</string>
-    <string name="milestone_celebration_title">里程碑 %1$d 已解锁！</string>
-    <string name="milestone_celebration_subtitle">您已解锁 %1$d 个里程碑，并获得 +%2$d 小时免费 Pro。</string>
-    <string name="milestone_celebration_reward_badge">+%1$d 小时免费 Pro 奖励</string>
-    <string name="milestone_celebration_claim_cta">领取免费 Pro 奖励</string>
-    <string name="milestone_celebration_view_all">查看里程碑</string>
-    <string name="milestone_celebration_claimed_toast">已领取 +%1$d 小时免费 Pro 会员！</string>
     <string name="default_installer_prompt_title">设为默认 APK 安装器</string>
     <string name="default_installer_prompt_desc">一键使用 Pixel Installer 直接打开 .apk 和 .xapk 文件。</string>
     <string name="default_installer_prompt_cta">设为默认</string>

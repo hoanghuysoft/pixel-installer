@@ -73,11 +73,9 @@
     <string name="language_screen_title">Język</string>
     <string name="setting_section_about">O aplikacji</string>
     <string name="setting_github_subtitle">Kod źródłowy i wkłady</string>
-    <string name="setting_telegram_subtitle">Dołącz do naszej społeczności</string>
     <string name="setting_sponsor_title">Sponsoruj</string>
     <string name="setting_sponsor_subtitle">Wesprzyj rozwój w GitHub Sponsors</string>
     <string name="setting_website_title">Strona internetowa</string>
-    <string name="setting_rate_subtitle">Oceń nas w Google Play</string>
     <string name="setting_privacy_title">Polityka prywatności</string>
     <string name="setting_privacy_subtitle">Jak postępujemy z Twoimi danymi</string>
     <string name="setting_terms_title">Warunki korzystania z usługi</string>
@@ -390,8 +388,6 @@
     <string name="setting_group_downloads">Pobieranie</string>
     <string name="setting_download_threads_title">Połączenia pobierania</string>
     <string name="setting_download_threads_subtitle">Maks. liczba równoległych połączeń na pobieranie z URL. Wyższe wartości przyspieszają duże pliki (domyślnie: 4x).</string>
-    <string name="setting_telegram_channel_title">Kanał Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Aktualizacje i ogłoszenia</string>
     <string name="help_search_placeholder">Szukaj tematów pomocy…</string>
     <string name="help_search_empty">Nie znaleziono pasujących tematów</string>
     <string name="help_footer_title">Nadal potrzebujesz pomocy?</string>

@@ -17,7 +17,8 @@ object ReviewLauncher {
 
     private const val PLAY_STORE_WEB_URL =
         "https://play.google.com/store/apps/details?id=com.techfox.pixelinstaller"
-    private const val TELEGRAM_SUPPORT_URL = "https://t.me/blockads_android_chat"
+    private const val GITHUB_ISSUES_URL =
+        "https://github.com/pass-with-high-score/universal-installer/issues/new"
 
     /**
      * Opens Pixel Installer's Google Play page directly, trying the `market://` URI first and
@@ -44,9 +45,9 @@ object ReviewLauncher {
         }
     }
 
-    /** Opens the Telegram support chat so unhappy users can report issues instead of leaving 1★. */
+    /** Opens the GitHub issue tracker so unhappy users can report issues instead of leaving 1★. */
     fun openFeedbackChannel(context: Context) {
-        val intent = Intent(Intent.ACTION_VIEW, TELEGRAM_SUPPORT_URL.toUri()).apply {
+        val intent = Intent(Intent.ACTION_VIEW, GITHUB_ISSUES_URL.toUri()).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }

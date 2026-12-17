@@ -48,7 +48,6 @@ import com.techfox.pixelinstaller.presentation.pro.components.ProIssueDialog
 import com.techfox.pixelinstaller.presentation.pro.components.ProSupporterView
 import com.techfox.pixelinstaller.presentation.setting.backup.CloudSyncActivity
 
-private const val SUPPORT_COMMUNITY_URL = "https://t.me/blockads_android_chat"
 private const val GOOGLE_PLAY_SUBS_URL = "https://play.google.com/store/account/subscriptions"
 
 @Composable
@@ -240,7 +239,7 @@ internal fun ProPaywallFlow(
             },
             onContactSupport = {
                 activeIssueResult = null
-                uriHandler.openUriSafely(context, SUPPORT_COMMUNITY_URL)
+                uriHandler.openUriSafely(context, "https://github.com/pass-with-high-score/universal-installer/issues/new")
             },
         )
     }

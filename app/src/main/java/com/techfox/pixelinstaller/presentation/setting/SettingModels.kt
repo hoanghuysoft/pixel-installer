@@ -10,7 +10,7 @@ data class SettingThemeState(
     val mode: ThemeMode = ThemeMode.System,
     val dynamicColor: Boolean = false,
     val amoledMode: Boolean = false,
-    val themePreset: AppThemePreset = AppThemePreset.Orange,
+    val themePreset: AppThemePreset = AppThemePreset.Green,
 )
 
 data class SyncOptions(
@@ -60,7 +60,7 @@ data class SettingUiState(
     val themeMode: ThemeMode = ThemeMode.System,
     val dynamicColor: Boolean = false,
     val amoledMode: Boolean = false,
-    val themePreset: AppThemePreset = AppThemePreset.Orange,
+    val themePreset: AppThemePreset = AppThemePreset.Green,
     val virusTotalApiKey: String = "",
     val virusTotalDisabled: Boolean = false,
     val deleteApkAfterInstall: Boolean = false,

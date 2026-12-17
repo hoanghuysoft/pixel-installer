@@ -406,10 +406,6 @@
     <string name="dialog_failed_get_support">Нужна помощь?</string>
     <string name="dialog_support_sheet_title">Справка и поддержка</string>
     <string name="dialog_support_sheet_subtitle">Устранение проблем с установкой или сообщение об ошибках</string>
-    <string name="dialog_support_telegram_title">Поддержка в сообществе Telegram</string>
-    <string name="dialog_support_telegram_sub">Самый быстрый ответ • Автоматическое копирование отчета об ошибке</string>
-    <string name="dialog_support_telegram_badge">Быстро</string>
-    <string name="dialog_support_telegram_copied">Сведения об ошибке скопированы в буфер обмена. Пожалуйста, вставьте их в Telegram!</string>
     <string name="dialog_support_github_title">Сообщить о проблеме на GitHub</string>
     <string name="dialog_support_github_sub">Предварительно заполненный issue с логами устройства и ошибок</string>
     <string name="dialog_support_share_title">Поделиться сведениями об ошибке</string>
@@ -538,12 +534,6 @@
     <string name="pro_trial_expired_banner_title">Бесплатный пробный период Pro завершен</string>
     <string name="pro_trial_expired_banner_desc">Сохраните безлимитное автосканирование и функции Pro — разблокируйте Pro в любое время.</string>
     <string name="pro_trial_expired_banner_cta">Перейти на Pro</string>
-    <string name="milestone_celebration_title">Этап %1$d открыт!</string>
-    <string name="milestone_celebration_subtitle">Открыто этапов: %1$d — вы получили +%2$d ч бесплатного Pro.</string>
-    <string name="milestone_celebration_reward_badge">Награда: +%1$d ч Pro</string>
-    <string name="milestone_celebration_claim_cta">Забрать бесплатный Pro</string>
-    <string name="milestone_celebration_view_all">Все этапы</string>
-    <string name="milestone_celebration_claimed_toast">Получено +%1$d ч. Pro бесплатно!</string>
     <string name="default_installer_prompt_title">Установщик APK по умолчанию</string>
     <string name="default_installer_prompt_desc">Открывайте файлы .apk и .xapk напрямую в Pixel Installer в одно касание.</string>
     <string name="default_installer_prompt_cta">Выбрать по умолчанию</string>

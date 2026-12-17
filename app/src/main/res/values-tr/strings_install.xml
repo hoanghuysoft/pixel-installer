@@ -404,10 +404,6 @@
     <string name="dialog_failed_get_support">Yardıma mı ihtiyacınız var?</string>
     <string name="dialog_support_sheet_title">Yardım ve Destek</string>
     <string name="dialog_support_sheet_subtitle">Yükleme sorunlarını giderin veya hata bildirin</string>
-    <string name="dialog_support_telegram_title">Telegram Topluluk Desteği</string>
-    <string name="dialog_support_telegram_sub">En hızlı yanıt • Hata raporunu otomatik kopyalar</string>
-    <string name="dialog_support_telegram_badge">Hızlı</string>
-    <string name="dialog_support_telegram_copied">Hata ayrıntıları panoya kopyalandı. Lütfen Telegram\'a yapıştırın!</string>
     <string name="dialog_support_github_title">GitHub\'da Sorun Bildir</string>
     <string name="dialog_support_github_sub">Cihaz ve hata günlükleriyle önceden doldurulmuş sorun</string>
     <string name="dialog_support_share_title">Hata Ayrıntılarını Paylaş</string>
@@ -536,12 +532,6 @@
     <string name="pro_trial_expired_banner_title">Ücretsiz Pro denemeniz sona erdi</string>
     <string name="pro_trial_expired_banner_desc">Sınırsız Otomatik Tarama ve Pro özelliklerini sürdürün — Pro\'yu istediğiniz zaman açın.</string>
     <string name="pro_trial_expired_banner_cta">Pro\'ya Yükselt</string>
-    <string name="milestone_celebration_title">%1$d. Kilometre Taşı Açıldı!</string>
-    <string name="milestone_celebration_subtitle">%1$d kilometre taşını açtınız ve +%2$d saat Ücretsiz Pro kazandınız.</string>
-    <string name="milestone_celebration_reward_badge">+%1$d Saat Ücretsiz Pro Ödülü</string>
-    <string name="milestone_celebration_claim_cta">Ücretsiz Pro Ödülünü Al</string>
-    <string name="milestone_celebration_view_all">Kilometre Taşlarını Gör</string>
-    <string name="milestone_celebration_claimed_toast">+%1$d saat Ücretsiz Pro alındı!</string>
     <string name="default_installer_prompt_title">Varsayılan APK yükleyicisi yap</string>
     <string name="default_installer_prompt_desc">.apk ve .xapk dosyalarını tek dokunuşla doğrudan Pixel Installer ile açın.</string>
     <string name="default_installer_prompt_cta">Varsayılan Yap</string>

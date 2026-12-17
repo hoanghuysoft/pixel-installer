@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">デバイスのすべてのユーザーにパッケージをインストールします</string>
     <string name="setting_section_about">概要</string>
     <string name="setting_github_subtitle">ソースコードとコントリビューション</string>
-    <string name="setting_telegram_subtitle">コミュニティに参加する</string>
     <string name="splash_tagline">何でも、どこでもインストール</string>
     <string name="setting_language_title">言語</string>
     <string name="setting_language_subtitle">アプリの言語を変更</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">すべてのユーザーからアンインストール</string>
     <string name="setting_shizuku_uninstall_all_users_sub">デバイス上のすべてのユーザーからパッケージを削除する</string>
     <string name="setting_section_sync">同期と共有</string>
-    <string name="setting_rate_subtitle">Google Playでレビューする</string>
     <string name="theme_screen_title">アプリのテーマ</string>
     <string name="theme_mode_title">テーマモード</string>
     <string name="theme_mode_system">システムに従う</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">アプリを評価</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">OK</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">ダウンロード</string>
     <string name="setting_download_threads_title">ダウンロード接続数</string>
     <string name="setting_download_threads_subtitle">URLダウンロードごとの最大並列接続数。値を大きくすると大容量ファイルが高速化されます（デフォルト: 4x）。</string>
-    <string name="setting_telegram_channel_title">Telegram チャンネル</string>
-    <string name="setting_telegram_channel_subtitle">アップデートとお知らせ</string>
     <string name="help_search_placeholder">ヘルプトピックを検索…</string>
     <string name="help_search_empty">一致するトピックが見つかりません</string>
     <string name="help_footer_title">まだお困りですか？</string>

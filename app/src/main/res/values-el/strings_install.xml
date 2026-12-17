@@ -404,10 +404,6 @@
     <string name="dialog_failed_get_support">Χρειάζεστε βοήθεια;</string>
     <string name="dialog_support_sheet_title">Βοήθεια &amp; Υποστήριξη</string>
     <string name="dialog_support_sheet_subtitle">Επίλυση προβλημάτων εγκατάστασης ή αναφορά σφαλμάτων</string>
-    <string name="dialog_support_telegram_title">Υποστήριξη κοινότητας Telegram</string>
-    <string name="dialog_support_telegram_sub">Ταχύτερη απόκριση • Αυτόματη αντιγραφή αναφοράς σφάλματος</string>
-    <string name="dialog_support_telegram_badge">Γρήγορο</string>
-    <string name="dialog_support_telegram_copied">Οι λεπτομέρειες σφάλματος αντιγράφηκαν στο πρόχειρο. Επικολλήστε τις στο Telegram!</string>
     <string name="dialog_support_github_title">Αναφορά προβλήματος στο GitHub</string>
     <string name="dialog_support_github_sub">Προσυμπληρωμένο ζήτημα με αρχεία καταγραφής συσκευής &amp; σφαλμάτων</string>
     <string name="dialog_support_share_title">Κοινή χρήση λεπτομερειών σφάλματος</string>
@@ -536,12 +532,6 @@
     <string name="pro_trial_expired_banner_title">Η δωρεάν δοκιμή Pro έληξε</string>
     <string name="pro_trial_expired_banner_desc">Διατηρήστε την απεριόριστη αυτόματη σάρωση και τις λειτουργίες Pro — ξεκλειδώστε το Pro ανά πάσα στιγμή.</string>
     <string name="pro_trial_expired_banner_cta">Αναβάθμιση σε Pro</string>
-    <string name="milestone_celebration_title">Ξεκλειδώθηκε το ορόσημο %1$d!</string>
-    <string name="milestone_celebration_subtitle">Ξεκλειδώσατε %1$d ορόσημα και κερδίσατε +%2$d ώρες δωρεάν Pro.</string>
-    <string name="milestone_celebration_reward_badge">Ανταμοιβή +%1$d ώρες δωρεάν Pro</string>
-    <string name="milestone_celebration_claim_cta">Διεκδίκηση δωρεάν Pro</string>
-    <string name="milestone_celebration_view_all">Προβολή οροσήμων</string>
-    <string name="milestone_celebration_claimed_toast">Αποκτήσατε +%1$d ώρες Δωρεάν Pro!</string>
     <string name="default_installer_prompt_title">Ορισμός ως προεπιλεγμένος εγκαταστάτης APK</string>
     <string name="default_installer_prompt_desc">Ανοίξτε αρχεία .apk &amp; .xapk απευθείας με το Pixel Installer με ένα πάτημα.</string>
     <string name="default_installer_prompt_cta">Ορισμός ως προεπιλογή</string>

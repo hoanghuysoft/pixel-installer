@@ -103,7 +103,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">Statistiken</string>
     <string name="error_cannot_open_settings">Systemeinstellungen können nicht geöffnet werden. Bitte öffnen Sie Einstellungen manuell &gt; Apps &gt; Pixel Installer, um die Berechtigung zu erteilen.</string>
     <string name="onboarding_xiaomi_dev_options_hint">Entwickleroptionen nicht freigeschaltet. Bitte öffnen Sie Einstellungen &gt; Über das Telefon und tippen Sie 7 Mal auf die Build-Nummer.</string>
     <string name="vt_quota_unlimited_pro">Unbegrenzt (Pixel Installer Pro aktiv)</string>

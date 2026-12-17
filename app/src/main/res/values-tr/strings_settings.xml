@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Paketi cihazdaki tüm kullanıcılar için yükle</string>
     <string name="setting_section_about">Hakkında</string>
     <string name="setting_github_subtitle">Kaynak kodu ve katkılar</string>
-    <string name="setting_telegram_subtitle">Topluluğumuza katılın</string>
     <string name="splash_tagline">Her şeyi, her yere yükle</string>
     <string name="setting_language_title">Dil</string>
     <string name="setting_language_subtitle">Uygulama dilini değiştir</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">Tüm kullanıcılar için kaldır</string>
     <string name="setting_shizuku_uninstall_all_users_sub">Paketi cihazdaki her kullanıcıdan kaldır</string>
     <string name="setting_section_sync">Senkronize Et ve Paylaş</string>
-    <string name="setting_rate_subtitle">Bizi Google Play\'de değerlendirin</string>
     <string name="theme_screen_title">Uygulama Teması</string>
     <string name="theme_mode_title">Tema Modu</string>
     <string name="theme_mode_system">Sistemi İzle</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Uygulamayı Değerlendir</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">Tamam</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">İndirmeler</string>
     <string name="setting_download_threads_title">İndirme bağlantıları</string>
     <string name="setting_download_threads_subtitle">URL indirmesi başına maks. paralel bağlantı. Daha yüksek değerler büyük dosyaları hızlandırır (varsayılan: 4x).</string>
-    <string name="setting_telegram_channel_title">Telegram Kanalı</string>
-    <string name="setting_telegram_channel_subtitle">Güncellemeler ve duyurular</string>
     <string name="help_search_placeholder">Yardım konularında ara…</string>
     <string name="help_search_empty">Eşleşen konu bulunamadı</string>
     <string name="help_footer_title">Hâlâ yardıma mı ihtiyacınız var?</string>

@@ -103,7 +103,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">Statistici</string>
     <string name="error_cannot_open_settings">Nu se pot deschide setările de sistem. Deschideți Setări manual &gt; Aplicații &gt; Pixel Installer pentru a acorda permisiunea.</string>
     <string name="onboarding_xiaomi_dev_options_hint">Opțiunile pentru dezvoltatori nu sunt deblocate. Deschideți Setări &gt; Despre telefon și atingeți Numărul versiunii de 7 ori.</string>
     <string name="vt_quota_unlimited_pro">Nelimitat (Pixel Installer Pro activ)</string>

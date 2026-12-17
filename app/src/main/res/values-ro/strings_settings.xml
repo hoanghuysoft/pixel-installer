@@ -67,14 +67,10 @@
     <string name="setting_about_app_name" translatable="false">Pixel Installer</string>
     <string name="setting_github_title" translatable="false">GitHub</string>
     <string name="setting_github_subtitle">Cod sursă și contribuții</string>
-    <string name="setting_telegram_title" translatable="false">Telegram</string>
-    <string name="setting_telegram_subtitle">Alătură-te comunității noastre</string>
     <string name="setting_sponsor_title">Sponsorizare</string>
     <string name="setting_sponsor_subtitle">Susține dezvoltarea prin GitHub Sponsors</string>
     <string name="setting_website_title">Website</string>
     <string name="setting_website_subtitle" translatable="false">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title" translatable="false">Evaluează aplicația</string>
-    <string name="setting_rate_subtitle">Scrie-ne o recenzie pe Google Play</string>
     <string name="setting_privacy_title">Politică de confidențialitate</string>
     <string name="setting_privacy_subtitle">Cum gestionăm datele tale</string>
     <string name="setting_terms_title">Termeni de utilizare</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Descărcări</string>
     <string name="setting_download_threads_title">Conexiuni de descărcare</string>
     <string name="setting_download_threads_subtitle">Număr maxim de conexiuni paralele per descărcare URL. Valori mai mari accelerează fișierele mari (implicit: 4x).</string>
-    <string name="setting_telegram_channel_title">Canal Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Actualizări și anunțuri</string>
     <string name="help_search_placeholder">Caută subiecte de ajutor…</string>
     <string name="help_search_empty">Nu s-au găsit subiecte potrivite</string>
     <string name="help_footer_title">Încă ai nevoie de ajutor?</string>

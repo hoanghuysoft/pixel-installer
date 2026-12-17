@@ -80,7 +80,6 @@
     <string name="help_device_info_copied">Đã sao chép thông tin thiết bị</string>
     <string name="setting_section_about">Giới thiệu</string>
     <string name="setting_github_subtitle">Mã nguồn &amp; đóng góp</string>
-    <string name="setting_telegram_subtitle">Tham gia cộng đồng của chúng tôi</string>
     <string name="setting_blacklist_title">Gói bị chặn</string>
     <string name="setting_blacklist_subtitle">Những gói sẽ không bao giờ được cài. Hữu ích với các app cứ tự cài lại.</string>
     <string name="setting_blacklist_empty">Chưa chặn gói nào</string>
@@ -129,7 +128,6 @@
     <string name="setting_install_options_unprivileged_note">Các tuỳ chọn nâng cao yêu cầu bật chế độ Shizuku, Root hoặc Dhizuku.</string>
     <string name="setting_install_options_dhizuku_note">Dhizuku chỉ hỗ trợ \"Cho phép hạ cấp\". Các tuỳ chọn còn lại có tác dụng khi bạn quay lại Shizuku hoặc Root.</string>
     <string name="setting_section_sync">Đồng bộ &amp; Chia sẻ</string>
-    <string name="setting_rate_subtitle">Đánh giá chúng tôi trên Google Play</string>
     <string name="theme_screen_title">Giao diện ứng dụng</string>
     <string name="theme_mode_title">Chế độ giao diện</string>
     <string name="theme_mode_system">Theo hệ thống</string>
@@ -268,9 +266,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Đánh giá ứng dụng</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">OK</string>
@@ -416,6 +412,4 @@
     <string name="setting_group_downloads">Tải xuống</string>
     <string name="setting_download_threads_title">Số luồng tải song song</string>
     <string name="setting_download_threads_subtitle">Số kết nối tối đa cho mỗi lượt tải qua URL. Cao hơn giúp tải file lớn nhanh hơn (mặc định: 4x).</string>
-    <string name="setting_telegram_channel_title">Kênh Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Cập nhật &amp; thông báo mới</string>
 </resources>

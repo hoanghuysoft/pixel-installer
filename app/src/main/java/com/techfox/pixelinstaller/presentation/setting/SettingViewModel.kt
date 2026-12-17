@@ -73,8 +73,8 @@ class SettingViewModel(
             val mode = ThemeMode.entries.find { it.name == modeName } ?: ThemeMode.System
             val dynamicColor = prefs[PreferencesKeys.DYNAMIC_COLOR] ?: false
             val amoledMode = prefs[PreferencesKeys.AMOLED_MODE] ?: false
-            val presetName = prefs[PreferencesKeys.THEME_PRESET] ?: AppThemePreset.Orange.name
-            val preset = AppThemePreset.entries.find { it.name == presetName } ?: AppThemePreset.Orange
+            val presetName = prefs[PreferencesKeys.THEME_PRESET] ?: AppThemePreset.Green.name
+            val preset = AppThemePreset.entries.find { it.name == presetName } ?: AppThemePreset.Green
             SettingThemeState(mode, dynamicColor, amoledMode, preset)
         },
         dataStore.data.map { it[PreferencesKeys.VIRUSTOTAL_API_KEY] ?: "" },

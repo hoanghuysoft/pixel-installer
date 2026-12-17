@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Paket für alle Gerätenutzer installieren</string>
     <string name="setting_section_about">Über</string>
     <string name="setting_github_subtitle">Quellcode &amp; Mitwirkung</string>
-    <string name="setting_telegram_subtitle">Tritt unserer Community bei</string>
     <string name="splash_tagline">Installiere alles, überall</string>
     <string name="setting_language_title">Sprache</string>
     <string name="setting_language_subtitle">App-Sprache ändern</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">Für alle Nutzer deinstallieren</string>
     <string name="setting_shizuku_uninstall_all_users_sub">Das Paket für jeden Nutzer auf dem Gerät entfernen</string>
     <string name="setting_section_sync">Synchronisieren &amp; Teilen</string>
-    <string name="setting_rate_subtitle">Bewerte uns auf Google Play</string>
     <string name="theme_screen_title">App-Design</string>
     <string name="theme_mode_title">Design-Modus</string>
     <string name="theme_mode_system">Systemstandard</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">App bewerten</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">OK</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Downloads</string>
     <string name="setting_download_threads_title">Download-Verbindungen</string>
     <string name="setting_download_threads_subtitle">Max. parallele Verbindungen pro URL-Download. Höhere Werte beschleunigen große Dateien (Standard: 4x).</string>
-    <string name="setting_telegram_channel_title">Telegram-Kanal</string>
-    <string name="setting_telegram_channel_subtitle">Updates &amp; Ankündigungen</string>
     <string name="help_search_placeholder">Hilfethemen durchsuchen…</string>
     <string name="help_search_empty">Keine passenden Themen gefunden</string>
     <string name="help_footer_title">Noch Hilfe benötigt?</string>

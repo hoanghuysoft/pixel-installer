@@ -18,7 +18,7 @@ fun PixelInstallerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     amoledMode: Boolean = false,
-    themePreset: AppThemePreset = AppThemePreset.Orange,
+    themePreset: AppThemePreset = AppThemePreset.Green,
     content: @Composable () -> Unit
 ) {
     com.techfox.pixelinstaller.core.ui.theme.PixelInstallerTheme(

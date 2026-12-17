@@ -406,10 +406,6 @@
     <string name="dialog_failed_get_support">Потрібна допомога?</string>
     <string name="dialog_support_sheet_title">Довідка та підтримка</string>
     <string name="dialog_support_sheet_subtitle">Виправлення проблем із встановленням або звіт про помилки</string>
-    <string name="dialog_support_telegram_title">Підтримка спільноти Telegram</string>
-    <string name="dialog_support_telegram_sub">Найшвидша відповідь • Автоматичне копіювання звіту про помилку</string>
-    <string name="dialog_support_telegram_badge">Швидко</string>
-    <string name="dialog_support_telegram_copied">Деталі помилки скопійовано в буфер обміну. Будь ласка, вставте їх у Telegram!</string>
     <string name="dialog_support_github_title">Повідомити про проблему на GitHub</string>
     <string name="dialog_support_github_sub">Попередньо заповнений issue з логами пристрою та помилок</string>
     <string name="dialog_support_share_title">Поділитися деталями помилки</string>
@@ -538,12 +534,6 @@
     <string name="pro_trial_expired_banner_title">Термін дії безкоштовної пробної версії Pro завершився</string>
     <string name="pro_trial_expired_banner_desc">Збережіть необмежене автосканування та функції Pro — розблокуйте Pro будь-коли.</string>
     <string name="pro_trial_expired_banner_cta">Оновити до Pro</string>
-    <string name="milestone_celebration_title">Досягнення %1$d розблоковано!</string>
-    <string name="milestone_celebration_subtitle">Ви розблокували %1$d досягнень і отримали +%2$d год безкоштовного Pro.</string>
-    <string name="milestone_celebration_reward_badge">Нагорода: +%1$d год безкоштовного Pro</string>
-    <string name="milestone_celebration_claim_cta">Отримати нагороду Pro</string>
-    <string name="milestone_celebration_view_all">Переглянути досягнення</string>
-    <string name="milestone_celebration_claimed_toast">Отримано +%1$d год безкоштовного Pro!</string>
     <string name="default_installer_prompt_title">Зробити стандартним інсталятором APK</string>
     <string name="default_installer_prompt_desc">Відкривайте файли .apk та .xapk безпосередньо в Pixel Installer одним дотиком.</string>
     <string name="default_installer_prompt_cta">Зробити стандартним</string>

@@ -103,7 +103,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">Στατιστικά</string>
     <string name="error_cannot_open_settings">Δεν είναι δυνατό το άνοιγμα των ρυθμίσεων συστήματος. Ανοίξτε μη αυτόματα τις Ρυθμίσεις &gt; Εφαρμογές &gt; Pixel Installer για να εκχωρήσετε άδεια.</string>
     <string name="onboarding_xiaomi_dev_options_hint">Οι επιλογές για προγραμματιστές δεν έχουν ξεκλειδωθεί. Ανοίξτε Ρυθμίσεις &gt; Σχετικά με το τηλέφωνο και πατήστε τον Αριθμό έκδοσης 7 φορές.</string>
     <string name="vt_quota_unlimited_pro">Απεριόριστες (το Pixel Installer Pro είναι ενεργό)</string>

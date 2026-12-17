@@ -405,10 +405,6 @@
     <string name="dialog_failed_get_support">Hai bisogno di aiuto?</string>
     <string name="dialog_support_sheet_title">Aiuto e supporto</string>
     <string name="dialog_support_sheet_subtitle">Risolvi problemi di installazione o segnala bug</string>
-    <string name="dialog_support_telegram_title">Supporto della community di Telegram</string>
-    <string name="dialog_support_telegram_sub">Risposta più rapida • Copia automatica della segnalazione di errore</string>
-    <string name="dialog_support_telegram_badge">Veloce</string>
-    <string name="dialog_support_telegram_copied">Dettagli dell\'errore copiati negli appunti. Incollali su Telegram!</string>
     <string name="dialog_support_github_title">Segnala problema su GitHub</string>
     <string name="dialog_support_github_sub">Segnalazione precompilata con log del dispositivo e degli errori</string>
     <string name="dialog_support_share_title">Condividi dettagli errore</string>
@@ -537,12 +533,6 @@
     <string name="pro_trial_expired_banner_title">La prova gratuita Pro è terminata</string>
     <string name="pro_trial_expired_banner_desc">Mantieni la scansione automatica illimitata e le funzioni Pro — sblocca Pro quando vuoi.</string>
     <string name="pro_trial_expired_banner_cta">Passa a Pro</string>
-    <string name="milestone_celebration_title">Traguardo %1$d sbloccato!</string>
-    <string name="milestone_celebration_subtitle">Hai sbloccato %1$d traguardi e ottenuto +%2$dh di Pro gratuito.</string>
-    <string name="milestone_celebration_reward_badge">Ricompensa +%1$dh Pro gratuito</string>
-    <string name="milestone_celebration_claim_cta">Riscatta Pro gratuito</string>
-    <string name="milestone_celebration_view_all">Vedi traguardi</string>
-    <string name="milestone_celebration_claimed_toast">Riscattate +%1$dh di Pro gratuito!</string>
     <string name="default_installer_prompt_title">Imposta come installer APK predefinito</string>
     <string name="default_installer_prompt_desc">Apri file .apk e .xapk direttamente con Pixel Installer in un tocco.</string>
     <string name="default_installer_prompt_cta">Imposta come predefinito</string>

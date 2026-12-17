@@ -103,7 +103,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">İstatistikler</string>
     <string name="error_cannot_open_settings">Sistem ayarları açılamıyor. İzin vermek için lütfen Ayarlar\'ı manuel olarak açın &gt; Uygulamalar &gt; Pixel Installer.</string>
     <string name="onboarding_xiaomi_dev_options_hint">Geliştirici seçeneklerinin kilidi açılmadı. Lütfen Ayarlar &gt; Telefon hakkında bölümünü açın ve Derleme numarasına 7 kez dokunun.</string>
     <string name="vt_quota_unlimited_pro">Sınırsız (Pixel Installer Pro etkin)</string>

@@ -404,10 +404,6 @@
     <string name="dialog_failed_get_support">Brauchen Sie Hilfe?</string>
     <string name="dialog_support_sheet_title">Hilfe &amp; Support</string>
     <string name="dialog_support_sheet_subtitle">Installationsprobleme beheben oder Fehler melden</string>
-    <string name="dialog_support_telegram_title">Telegram-Community-Support</string>
-    <string name="dialog_support_telegram_sub">Schnellste Antwort • Fehlerbericht automatisch kopiert</string>
-    <string name="dialog_support_telegram_badge">Schnell</string>
-    <string name="dialog_support_telegram_copied">Fehlerdetails in die Zwischenablage kopiert. Bitte in Telegram einfügen!</string>
     <string name="dialog_support_github_title">Problem auf GitHub melden</string>
     <string name="dialog_support_github_sub">Vorab ausgefülltes Issue mit Geräte- &amp; Fehlerprotokollen</string>
     <string name="dialog_support_share_title">Fehlerdetails teilen</string>
@@ -536,12 +532,6 @@
     <string name="pro_trial_expired_banner_title">Deine kostenlose Pro-Testphase ist abgelaufen</string>
     <string name="pro_trial_expired_banner_desc">Behalte unbegrenzten Auto-Scan &amp; Pro-Funktionen – schalte Pro jederzeit frei.</string>
     <string name="pro_trial_expired_banner_cta">Auf Pro upgraden</string>
-    <string name="milestone_celebration_title">Meilenstein %1$d freigeschaltet!</string>
-    <string name="milestone_celebration_subtitle">Du hast %1$d Meilensteine freigeschaltet und +%2$dh kostenloses Pro erhalten.</string>
-    <string name="milestone_celebration_reward_badge">+%1$dh kostenlose Pro-Belohnung</string>
-    <string name="milestone_celebration_claim_cta">Kostenlose Pro-Belohnung einlösen</string>
-    <string name="milestone_celebration_view_all">Meilensteine ansehen</string>
-    <string name="milestone_celebration_claimed_toast">+%1$dh Gratis-Pro erhalten!</string>
     <string name="default_installer_prompt_title">Als Standard-APK-Installer festlegen</string>
     <string name="default_installer_prompt_desc">.apk- &amp; .xapk-Dateien mit einem Tipp direkt mit Pixel Installer öffnen.</string>
     <string name="default_installer_prompt_cta">Als Standard festlegen</string>

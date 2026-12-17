@@ -48,11 +48,9 @@
     <string name="language_screen_title">Мова</string>
     <string name="setting_section_about">Про додаток</string>
     <string name="setting_github_subtitle">Вихідний код та внески</string>
-    <string name="setting_telegram_subtitle">Приєднуйтесь до нашої спільноти</string>
     <string name="setting_sponsor_title">Спонсорувати</string>
     <string name="setting_sponsor_subtitle">Підтримайте розробку на GitHub Sponsors</string>
     <string name="setting_website_title">Вебсайт</string>
-    <string name="setting_rate_subtitle">Оцініть нас у Google Play</string>
     <string name="setting_privacy_title">Політика конфіденційності</string>
     <string name="setting_privacy_subtitle">Як ми обробляємо ваші дані</string>
     <string name="setting_terms_title">Умови надання послуг</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Оцінити додаток</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">ОК</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Завантаження</string>
     <string name="setting_download_threads_title">Потоки завантаження</string>
     <string name="setting_download_threads_subtitle">Макс. кількість паралельних підключень на одне завантаження за URL. Пришвидшує великі файли (типово: 4x).</string>
-    <string name="setting_telegram_channel_title">Канал Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Оновлення та анонси</string>
     <string name="help_search_placeholder">Пошук тем довідки…</string>
     <string name="help_search_empty">Відповідних тем не знайдено</string>
     <string name="help_footer_title">Усе ще потрібна допомога?</string>

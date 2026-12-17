@@ -48,11 +48,9 @@
     <string name="language_screen_title">Γλώσσα</string>
     <string name="setting_section_about">Σχετικά</string>
     <string name="setting_github_subtitle">Πηγαίος κώδικας &amp; συνεισφορές</string>
-    <string name="setting_telegram_subtitle">Γίνετε μέλος της κοινότητάς μας</string>
     <string name="setting_sponsor_title">Χορηγία</string>
     <string name="setting_sponsor_subtitle">Υποστηρίξτε την ανάπτυξη μέσω GitHub Sponsors</string>
     <string name="setting_website_title">Ιστότοπος</string>
-    <string name="setting_rate_subtitle">Αξιολογήστε μας στο Google Play</string>
     <string name="setting_privacy_title">Πολιτική απορρήτου</string>
     <string name="setting_privacy_subtitle">Πώς χειριζόμαστε τα δεδομένα σας</string>
     <string name="setting_terms_title">Όροι Παροχής Υπηρεσιών</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Βαθμολογήστε την εφαρμογή</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">ΟΚ</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Λήψεις</string>
     <string name="setting_download_threads_title">Συνδέσεις λήψης</string>
     <string name="setting_download_threads_subtitle">Μέγιστες παράλληλες συνδέσεις ανά λήψη URL. Υψηλότερες τιμές επιταχύνουν μεγάλα αρχεία (προεπιλογή: 4x).</string>
-    <string name="setting_telegram_channel_title">Κανάλι Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Ενημερώσεις &amp; ανακοινώσεις</string>
     <string name="help_search_placeholder">Αναζήτηση θεμάτων βοήθειας…</string>
     <string name="help_search_empty">Δεν βρέθηκαν σχετικά θέματα</string>
     <string name="help_footer_title">Χρειάζεστε ακόμη βοήθεια;</string>

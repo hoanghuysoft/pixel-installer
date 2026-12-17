@@ -98,7 +98,6 @@ object InstallExecutionCoordinator {
         val appName = apkInfo?.appName?.ifBlank { pkg.orEmpty() } ?: pkg.orEmpty()
         val onSuccess: (suspend () -> Unit)? = if (apkInfo != null && (hasZipObbs || hasAttachedObbs)) {
             val callback: suspend () -> Unit = {
-                com.techfox.pixelinstaller.domain.stats.UserStatsTracker.recordObbInstall(application)
                 com.techfox.pixelinstaller.review.ReviewGate.markComplexInstall(application)
                 onCopyObbs(originalUri, obbEntries, attachedObbs, pkg.orEmpty(), appName)
             }

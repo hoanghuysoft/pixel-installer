@@ -72,8 +72,8 @@ class UpdatesActivity : ComponentActivity() {
                 dataStore.data.map { prefs ->
                     val modeName = prefs[SharedPrefsKeys.THEME_MODE] ?: ThemeMode.System.name
                     val themeMode = runCatching { ThemeMode.valueOf(modeName) }.getOrDefault(ThemeMode.System)
-                    val presetName = prefs[SharedPrefsKeys.THEME_PRESET] ?: AppThemePreset.Orange.name
-                    val themePreset = runCatching { AppThemePreset.valueOf(presetName) }.getOrDefault(AppThemePreset.Orange)
+                    val presetName = prefs[SharedPrefsKeys.THEME_PRESET] ?: AppThemePreset.Green.name
+                    val themePreset = runCatching { AppThemePreset.valueOf(presetName) }.getOrDefault(AppThemePreset.Green)
                     val dynamicColor = prefs[SharedPrefsKeys.DYNAMIC_COLOR] ?: false
                     val amoledMode = prefs[SharedPrefsKeys.AMOLED_MODE] ?: false
                     ThemeConfig(themeMode, themePreset, dynamicColor, amoledMode)
@@ -241,7 +241,7 @@ class UpdatesActivity : ComponentActivity() {
 
     private data class ThemeConfig(
         val mode: ThemeMode = ThemeMode.System,
-        val preset: AppThemePreset = AppThemePreset.Orange,
+        val preset: AppThemePreset = AppThemePreset.Green,
         val dynamicColor: Boolean = false,
         val amoledMode: Boolean = false,
     )

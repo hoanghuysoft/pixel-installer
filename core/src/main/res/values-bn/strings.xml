@@ -114,7 +114,6 @@
     <string name="onboarding_device_tv">Android TV</string>
     <string name="onboarding_device_auto">Android Auto</string>
     <string name="onboarding_device_wearos">Wear OS</string>
-    <string name="nav_stats">পরিসংখ্যান</string>
     <string name="error_cannot_open_settings">সিস্টেম সেটিংস খুলতে ব্যর্থ হয়েছে। অনুমতি দিতে অনুগ্রহ করে ম্যানুয়ালি সেটিংস &gt; অ্যাপস &gt; Pixel Installer খুলুন।</string>
     <string name="onboarding_xiaomi_dev_options_hint">বিকাশকারী বিকল্পগুলি আনলক করা নেই। অনুগ্রহ করে সেটিংস &gt; ফোন সম্পর্কিত খুলুন এবং বিল্ড নম্বরে ৭ বার ট্যাপ করুন।</string>
     <string name="vt_quota_unlimited_pro">সীমাহীন (Pixel Installer Pro সক্রিয়)</string>

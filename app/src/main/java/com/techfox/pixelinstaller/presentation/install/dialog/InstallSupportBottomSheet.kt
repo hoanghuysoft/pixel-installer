@@ -60,7 +60,6 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
 import kotlinx.coroutines.launch
 
-private const val TELEGRAM_SUPPORT_URL = "https://t.me/blockads_android_chat"
 private const val GITHUB_REPO_URL = "https://github.com/pass-with-high-score/universal-installer"
 private const val GITHUB_NEW_ISSUE_URL = "$GITHUB_REPO_URL/issues/new"
 const val ERRORS_DOCS_URL = "https://universal-installer.pwhs.app/errors"
@@ -142,7 +141,6 @@ fun InstallSupportBottomSheet(
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
-    val copiedToast = stringResource(R.string.dialog_support_telegram_copied)
 
     val reportText = InstallSupportHelper.buildErrorReport(target, errorMessage)
 
@@ -245,26 +243,7 @@ fun InstallSupportBottomSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // 1. Telegram Community
-            SupportOptionCard(
-                icon = painterResource(R.drawable.ic_telegram),
-                title = stringResource(R.string.dialog_support_telegram_title),
-                subtitle = stringResource(R.string.dialog_support_telegram_sub),
-                badgeText = stringResource(R.string.dialog_support_telegram_badge),
-                onClick = {
-                    scope.launch {
-                        val clip = ClipData.newPlainText("install-error-report", reportText)
-                        clipboard.setClipEntry(ClipEntry(clip))
-                        Toast.makeText(context, copiedToast, Toast.LENGTH_LONG).show()
-                        context.openUriSafely(TELEGRAM_SUPPORT_URL)
-                        onDismiss()
-                    }
-                },
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // 2. GitHub Issue
+            // 1. GitHub Issue
             SupportOptionCard(
                 icon = painterResource(R.drawable.ic_github),
                 title = stringResource(R.string.dialog_support_github_title),
@@ -280,7 +259,7 @@ fun InstallSupportBottomSheet(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // 3. Share Error Details
+            // 2. Share Error Details
             SupportOptionCard(
                 icon = rememberVectorPainter(Icons.Rounded.Share),
                 title = stringResource(R.string.dialog_support_share_title),

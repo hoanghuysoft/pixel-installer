@@ -137,11 +137,9 @@
     <string name="help_source_body">এর জন্য Shizuku বা Root প্রয়োজন; প্যাকেজ ইনস্টলারে এই সেটিংটি উপেক্ষা করা হয়। এটি ইনস্টলার পরিবর্তন করে যার অধীনে এই অ্যাপটি রেকর্ড করা হয়, যা বেশিরভাগ অ্যাপ-তথ্য স্ক্রিন দেখায়। এটি কে ইনস্টলেশন শুরু করেছে তা পরিবর্তন করতে পারে না এবং Play Store থেকে ইনস্টল করা হয়েছে হিসেবে বিবেচনা করায় না।</string>
     <string name="setting_section_about">সম্পর্কিত</string>
     <string name="setting_github_subtitle">সোর্স কোড এবং অবদান</string>
-    <string name="setting_telegram_subtitle">আমাদের কমিউনিটিতে যোগ দিন</string>
     <string name="setting_sponsor_title">স্পনসর</string>
     <string name="setting_sponsor_subtitle">GitHub Sponsors-এ ডেভেলপমেন্ট সমর্থন করুন</string>
     <string name="setting_website_title">ওয়েবসাইট</string>
-    <string name="setting_rate_subtitle">Google Play-তে আমাদের পর্যালোচনা করুন</string>
     <string name="setting_privacy_title">গোপনীয়তা নীতি</string>
     <string name="setting_privacy_subtitle">আমরা কীভাবে আপনার ডেটা পরিচালনা করি</string>
     <string name="setting_terms_title">পরিষেবার শর্তাবলী</string>
@@ -391,8 +389,6 @@
     <string name="setting_group_downloads">ডাউনলোড</string>
     <string name="setting_download_threads_title">ডাউনলোড সংযোগ</string>
     <string name="setting_download_threads_subtitle">প্রতিটি URL ডাউনলোডের জন্য সর্বোচ্চ সমান্তরাল সংযোগ। বেশি মান বড় ফাইল দ্রুত ডাউনলোড করে (ডিফল্ট: 4x)।</string>
-    <string name="setting_telegram_channel_title">Telegram চ্যানেল</string>
-    <string name="setting_telegram_channel_subtitle">আপডেট ও ঘোষণা</string>
     <string name="help_search_placeholder">সহায়তার বিষয় খুঁজুন…</string>
     <string name="help_search_empty">কোনো মিল থাকা বিষয় পাওয়া যায়নি</string>
     <string name="help_footer_title">এখনও সাহায্য প্রয়োজন?</string>

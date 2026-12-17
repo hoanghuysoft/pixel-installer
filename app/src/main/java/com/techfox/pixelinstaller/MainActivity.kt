@@ -59,7 +59,7 @@ private data class ThemeConfig(
     val themeMode: ThemeMode = ThemeMode.System,
     val dynamicColor: Boolean = false,
     val amoledMode: Boolean = false,
-    val themePreset: AppThemePreset = AppThemePreset.Orange,
+    val themePreset: AppThemePreset = AppThemePreset.Green,
 )
 
 class MainActivity : ComponentActivity() {
@@ -91,8 +91,8 @@ class MainActivity : ComponentActivity() {
                     val themeMode = ThemeMode.entries.find { it.name == name } ?: ThemeMode.System
                     val dynamicColor = prefs[booleanPreferencesKey("dynamic_color")] ?: false
                     val amoledMode = prefs[booleanPreferencesKey("amoled_mode")] ?: false
-                    val presetName = prefs[stringPreferencesKey("theme_preset")] ?: AppThemePreset.Orange.name
-                    val themePreset = AppThemePreset.entries.find { it.name == presetName } ?: AppThemePreset.Orange
+                    val presetName = prefs[stringPreferencesKey("theme_preset")] ?: AppThemePreset.Green.name
+                    val themePreset = AppThemePreset.entries.find { it.name == presetName } ?: AppThemePreset.Green
                     ThemeConfig(themeMode, dynamicColor, amoledMode, themePreset)
                 }
             }

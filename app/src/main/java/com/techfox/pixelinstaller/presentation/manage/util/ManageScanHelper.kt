@@ -12,7 +12,6 @@ import com.techfox.pixelinstaller.core.domain.scanner.toVtResult
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.domain.stats.UserStatsTracker
 import com.techfox.pixelinstaller.presentation.install.util.InstallVirusTotalHelper
 import com.techfox.pixelinstaller.util.SignatureCheck
 import kotlinx.coroutines.Dispatchers
@@ -125,7 +124,6 @@ object ManageScanHelper {
                     }
                     is ScanStep.Completed -> {
                         scanFinished = true
-                        UserStatsTracker.recordVirusTotalScan(context)
                         val (title, text) = runCatching { InstallVirusTotalHelper.resultNotifCopy(context, vtResult) }.getOrDefault("" to "")
                         runCatching { notifier.notifyResult(scanNotifId, app.appName, title, text, sha256) }
                         onProgress(vtResult)

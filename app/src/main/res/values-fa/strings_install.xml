@@ -237,10 +237,6 @@
     <string name="dialog_failed_get_support">نیاز به راهنمایی دارید؟</string>
     <string name="dialog_support_sheet_title">راهنما و پشتیبانی</string>
     <string name="dialog_support_sheet_subtitle">رفع مشکلات نصب یا گزارش باگ‌ها</string>
-    <string name="dialog_support_telegram_title">پشتیبانی انجمن تلگرام</string>
-    <string name="dialog_support_telegram_sub">سریع‌ترین پاسخ • کپی خودکار گزارش خطا</string>
-    <string name="dialog_support_telegram_badge">سریع</string>
-    <string name="dialog_support_telegram_copied">جزئیات خطا در بریده‌دان کپی شد. لطفاً آن را در تلگرام بچسبانید!</string>
     <string name="dialog_support_github_title">گزارش مشکل در GitHub</string>
     <string name="dialog_support_github_sub">ایجاد مشکل از پیش پرشده با اطلاعات دستگاه و خطاها</string>
     <string name="dialog_support_share_title">اشتراک‌گذاری جزئیات خطا</string>
@@ -530,12 +526,6 @@
     <string name="pro_trial_expired_banner_title">دوره آزمایشی رایگان Pro شما به پایان رسید</string>
     <string name="pro_trial_expired_banner_desc">اسکن خودکار نامحدود و ویژگی‌های Pro را حفظ کنید — هر زمان قفل Pro را باز کنید.</string>
     <string name="pro_trial_expired_banner_cta">ارتقا به Pro</string>
-    <string name="milestone_celebration_title">دستاورد %1$d باز شد!</string>
-    <string name="milestone_celebration_subtitle">شما %1$d دستاورد را باز کردید و +%2$d ساعت Pro رایگان به دست آوردید.</string>
-    <string name="milestone_celebration_reward_badge">پاداش +%1$d ساعت Pro رایگان</string>
-    <string name="milestone_celebration_claim_cta">دریافت پاداش Pro رایگان</string>
-    <string name="milestone_celebration_view_all">مشاهده دستاوردها</string>
-    <string name="milestone_celebration_claimed_toast">+%1$d ساعت Pro رایگان دریافت شد!</string>
     <string name="default_installer_prompt_title">تنظیم به‌عنوان نصب‌کننده پیش‌فرض APK</string>
     <string name="default_installer_prompt_desc">فایل‌های .apk و .xapk را با یک ضربه مستقیماً با Pixel Installer باز کنید.</string>
     <string name="default_installer_prompt_cta">تنظیم به‌عنوان پیش‌فرض</string>

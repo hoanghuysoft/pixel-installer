@@ -36,7 +36,6 @@ object SourceFileDeleter {
         val fileSize = resolveUriFileSize(context, uri)
         if (deleteSourceFile(context, uri)) {
             Timber.d("Deleted source file: $uri")
-            com.techfox.pixelinstaller.domain.stats.UserStatsTracker.recordSourceFileDeleted(context, fileSize)
             return
         }
         withContext(Dispatchers.Main) {

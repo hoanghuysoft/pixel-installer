@@ -20,7 +20,6 @@ import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtResult
 import com.techfox.pixelinstaller.domain.model.VtStatus
-import com.techfox.pixelinstaller.domain.stats.UserStatsTracker
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -97,7 +96,6 @@ object InstallVirusTotalHelper {
                 if (lookupResult.isSuccess) {
                     val scanResult = lookupResult.getOrThrow()
                     if (scanResult != null) {
-                        UserStatsTracker.recordVirusTotalScan(context)
                         sha256 to scanResult.toVtResult()
                     } else {
                         sha256 to VtResult(status = VtStatus.NOT_FOUND)
@@ -238,7 +236,6 @@ object InstallVirusTotalHelper {
                     }
                     is ScanStep.Completed -> {
                         scanFinished = true
-                        UserStatsTracker.recordVirusTotalScan(context)
                         finishScan(context, virusTotalNotifier, scanNotifId, fileName, vtResult, sha256, onProgress)
                     }
                     is ScanStep.Failed -> {

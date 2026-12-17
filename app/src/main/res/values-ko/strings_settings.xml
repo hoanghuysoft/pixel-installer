@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">기기의 모든 사용자를 위해 패키지를 설치합니다</string>
     <string name="setting_section_about">정보</string>
     <string name="setting_github_subtitle">소스 코드 및 기여</string>
-    <string name="setting_telegram_subtitle">커뮤니티 참여</string>
     <string name="splash_tagline">어디서나 무엇이든 설치하세요</string>
     <string name="setting_language_title">언어</string>
     <string name="setting_language_subtitle">앱 언어 변경</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">모든 사용자에 대해 제거</string>
     <string name="setting_shizuku_uninstall_all_users_sub">기기의 모든 사용자에게서 패키지 삭제</string>
     <string name="setting_section_sync">동기화 및 공유</string>
-    <string name="setting_rate_subtitle">Google Play에서 평가하기</string>
     <string name="theme_screen_title">앱 테마</string>
     <string name="theme_mode_title">테마 모드</string>
     <string name="theme_mode_system">시스템 설정 따름</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">앱 평가하기</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">확인</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">다운로드</string>
     <string name="setting_download_threads_title">다운로드 연결 수</string>
     <string name="setting_download_threads_subtitle">URL 다운로드당 최대 병렬 연결 수입니다. 값이 높을수록 대용량 파일이 빨라집니다 (기본값: 4x).</string>
-    <string name="setting_telegram_channel_title">Telegram 채널</string>
-    <string name="setting_telegram_channel_subtitle">업데이트 및 공지</string>
     <string name="help_search_placeholder">도움말 주제 검색…</string>
     <string name="help_search_empty">일치하는 주제를 찾을 수 없습니다</string>
     <string name="help_footer_title">아직 도움이 필요하신가요?</string>

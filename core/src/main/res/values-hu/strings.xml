@@ -98,7 +98,6 @@
     <string name="nav_install">Telepítés</string>
     <string name="nav_updates">Frissítések</string>
     <string name="nav_manage">Kezelés</string>
-    <string name="nav_stats">Statisztika</string>
     <string name="nav_settings">Beállítások</string>
     <string name="transfer_eta_seconds">kb. %1$d mp van hátra</string>
     <string name="transfer_eta_minutes_seconds">kb. %1$d p %2$d mp van hátra</string>

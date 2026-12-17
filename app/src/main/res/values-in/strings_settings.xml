@@ -34,7 +34,6 @@
     <string name="setting_shizuku_all_users_sub">Instal paket untuk semua pengguna perangkat</string>
     <string name="setting_section_about">Tentang</string>
     <string name="setting_github_subtitle">Kode sumber &amp; kontribusi</string>
-    <string name="setting_telegram_subtitle">Bergabung dengan komunitas kami</string>
     <string name="splash_tagline">Instal apa saja, di mana saja</string>
     <string name="setting_language_title">Bahasa</string>
     <string name="setting_language_subtitle">Ubah bahasa aplikasi</string>
@@ -56,7 +55,6 @@
     <string name="setting_shizuku_uninstall_all_users">Copot pemasangan untuk semua pengguna</string>
     <string name="setting_shizuku_uninstall_all_users_sub">Hapus paket dari setiap pengguna di perangkat</string>
     <string name="setting_section_sync">Sinkronisasi &amp; Bagikan</string>
-    <string name="setting_rate_subtitle">Beri ulasan kami di Google Play</string>
     <string name="theme_screen_title">Tema Aplikasi</string>
     <string name="theme_mode_title">Mode Tema</string>
     <string name="theme_mode_system">Ikuti Sistem</string>
@@ -135,9 +133,7 @@
     <string name="setting_shizuku_installer_preset_xiaomi">Xiaomi GetApps</string>
     <string name="setting_about_app_name">Pixel Installer</string>
     <string name="setting_github_title">GitHub</string>
-    <string name="setting_telegram_title">Telegram</string>
     <string name="setting_website_subtitle">universal-installer.pwhs.app</string>
-    <string name="setting_rate_title">Beri Nilai Aplikasi</string>
     <string name="about_creator_subtitle">Pass With High Score</string>
     <string name="about_license_subtitle">GNU GPL v3</string>
     <string name="about_btn_ok">Oke</string>
@@ -405,8 +401,6 @@
     <string name="setting_group_downloads">Unduhan</string>
     <string name="setting_download_threads_title">Koneksi unduhan</string>
     <string name="setting_download_threads_subtitle">Maksimal koneksi paralel per unduhan URL. Nilai lebih tinggi mempercepat file besar (default: 4x).</string>
-    <string name="setting_telegram_channel_title">Saluran Telegram</string>
-    <string name="setting_telegram_channel_subtitle">Pembaruan &amp; pengumuman</string>
     <string name="help_search_placeholder">Cari topik bantuan…</string>
     <string name="help_search_empty">Tidak ada topik yang cocok</string>
     <string name="help_footer_title">Masih butuh bantuan?</string>

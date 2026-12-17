@@ -5,7 +5,6 @@
 Operational Patterns:
 - Use 'searchInstalledApps' to find installed apps by name or package name before calling 'getInstalledAppDetails' or 'openUninstallDialog'.
 - Use 'getRecentInstallHistory' and 'getRecentUninstallLogs' to inspect recent package installation and uninstallation outcomes.
-- Use 'getInstallerStats' to retrieve lifetime installation, uninstallation, storage, and security scan statistics.
 - Use 'scanDeviceForPackageFiles' to discover installable APK, APKS, XAPK, and APKM files on device storage.
 - Use 'openAppScreen' or 'openUninstallDialog' to return a PendingIntent when the user wants to navigate into a specific screen or confirm uninstalling an app.
 Constraints:

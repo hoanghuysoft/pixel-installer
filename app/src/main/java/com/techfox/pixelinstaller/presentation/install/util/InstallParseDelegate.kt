@@ -247,7 +247,6 @@ class InstallParseDelegate(
         scanJob = scope.launch {
             if (InstallVirusTotalHelper.isDisabled(context, securityScannerOrchestrator)) return@launch
             Telemetry.feature(TelemetryEvents.FEATURE_VIRUSTOTAL)
-            com.techfox.pixelinstaller.domain.stats.UserStatsTracker.recordVirusTotalScan(context)
             InstallVirusTotalHelper.scanVirusTotal(
                 context = context,
                 uri = uri,
@@ -324,7 +323,6 @@ class InstallParseDelegate(
                 ?: splitUris?.firstOrNull()
                 ?: uri
             val detected = DexTrackerScanner.scanApk(context, targetUri)
-            com.techfox.pixelinstaller.domain.stats.UserStatsTracker.recordTrackerScan(context, detected.size)
             withContext(Dispatchers.Main) {
                 updatePendingApkInfo {
                     it.copy(isScanningTrackers = false, trackers = detected)

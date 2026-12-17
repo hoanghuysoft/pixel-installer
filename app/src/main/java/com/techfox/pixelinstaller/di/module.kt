@@ -35,7 +35,6 @@ import com.techfox.pixelinstaller.presentation.manage.ManageViewModel
 import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsViewModel
 import com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel
 import com.techfox.pixelinstaller.presentation.setting.security.SecurityViewModel
-import com.techfox.pixelinstaller.presentation.stats.StatsViewModel
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -177,7 +176,6 @@ val appModule = module {
     viewModelOf(::SyncViewModel)
     viewModelOf(::BackupViewModel)
     viewModelOf(::SecurityViewModel)
-    viewModelOf(::StatsViewModel)
 }
 
 

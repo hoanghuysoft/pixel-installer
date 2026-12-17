@@ -155,11 +155,9 @@
     <string name="help_source_body">需要 Shizuku、Porter 或 Root；使用套件安裝程式時會忽略此設定。它會變更此應用程式登記的安裝者，大多數應用程式資訊畫面顯示的就是這個。它無法變更誰發起了安裝，也不會讓 Play 商店將應用程式視為從 Play 安裝。</string>
     <string name="setting_section_about">關於</string>
     <string name="setting_github_subtitle">原始碼與貢獻</string>
-    <string name="setting_telegram_subtitle">加入我們的社群</string>
     <string name="setting_sponsor_title">贊助</string>
     <string name="setting_sponsor_subtitle">在 GitHub Sponsors 上支持開發</string>
     <string name="setting_website_title">網站</string>
-    <string name="setting_rate_subtitle">在 Google Play 為我們評分</string>
     <string name="setting_privacy_title">隱私權政策</string>
     <string name="setting_privacy_subtitle">我們如何處理你的資料</string>
     <string name="setting_terms_title">服務條款</string>
@@ -390,8 +388,6 @@
     <string name="setting_group_downloads">下載</string>
     <string name="setting_download_threads_title">下載執行緒數</string>
     <string name="setting_download_threads_subtitle">每個 URL 下載的最大平行連線數。數值越高，大檔案下載越快（預設：4x）。</string>
-    <string name="setting_telegram_channel_title">Telegram 頻道</string>
-    <string name="setting_telegram_channel_subtitle">更新與公告</string>
     <string name="help_search_placeholder">搜尋說明主題…</string>
     <string name="help_search_empty">找不到相符的主題</string>
     <string name="help_footer_title">仍需要協助嗎？</string>

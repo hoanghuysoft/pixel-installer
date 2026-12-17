@@ -15,7 +15,6 @@ import com.techfox.pixelinstaller.data.local.DownloadHistoryDao
 import com.techfox.pixelinstaller.data.local.InstallHistoryDao
 import com.techfox.pixelinstaller.data.local.UninstallLogDao
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.domain.stats.UserStatsTracker
 import com.techfox.pixelinstaller.presentation.download.DownloadHistoryActivity
 import com.techfox.pixelinstaller.presentation.install.ApkScanner
 import com.techfox.pixelinstaller.presentation.install.InstallActivity
@@ -24,7 +23,6 @@ import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsActivity
 import com.techfox.pixelinstaller.presentation.manage.uninstall.DialogUninstallActivity
 import com.techfox.pixelinstaller.presentation.manage.util.InstalledAppsLoader
 import com.techfox.pixelinstaller.presentation.setting.SettingActivity
-import com.techfox.pixelinstaller.presentation.stats.StatsActivity
 import com.techfox.pixelinstaller.presentation.sync.SyncActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -191,48 +189,6 @@ abstract class BasePixelInstallerAppFunctionService : AppFunctionService() {
     }
 
     /**
-     * Retrieves lifetime installation, uninstallation, storage cleanup, security scan statistics, and milestone rank.
-     *
-     * @return Summary of lifetime statistics and achievement progress in Pixel Installer.
-     */
-    @AppFunctionDeclaration(isDescribedByKDoc = true)
-    suspend fun getInstallerStats(): InstallerStatsRecord = withContext(Dispatchers.IO) {
-        val prefs = applicationContext.dataStore.data.first()
-        val installHistory = installHistoryDao.getAll().first()
-        val uninstallLogs = uninstallLogDao.getAll().first()
-        val downloadHistory = downloadHistoryDao.getAll().first()
-
-        val summary = UserStatsTracker.buildSummary(
-            prefs = prefs,
-            installHistory = installHistory,
-            uninstallLogs = uninstallLogs,
-            downloadHistory = downloadHistory,
-        )
-
-        InstallerStatsRecord(
-            totalSuccessInstalls = summary.totalSuccessInstalls,
-            totalFailedInstalls = summary.totalFailedInstalls,
-            successRatePercent = summary.successRatePercent,
-            newInstallCount = summary.newInstallCount,
-            updateCount = summary.updateCount,
-            downgradeCount = summary.downgradeCount,
-            totalUninstalls = summary.totalUninstalls,
-            totalDownloads = summary.totalDownloads,
-            totalBytesInstalled = summary.totalBytesInstalled,
-            totalBytesCleaned = summary.totalBytesCleaned,
-            totalFilesCleaned = summary.totalFilesCleaned,
-            singleApkCount = summary.singleApkCount,
-            splitBundleCount = summary.splitBundleCount,
-            obbInstallCount = summary.obbInstallCount,
-            virusTotalScans = summary.virusTotalScans,
-            trackerScans = summary.trackerScans,
-            currentRankName = summary.rank.name,
-            unlockedMilestonesCount = summary.unlockedCount,
-            totalMilestonesCount = summary.totalMilestones,
-        )
-    }
-
-    /**
      * Scans device storage for installable package files (.apk, .apks, .xapk, .apkm) and compares them with installed versions.
      *
      * @param searchQuery Optional case-insensitive substring filter for file name or package name.
@@ -310,7 +266,7 @@ abstract class BasePixelInstallerAppFunctionService : AppFunctionService() {
     /**
      * Creates a PendingIntent to open a specific screen inside Pixel Installer.
      *
-     * @param screenName Target screen identifier: "install", "manage", "stats", "downloads", "uninstall_logs", "sync", or "settings".
+     * @param screenName Target screen identifier: "install", "manage", "downloads", "uninstall_logs", "sync", or "settings".
      * @return PendingIntent that opens the requested screen in Pixel Installer.
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
@@ -321,13 +277,12 @@ abstract class BasePixelInstallerAppFunctionService : AppFunctionService() {
         val targetActivity = when (normalized) {
             "install", "home" -> InstallActivity::class.java
             "manage", "apps", "uninstall" -> ManageActivity::class.java
-            "stats", "milestones", "statistics" -> StatsActivity::class.java
             "downloads", "download_history" -> DownloadHistoryActivity::class.java
             "uninstall_logs", "logs" -> UninstallLogsActivity::class.java
             "sync", "tv" -> SyncActivity::class.java
             "settings", "setting" -> SettingActivity::class.java
             else -> throw AppFunctionInvalidArgumentException(
-                "Unsupported screenName '$screenName'. Valid values are: install, manage, stats, downloads, uninstall_logs, sync, settings.",
+                "Unsupported screenName '$screenName'. Valid values are: install, manage, downloads, uninstall_logs, sync, settings.",
             )
         }
 

@@ -208,10 +208,6 @@
     <string name="dialog_failed_get_support">Cần trợ giúp?</string>
     <string name="dialog_support_sheet_title">Trợ giúp &amp; Hỗ trợ</string>
     <string name="dialog_support_sheet_subtitle">Giải quyết lỗi cài đặt hoặc báo cáo sự cố</string>
-    <string name="dialog_support_telegram_title">Chat hỗ trợ qua Telegram</string>
-    <string name="dialog_support_telegram_sub">Phản hồi nhanh nhất • Tự động sao chép lỗi</string>
-    <string name="dialog_support_telegram_badge">Nhanh</string>
-    <string name="dialog_support_telegram_copied">Đã sao chép chi tiết lỗi vào clipboard. Hãy dán vào Telegram!</string>
     <string name="dialog_support_github_title">Báo cáo lỗi qua GitHub</string>
     <string name="dialog_support_github_sub">Tạo issue với mẫu đã điền sẵn thiết bị &amp; log lỗi</string>
     <string name="dialog_support_share_title">Chia sẻ chi tiết lỗi</string>
@@ -548,12 +544,6 @@
     <string name="pro_trial_expired_banner_title">Bản dùng thử Pro miễn phí đã kết thúc</string>
     <string name="pro_trial_expired_banner_desc">Tiếp tục tự động quét không giới hạn &amp; các tính năng Pro bất cứ lúc nào.</string>
     <string name="pro_trial_expired_banner_cta">Nâng cấp Pro</string>
-    <string name="milestone_celebration_title">Mở khóa mốc %1$d thành tựu!</string>
-    <string name="milestone_celebration_subtitle">Bạn đã đạt %1$d thành tựu và nhận được +%2$d giờ dùng thử Pro miễn phí.</string>
-    <string name="milestone_celebration_reward_badge">Thưởng +%1$d giờ Pro miễn phí</string>
-    <string name="milestone_celebration_claim_cta">Nhận thưởng Pro miễn phí</string>
-    <string name="milestone_celebration_view_all">Xem thành tựu</string>
-    <string name="milestone_celebration_claimed_toast">Đã nhận +%1$d giờ Pro miễn phí!</string>
     <string name="default_installer_prompt_title">Đặt làm trình cài đặt APK mặc định</string>
     <string name="default_installer_prompt_desc">Mở trực tiếp tệp .apk &amp; .xapk bằng Pixel Installer chỉ với 1 chạm.</string>
     <string name="default_installer_prompt_cta">Đặt làm mặc định</string>

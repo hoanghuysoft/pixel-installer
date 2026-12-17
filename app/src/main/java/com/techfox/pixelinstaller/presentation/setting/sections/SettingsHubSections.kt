@@ -289,8 +289,6 @@ internal fun LazyListScope.SettingsHubSections(
         val tutorialTitle = stringResource(R.string.help_replay_tutorial)
         val tutorialSub = stringResource(R.string.help_replay_tutorial_sub)
         val diagTitle = stringResource(R.string.setting_diagnostics_title)
-        val rateTitle = stringResource(R.string.setting_rate_title)
-        val rateSub = stringResource(R.string.setting_rate_subtitle)
         val aboutTitle = stringResource(R.string.setting_section_about)
         val aaTitle = stringResource(R.string.aa_open_settings)
         val aaSub = stringResource(R.string.aa_open_settings_sub)
@@ -332,19 +330,6 @@ internal fun LazyListScope.SettingsHubSections(
                         title = diagTitle,
                         icon = Icons.Rounded.BugReport,
                         onClick = { context.startActivity(Intent(context, DiagnosticsActivity::class.java)) },
-                    )
-                }
-            }
-            if (matchesQuery(q, listOf(rateTitle, rateSub, "rate review star play store"))) {
-                add {
-                    SettingsNavRow(
-                        title = rateTitle,
-                        subtitle = rateSub,
-                        icon = Icons.Rounded.Star,
-                        onClick = {
-                            com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logManualRateClicked("settings_hub")
-                            com.techfox.pixelinstaller.review.ReviewLauncher.openPlayStoreForReview(context)
-                        },
                     )
                 }
             }
