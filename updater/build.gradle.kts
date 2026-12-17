@@ -84,6 +84,7 @@ dependencies {
     implementation(libs.mikepenz.markdown.renderer)
     implementation(libs.mikepenz.markdown.renderer.m3)
     implementation(libs.mikepenz.markdown.renderer.coil3)
+    implementation(libs.mikepenz.markdown.renderer.code)
     implementation(libs.timber)
 
     testImplementation(libs.junit)
