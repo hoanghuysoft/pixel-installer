@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">Pro 機能を見る</string>
     <string name="pro_issue_canceled_title">お支払いでお困りですか？</string>
     <string name="pro_issue_canceled_desc">Google Play で問題が発生した場合や別の方法をご希望の場合は、以下をお試しください:</string>
-    <string name="pro_issue_action_contact">サポートに連絡 (Telegram / コミュニティ)</string>
     <string name="pro_issue_action_dismiss">あとで</string>
     <string name="pro_issue_error_title">お支払いエラー</string>
     <string name="pro_issue_error_desc">決済処理中に問題が発生しました (%1$s - コード: %2$d)。再試行または報告しますか？</string>

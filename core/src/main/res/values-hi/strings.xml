@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">Pro सुविधाएं एक्सप्लोर करें</string>
     <string name="pro_issue_canceled_title">चेकआउट में सहायता चाहिए?</string>
     <string name="pro_issue_canceled_desc">यदि आपको Google Play पर कोई समस्या आई है या आप कोई अन्य विकल्प चाहते हैं, तो आप यह कर सकते हैं:</string>
-    <string name="pro_issue_action_contact">सहायता से संपर्क करें (Telegram / समुदाय)</string>
     <string name="pro_issue_action_dismiss">शायद बाद में</string>
     <string name="pro_issue_error_title">भुगतान त्रुटि</string>
     <string name="pro_issue_error_desc">लेनदेन संसाधित करने के दौरान एक समस्या आई (%1$s - कोड: %2$d)। क्या आप पुनः प्रयास करना या इसकी रिपोर्ट करना चाहेंगे?</string>

@@ -153,7 +153,6 @@
     <string name="pro_thank_you_btn">Pro funkciók felfedezése</string>
     <string name="pro_issue_canceled_title">Segítségre van szükséged a fizetéshez?</string>
     <string name="pro_issue_canceled_desc">Ha problémába ütköztél a Google Playen vagy más megoldást preferálsz, ezeket teheted:</string>
-    <string name="pro_issue_action_contact">Támogatás elérése (Telegram / Közösség)</string>
     <string name="pro_issue_action_dismiss">Talán később</string>
     <string name="pro_issue_error_title">Fizetési hiba</string>
     <string name="pro_issue_error_desc">Hiba történt a tranzakció feldolgozása közben (%1$s - Kód: %2$d). Szeretnéd újrapróbálni vagy jelenteni?</string>

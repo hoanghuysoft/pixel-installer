@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">探索 Pro 功能</string>
     <string name="pro_issue_canceled_title">结账遇到问题？</string>
     <string name="pro_issue_canceled_desc">如果你在 Google Play 上遇到问题或希望选择其他方式，可以尝试以下操作：</string>
-    <string name="pro_issue_action_contact">联系支持（Telegram / 社区）</string>
     <string name="pro_issue_action_dismiss">以后再说</string>
     <string name="pro_issue_error_title">付款错误</string>
     <string name="pro_issue_error_desc">交易处理过程中发生错误（%1$s - 错误码：%2$d）。你想重试还是反馈此问题？</string>

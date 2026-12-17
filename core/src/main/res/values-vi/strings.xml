@@ -165,7 +165,6 @@
     <string name="pro_thank_you_btn">Bắt đầu trải nghiệm</string>
     <string name="pro_issue_canceled_title">Bạn gặp khó khăn khi thanh toán?</string>
     <string name="pro_issue_canceled_desc">Nếu gặp sự cố với Google Play hoặc muốn một giải pháp khác, bạn có thể tham khảo:</string>
-    <string name="pro_issue_action_contact">Liên hệ hỗ trợ (Telegram / Cộng đồng)</string>
     <string name="pro_issue_action_dismiss">Để sau</string>
     <string name="pro_issue_error_title">Lỗi thanh toán</string>
     <string name="pro_issue_error_desc">Đã có lỗi xảy ra trong quá trình xử lý giao dịch (%1$s - Mã lỗi: %2$d). Bạn có muốn thử lại hoặc báo cáo sự cố không?</string>

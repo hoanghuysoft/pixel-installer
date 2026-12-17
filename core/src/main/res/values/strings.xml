@@ -169,7 +169,7 @@
     <string name="pro_thank_you_btn">Explore Pro Features</string>
     <string name="pro_issue_canceled_title">Need help with checkout?</string>
     <string name="pro_issue_canceled_desc">If you encountered an issue on Google Play or prefer another option, here is what you can do:</string>
-    <string name="pro_issue_action_contact">Contact Support (Telegram / Community)</string>
+    <string name="pro_issue_action_contact">Contact Support</string>
     <string name="pro_issue_action_dismiss">Maybe Later</string>
     <string name="pro_issue_error_title">Payment Error</string>
     <string name="pro_issue_error_desc">An issue occurred during transaction processing (%1$s - Code: %2$d). Would you like to retry or report it?</string>

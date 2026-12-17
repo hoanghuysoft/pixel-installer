@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">К функциям Pro</string>
     <string name="pro_issue_canceled_title">Нужна помощь с оплатой?</string>
     <string name="pro_issue_canceled_desc">Если возникла проблема в Google Play или нужен другой способ, вот что можно сделать:</string>
-    <string name="pro_issue_action_contact">Связаться с поддержкой (Telegram / Сообщество)</string>
     <string name="pro_issue_action_dismiss">Позже</string>
     <string name="pro_issue_error_title">Ошибка оплаты</string>
     <string name="pro_issue_error_desc">Во время обработки платежа произошла ошибка (%1$s — код: %2$d). Повторить попытку или сообщить об ошибке?</string>

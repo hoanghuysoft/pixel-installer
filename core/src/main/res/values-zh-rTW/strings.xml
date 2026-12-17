@@ -138,7 +138,6 @@
     <string name="pro_thank_you_btn">探索 Pro 功能</string>
     <string name="pro_issue_canceled_title">結帳時需要協助嗎？</string>
     <string name="pro_issue_canceled_desc">如果你在 Google Play 上遇到問題，或想使用其他方式，可以這樣做：</string>
-    <string name="pro_issue_action_contact">聯絡支援（Telegram / 社群）</string>
     <string name="pro_issue_action_dismiss">稍後再說</string>
     <string name="pro_issue_error_title">付款錯誤</string>
     <string name="pro_issue_error_desc">處理交易時發生問題（%1$s - 代碼：%2$d）。要重試還是回報問題？</string>

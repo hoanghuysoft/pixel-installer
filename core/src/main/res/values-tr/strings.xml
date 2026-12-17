@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">Pro Özelliklerini Keşfet</string>
     <string name="pro_issue_canceled_title">Ödeme konusunda yardıma mı ihtiyacınız var?</string>
     <string name="pro_issue_canceled_desc">Google Play\'de bir sorunla karşılaştıysanız veya başka bir seçenek tercih ediyorsanız yapabilecekleriniz:</string>
-    <string name="pro_issue_action_contact">Destekle İletişime Geç (Telegram / Topluluk)</string>
     <string name="pro_issue_action_dismiss">Belki Daha Sonra</string>
     <string name="pro_issue_error_title">Ödeme Hatası</string>
     <string name="pro_issue_error_desc">İşlem sırasında bir sorun oluştu (%1$s - Kod: %2$d). Tekrar denemek veya bildirmek ister misiniz?</string>

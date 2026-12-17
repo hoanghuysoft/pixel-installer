@@ -153,7 +153,6 @@
     <string name="pro_thank_you_btn">مشاهده ویژگی‌های Pro</string>
     <string name="pro_issue_canceled_title">برای پرداخت به کمک نیاز دارید؟</string>
     <string name="pro_issue_canceled_desc">اگر در Google Play به مشکلی برخوردید یا روش دیگری را ترجیح می‌دهید، می‌توانید این کارها را انجام دهید:</string>
-    <string name="pro_issue_action_contact">تماس با پشتیبانی (تلگرام / انجمن)</string>
     <string name="pro_issue_action_dismiss">شاید بعداً</string>
     <string name="pro_issue_error_title">خطای پرداخت</string>
     <string name="pro_issue_error_desc">هنگام پردازش تراکنش خطایی رخ داد (%1$s - کد: %2$d). می‌خواهید دوباره تلاش کنید یا گزارش دهید؟</string>

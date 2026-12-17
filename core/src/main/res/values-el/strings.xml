@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">Εξερεύνηση λειτουργιών Pro</string>
     <string name="pro_issue_canceled_title">Χρειάζεστε βοήθεια με την πληρωμή;</string>
     <string name="pro_issue_canceled_desc">Αν αντιμετωπίσατε πρόβλημα στο Google Play ή προτιμάτε άλλη επιλογή, δείτε τι μπορείτε να κάνετε:</string>
-    <string name="pro_issue_action_contact">Επικοινωνία με υποστήριξη (Telegram / Κοινότητα)</string>
     <string name="pro_issue_action_dismiss">Ίσως αργότερα</string>
     <string name="pro_issue_error_title">Σφάλμα πληρωμής</string>
     <string name="pro_issue_error_desc">Παρουσιάστηκε πρόβλημα κατά την επεξεργασία της συναλλαγής (%1$s - Κωδικός: %2$d). Θέλετε να προσπαθήσετε ξανά ή να το αναφέρετε;</string>

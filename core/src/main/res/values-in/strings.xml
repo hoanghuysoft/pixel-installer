@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">Jelajahi Fitur Pro</string>
     <string name="pro_issue_canceled_title">Butuh bantuan saat pembayaran?</string>
     <string name="pro_issue_canceled_desc">Jika Anda mengalami masalah di Google Play atau memilih opsi lain, berikut yang dapat dilakukan:</string>
-    <string name="pro_issue_action_contact">Hubungi Dukungan (Telegram / Komunitas)</string>
     <string name="pro_issue_action_dismiss">Nanti Saja</string>
     <string name="pro_issue_error_title">Kesalahan Pembayaran</string>
     <string name="pro_issue_error_desc">Terjadi masalah saat memproses transaksi (%1$s - Kode: %2$d). Ingin mencoba lagi atau melaporkannya?</string>

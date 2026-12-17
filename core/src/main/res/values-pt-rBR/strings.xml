@@ -151,7 +151,6 @@
     <string name="pro_thank_you_btn">Explorar recursos Pro</string>
     <string name="pro_issue_canceled_title">Precisa de ajuda com o pagamento?</string>
     <string name="pro_issue_canceled_desc">Se você teve algum problema no Google Play ou prefere outra opção, veja o que fazer:</string>
-    <string name="pro_issue_action_contact">Falar com o suporte (Telegram / Comunidade)</string>
     <string name="pro_issue_action_dismiss">Talvez depois</string>
     <string name="pro_issue_error_title">Erro no pagamento</string>
     <string name="pro_issue_error_desc">Ocorreu um erro ao processar a transação (%1$s - Código: %2$d). Deseja tentar novamente ou reportar?</string>
