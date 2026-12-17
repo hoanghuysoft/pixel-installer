@@ -133,7 +133,8 @@
 ./gradlew assembleDebug
 ```
 
-> **Note:** The `play` flavor of `:app` requires `app/src/play/google-services.json` (see [docs/FIREBASE.md](docs/FIREBASE.md)). Without it, build the `opensource` flavor.
+> **Note:** Pixel Installer ships only the `opensource` flavor — there is no Play build
+> and no Firebase in this fork.
 
 ---
 

@@ -9,39 +9,6 @@ plugins {
     id("kotlin-parcelize")
 }
 
-// Firebase (Analytics + Crashlytics) ships in the `play` flavor only. Its config file carries
-// our Firebase project's keys, so it is deliberately untracked — see docs/FIREBASE.md. Without
-// it the `play` variants are switched off entirely and the Firebase plugins are never applied,
-// which is what keeps a fresh open-source checkout building exactly as it did before.
-val firebaseConfig = file("src/play/google-services.json")
-val hasFirebaseConfig = firebaseConfig.exists()
-
-// The module root is also on the plugin's search path, and a file there applies to *every*
-// flavor — the `opensource` APK silently gains the Firebase app id and API key as string
-// resources. Android Studio's Firebase assistant puts one here given half a chance, and it is
-// gitignored, so nothing else would ever tell us. Fail loudly instead.
-val strayFirebaseConfig = file("google-services.json")
-require(!strayFirebaseConfig.exists()) {
-    "$strayFirebaseConfig applies to every flavor, including the open-source build. " +
-        "Move it to $firebaseConfig — that is the only location the `play` flavor reads."
-}
-
-if (hasFirebaseConfig) {
-    apply(plugin = "com.google.gms.google-services")
-    apply(plugin = "com.google.firebase.crashlytics")
-
-    extensions.findByName("googleServices")?.let { ext ->
-        try {
-            val strategyClass = Class.forName("com.google.gms.googleservices.GoogleServicesPlugin\$MissingGoogleServicesStrategy")
-            val ignoreStrategy = strategyClass.enumConstants?.firstOrNull { (it as Enum<*>).name == "IGNORE" }
-            if (ignoreStrategy != null) {
-                ext.javaClass.getMethod("setMissingGoogleServicesStrategy", strategyClass)
-                    .invoke(ext, ignoreStrategy)
-            }
-        } catch (_: Throwable) {}
-    }
-}
-
 android {
     namespace = "com.techfox.pixelinstaller"
     compileSdk {
@@ -107,8 +74,8 @@ android {
     }
 
     // Pixel Installer ships one installer backend: the default system installer.
-    // The dimension exists purely to keep Google's proprietary
-    // Analytics/Crashlytics libraries out of the build we publish as open source.
+    // The dimension exists purely to keep the build task name stable
+    // (`:app:assembleOpensourceRelease`).
     flavorDimensions += "distribution"
     productFlavors {
         // What `assembleDebug` / `assembleRelease` and the IDE pick by default, and the build
@@ -116,10 +83,6 @@ android {
         create("opensource") {
             dimension = "distribution"
             isDefault = true
-        }
-        // The Play Store build: same app plus Firebase Analytics and Crashlytics.
-        create("play") {
-            dimension = "distribution"
         }
     }
 
@@ -153,34 +116,6 @@ kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_11
         freeCompilerArgs = listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
-    }
-}
-
-// The Crashlytics plugin attaches to the project, not to a flavor, so it injects its
-// mapping_file_id and version_control_info string resources into *every* variant — opensource
-// included. Two extra resources shift every resource ID, which moves resources.arsc, the binary
-// manifest, all of res/, and classes.dex through inlined R constants.
-//
-// F-Droid rebuilds the opensource APK from a checkout that has no google-services.json and
-// requires a byte-for-byte match against the one we publish. Disabling these tasks makes the
-// artifact identical either way, so it no longer matters whether the config happens to be
-// present — on CI, or on the machine of whoever builds a release by hand.
-if (hasFirebaseConfig) {
-    tasks.matching {
-        (it.name.startsWith("injectCrashlytics") || it.name.startsWith("uploadCrashlyticsMappingFile")) &&
-            it.name.contains("Opensource")
-    }.configureEach {
-        enabled = false
-    }
-}
-
-androidComponents {
-    // Drop the `play` variants when there is no google-services.json to build them against.
-    // A contributor cloning the repo then sees exactly the task list they saw before this
-    // dimension existed, and `assemblePlayRelease` fails with "task not found" rather than
-    // producing a Play build with Firebase silently missing.
-    beforeVariants(selector().withFlavor("distribution" to "play")) { variant ->
-        variant.enable = hasFirebaseConfig
     }
 }
 
@@ -237,27 +172,8 @@ dependencies {
     // App Updater module — opensource flavor only. Keeps Google Play build free of self-updating code.
     "opensourceImplementation"(project(":updater"))
 
-    // Firebase, `play` flavor only. Quoted configuration names because type-safe accessors for
-    // flavor configurations aren't generated for the script that declares the flavor.
-    "playImplementation"(platform(libs.firebase.bom))
-    "playImplementation"(libs.firebase.analytics)
-    "playImplementation"(libs.firebase.crashlytics)
-    "playImplementation"(libs.firebase.config)
-
-    // Play In-App Review, `play` flavor only for the same reason as Firebase: it is a closed
-    // Play Services library, and `opensource` ships none. See docs/REVIEW.md.
-    "playImplementation"(libs.play.review.ktx)
-    "playImplementation"(libs.play.billing)
-
     implementation(libs.nanohttpd)
     implementation(libs.zxing.core)
     // Open-source QR scanner (Apache-2.0) for "Send to TV" on F-Droid builds.
     "opensourceImplementation"(libs.zxing.android.embedded)
-
-    // Google Code Scanner (ML Kit) for instant QR scanning without Camera permission (`play` only).
-    "playImplementation"(libs.play.services.code.scanner)
-
-    // Wear OS Data Layer client for sending APKs to paired watches (`play` flavor only).
-    // Proprietary Play Services library cannot be included in F-Droid `opensource` builds.
-    "playImplementation"(libs.play.services.wearable)
 }

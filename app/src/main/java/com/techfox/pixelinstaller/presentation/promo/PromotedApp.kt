@@ -3,7 +3,6 @@ package com.techfox.pixelinstaller.presentation.promo
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.R
 
 data class PromotedApp(
@@ -35,20 +34,6 @@ object PromotedApps {
         tags = listOf("Open Source", "No Root", "AdBlock"),
     )
 
-    val CRYSTAL_SCAN = PromotedApp(
-        id = "crystal_scan",
-        name = "Crystal Scan",
-        taglineRes = R.string.promo_crystal_scan_tagline,
-        descRes = R.string.promo_crystal_scan_desc,
-        packageName = "com.techfox.crystalscan",
-        githubUrl = null,
-        playStoreUrl = "https://play.google.com/store/apps/details?id=com.techfox.crystalscan",
-        releasesUrl = null,
-        iconRes = R.drawable.ic_promo_crystal_scan,
-        accentColor = Color(0xFF1976D2),
-        tags = listOf("Google Play", "QR & Barcode", "OpenCV AI", "Material 3"),
-    )
-
     val ANEKO = PromotedApp(
         id = "aneko",
         name = "ANeko Reborn",
@@ -63,16 +48,8 @@ object PromotedApps {
         tags = listOf("Cute Pet", "Material You", "Open Source"),
     )
 
-    /**
-     * Resolves the list of promoted apps based on the build distribution flavor:
-     * - `opensource`: BlockAds and ANeko Reborn.
-     * - `play` (Store): Crystal Scan and ANeko Reborn.
-     */
-    fun getApps(flavor: String = BuildConfig.FLAVOR): List<PromotedApp> {
-        return if (flavor == "opensource") {
-            listOf(BLOCKADS, ANEKO)
-        } else {
-            listOf(CRYSTAL_SCAN, ANEKO)
-        }
+    /** The promoted apps for the open-source build: BlockAds and ANeko Reborn. */
+    fun getApps(): List<PromotedApp> {
+        return listOf(BLOCKADS, ANEKO)
     }
 }

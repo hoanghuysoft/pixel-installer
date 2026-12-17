@@ -26,15 +26,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.techfox.pixelinstaller.core.billing.BillingManager
-import com.techfox.pixelinstaller.core.billing.ProEntitlement
 import com.techfox.pixelinstaller.core.domain.AppThemePreset
 import com.techfox.pixelinstaller.core.domain.ThemeMode
 import com.techfox.pixelinstaller.core.presentation.adaptive.ProvideAdaptiveLayoutInfo
 import com.techfox.pixelinstaller.core.presentation.onboarding.OnboardingScreen
-import com.techfox.pixelinstaller.presentation.pro.OnboardingPaywallScreen
 import com.techfox.pixelinstaller.telemetry.Telemetry
-import org.koin.compose.koinInject
 import com.techfox.pixelinstaller.core.util.DeviceCompat
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
@@ -55,7 +51,7 @@ import com.techfox.pixelinstaller.presentation.sync.SyncActivity
 import com.techfox.pixelinstaller.presentation.manage.ManageActivity
 import com.techfox.pixelinstaller.util.extension.disableSceneTransition
 
-private enum class AppRoute { Onboarding, OnboardingPaywall, Main }
+private enum class AppRoute { Onboarding, Main }
 
 private data class ThemeConfig(
     val themeMode: ThemeMode = ThemeMode.System,
@@ -157,25 +153,13 @@ class MainActivity : ComponentActivity() {
                 when (currentRoute) {
                     AppRoute.Onboarding -> {
                         val backupViewModel: com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel = org.koin.androidx.compose.koinViewModel()
-                        val billingManager: BillingManager = koinInject()
-                        val isBillingAvailable by billingManager.isBillingAvailable.collectAsState()
-                        val proEntitlement by billingManager.proEntitlement.collectAsState()
                         var openRestorePicker by remember { mutableStateOf<(() -> Unit)?>(null) }
-
-                        LaunchedEffect(Unit) {
-                            if (BuildConfig.FLAVOR == "play") {
-                                billingManager.startConnection()
-                                com.techfox.pixelinstaller.core.network.VirusTotalKeyManager.ensureRemoteConfigFetched()
-                            }
-                        }
 
                         OnboardingScreen(
                             onFinish = {
-                                val showPaywall = BuildConfig.FLAVOR == "play" &&
-                                    com.techfox.pixelinstaller.core.network.VirusTotalKeyManager.isOnboardingPaywallEnabled() &&
-                                    isBillingAvailable &&
-                                    proEntitlement !is ProEntitlement.Purchased
-                                currentRoute = if (showPaywall) AppRoute.OnboardingPaywall else AppRoute.Main
+                                // No Play flavor, so no onboarding paywall: onboarding always
+                                // leads straight to Main.
+                                currentRoute = AppRoute.Main
                             },
                             // Only the build that has reporting asks about it. On `opensource`
                             // there is no sink, so the page would be a question about nothing.
@@ -186,13 +170,6 @@ class MainActivity : ComponentActivity() {
                         com.techfox.pixelinstaller.presentation.setting.backup.BackupSheetsHost(
                             viewModel = backupViewModel,
                             onPickerReady = { openRestorePicker = it },
-                        )
-                    }
-                    AppRoute.OnboardingPaywall -> {
-                        val billingManager: BillingManager = koinInject()
-                        OnboardingPaywallScreen(
-                            billingManager = billingManager,
-                            onFinish = { currentRoute = AppRoute.Main },
                         )
                     }
                     AppRoute.Main -> {

@@ -34,13 +34,6 @@ kotlinx-serialization = "1.13.0"
 appcompat = "1.8.0"
 material = "1.14.0"
 navigationCompose = "2.10.2"
-firebaseBom = "35.3.0"
-googleServices = "4.6.0"
-firebaseCrashlyticsPlugin = "3.0.8"
-playReview = "2.0.2"
-playBilling = "9.2.1"
-playServicesWearable = "20.0.1"
-playServicesCodeScanner = "16.1.0"
 appfunctions = "1.0.0"
 window = "1.5.1"
 
@@ -133,22 +126,6 @@ androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 
-# Firebase — pulled in by the `play` flavor only. The `opensource` flavor must stay free of
-# Google Play Services libraries, so never move these to a plain `implementation(...)`.
-firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
-firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
-firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
-firebase-config = { module = "com.google.firebase:firebase-config" }
-
-# Play In-App Review — `play` flavor only, same rule as Firebase above. `review-ktx` pulls
-# `review` in transitively, so one line covers both.
-play-review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "playReview" }
-play-billing = { module = "com.android.billingclient:billing-ktx", version.ref = "playBilling" }
-play-services-code-scanner = { module = "com.google.android.gms:play-services-code-scanner", version.ref = "playServicesCodeScanner" }
-
-# Wear OS Data Layer (phone-side Send to watch, play flavor only)
-play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
-
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
@@ -156,8 +133,6 @@ kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 android-test = { id = "com.android.test" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
-firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsPlugin" }
 
 [bundles]
 # Shared across both flavors — DEFAULT (system installer) engine only.
