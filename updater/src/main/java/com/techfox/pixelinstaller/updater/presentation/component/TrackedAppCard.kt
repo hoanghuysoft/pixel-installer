@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.updater.presentation.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ProgressIndicatorDefaults
 import com.techfox.pixelinstaller.core.ui.component.verticalScrollbar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
@@ -285,8 +287,13 @@ fun TrackedAppCard(
                     }
                     Spacer(modifier = Modifier.height(Spacing.XS))
                     if (progress > 0f) {
+                        val animatedProgress by animateFloatAsState(
+                            targetValue = progress.coerceIn(0f, 1f),
+                            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                            label = "DownloadProgress",
+                        )
                         LinearProgressIndicator(
-                            progress = { progress },
+                            progress = { animatedProgress },
                             modifier = Modifier.fillMaxWidth(),
                         )
                     } else {

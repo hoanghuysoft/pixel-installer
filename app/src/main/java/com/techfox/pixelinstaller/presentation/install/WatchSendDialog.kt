@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install
 
 import android.net.Uri
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,9 +18,11 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -117,8 +120,13 @@ private fun WatchSendBody(state: WatchSendState) {
                         )
                     }
                 }
+                val animatedProgress by animateFloatAsState(
+                    targetValue = state.progress.coerceIn(0f, 1f),
+                    animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                    label = "WatchSendProgress",
+                )
                 LinearProgressIndicator(
-                    progress = { state.progress },
+                    progress = { animatedProgress },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 val speedStr = com.techfox.pixelinstaller.core.util.TransferFormatter.formatSpeed(state.speedBytesPerSec)

@@ -191,9 +191,14 @@ fun DialogDownloadingContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         val currentProgress = progress.progress
+        val animatedProgress by animateFloatAsState(
+            targetValue = (currentProgress ?: 0f).coerceIn(0f, 1f),
+            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+            label = "DownloadProgress",
+        )
         if (currentProgress != null) {
             LinearProgressIndicator(
-                progress = { currentProgress },
+                progress = { animatedProgress },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp)

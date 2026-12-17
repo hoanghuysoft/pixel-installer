@@ -3,7 +3,11 @@ package com.techfox.pixelinstaller.presentation.sync.quickdrop
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.text.format.Formatter
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -361,8 +365,13 @@ private fun QuickDropUploadingCard(
                     trackColor = MaterialTheme.colorScheme.surfaceContainer,
                 )
             } else {
+                val animatedProgress by animateFloatAsState(
+                    targetValue = (progressPct / 100f).coerceIn(0f, 1f),
+                    animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                    label = "UploadProgress",
+                )
                 LinearProgressIndicator(
-                    progress = { (progressPct / 100f).coerceIn(0f, 1f) },
+                    progress = { animatedProgress },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(6.dp)
@@ -527,8 +536,13 @@ private fun QuickDropActiveTicketCard(
                     }
                 }
 
+                val animatedCountdown by animateFloatAsState(
+                    targetValue = countdownFraction,
+                    animationSpec = tween(durationMillis = 1000, easing = LinearEasing),
+                    label = "CountdownProgress",
+                )
                 LinearProgressIndicator(
-                    progress = { countdownFraction },
+                    progress = { animatedCountdown },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(4.dp)

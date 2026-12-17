@@ -3,6 +3,7 @@ package com.techfox.pixelinstaller.presentation.install
 import android.net.Uri
 import android.text.format.Formatter
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
@@ -37,6 +38,7 @@ import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.material3.CircularProgressIndicator
@@ -144,10 +146,13 @@ private fun ParsingBody(
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(Modifier.height(8.dp))
+        val animatedProgress by animateFloatAsState(
+            targetValue = if (state.total == 0) 0f else state.processed.toFloat() / state.total,
+            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+            label = "ParseProgress",
+        )
         LinearProgressIndicator(
-            progress = {
-                if (state.total == 0) 0f else state.processed.toFloat() / state.total
-            },
+            progress = { animatedProgress },
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(24.dp))

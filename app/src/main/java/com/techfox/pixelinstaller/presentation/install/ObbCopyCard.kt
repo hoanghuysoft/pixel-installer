@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install
 
 import android.text.format.Formatter
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,9 +18,11 @@ import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -109,8 +112,13 @@ internal fun ObbCopyCard(
             if (state is ObbCopyState.Running) {
                 Spacer(Modifier.height(10.dp))
                 if (state.totalBytes > 0) {
+                    val animatedProgress by animateFloatAsState(
+                        targetValue = (state.progressPercent / 100f).coerceIn(0f, 1f),
+                        animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                        label = "ObbCopyProgress",
+                    )
                     LinearProgressIndicator(
-                        progress = { state.progressPercent / 100f },
+                        progress = { animatedProgress },
                         modifier = Modifier.fillMaxWidth(),
                     )
                 } else {
