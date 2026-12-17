@@ -22,7 +22,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -140,8 +139,6 @@ class MainActivity : ComponentActivity() {
             }.collectAsState(initial = null)
             val onboardingLoaded = forceOnboarding || isDeepLink || onboardingCompleted != null
 
-            var onboardingStartTime by rememberSaveable { mutableLongStateOf(System.currentTimeMillis()) }
-
             PixelInstallerTheme(
                 darkTheme = darkTheme,
                 dynamicColor = themeState.dynamicColor,
@@ -174,8 +171,6 @@ class MainActivity : ComponentActivity() {
 
                         OnboardingScreen(
                             onFinish = {
-                                val durationSec = (System.currentTimeMillis() - onboardingStartTime) / 1000L
-                                com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logOnboardingComplete(durationSec = durationSec)
                                 val showPaywall = BuildConfig.FLAVOR == "play" &&
                                     com.techfox.pixelinstaller.core.network.VirusTotalKeyManager.isOnboardingPaywallEnabled() &&
                                     isBillingAvailable &&
