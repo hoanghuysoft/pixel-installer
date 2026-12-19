@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -47,8 +46,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetDefaults
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -125,13 +123,10 @@ internal fun FoundApksSheet(
         onPauseOrDispose {}
     }
 
-    ModalBottomSheet(
+    GlobalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        properties = ModalBottomSheetDefaults.properties(
-            shouldDismissOnBackPress = !isScanning,
-        ),
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        dismissOnBackPress = !isScanning,
     ) {
         // Intentionally no horizontal padding on the outer Column — each body applies its
         // own so the Ready state's bottom bar can span edge-to-edge.
