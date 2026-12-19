@@ -58,6 +58,7 @@
     <string name="updates_card_badge_up_to_date">Up to date</string>
     <string name="updates_card_badge_not_installed">Not Installed</string>
     <string name="updates_card_current_version">Current: %1$s</string>
+    <string name="updates_card_version_transition">%1$s → %2$s</string>
     <string name="updates_card_tag">Tag: %1$s</string>
     <string name="updates_card_downloading">Downloading update…</string>
     <string name="updates_card_changelog_title">Changelog / Release Notes</string>

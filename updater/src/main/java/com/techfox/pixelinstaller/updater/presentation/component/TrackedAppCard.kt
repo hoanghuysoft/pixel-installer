@@ -2,9 +2,11 @@ package com.techfox.pixelinstaller.updater.presentation.component
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +22,6 @@ import androidx.compose.material3.ProgressIndicatorDefaults
 import com.techfox.pixelinstaller.core.ui.component.verticalScrollbar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Download
@@ -30,7 +31,6 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.platform.LocalContext
 import com.techfox.pixelinstaller.core.util.TransferFormatter
@@ -38,10 +38,8 @@ import com.techfox.pixelinstaller.updater.presentation.AppDownloadProgress
 import com.techfox.pixelinstaller.updater.presentation.util.InstallerUtils
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,12 +52,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.core.ui.theme.LocalExtendedColors
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
 
@@ -78,37 +74,46 @@ fun TrackedAppCard(
     modifier: Modifier = Modifier,
 ) {
     val isDownloading = downloadInfo != null
+    val downloadProgress = downloadInfo?.progress ?: 0f
     var expandedNotes by remember { mutableStateOf(false) }
 
-    OutlinedCard(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.outlinedCardColors(
-            containerColor = if (isSelected) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            },
-        ),
-        border = BorderStroke(
-            width = if (isSelected) 1.5.dp else 1.dp,
-            color = if (isSelected) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
-            },
-        ),
+    // Flat row, no card container — like the Play Store updates list. The selected
+    // row (two-pane) keeps a flat background tint so it stays visible.
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(
+                if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+                else Color.Transparent,
+            )
+            .clickable(onClick = onClick)
+            .padding(Spacing.L),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(Spacing.L),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            // Update progress rings the icon while downloading.
+            Box(contentAlignment = Alignment.Center) {
+                if (isDownloading) {
+                    val animatedProgress by animateFloatAsState(
+                        targetValue = downloadProgress.coerceIn(0f, 1f),
+                        animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                        label = "DownloadProgress",
+                    )
+                    if (downloadProgress > 0f) {
+                        CircularProgressIndicator(
+                            progress = { animatedProgress },
+                            modifier = Modifier.size(52.dp),
+                            strokeWidth = 2.5.dp,
+                        )
+                    } else {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(52.dp),
+                            strokeWidth = 2.5.dp,
+                        )
+                    }
+                }
                 AppIconView(
                     packageName = app.packageName,
                     appName = app.appName,
@@ -117,253 +122,161 @@ fun TrackedAppCard(
                     isInstalled = app.isInstalled,
                     size = 44.dp,
                 )
-                Spacer(modifier = Modifier.width(Spacing.M))
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = app.appName,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            softWrap = false,
-                            modifier = Modifier
-                                .weight(1f, fill = false)
-                                .basicMarquee(),
-                        )
-                        if (!app.category.isNullOrBlank()) {
-                            Spacer(modifier = Modifier.width(Spacing.S))
-                            Surface(
-                                shape = MaterialTheme.shapes.extraSmall,
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                                onClick = { onEditCategoryClick?.invoke() },
-                                enabled = onEditCategoryClick != null,
-                            ) {
-                                Text(
-                                    text = app.category.orEmpty(),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                )
-                            }
-                        }
-                    }
+            }
+            Spacer(modifier = Modifier.width(Spacing.M))
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(
-                        text = app.sourceUrl.removePrefix("https://"),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        text = app.appName,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         softWrap = false,
-                        modifier = Modifier.basicMarquee(),
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .basicMarquee(),
                     )
-                }
-
-                if (app.hasUpdate) {
-                    Surface(
-                        shape = MaterialTheme.shapes.small,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.updates_card_badge_new, app.latestVersionName.orEmpty()),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.padding(horizontal = Spacing.S, vertical = Spacing.XS),
-                        )
-                    }
-                } else if (!app.isInstalled) {
-                    Surface(
-                        shape = MaterialTheme.shapes.small,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.updates_card_badge_not_installed),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = Spacing.S, vertical = Spacing.XS),
-                        )
-                    }
-                } else {
-                    Surface(
-                        shape = MaterialTheme.shapes.small,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = Spacing.S, vertical = Spacing.XS),
+                    if (!app.category.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.width(Spacing.S))
+                        Surface(
+                            shape = MaterialTheme.shapes.extraSmall,
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            onClick = { onEditCategoryClick?.invoke() },
+                            enabled = onEditCategoryClick != null,
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = null,
-                                modifier = Modifier.size(12.dp),
-                                tint = LocalExtendedColors.current.success.takeIf { it != androidx.compose.ui.graphics.Color.Unspecified } ?: MaterialTheme.colorScheme.primary,
-                            )
-                            Spacer(modifier = Modifier.width(Spacing.XS))
                             Text(
-                                text = stringResource(R.string.updates_card_badge_up_to_date),
+                                text = app.category.orEmpty(),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             )
                         }
                     }
                 }
+                // Installed → latest version; the repo address below it.
+                val versionText = when {
+                    !app.isInstalled -> app.latestVersionName?.takeIf { it.isNotBlank() } ?: app.currentVersionName
+                    app.hasUpdate -> stringResource(
+                        R.string.updates_card_version_transition,
+                        app.currentVersionName,
+                        app.latestVersionName.orEmpty(),
+                    )
+                    else -> app.currentVersionName
+                }
+                Text(
+                    text = versionText,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.basicMarquee(),
+                )
+                Text(
+                    text = app.sourceUrl.removePrefix("https://"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.basicMarquee(),
+                )
             }
+            // Chevron expands the changelog below.
+            if (!app.releaseNotes.isNullOrBlank()) {
+                ExpressiveIconButton(
+                    onClick = { expandedNotes = !expandedNotes },
+                    icon = if (expandedNotes) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                    contentDescription = stringResource(R.string.updates_card_changelog_title),
+                    containerColor = Color.Transparent,
+                )
+            }
+        }
+
+        // Download status (size/speed • %/ETA). The progress itself rings the icon.
+        if (downloadInfo != null) {
+            val bytesDownloaded = downloadInfo.bytesDownloaded
+            val totalBytes = downloadInfo.totalBytes
+            val speedBytesPerSec = downloadInfo.speedBytesPerSec
+            val etaSeconds = downloadInfo.etaSeconds
 
             Spacer(modifier = Modifier.height(Spacing.M))
-
-            // Versions info
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
+                val sizeText = if (totalBytes > 0) {
+                    "${InstallerUtils.formatBytes(bytesDownloaded)} / ${InstallerUtils.formatBytes(totalBytes)}"
+                } else if (bytesDownloaded > 0) {
+                    InstallerUtils.formatBytes(bytesDownloaded)
+                } else {
+                    stringResource(R.string.updates_card_downloading)
+                }
+                val speedStr = TransferFormatter.formatSpeed(speedBytesPerSec)
+                val leftText = if (speedStr.isNotEmpty()) "$sizeText • $speedStr" else sizeText
+
                 Text(
-                    text = stringResource(R.string.updates_card_current_version, app.currentVersionName),
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = leftText,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .basicMarquee(),
                 )
-                if (app.latestReleaseTag != null) {
+
+                val percent = if (totalBytes > 0) (downloadProgress * 100).toInt() else null
+                val etaStr = TransferFormatter.formatEta(LocalContext.current, etaSeconds)
+                val rightText = when {
+                    percent != null && etaStr != null -> "$percent% ($etaStr)"
+                    percent != null -> "$percent%"
+                    etaStr != null -> etaStr
+                    else -> ""
+                }
+
+                if (rightText.isNotEmpty()) {
+                    Spacer(modifier = Modifier.width(Spacing.S))
                     Text(
-                        text = stringResource(R.string.updates_card_tag, app.latestReleaseTag.orEmpty()),
+                        text = rightText,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                 }
             }
+        }
 
-            // Download Progress Bar
-            if (downloadInfo != null) {
-                val progress = downloadInfo.progress
-                val bytesDownloaded = downloadInfo.bytesDownloaded
-                val totalBytes = downloadInfo.totalBytes
-                val speedBytesPerSec = downloadInfo.speedBytesPerSec
-                val etaSeconds = downloadInfo.etaSeconds
-
-                Spacer(modifier = Modifier.height(Spacing.M))
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        val sizeText = if (totalBytes > 0) {
-                            "${InstallerUtils.formatBytes(bytesDownloaded)} / ${InstallerUtils.formatBytes(totalBytes)}"
-                        } else if (bytesDownloaded > 0) {
-                            InstallerUtils.formatBytes(bytesDownloaded)
-                        } else {
-                            stringResource(R.string.updates_card_downloading)
-                        }
-                        val speedStr = TransferFormatter.formatSpeed(speedBytesPerSec)
-                        val leftText = if (speedStr.isNotEmpty()) "$sizeText • $speedStr" else sizeText
-
-                        Text(
-                            text = leftText,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            softWrap = false,
-                            modifier = Modifier
-                                .weight(1f, fill = false)
-                                .basicMarquee(),
-                        )
-
-                        val percent = if (totalBytes > 0) (progress * 100).toInt() else null
-                        val etaStr = TransferFormatter.formatEta(LocalContext.current, etaSeconds)
-                        val rightText = when {
-                            percent != null && etaStr != null -> "$percent% ($etaStr)"
-                            percent != null -> "$percent%"
-                            etaStr != null -> etaStr
-                            else -> ""
-                        }
-
-                        if (rightText.isNotEmpty()) {
-                            Spacer(modifier = Modifier.width(Spacing.S))
-                            Text(
-                                text = rightText,
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(Spacing.XS))
-                    if (progress > 0f) {
-                        val animatedProgress by animateFloatAsState(
-                            targetValue = progress.coerceIn(0f, 1f),
-                            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
-                            label = "DownloadProgress",
-                        )
-                        LinearProgressIndicator(
-                            progress = { animatedProgress },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    } else {
-                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                    }
-                }
-            }
-
-            // Release Notes Expandable Section
-            if (!app.releaseNotes.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(Spacing.S))
-                Surface(
-                    onClick = { expandedNotes = !expandedNotes },
-                    shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    border = BorderStroke(
-                        1.dp,
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                    ),
-                    modifier = Modifier.fillMaxWidth(),
+        // Changelog, expanded below the row.
+        if (!app.releaseNotes.isNullOrBlank()) {
+            AnimatedVisibility(visible = expandedNotes) {
+                val cardNotesScroll = rememberScrollState()
+                Column(
+                    modifier = Modifier
+                        .padding(top = Spacing.S)
+                        .fillMaxWidth()
+                        .heightIn(max = 200.dp)
+                        .verticalScroll(cardNotesScroll)
+                        .verticalScrollbar(cardNotesScroll),
                 ) {
-                    Column(modifier = Modifier.padding(Spacing.M)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.updates_card_changelog_title),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                            Icon(
-                                imageVector = if (expandedNotes) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-
-                        AnimatedVisibility(visible = expandedNotes) {
-                            val cardNotesScroll = rememberScrollState()
-                            Column(
-                                modifier = Modifier
-                                    .padding(top = Spacing.S)
-                                    .fillMaxWidth()
-                                    .heightIn(max = 200.dp)
-                                    .verticalScroll(cardNotesScroll)
-                                    .verticalScrollbar(cardNotesScroll),
-                            ) {
-                                ReleaseNotesMarkdown(
-                                    markdown = app.releaseNotes.orEmpty(),
-                                )
-                            }
-                        }
-                    }
+                    ReleaseNotesMarkdown(
+                        markdown = app.releaseNotes.orEmpty(),
+                    )
                 }
             }
+        }
 
-            Spacer(modifier = Modifier.height(Spacing.M))
+        Spacer(modifier = Modifier.height(Spacing.M))
 
-            // Action Buttons
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.End,
-            ) {
+        // Action buttons below.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 if (onEditCategoryClick != null) {
                     ExpressiveIconButton(
                         onClick = onEditCategoryClick,
@@ -397,40 +310,37 @@ fun TrackedAppCard(
                         )
                     }
                 }
+            }
 
-                if (isDownloading) {
-                    Spacer(modifier = Modifier.width(Spacing.S))
-                    OutlinedButton(
-                        onClick = { onCancelDownloadClick?.invoke() },
-                        shape = MaterialTheme.shapes.medium,
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error,
-                        ),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = stringResource(android.R.string.cancel))
-                    }
-                } else if (!app.isInstalled && !app.latestDownloadUrl.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.width(Spacing.S))
-                    ExpressiveButton(
-                        onClick = onUpdateClick,
-                        text = stringResource(R.string.updates_card_btn_install),
-                        icon = Icons.Rounded.Download,
+            if (isDownloading) {
+                OutlinedButton(
+                    onClick = { onCancelDownloadClick?.invoke() },
+                    shape = MaterialTheme.shapes.medium,
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error,
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
                     )
-                } else if (app.hasUpdate && !app.latestDownloadUrl.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.width(Spacing.S))
-                    ExpressiveButton(
-                        onClick = onUpdateClick,
-                        text = stringResource(R.string.updates_card_btn_update),
-                        icon = Icons.Rounded.SystemUpdate,
-                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(text = stringResource(android.R.string.cancel))
                 }
+            } else if (!app.isInstalled && !app.latestDownloadUrl.isNullOrBlank()) {
+                ExpressiveButton(
+                    onClick = onUpdateClick,
+                    text = stringResource(R.string.updates_card_btn_install),
+                    icon = Icons.Rounded.Download,
+                )
+            } else if (app.hasUpdate && !app.latestDownloadUrl.isNullOrBlank()) {
+                ExpressiveButton(
+                    onClick = onUpdateClick,
+                    text = stringResource(R.string.updates_card_btn_update),
+                    icon = Icons.Rounded.SystemUpdate,
+                )
             }
         }
     }
