@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.MarkEmailRead
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -300,12 +301,11 @@ internal fun RestorePassphraseDialog(
             }
         },
         confirmButton = {
-            Button(
+            ExpressiveButton(
                 onClick = { onConfirm(input) },
+                text = stringResource(R.string.cloud_vault_restore_now_btn),
                 enabled = input.isNotBlank(),
-            ) {
-                Text(stringResource(R.string.cloud_vault_restore_now_btn))
-            }
+            )
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {

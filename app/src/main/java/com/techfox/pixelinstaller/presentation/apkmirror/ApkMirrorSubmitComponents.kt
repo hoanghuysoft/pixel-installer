@@ -42,6 +42,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorTarget
 
 @Composable
@@ -127,15 +129,13 @@ internal fun ApkMirrorNotConfiguredBody(onClose: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        OutlinedButton(
+        ExpressiveButton(
             onClick = onClose,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp),
-            shape = MaterialTheme.shapes.medium,
-        ) {
-            Text(stringResource(R.string.apkmirror_close))
-        }
+            text = stringResource(R.string.apkmirror_close),
+            modifier = Modifier.fillMaxWidth(),
+            mode = ButtonMode.Outline,
+            height = 48.dp,
+        )
     }
 }
 
@@ -345,15 +345,12 @@ internal fun ApkMirrorSuccessBody(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        Button(
+        ExpressiveButton(
             onClick = onDone,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp),
-            shape = MaterialTheme.shapes.medium,
-        ) {
-            Text(stringResource(R.string.apkmirror_close))
-        }
+            text = stringResource(R.string.apkmirror_close),
+            modifier = Modifier.fillMaxWidth(),
+            height = 48.dp,
+        )
     }
 }
 

@@ -31,7 +31,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -54,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.util.AppIconData
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
@@ -131,13 +131,15 @@ fun DialogUninstallSheet(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        IconButton(onClick = onCancel, enabled = !isUninstalling) {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.cancel),
-                                tint = MaterialTheme.colorScheme.onSurface,
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = onCancel,
+                            icon = Icons.Rounded.Close,
+                            contentDescription = stringResource(R.string.cancel),
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            size = 48.dp,
+                            enabled = !isUninstalling,
+                        )
                         Text(
                             text = stringResource(R.string.uninstall_app_title),
                             style = MaterialTheme.typography.titleMedium,

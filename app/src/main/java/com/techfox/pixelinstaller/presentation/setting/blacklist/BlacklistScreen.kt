@@ -18,7 +18,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -74,9 +74,12 @@ fun BlacklistScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.setting_blacklist_title)) },
                 navigationIcon = {
-                    IconButton(onClick = { activity?.finish() }) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null)
-                    }
+                    ExpressiveIconButton(
+                        onClick = { activity?.finish() },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                    )
                 },
             )
         },

@@ -37,17 +37,16 @@ import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SheetValue
@@ -261,13 +260,13 @@ private fun ResultsBody(
                     enter = fadeIn(),
                     exit = fadeOut(),
                 ) {
-                    IconButton(onClick = { searchQuery = "" }) {
-                        Icon(
-                            imageVector = Icons.Rounded.Clear,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = { searchQuery = "" },
+                        icon = Icons.Rounded.Clear,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             },
             singleLine = true,
@@ -421,7 +420,7 @@ private fun ResultsBody(
                         contentDescription = stringResource(R.string.find_auto_delete),
                     )
                 }
-                Button(
+                ExpressiveButton(
                     onClick = {
                         when (selected.size) {
                             0 -> Unit
@@ -429,26 +428,15 @@ private fun ResultsBody(
                             else -> onPickMany(selectedFiles)
                         }
                     },
+                    text = if (selected.size <= 1) {
+                        stringResource(R.string.find_auto_install_single)
+                    } else {
+                        stringResource(R.string.find_auto_install_selected, selected.size)
+                    },
+                    icon = Icons.Rounded.InstallMobile,
                     enabled = hasSelection,
-                    shape = MaterialTheme.shapes.medium,
                     contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.InstallMobile,
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.IconSize),
-                    )
-                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(
-                        text = if (selected.size <= 1) {
-                            stringResource(R.string.find_auto_install_single)
-                        } else {
-                            stringResource(R.string.find_auto_install_selected, selected.size)
-                        },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                )
             }
         }
     }

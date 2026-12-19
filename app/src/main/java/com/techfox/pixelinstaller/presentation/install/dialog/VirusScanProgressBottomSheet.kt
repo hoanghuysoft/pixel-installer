@@ -23,15 +23,12 @@ import androidx.compose.material.icons.rounded.GppGood
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -51,6 +48,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -382,50 +381,43 @@ fun VirusScanProgressBottomSheet(
                         ) {
                             Text(stringResource(R.string.dialog_cancel_btn))
                         }
-                        OutlinedButton(
+                        ExpressiveButton(
                             onClick = onProceedInstall,
+                            text = stringResource(R.string.vt_scan_sheet_skip_install),
                             modifier = Modifier.weight(1.4f),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.vt_scan_sheet_skip_install),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                            mode = ButtonMode.Outline,
+                        )
                     }
                 }
                 inProgress -> {
-                    OutlinedButton(
+                    ExpressiveButton(
                         onClick = onDismiss,
+                        text = stringResource(R.string.vt_scan_sheet_run_background),
                         modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.vt_scan_sheet_run_background))
-                    }
+                        mode = ButtonMode.Outline,
+                    )
                 }
                 isFlagged -> {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        OutlinedButton(
+                        ExpressiveButton(
                             onClick = {
                                 onDismiss()
                                 onViewDetails()
                             },
+                            text = stringResource(R.string.apk_info_vt_view_details),
                             modifier = Modifier.weight(1f),
-                        ) {
-                            Text(stringResource(R.string.apk_info_vt_view_details), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        Button(
+                            mode = ButtonMode.Outline,
+                        )
+                        ExpressiveButton(
                             onClick = onProceedInstall,
+                            text = stringResource(R.string.vt_scan_sheet_install_now),
                             modifier = Modifier.weight(1f),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.error,
-                                contentColor = MaterialTheme.colorScheme.onError,
-                            ),
-                        ) {
-                            Text(stringResource(R.string.vt_scan_sheet_install_now), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        )
                     }
                 }
                 isError -> {
@@ -433,26 +425,24 @@ fun VirusScanProgressBottomSheet(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        OutlinedButton(
+                        ExpressiveButton(
                             onClick = onRetryScan,
+                            text = stringResource(R.string.dialog_failed_retry),
                             modifier = Modifier.weight(1f),
-                        ) {
-                            Text(stringResource(R.string.dialog_failed_retry))
-                        }
+                            mode = ButtonMode.Outline,
+                        )
                         if (pendingInstall) {
-                            Button(
+                            ExpressiveButton(
                                 onClick = onProceedInstall,
+                                text = stringResource(R.string.vt_scan_sheet_install_now),
                                 modifier = Modifier.weight(1f),
-                            ) {
-                                Text(stringResource(R.string.vt_scan_sheet_install_now))
-                            }
+                            )
                         } else {
-                            Button(
+                            ExpressiveButton(
                                 onClick = onDismiss,
+                                text = stringResource(R.string.dialog_cancel_btn),
                                 modifier = Modifier.weight(1f),
-                            ) {
-                                Text(stringResource(R.string.dialog_cancel_btn))
-                            }
+                            )
                         }
                     }
                 }
@@ -462,25 +452,22 @@ fun VirusScanProgressBottomSheet(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         if (vt != null && vt.status == VtStatus.CLEAN) {
-                            OutlinedButton(
+                            ExpressiveButton(
                                 onClick = {
                                     onDismiss()
                                     onViewDetails()
                                 },
+                                text = stringResource(R.string.apk_info_vt_view_details),
                                 modifier = Modifier.weight(1f),
-                            ) {
-                                Text(stringResource(R.string.apk_info_vt_view_details), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                        }
-                        Button(
-                            onClick = if (pendingInstall) onProceedInstall else onDismiss,
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Text(
-                                text = if (pendingInstall) stringResource(R.string.vt_scan_sheet_install_now)
-                                else stringResource(android.R.string.ok),
+                                mode = ButtonMode.Outline,
                             )
                         }
+                        ExpressiveButton(
+                            onClick = if (pendingInstall) onProceedInstall else onDismiss,
+                            text = if (pendingInstall) stringResource(R.string.vt_scan_sheet_install_now)
+                            else stringResource(android.R.string.ok),
+                            modifier = Modifier.weight(1f),
+                        )
                     }
                 }
             }

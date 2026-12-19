@@ -14,7 +14,6 @@ import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -25,11 +24,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 
 @Composable
@@ -88,12 +89,12 @@ fun SourceTokensDialog(
                     visualTransformation = if (showGithubSecret) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
-                        IconButton(onClick = { showGithubSecret = !showGithubSecret }) {
-                            Icon(
-                                imageVector = if (showGithubSecret) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                contentDescription = null,
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { showGithubSecret = !showGithubSecret },
+                            icon = if (showGithubSecret) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = null,
+                            containerColor = Color.Transparent,
+                        )
                     },
                     supportingText = { Text("Increases rate limit from 60 to 5,000 req/hr") },
                     modifier = Modifier.fillMaxWidth(),
@@ -111,12 +112,12 @@ fun SourceTokensDialog(
                     visualTransformation = if (showGitlabSecret) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
-                        IconButton(onClick = { showGitlabSecret = !showGitlabSecret }) {
-                            Icon(
-                                imageVector = if (showGitlabSecret) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                contentDescription = null,
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { showGitlabSecret = !showGitlabSecret },
+                            icon = if (showGitlabSecret) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = null,
+                            containerColor = Color.Transparent,
+                        )
                     },
                     supportingText = { Text("For GitLab repository releases") },
                     modifier = Modifier.fillMaxWidth(),
@@ -134,12 +135,12 @@ fun SourceTokensDialog(
                     visualTransformation = if (showCodebergSecret) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
-                        IconButton(onClick = { showCodebergSecret = !showCodebergSecret }) {
-                            Icon(
-                                imageVector = if (showCodebergSecret) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                contentDescription = null,
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { showCodebergSecret = !showCodebergSecret },
+                            icon = if (showCodebergSecret) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = null,
+                            containerColor = Color.Transparent,
+                        )
                     },
                     supportingText = { Text("For Codeberg & Forgejo / Gitea releases") },
                     modifier = Modifier.fillMaxWidth(),

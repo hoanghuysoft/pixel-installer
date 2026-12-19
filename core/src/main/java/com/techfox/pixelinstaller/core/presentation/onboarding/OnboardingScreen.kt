@@ -32,7 +32,6 @@ import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.MoveToInbox
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -59,6 +58,7 @@ import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
 import com.techfox.pixelinstaller.core.telemetry.TelemetryEvents
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.util.PermissionMonitor
 import com.techfox.pixelinstaller.core.util.PermissionSettingsHelper
 import kotlinx.coroutines.launch
@@ -336,10 +336,9 @@ fun OnboardingScreen(
                         )
                     }
                 } else {
-                    Button(
-                        enabled = !isCompleting,
+                    ExpressiveButton(
                         onClick = {
-                            if (isCompleting) return@Button
+                            if (isCompleting) return@ExpressiveButton
                             isCompleting = true
                             scope.launch {
                                 val durationSec = ((System.currentTimeMillis() - onboardingStartTime) / 1000L).coerceAtLeast(0L)
@@ -353,11 +352,11 @@ fun OnboardingScreen(
                                 onFinish()
                             }
                         },
-                        modifier = Modifier.heightIn(min = buttonHeight),
+                        text = stringResource(R.string.onboarding_get_started),
+                        enabled = !isCompleting,
+                        height = buttonHeight,
                         contentPadding = buttonPadding,
-                    ) {
-                        Text(stringResource(R.string.onboarding_get_started))
-                    }
+                    )
                 }
             }
         }

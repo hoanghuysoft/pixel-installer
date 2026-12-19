@@ -12,11 +12,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +23,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.presentation.install.util.AbiCompatibilityHelper
 
 @Composable
@@ -118,23 +117,19 @@ fun AbiIncompatibleDialog(
         },
         confirmButton = {
             if (onInstallAnyway != null) {
-                OutlinedButton(
+                ExpressiveButton(
                     onClick = {
                         onDismiss()
                         onInstallAnyway()
                     },
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = MaterialTheme.colorScheme.error,
-                    ),
-                ) {
-                    Text(stringResource(R.string.install_abi_incompatible_dialog_install_anyway))
-                }
+                    text = stringResource(R.string.install_abi_incompatible_dialog_install_anyway),
+                    mode = ButtonMode.Outline,
+                    contentColor = MaterialTheme.colorScheme.error,
+                )
             }
         },
         dismissButton = {
-            Button(onClick = onDismiss) {
-                Text(stringResource(android.R.string.ok))
-            }
+            ExpressiveButton(onClick = onDismiss, text = stringResource(android.R.string.ok))
         },
     )
 }

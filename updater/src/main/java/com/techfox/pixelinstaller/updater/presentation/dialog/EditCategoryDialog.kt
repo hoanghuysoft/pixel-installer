@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -88,12 +88,10 @@ fun EditCategoryDialog(
             }
         },
         confirmButton = {
-            Button(
+            ExpressiveButton(
                 onClick = { onConfirm(categoryText.trim().takeIf { it.isNotBlank() }) },
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Text(stringResource(android.R.string.ok))
-            }
+                text = stringResource(android.R.string.ok),
+            )
         },
         dismissButton = {
             Row {

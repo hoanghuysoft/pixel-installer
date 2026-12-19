@@ -33,7 +33,6 @@ import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -51,6 +50,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 
 internal data class OnboardingPage(
     val icon: ImageVector,
@@ -147,13 +148,12 @@ internal fun PageContent(
             page.onAction?.let { action ->
                 val label = page.actionLabel ?: return@let
                 Spacer(Modifier.height(32.dp))
-                OutlinedButton(onClick = action) {
-                    page.actionIcon?.let { icon ->
-                        Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    Text(label)
-                }
+                ExpressiveButton(
+                    onClick = action,
+                    text = label,
+                    mode = ButtonMode.Outline,
+                    icon = page.actionIcon,
+                )
             }
 
             // Permission button on last page
@@ -177,15 +177,12 @@ internal fun PageContent(
                         )
                     }
                 } else {
-                    OutlinedButton(onClick = onRequestPermission) {
-                        Icon(
-                            Icons.Rounded.Security,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.onboarding_grant_permission))
-                    }
+                    ExpressiveButton(
+                        onClick = onRequestPermission,
+                        text = stringResource(R.string.onboarding_grant_permission),
+                        mode = ButtonMode.Outline,
+                        icon = Icons.Rounded.Security,
+                    )
                 }
             }
         }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -12,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 
 @Composable
 fun DialogInstallFallbackDialog(
@@ -29,9 +29,10 @@ fun DialogInstallFallbackDialog(
             Text(stringResource(R.string.install_fallback_dialog_message, backendName))
         },
         confirmButton = {
-            Button(onClick = onContinueWithDefault) {
-                Text(stringResource(R.string.install_fallback_dialog_continue))
-            }
+            ExpressiveButton(
+                onClick = onContinueWithDefault,
+                text = stringResource(R.string.install_fallback_dialog_continue),
+            )
         },
         dismissButton = {
             Row {

@@ -19,7 +19,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -39,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.matcher.SmartAbiMatcher
 import com.techfox.pixelinstaller.updater.domain.model.AssetArtifact
@@ -209,13 +209,11 @@ fun AppFilePickerDialog(
             }
         },
         confirmButton = {
-            Button(
+            ExpressiveButton(
                 onClick = { selectedAsset?.let { onConfirm(it) } },
+                text = stringResource(R.string.updates_card_btn_install),
                 enabled = selectedAsset != null,
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Text(stringResource(R.string.updates_card_btn_install))
-            }
+            )
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {

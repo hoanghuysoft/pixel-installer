@@ -32,7 +32,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -40,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import com.techfox.pixelinstaller.core.network.VirusTotalKeyManager
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +55,7 @@ import androidx.core.content.getSystemService
 import com.techfox.pixelinstaller.core.domain.model.VtResult
 import com.techfox.pixelinstaller.core.domain.model.VtStatus
 import com.techfox.pixelinstaller.core.R as CoreR
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstalledApp
@@ -166,13 +167,13 @@ fun ManageSecurityScanSheet(
                     )
                 }
 
-                IconButton(onClick = onDismiss) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onDismiss,
+                    icon = Icons.Rounded.Close,
+                    contentDescription = null,
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
 
             // Quota Badge
@@ -426,20 +427,17 @@ fun ManageSecurityScanSheet(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            IconButton(
+                            ExpressiveIconButton(
                                 onClick = {
                                     val cm = context.getSystemService<ClipboardManager>()
                                     cm?.setPrimaryClip(android.content.ClipData.newPlainText("SHA-256", sha256))
                                     Toast.makeText(context, context.getString(R.string.virustotal_detail_sha256_copied), Toast.LENGTH_SHORT).show()
                                 },
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.ContentCopy,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
+                                icon = Icons.Rounded.ContentCopy,
+                                contentDescription = null,
+                                containerColor = Color.Transparent,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 }

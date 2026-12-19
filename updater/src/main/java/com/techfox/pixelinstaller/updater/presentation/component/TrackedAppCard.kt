@@ -29,7 +29,6 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -52,11 +51,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.LocalExtendedColors
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
@@ -363,21 +365,21 @@ fun TrackedAppCard(
                 horizontalArrangement = Arrangement.End,
             ) {
                 if (onEditCategoryClick != null) {
-                    IconButton(onClick = onEditCategoryClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.Label,
-                            contentDescription = "Edit Category",
-                        )
-                    }
-                }
-
-                IconButton(onClick = onDeleteClick) {
-                    Icon(
-                        imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = stringResource(R.string.updates_card_btn_delete),
-                        tint = MaterialTheme.colorScheme.error,
+                    ExpressiveIconButton(
+                        onClick = onEditCategoryClick,
+                        icon = Icons.AutoMirrored.Rounded.Label,
+                        contentDescription = "Edit Category",
+                        containerColor = Color.Transparent,
                     )
                 }
+
+                ExpressiveIconButton(
+                    onClick = onDeleteClick,
+                    icon = Icons.Rounded.DeleteOutline,
+                    contentDescription = stringResource(R.string.updates_card_btn_delete),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.error,
+                )
 
                 IconButton(
                     onClick = onCheckClick,
@@ -416,32 +418,18 @@ fun TrackedAppCard(
                     }
                 } else if (!app.isInstalled && !app.latestDownloadUrl.isNullOrBlank()) {
                     Spacer(modifier = Modifier.width(Spacing.S))
-                    Button(
+                    ExpressiveButton(
                         onClick = onUpdateClick,
-                        shape = MaterialTheme.shapes.medium,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Download,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.updates_card_btn_install))
-                    }
+                        text = stringResource(R.string.updates_card_btn_install),
+                        icon = Icons.Rounded.Download,
+                    )
                 } else if (app.hasUpdate && !app.latestDownloadUrl.isNullOrBlank()) {
                     Spacer(modifier = Modifier.width(Spacing.S))
-                    Button(
+                    ExpressiveButton(
                         onClick = onUpdateClick,
-                        shape = MaterialTheme.shapes.medium,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.SystemUpdate,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.updates_card_btn_update))
-                    }
+                        text = stringResource(R.string.updates_card_btn_update),
+                        icon = Icons.Rounded.SystemUpdate,
+                    )
                 }
             }
         }

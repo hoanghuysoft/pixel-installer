@@ -24,14 +24,15 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -163,28 +164,24 @@ internal fun CloudScanHistoryPreviewSheet(
 
             Spacer(Modifier.height(4.dp))
             if (isBillingAvailable) {
-                Button(
+                ExpressiveButton(
                     onClick = onUnlockPro,
+                    text = stringResource(R.string.cloud_scan_history_unlock_pro_btn),
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.cloud_scan_history_unlock_pro_btn), fontWeight = FontWeight.Bold)
-                }
+                    icon = Icons.Rounded.AutoAwesome,
+                )
             } else {
                 Text(
                     text = stringResource(R.string.cloud_scan_history_foss_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                OutlinedButton(
+                ExpressiveButton(
                     onClick = onDismiss,
+                    text = stringResource(android.R.string.ok),
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Text(stringResource(android.R.string.ok))
-                }
+                    mode = ButtonMode.Outline,
+                )
             }
         }
     }
@@ -266,26 +263,23 @@ internal fun CloudScanHistoryItemRow(
                         )
                     }
                 }
-                IconButton(onClick = onShare, modifier = Modifier.size(34.dp)) {
-                    Icon(
-                        imageVector = Icons.Rounded.Share,
-                        contentDescription = stringResource(R.string.trust_share_report_btn),
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                IconButton(
+                ExpressiveIconButton(
+                    onClick = onShare,
+                    icon = Icons.Rounded.Share,
+                    contentDescription = stringResource(R.string.trust_share_report_btn),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.primary,
+                    size = 34.dp,
+                )
+                ExpressiveIconButton(
                     onClick = onDelete,
+                    icon = Icons.Rounded.DeleteOutline,
+                    contentDescription = stringResource(R.string.cloud_scan_history_delete_cd),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.error,
+                    size = 34.dp,
                     enabled = !isDeleting,
-                    modifier = Modifier.size(34.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = stringResource(R.string.cloud_scan_history_delete_cd),
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.error,
-                    )
-                }
+                )
             }
 
             Row(

@@ -15,7 +15,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -30,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 
 @Composable
@@ -68,15 +69,13 @@ fun AddTrackedAppDialog(
                 Spacer(modifier = Modifier.height(Spacing.M))
 
                 if (onSelectFromInstalled != null) {
-                    OutlinedButton(
+                    ExpressiveButton(
                         onClick = onSelectFromInstalled,
-                        shape = MaterialTheme.shapes.medium,
+                        text = "Pick from installed apps",
                         modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Icon(Icons.Rounded.Apps, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.size(Spacing.S))
-                        Text("Pick from installed apps")
-                    }
+                        mode = ButtonMode.Outline,
+                        icon = Icons.Rounded.Apps,
+                    )
                     Spacer(modifier = Modifier.height(Spacing.M))
                 }
 

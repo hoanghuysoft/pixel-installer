@@ -41,11 +41,11 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -113,9 +113,12 @@ fun HelpScreen(modifier: Modifier = Modifier) {
             TopAppBar(
                 title = { Text(stringResource(R.string.help_title)) },
                 navigationIcon = {
-                    IconButton(onClick = { activity?.finish() }) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null)
-                    }
+                    ExpressiveIconButton(
+                        onClick = { activity?.finish() },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                    )
                 },
             )
         },
@@ -141,9 +144,12 @@ fun HelpScreen(modifier: Modifier = Modifier) {
                     },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
-                            IconButton(onClick = { query = "" }) {
-                                Icon(Icons.Rounded.Close, contentDescription = null)
-                            }
+                            ExpressiveIconButton(
+                                onClick = { query = "" },
+                                icon = Icons.Rounded.Close,
+                                contentDescription = null,
+                                containerColor = Color.Transparent,
+                            )
                         }
                     },
                     singleLine = true,

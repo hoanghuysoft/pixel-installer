@@ -35,19 +35,17 @@ import androidx.compose.material.icons.automirrored.rounded.MergeType
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.TriStateCheckbox
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -68,6 +66,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 
@@ -159,18 +160,15 @@ private fun ParsingBody(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OutlinedButton(
+            ExpressiveButton(
                 onClick = onDismiss,
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Text(stringResource(R.string.cancel))
-            }
-            Button(
+                text = stringResource(R.string.cancel),
+                mode = ButtonMode.Outline,
+            )
+            ExpressiveButton(
                 onClick = onSkipParse,
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Text(stringResource(R.string.dialog_menu_skip_analysis, "Skip & Install All"))
-            }
+                text = stringResource(R.string.dialog_menu_skip_analysis, "Skip & Install All"),
+            )
         }
     }
 }
@@ -226,12 +224,12 @@ private fun ReadyBody(
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onDismiss) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = stringResource(R.string.cancel),
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onDismiss,
+                    icon = Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.cancel),
+                    containerColor = Color.Transparent,
+                )
             }
             Spacer(Modifier.height(4.dp))
             Text(
@@ -395,39 +393,23 @@ private fun ReadyBody(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                OutlinedButton(
+                ExpressiveButton(
                     onClick = onDismiss,
+                    text = stringResource(R.string.cancel),
                     modifier = Modifier.weight(1f),
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Text(
-                        text = stringResource(R.string.cancel),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                Button(
+                    mode = ButtonMode.Outline,
+                )
+                ExpressiveButton(
                     onClick = onConfirm,
-                    enabled = selectedCount > 0,
+                    text = stringResource(
+                        R.string.batch_install_action,
+                        selectedCount,
+                        Formatter.formatShortFileSize(context, selectedBytes),
+                    ),
                     modifier = Modifier.weight(2f),
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.InstallMobile,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(
-                            R.string.batch_install_action,
-                            selectedCount,
-                            Formatter.formatShortFileSize(context, selectedBytes),
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                    icon = Icons.Rounded.InstallMobile,
+                    enabled = selectedCount > 0,
+                )
             }
         }
     }
@@ -556,13 +538,13 @@ private fun EntryRow(
             
             if (!failed) {
                 Spacer(Modifier.width(8.dp))
-                androidx.compose.material3.IconButton(onClick = onDetail) {
-                    Icon(
-                        imageVector = Icons.Rounded.Tune,
-                        contentDescription = "Settings",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onDetail,
+                    icon = Icons.Rounded.Tune,
+                    contentDescription = "Settings",
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

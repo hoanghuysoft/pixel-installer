@@ -18,7 +18,8 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -173,21 +174,19 @@ internal fun ApiKeySection(
             trailingIcon = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (apiKey.isNotEmpty()) {
-                        IconButton(onClick = { onApiKeyChange("") }) {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = stringResource(android.R.string.cancel),
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                    }
-                    IconButton(onClick = onPasteClick) {
-                        Icon(
-                            imageVector = Icons.Rounded.ContentPaste,
-                            contentDescription = stringResource(R.string.source_download_paste),
-                            modifier = Modifier.size(20.dp),
+                        ExpressiveIconButton(
+                            onClick = { onApiKeyChange("") },
+                            icon = Icons.Rounded.Close,
+                            contentDescription = stringResource(android.R.string.cancel),
+                            containerColor = Color.Transparent,
                         )
                     }
+                    ExpressiveIconButton(
+                        onClick = onPasteClick,
+                        icon = Icons.Rounded.ContentPaste,
+                        contentDescription = stringResource(R.string.source_download_paste),
+                        containerColor = Color.Transparent,
+                    )
                 }
             },
             supportingText = if (trimmed.isNotEmpty()) {

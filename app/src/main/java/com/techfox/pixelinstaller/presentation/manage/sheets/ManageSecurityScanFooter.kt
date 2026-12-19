@@ -13,7 +13,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +31,8 @@ import com.techfox.pixelinstaller.core.domain.model.Verdict
 import com.techfox.pixelinstaller.core.domain.model.VtResult
 import com.techfox.pixelinstaller.core.domain.model.VtStatus
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.install.dialog.ReportFalsePositiveDialog
 
@@ -85,26 +86,18 @@ internal fun ManageSecurityScanFooter(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            OutlinedButton(
+            ExpressiveButton(
                 onClick = onRescan,
+                text = stringResource(R.string.find_auto_rescan),
                 modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(14.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Refresh,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.find_auto_rescan))
-            }
-            Button(
+                mode = ButtonMode.Outline,
+                icon = Icons.Rounded.Refresh,
+            )
+            ExpressiveButton(
                 onClick = onDismiss,
+                text = stringResource(R.string.virustotal_detail_close),
                 modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(14.dp),
-            ) {
-                Text(stringResource(R.string.virustotal_detail_close))
-            }
+            )
         }
     }
 

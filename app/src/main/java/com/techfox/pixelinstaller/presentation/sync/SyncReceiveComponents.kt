@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -21,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.ui.ApkFileIconData
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.R
 import coil3.compose.SubcomposeAsyncImage
 import coil3.request.ImageRequest
@@ -137,17 +139,14 @@ fun SyncPackageItemCard(
                 Spacer(Modifier.width(4.dp))
             }
 
-            IconButton(
+            ExpressiveIconButton(
                 onClick = onDelete,
-                modifier = Modifier.size(36.dp),
-            ) {
-                Icon(
-                    Icons.Outlined.Delete,
-                    contentDescription = stringResource(R.string.sync_delete_cd),
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
+                icon = Icons.Outlined.Delete,
+                contentDescription = stringResource(R.string.sync_delete_cd),
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.error,
+                size = 36.dp,
+            )
         }
     }
 }

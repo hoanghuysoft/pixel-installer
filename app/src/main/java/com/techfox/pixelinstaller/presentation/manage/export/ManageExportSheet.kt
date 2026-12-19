@@ -21,14 +21,11 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -43,6 +40,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 
@@ -135,20 +134,18 @@ internal fun ManageExportSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Button(
+                ExpressiveButton(
                     onClick = {
                         val content = AppListExporter.formatAppList(appsToExport, selectedFormat)
                         pendingSaveContent = content
                         createDocLauncher.launch("apps_export.${selectedFormat.extension}")
                     },
-                    enabled = appsToExport.isNotEmpty(),
+                    text = stringResource(R.string.manage_export_save_file),
                     modifier = Modifier.weight(1f),
-                ) {
-                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.manage_export_save_file))
-                }
-                OutlinedButton(
+                    icon = Icons.Rounded.Download,
+                    enabled = appsToExport.isNotEmpty(),
+                )
+                ExpressiveButton(
                     onClick = {
                         val content = AppListExporter.formatAppList(appsToExport, selectedFormat)
                         val send = Intent(Intent.ACTION_SEND).apply {
@@ -160,13 +157,12 @@ internal fun ManageExportSheet(
                             context.startActivity(Intent.createChooser(send, null))
                         }
                     },
-                    enabled = appsToExport.isNotEmpty(),
+                    text = stringResource(R.string.manage_action_share),
                     modifier = Modifier.weight(1f),
-                ) {
-                    Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.manage_action_share))
-                }
+                    mode = ButtonMode.Outline,
+                    icon = Icons.Rounded.Share,
+                    enabled = appsToExport.isNotEmpty(),
+                )
             }
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
@@ -186,26 +182,24 @@ internal fun ManageExportSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                FilledTonalButton(
+                ExpressiveButton(
                     onClick = {
                         val json = DebloatPresetManager.exportPresetJson(allApps)
                         pendingSaveContent = json
                         createDocLauncher.launch("debloat_preset.json")
                     },
+                    text = stringResource(R.string.debloat_export_btn),
                     modifier = Modifier.weight(1f),
-                ) {
-                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.debloat_export_btn))
-                }
-                OutlinedButton(
+                    mode = ButtonMode.FilledTonal,
+                    icon = Icons.Rounded.Download,
+                )
+                ExpressiveButton(
                     onClick = { openPresetLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
+                    text = stringResource(R.string.debloat_import_btn),
                     modifier = Modifier.weight(1f),
-                ) {
-                    Icon(Icons.Rounded.FileUpload, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.debloat_import_btn))
-                }
+                    mode = ButtonMode.Outline,
+                    icon = Icons.Rounded.FileUpload,
+                )
             }
 
             importedPreset?.let { preset ->
@@ -249,38 +243,36 @@ internal fun ManageExportSheet(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                Button(
+                                ExpressiveButton(
                                     onClick = {
                                         onApplyDebloatPreset(matched, DebloatApplyAction.Disable)
                                         onDismiss()
                                     },
-                                    enabled = matched.isNotEmpty(),
+                                    text = stringResource(R.string.manage_action_disable),
                                     modifier = Modifier.weight(1f),
-                                ) {
-                                    Text(stringResource(R.string.manage_action_disable))
-                                }
-                                OutlinedButton(
+                                    enabled = matched.isNotEmpty(),
+                                )
+                                ExpressiveButton(
                                     onClick = {
                                         onApplyDebloatPreset(matched, DebloatApplyAction.UninstallForUser0)
                                         onDismiss()
                                     },
-                                    enabled = matched.isNotEmpty(),
+                                    text = stringResource(R.string.debloat_action_uninstall),
                                     modifier = Modifier.weight(1f),
-                                ) {
-                                    Text(stringResource(R.string.debloat_action_uninstall))
-                                }
+                                    mode = ButtonMode.Outline,
+                                    enabled = matched.isNotEmpty(),
+                                )
                             }
-                            FilledTonalButton(
+                            ExpressiveButton(
                                 onClick = {
                                     onApplyDebloatPreset(preset.allPackages, DebloatApplyAction.Restore)
                                     onDismiss()
                                 },
+                                text = stringResource(R.string.debloat_action_restore),
                                 modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Icon(Icons.Rounded.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text(stringResource(R.string.debloat_action_restore))
-                            }
+                                mode = ButtonMode.FilledTonal,
+                                icon = Icons.Rounded.Restore,
+                            )
                         }
                     }
                 }

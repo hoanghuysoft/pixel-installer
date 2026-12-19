@@ -31,6 +31,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtStatus
 
@@ -115,7 +117,7 @@ fun ApkInfoFooter(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OutlinedButton(
+            ExpressiveButton(
                 onClick = {
                     if (cancelText == null && isExpanded && startCompact) {
                         onCollapse()
@@ -123,22 +125,16 @@ fun ApkInfoFooter(
                         onCancel()
                     }
                 },
+                text = cancelText ?: if (isExpanded && startCompact) {
+                    stringResource(R.string.dialog_back_btn)
+                } else {
+                    stringResource(R.string.cancel)
+                },
                 modifier = Modifier
-                    .weight(0.35f)
-                    .height(52.dp),
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Text(
-                    text = cancelText ?: if (isExpanded && startCompact) {
-                        stringResource(R.string.dialog_back_btn)
-                    } else {
-                        stringResource(R.string.cancel)
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                    .weight(0.35f),
+                mode = ButtonMode.Outline,
+                height = 52.dp,
+            )
 
             Button(
                 onClick = onInstall,

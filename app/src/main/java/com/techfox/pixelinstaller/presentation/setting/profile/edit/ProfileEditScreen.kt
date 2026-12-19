@@ -33,6 +33,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -196,12 +197,12 @@ private fun ProfileEditUi(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.back_cd),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = onBack,
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.back_cd),
+                        containerColor = Color.Transparent,
+                    )
                 },
                 actions = {
                     IconButton(onClick = onSave, enabled = name.isNotBlank() && !isSaving) {
@@ -263,9 +264,12 @@ private fun ProfileEditUi(
                             shape = MaterialTheme.shapes.medium,
                             leadingIcon = { Icon(Icons.Rounded.DriveFileRenameOutline, null) },
                             trailingIcon = {
-                                IconButton(onClick = onOpenInstallerPicker) {
-                                    Icon(Icons.Rounded.Storefront, contentDescription = null)
-                                }
+                                ExpressiveIconButton(
+                                    onClick = onOpenInstallerPicker,
+                                    icon = Icons.Rounded.Storefront,
+                                    contentDescription = null,
+                                    containerColor = Color.Transparent,
+                                )
                             },
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)
                         )

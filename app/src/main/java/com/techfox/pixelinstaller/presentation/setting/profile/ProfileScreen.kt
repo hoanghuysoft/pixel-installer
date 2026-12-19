@@ -35,7 +35,8 @@ import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -136,12 +137,12 @@ private fun ProfileUi(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.back_cd),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = onBack,
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.back_cd),
+                        containerColor = Color.Transparent,
+                    )
                 },
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -290,20 +291,13 @@ private fun ProfileCard(
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.edit))
                 }
-                IconButton(
+                ExpressiveIconButton(
                     onClick = onDelete,
-                    modifier = Modifier.background(
-                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.2f),
-                        MaterialTheme.shapes.medium
-                    )
-                ) {
-                    Icon(
-                        Icons.Rounded.Delete,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
+                    icon = Icons.Rounded.Delete,
+                    contentDescription = null,
+                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.2f),
+                    contentColor = MaterialTheme.colorScheme.error,
+                )
             }
         }
     }

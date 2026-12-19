@@ -37,7 +37,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -146,17 +146,20 @@ fun AutoApproveScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.setting_auto_approve_apps_title)) },
                 navigationIcon = {
-                    IconButton(onClick = { activity?.finish() }) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null)
-                    }
+                    ExpressiveIconButton(
+                        onClick = { activity?.finish() },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                    )
                 },
                 actions = {
-                    IconButton(onClick = { showCustomDialog = true }) {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = stringResource(R.string.setting_auto_approve_add_custom),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = { showCustomDialog = true },
+                        icon = Icons.Rounded.Add,
+                        contentDescription = stringResource(R.string.setting_auto_approve_add_custom),
+                        containerColor = Color.Transparent,
+                    )
                 },
             )
         },
@@ -177,9 +180,12 @@ fun AutoApproveScreen(
                 leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Rounded.Clear, contentDescription = null)
-                        }
+                        ExpressiveIconButton(
+                            onClick = { searchQuery = "" },
+                            icon = Icons.Rounded.Clear,
+                            contentDescription = null,
+                            containerColor = Color.Transparent,
+                        )
                     }
                 },
                 singleLine = true,

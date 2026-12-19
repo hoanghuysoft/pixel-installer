@@ -34,7 +34,6 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.GppGood
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
@@ -48,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -61,6 +61,7 @@ import com.techfox.pixelinstaller.core.domain.model.ScanReport
 import com.techfox.pixelinstaller.core.domain.model.SeverityLevel
 import com.techfox.pixelinstaller.core.domain.model.Verdict
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
 
 @Composable
@@ -297,21 +298,18 @@ fun SecurityFindingCard(
                                     )
                                 }
                                 Spacer(Modifier.width(6.dp))
-                                IconButton(
+                                ExpressiveIconButton(
                                     onClick = {
                                         val cm = context.getSystemService<ClipboardManager>()
                                         cm?.setPrimaryClip(ClipData.newPlainText("Evidence", evidence))
                                         Toast.makeText(context, context.getString(R.string.history_detail_copied), Toast.LENGTH_SHORT).show()
                                     },
-                                    modifier = Modifier.size(28.dp),
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.ContentCopy,
-                                        contentDescription = stringResource(R.string.finding_copy_evidence_desc),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(16.dp),
-                                    )
-                                }
+                                    icon = Icons.Rounded.ContentCopy,
+                                    contentDescription = stringResource(R.string.finding_copy_evidence_desc),
+                                    containerColor = Color.Transparent,
+                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    size = 28.dp,
+                                )
                             }
                         }
                     }

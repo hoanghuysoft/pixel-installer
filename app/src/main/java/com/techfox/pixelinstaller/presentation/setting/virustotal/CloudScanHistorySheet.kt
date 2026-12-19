@@ -27,9 +27,11 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -170,12 +172,19 @@ fun CloudScanHistorySheet(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = { loadInitial() }, enabled = !isInitialLoading) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null)
-                }
-                IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = null)
-                }
+                ExpressiveIconButton(
+                    onClick = { loadInitial() },
+                    icon = Icons.Rounded.Refresh,
+                    contentDescription = null,
+                    containerColor = Color.Transparent,
+                    enabled = !isInitialLoading,
+                )
+                ExpressiveIconButton(
+                    onClick = onDismiss,
+                    icon = Icons.Rounded.Close,
+                    contentDescription = null,
+                    containerColor = Color.Transparent,
+                )
             }
 
             when {
@@ -217,11 +226,12 @@ fun CloudScanHistorySheet(
                             textAlign = TextAlign.Center,
                         )
                         Spacer(Modifier.height(4.dp))
-                        FilledTonalButton(onClick = { loadInitial() }) {
-                            Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.dialog_failed_retry))
-                        }
+                        ExpressiveButton(
+                            onClick = { loadInitial() },
+                            text = stringResource(R.string.dialog_failed_retry),
+                            mode = ButtonMode.FilledTonal,
+                            icon = Icons.Rounded.Refresh,
+                        )
                     }
                 }
 
@@ -315,9 +325,11 @@ fun CloudScanHistorySheet(
                                     if (isLoadingMore) {
                                         CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.5.dp)
                                     } else {
-                                        FilledTonalButton(onClick = { loadMore() }) {
-                                            Text(stringResource(R.string.cloud_scan_history_load_more))
-                                        }
+                                        ExpressiveButton(
+                                            onClick = { loadMore() },
+                                            text = stringResource(R.string.cloud_scan_history_load_more),
+                                            mode = ButtonMode.FilledTonal,
+                                        )
                                     }
                                 }
                             }

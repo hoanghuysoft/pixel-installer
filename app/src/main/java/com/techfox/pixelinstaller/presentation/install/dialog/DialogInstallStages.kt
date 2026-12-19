@@ -25,13 +25,14 @@ import android.content.Intent
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.presentation.install.InstallErrorHelper
 import com.techfox.pixelinstaller.presentation.setting.SettingActivity
 import androidx.compose.runtime.Composable
@@ -250,18 +251,17 @@ fun DialogDownloadingContent(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OutlinedButton(
+            ExpressiveButton(
                 onClick = onCancel,
+                text = stringResource(R.string.dialog_download_cancel),
                 modifier = Modifier.weight(1f),
-            ) {
-                Text(stringResource(R.string.dialog_download_cancel))
-            }
-            Button(
+                mode = ButtonMode.Outline,
+            )
+            ExpressiveButton(
                 onClick = onBackground,
+                text = stringResource(R.string.dialog_installing_background),
                 modifier = Modifier.weight(1f),
-            ) {
-                Text(stringResource(R.string.dialog_installing_background))
-            }
+            )
         }
     }
 }
@@ -468,20 +468,20 @@ fun DialogProblemContent(
         Spacer(modifier = Modifier.height(20.dp))
 
         if (onAction != null && actionLabel != null) {
-            Button(onClick = onAction, modifier = Modifier.fillMaxWidth()) {
-                Text(actionLabel)
-            }
+            ExpressiveButton(onClick = onAction, text = actionLabel, modifier = Modifier.fillMaxWidth())
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.OutlinedButton(
+            ExpressiveButton(
                 onClick = onClose,
+                text = stringResource(R.string.dialog_failed_close),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.dialog_failed_close))
-            }
+                mode = ButtonMode.Outline,
+            )
         } else {
-            Button(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.dialog_failed_close))
-            }
+            ExpressiveButton(
+                onClick = onClose,
+                text = stringResource(R.string.dialog_failed_close),
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

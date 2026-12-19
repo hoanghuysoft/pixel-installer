@@ -32,7 +32,6 @@ import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -55,6 +54,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.ApkInfo
@@ -390,22 +391,14 @@ private fun RiskAction(
     }
 
     Spacer(modifier = Modifier.height(8.dp))
-    FilledTonalButton(
+    ExpressiveButton(
         onClick = onClick,
+        text = stringResource(label),
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.7f),
-            contentColor = MaterialTheme.colorScheme.onErrorContainer,
-        ),
+        mode = ButtonMode.FilledTonal,
+        icon = actionIcon,
+        containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.7f),
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-    ) {
-        Icon(actionIcon, contentDescription = null, modifier = Modifier.size(16.dp))
-        Spacer(modifier = Modifier.width(6.dp))
-        Text(
-            text = stringResource(label),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
-    }
+    )
 }

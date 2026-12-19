@@ -9,14 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Error
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,6 +23,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 
 /**
  * Stage 5: Result — success or failure with action buttons.
@@ -110,12 +107,11 @@ fun DialogResultContent(
                         Text(stringResource(R.string.dialog_success_open))
                     }
                 }
-                Button(
+                ExpressiveButton(
                     onClick = onDone,
+                    text = stringResource(R.string.dialog_success_done),
                     modifier = Modifier.weight(1f),
-                ) {
-                    Text(stringResource(R.string.dialog_success_done))
-                }
+                )
             }
         } else {
             Row(
@@ -134,12 +130,12 @@ fun DialogResultContent(
                         Text(stringResource(R.string.dialog_failed_retry))
                     }
                 }
-                FilledTonalButton(
+                ExpressiveButton(
                     onClick = onDone,
+                    text = stringResource(R.string.dialog_failed_close),
                     modifier = Modifier.weight(1f),
-                ) {
-                    Text(stringResource(R.string.dialog_failed_close))
-                }
+                    mode = ButtonMode.FilledTonal,
+                )
             }
         }
     }

@@ -36,9 +36,7 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -65,6 +63,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.theme.LocalExtendedColors
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
@@ -243,35 +243,31 @@ fun TrackedAppDetailContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (app.isInstalled) {
-                        FilledTonalButton(
+                        ExpressiveButton(
                             onClick = {
                                 runCatching {
                                     val intent = context.packageManager.getLaunchIntentForPackage(app.packageName)
                                     if (intent != null) context.startActivity(intent)
                                 }
                             },
+                            text = "Open",
                             modifier = Modifier.weight(1f),
-                            shape = MaterialTheme.shapes.medium,
+                            mode = ButtonMode.FilledTonal,
+                            icon = Icons.AutoMirrored.Rounded.Launch,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        ) {
-                            Icon(Icons.AutoMirrored.Rounded.Launch, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(Spacing.XS))
-                            Text("Open", maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
-                        }
+                        )
                     }
 
-                    OutlinedButton(
+                    ExpressiveButton(
                         onClick = {
                             context.openUriSafely(app.sourceUrl)
                         },
+                        text = "Source",
                         modifier = Modifier.weight(1f),
-                        shape = MaterialTheme.shapes.medium,
+                        mode = ButtonMode.Outline,
+                        icon = Icons.Rounded.OpenInBrowser,
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                    ) {
-                        Icon(Icons.Rounded.OpenInBrowser, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(Spacing.XS))
-                        Text("Source", maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
-                    }
+                    )
 
                     OutlinedButton(
                         onClick = { onCheckUpdate(app) },
@@ -300,37 +296,28 @@ fun TrackedAppDetailContent(
 
                 if ((app.hasUpdate || !app.isInstalled) && !app.latestDownloadUrl.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(Spacing.M))
-                    Button(
+                    ExpressiveButton(
                         onClick = {
                             onDismiss()
                             onDownloadAndInstall(app)
                         },
+                        text = if (app.isInstalled) "Download & Install Update" else stringResource(R.string.updates_card_btn_install),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.medium,
-                    ) {
-                        Icon(
-                            if (app.isInstalled) Icons.Rounded.SystemUpdate else Icons.Rounded.Download,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(modifier = Modifier.width(Spacing.S))
-                        Text(if (app.isInstalled) "Download & Install Update" else stringResource(R.string.updates_card_btn_install))
-                    }
+                        icon = if (app.isInstalled) Icons.Rounded.SystemUpdate else Icons.Rounded.Download,
+                    )
 
                     if (app.availableAssets.size > 1) {
                         Spacer(modifier = Modifier.height(Spacing.S))
-                        OutlinedButton(
+                        ExpressiveButton(
                             onClick = {
                                 onDismiss()
                                 onDownloadAndInstall(app)
                             },
+                            text = stringResource(R.string.updates_detail_choose_asset_btn, app.availableAssets.size),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium,
-                        ) {
-                            Icon(Icons.Rounded.FolderZip, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(Spacing.S))
-                            Text(stringResource(R.string.updates_detail_choose_asset_btn, app.availableAssets.size))
-                        }
+                            mode = ButtonMode.Outline,
+                            icon = Icons.Rounded.FolderZip,
+                        )
                     }
                 }
 

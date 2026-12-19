@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -92,9 +91,11 @@ fun EmptyStateView(
             )
             if (actionLabel != null && onAction != null) {
                 Spacer(Modifier.height(24.dp))
-                FilledTonalButton(onClick = onAction) {
-                    Text(actionLabel)
-                }
+                ExpressiveButton(
+                    onClick = onAction,
+                    text = actionLabel,
+                    mode = ButtonMode.FilledTonal,
+                )
             }
         }
     }

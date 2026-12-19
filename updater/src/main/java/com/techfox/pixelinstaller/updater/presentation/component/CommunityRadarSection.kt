@@ -31,7 +31,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
@@ -46,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.LocalExtendedColors
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.core.util.disableSceneTransition
@@ -251,15 +251,13 @@ private fun RadarHeaderRow(
             )
         }
         if (hasProAccess) {
-            IconButton(
+            ExpressiveIconButton(
                 onClick = onRefreshClick,
+                icon = Icons.Rounded.Refresh,
+                contentDescription = stringResource(R.string.radar_btn_rescan),
+                containerColor = Color.Transparent,
                 enabled = !isScanning,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Refresh,
-                    contentDescription = stringResource(R.string.radar_btn_rescan),
-                )
-            }
+            )
         }
     }
 }

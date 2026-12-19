@@ -36,9 +36,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.updater.presentation.AppSortOption
 import com.techfox.pixelinstaller.updater.presentation.UpdatesUiState
 
@@ -85,21 +87,21 @@ fun UpdatesTopAppBar(
         },
         navigationIcon = {
             if (onBackClick != null) {
-                IconButton(onClick = onBackClick) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "Back",
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onBackClick,
+                    icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = "Back",
+                    containerColor = Color.Transparent,
+                )
             }
         },
         actions = {
-            IconButton(onClick = onToggleSearch) {
-                Icon(
-                    imageVector = if (searchActive) Icons.Rounded.Close else Icons.Rounded.Search,
-                    contentDescription = if (searchActive) "Close search" else "Search",
-                )
-            }
+            ExpressiveIconButton(
+                onClick = onToggleSearch,
+                icon = if (searchActive) Icons.Rounded.Close else Icons.Rounded.Search,
+                contentDescription = if (searchActive) "Close search" else "Search",
+                containerColor = Color.Transparent,
+            )
 
             if (uiState.updateCount > 0) {
                 IconButton(
@@ -128,9 +130,12 @@ fun UpdatesTopAppBar(
             }
 
             Box {
-                IconButton(onClick = { showSortMenu = true }) {
-                    Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = "Sort")
-                }
+                ExpressiveIconButton(
+                    onClick = { showSortMenu = true },
+                    icon = Icons.AutoMirrored.Rounded.Sort,
+                    contentDescription = "Sort",
+                    containerColor = Color.Transparent,
+                )
                 DropdownMenu(
                     expanded = showSortMenu,
                     onDismissRequest = { showSortMenu = false },
@@ -192,9 +197,12 @@ fun UpdatesTopAppBar(
             }
 
             Box {
-                IconButton(onClick = { showMenu = true }) {
-                    Icon(Icons.Rounded.MoreVert, contentDescription = "More")
-                }
+                ExpressiveIconButton(
+                    onClick = { showMenu = true },
+                    icon = Icons.Rounded.MoreVert,
+                    contentDescription = "More",
+                    containerColor = Color.Transparent,
+                )
                 DropdownMenu(
                     expanded = showMenu,
                     onDismissRequest = { showMenu = false },

@@ -39,11 +39,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -63,12 +61,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.model.UpdateSourceType
 import com.techfox.pixelinstaller.updater.presentation.InstalledAppItem
@@ -127,12 +129,12 @@ fun AddAppScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back",
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = onBackClick,
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = "Back",
+                        containerColor = Color.Transparent,
+                    )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
@@ -256,19 +258,25 @@ fun AddAppScreen(
                         },
                         trailingIcon = {
                             if (urlText.isNotBlank()) {
-                                IconButton(onClick = { urlText = "" }) {
-                                    Icon(Icons.Rounded.Clear, contentDescription = "Clear")
-                                }
+                                ExpressiveIconButton(
+                                    onClick = { urlText = "" },
+                                    icon = Icons.Rounded.Clear,
+                                    contentDescription = "Clear",
+                                    containerColor = Color.Transparent,
+                                )
                             } else {
-                                IconButton(onClick = {
-                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                    val clip = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()
-                                    if (!clip.isNullOrBlank()) {
-                                        urlText = clip.trim()
-                                    }
-                                }) {
-                                    Icon(Icons.Rounded.ContentPaste, contentDescription = "Paste")
-                                }
+                                ExpressiveIconButton(
+                                    onClick = {
+                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                        val clip = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()
+                                        if (!clip.isNullOrBlank()) {
+                                            urlText = clip.trim()
+                                        }
+                                    },
+                                    icon = Icons.Rounded.ContentPaste,
+                                    contentDescription = "Paste",
+                                    containerColor = Color.Transparent,
+                                )
                             }
                         },
                         singleLine = true,
@@ -321,9 +329,12 @@ fun AddAppScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
-                                IconButton(onClick = { selectedApp = null }) {
-                                    Icon(Icons.Rounded.Close, contentDescription = "Remove")
-                                }
+                                ExpressiveIconButton(
+                                    onClick = { selectedApp = null },
+                                    icon = Icons.Rounded.Close,
+                                    contentDescription = "Remove",
+                                    containerColor = Color.Transparent,
+                                )
                             }
                         }
                     } else {
@@ -333,15 +344,13 @@ fun AddAppScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
 
-                        OutlinedButton(
+                        ExpressiveButton(
                             onClick = { showAppPicker = true },
-                            shape = MaterialTheme.shapes.medium,
+                            text = "Pick from installed apps",
                             modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Icon(Icons.Rounded.Apps, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(Spacing.S))
-                            Text("Pick from installed apps")
-                        }
+                            mode = ButtonMode.Outline,
+                            icon = Icons.Rounded.Apps,
+                        )
                     }
                 }
             }

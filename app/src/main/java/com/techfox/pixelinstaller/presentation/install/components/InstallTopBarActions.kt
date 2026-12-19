@@ -18,10 +18,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R as CoreR
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 
 @Composable
 fun InstallTopBarActions(
@@ -65,20 +67,20 @@ fun InstallTopBarActions(
         }
 
         if (showWatch) {
-            IconButton(onClick = onOpenWatch) {
-                Icon(
-                    imageVector = Icons.Rounded.Watch,
-                    contentDescription = stringResource(R.string.watch_send_title),
-                )
-            }
-        }
-
-        IconButton(onClick = onOpenSendToTv) {
-            Icon(
-                imageVector = Icons.Rounded.Tv,
-                contentDescription = stringResource(R.string.tv_sync_screen_title),
+            ExpressiveIconButton(
+                onClick = onOpenWatch,
+                icon = Icons.Rounded.Watch,
+                contentDescription = stringResource(R.string.watch_send_title),
+                containerColor = Color.Transparent,
             )
         }
+
+        ExpressiveIconButton(
+            onClick = onOpenSendToTv,
+            icon = Icons.Rounded.Tv,
+            contentDescription = stringResource(R.string.tv_sync_screen_title),
+            containerColor = Color.Transparent,
+        )
 
         IconButton(
             onClick = onOpenSyncServer,

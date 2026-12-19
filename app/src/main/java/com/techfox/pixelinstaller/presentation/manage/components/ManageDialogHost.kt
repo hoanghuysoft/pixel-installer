@@ -25,7 +25,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,6 +41,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.manage.sheets.UninstallConfirmDialog
@@ -126,18 +127,13 @@ internal fun ManageDialogHost(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    OutlinedButton(
+                    ExpressiveButton(
                         onClick = onDismissClearData,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(48.dp),
-                        shape = MaterialTheme.shapes.medium,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.cancel),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
+                        text = stringResource(R.string.cancel),
+                        modifier = Modifier.weight(1f),
+                        mode = ButtonMode.Outline,
+                        height = 48.dp,
+                    )
                     Button(
                         onClick = {
                             onConfirmClearData(target.packageName, target.appName)
@@ -383,18 +379,13 @@ internal fun ManageDialogHost(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    OutlinedButton(
-                        onClick = onDismissBatchClearDataConfirm,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(48.dp),
-                        shape = MaterialTheme.shapes.medium,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.cancel),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
+                    ExpressiveButton(
+                        onClick = onDismissBatchClearData,
+                        text = stringResource(R.string.cancel),
+                        modifier = Modifier.weight(1f),
+                        mode = ButtonMode.Outline,
+                        height = 48.dp,
+                    )
                     Button(
                         onClick = onConfirmBatchClearData,
                         modifier = Modifier

@@ -35,7 +35,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -61,6 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.data.local.UninstallLogEntity
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
 
@@ -137,18 +137,23 @@ private fun UninstallLogsUi(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.logs_back_cd))
-                    }
+                    ExpressiveIconButton(
+                        onClick = onBack,
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.logs_back_cd),
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 },
                 actions = {
                     if (logs.isNotEmpty()) {
-                        IconButton(onClick = { showClearConfirm = true }) {
-                            Icon(
-                                imageVector = Icons.Rounded.DeleteSweep,
-                                contentDescription = stringResource(R.string.logs_clear_all_cd),
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { showClearConfirm = true },
+                            icon = Icons.Rounded.DeleteSweep,
+                            contentDescription = stringResource(R.string.logs_clear_all_cd),
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -268,14 +273,14 @@ private fun UninstallLogCard(
             // 40dp ripple area with an 18dp icon — keeps the row visually tight but the
             // touch target above the Material3 minimum (40dp also = `IconButtonDefaults`
             // minimum after the 1.2 rework).
-            IconButton(onClick = onDelete) {
-                Icon(
-                    imageVector = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.logs_delete_entry_cd),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
-                    modifier = Modifier.size(18.dp),
-                )
-            }
+            ExpressiveIconButton(
+                onClick = onDelete,
+                icon = Icons.Rounded.Close,
+                contentDescription = stringResource(R.string.logs_delete_entry_cd),
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                size = 40.dp,
+            )
         }
 
         if (canExpand) {

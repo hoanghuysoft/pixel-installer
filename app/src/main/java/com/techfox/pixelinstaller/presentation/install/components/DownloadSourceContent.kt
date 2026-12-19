@@ -26,9 +26,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,6 +50,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.install.ActiveDownloadItem
 import com.techfox.pixelinstaller.presentation.install.ActiveDownloadStatus
 import com.techfox.pixelinstaller.presentation.install.DownloadState
@@ -240,7 +241,7 @@ internal fun DownloadSourceContent(
                     style = MaterialTheme.typography.titleSmall,
                 )
             }
-            IconButton(
+            ExpressiveIconButton(
                 onClick = {
                     pasteFromClipboard(context)?.let { url = it }
                         ?: Toast.makeText(
@@ -249,14 +250,12 @@ internal fun DownloadSourceContent(
                             Toast.LENGTH_SHORT,
                         ).show()
                 },
+                icon = Icons.Rounded.ContentPaste,
+                contentDescription = stringResource(R.string.source_download_paste),
+                containerColor = Color.Transparent,
+                size = 52.dp,
                 enabled = canQueueMore,
-                modifier = Modifier.size(52.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.ContentPaste,
-                    contentDescription = stringResource(R.string.source_download_paste),
-                )
-            }
+            )
         }
 
         // ── Parallel Active Downloads Queue ──
@@ -279,24 +278,15 @@ internal fun DownloadSourceContent(
         }
 
         Spacer(Modifier.height(2.dp))
-        OutlinedButton(
+        ExpressiveButton(
             onClick = onOpenHistory,
+            text = stringResource(R.string.download_history_open_button),
             modifier = Modifier
-                .fillMaxWidth()
-                .defaultMinSize(minHeight = 48.dp),
-            shape = RoundedCornerShape(16.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.History,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = stringResource(R.string.download_history_open_button),
-                style = MaterialTheme.typography.titleSmall,
-            )
-        }
+                .fillMaxWidth(),
+            mode = ButtonMode.Outline,
+            icon = Icons.Rounded.History,
+            height = 48.dp,
+        )
     }
 }
 

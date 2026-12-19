@@ -21,7 +21,6 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +47,7 @@ import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.network.intel.DiagnoseRequest
 import com.techfox.pixelinstaller.core.network.intel.DiagnoseResponse
 import com.techfox.pixelinstaller.core.network.intel.DoctorAction
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.util.DeviceCompat
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
@@ -172,7 +172,7 @@ internal fun SmartErrorDoctorCard(
                     if (fixLabel != null && canRun) {
                         val scope = rememberCoroutineScope()
                         Spacer(Modifier.height(10.dp))
-                        Button(
+                        ExpressiveButton(
                             onClick = {
                                 scope.launch {
                                     executeDoctorAction(
@@ -185,13 +185,10 @@ internal fun SmartErrorDoctorCard(
                                     )
                                 }
                             },
+                            text = stringResource(fixLabel),
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                        ) {
-                            Icon(Icons.Rounded.TouchApp, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(fixLabel), fontWeight = FontWeight.SemiBold)
-                        }
+                            icon = Icons.Rounded.TouchApp,
+                        )
                     }
                 } else if (!isProOrTrial && isBillingAvailable) {
                     Spacer(Modifier.height(10.dp))

@@ -33,6 +33,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 
 @Composable
 internal fun ApkMirrorAlreadyExistsBody(
@@ -151,15 +153,13 @@ internal fun ApkMirrorBlacklistedBody(
 
         ApkMirrorFileStatusList(rows = rows)
 
-        OutlinedButton(
+        ExpressiveButton(
             onClick = onClose,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp),
-            shape = MaterialTheme.shapes.medium,
-        ) {
-            Text(stringResource(R.string.apkmirror_close))
-        }
+            text = stringResource(R.string.apkmirror_close),
+            modifier = Modifier.fillMaxWidth(),
+            mode = ButtonMode.Outline,
+            height = 48.dp,
+        )
     }
 }
 

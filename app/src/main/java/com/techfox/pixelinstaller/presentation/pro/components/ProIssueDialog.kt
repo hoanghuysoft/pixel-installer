@@ -18,7 +18,6 @@ import androidx.compose.material.icons.rounded.HourglassTop
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.SupportAgent
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -34,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.billing.BillingPurchaseResult
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 
 @Composable
 fun ProIssueDialog(
@@ -144,9 +144,10 @@ fun ProIssueDialog(
                     }
                 },
                 confirmButton = {
-                    Button(onClick = onRetry) {
-                        Text(stringResource(R.string.pro_issue_action_retry))
-                    }
+                    ExpressiveButton(
+                        onClick = onRetry,
+                        text = stringResource(R.string.pro_issue_action_retry),
+                    )
                 },
                 dismissButton = {
                     TextButton(onClick = onDismissRequest) {
@@ -181,9 +182,10 @@ fun ProIssueDialog(
                     )
                 },
                 confirmButton = {
-                    Button(onClick = onDismissRequest) {
-                        Text(stringResource(android.R.string.ok))
-                    }
+                    ExpressiveButton(
+                        onClick = onDismissRequest,
+                        text = stringResource(android.R.string.ok),
+                    )
                 },
             )
         }
@@ -213,9 +215,10 @@ fun ProIssueDialog(
                     )
                 },
                 confirmButton = {
-                    Button(onClick = onDismissRequest) {
-                        Text(stringResource(android.R.string.ok))
-                    }
+                    ExpressiveButton(
+                        onClick = onDismissRequest,
+                        text = stringResource(android.R.string.ok),
+                    )
                 },
             )
         }

@@ -14,6 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.presentation.composable.ShimmerBox
 import com.techfox.pixelinstaller.ui.theme.Spacing
 
@@ -67,14 +69,12 @@ fun LoadingContent(
         Spacer(modifier = Modifier.height(8.dp))
 
         if (onCancel != null) {
-            androidx.compose.material3.OutlinedButton(
+            ExpressiveButton(
                 onClick = onCancel,
+                text = androidx.compose.ui.res.stringResource(com.techfox.pixelinstaller.R.string.dialog_cancel_btn),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                androidx.compose.material3.Text(
-                    androidx.compose.ui.res.stringResource(com.techfox.pixelinstaller.R.string.dialog_cancel_btn)
-                )
-            }
+                mode = ButtonMode.Outline,
+            )
         } else {
             // Cancel button placeholder
             ShimmerBox(modifier = Modifier.fillMaxWidth().height(40.dp), shape = RoundedCornerShape(20.dp))

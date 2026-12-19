@@ -38,8 +38,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -53,6 +51,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +66,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
 import android.graphics.BitmapFactory
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.domain.model.SessionData
 import com.techfox.pixelinstaller.domain.model.SessionProgress
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
@@ -236,7 +238,7 @@ fun SessionCard(
                                 )
                             }
                         }
-                        IconButton(
+                        ExpressiveIconButton(
                             onClick = {
                                 scope.launch {
                                     val clip = ClipData.newPlainText("install-error", errorText)
@@ -244,18 +246,12 @@ fun SessionCard(
                                     Toast.makeText(context, copiedToast, Toast.LENGTH_SHORT).show()
                                 }
                             },
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(2.dp)
-                                .size(34.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.ContentCopy,
-                                contentDescription = stringResource(R.string.dialog_failed_copy_error),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        }
+                            icon = Icons.Rounded.ContentCopy,
+                            contentDescription = stringResource(R.string.dialog_failed_copy_error),
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            size = 34.dp,
+                        )
                     }
                 }
                 if (onOpenShizuku != null && com.techfox.pixelinstaller.presentation.install.InstallErrorHelper.shouldSuggestShizuku(errorText)) {
@@ -280,16 +276,12 @@ fun SessionCard(
                 }
                 if (effectiveFallbackInstall != null) {
                     Spacer(Modifier.height(8.dp))
-                    FilledTonalButton(
+                    ExpressiveButton(
                         onClick = effectiveFallbackInstall,
+                        text = stringResource(R.string.dialog_failed_fallback_install, "Install via System Installer"),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.dialog_failed_fallback_install, "Install via System Installer"),
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
+                        mode = ButtonMode.FilledTonal,
+                    )
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -30,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.ui.theme.PixelInstallerTheme
 import kotlinx.coroutines.Dispatchers
@@ -95,7 +95,7 @@ internal fun WatchPendingApkRow(
                     )
                 }
             }
-            Button(onClick = onSend) { Text(stringResource(R.string.watch_sheet_send)) }
+            ExpressiveButton(onClick = onSend, text = stringResource(R.string.watch_sheet_send))
         }
     }
 }

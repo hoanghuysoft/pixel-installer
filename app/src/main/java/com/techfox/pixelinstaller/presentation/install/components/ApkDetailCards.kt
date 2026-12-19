@@ -26,9 +26,7 @@ import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -48,6 +46,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.AndroidVersionUtil
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.ApkInfo
@@ -347,24 +348,15 @@ fun SplitsCard(
                 modifier = Modifier.padding(bottom = 4.dp),
             )
             if (onMergeSplits != null) {
-                OutlinedButton(
+                ExpressiveButton(
                     onClick = onMergeSplits,
+                    text = stringResource(R.string.antisplit_action_merge),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 6.dp),
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.CallMerge,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.antisplit_action_merge),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
+                    mode = ButtonMode.Outline,
+                    icon = Icons.Rounded.CallMerge,
+                )
             }
             splits.forEachIndexed { index, split ->
                 Row(
@@ -421,17 +413,20 @@ fun ObbAttachCard(
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodySmall,
                     )
-                    IconButton(onClick = { onRemove(obb) }) {
-                        Icon(Icons.Rounded.Delete, null)
-                    }
+                    ExpressiveIconButton(
+                        onClick = { onRemove(obb) },
+                        icon = Icons.Rounded.Delete,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                    )
                 }
             }
-            OutlinedButton(
+            ExpressiveButton(
                 onClick = onAttach,
+                text = stringResource(R.string.apk_info_obb_attach_button),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.apk_info_obb_attach_button))
-            }
+                mode = ButtonMode.Outline,
+            )
         }
     }
 }

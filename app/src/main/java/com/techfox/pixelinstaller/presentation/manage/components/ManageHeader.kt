@@ -22,7 +22,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -36,11 +35,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,41 +77,47 @@ internal fun ManageHeader(
                 Text(stringResource(R.string.uninstall_n_selected, selectedCount))
             },
             navigationIcon = {
-                IconButton(onClick = onClearSelection) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.uninstall_cancel_selection))
-                }
+                ExpressiveIconButton(
+                    onClick = onClearSelection,
+                    icon = Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.uninstall_cancel_selection),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
             },
             actions = {
-                IconButton(onClick = onToggleSelectAll) {
-                    Icon(
-                        Icons.Rounded.SelectAll,
-                        contentDescription = if (isAllSelected) stringResource(R.string.uninstall_deselect_all) else stringResource(R.string.uninstall_select_all),
-                        tint = if (isAllSelected)
-                            MaterialTheme.colorScheme.primary
-                        else
-                            MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                }
-                IconButton(onClick = onExtractSelected) {
-                    Icon(
-                        Icons.Rounded.Inventory2,
-                        contentDescription = stringResource(R.string.manage_batch_action_extract),
-                    )
-                }
-                IconButton(onClick = onRequestBatchUninstall) {
-                    Icon(
-                        Icons.Rounded.DeleteOutline,
-                        contentDescription = stringResource(R.string.uninstall_selected_action),
-                        tint = MaterialTheme.colorScheme.error,
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onToggleSelectAll,
+                    icon = Icons.Rounded.SelectAll,
+                    contentDescription = if (isAllSelected) stringResource(R.string.uninstall_deselect_all) else stringResource(R.string.uninstall_select_all),
+                    containerColor = Color.Transparent,
+                    contentColor = if (isAllSelected)
+                        MaterialTheme.colorScheme.primary
+                    else
+                        MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                ExpressiveIconButton(
+                    onClick = onExtractSelected,
+                    icon = Icons.Rounded.Inventory2,
+                    contentDescription = stringResource(R.string.manage_batch_action_extract),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                ExpressiveIconButton(
+                    onClick = onRequestBatchUninstall,
+                    icon = Icons.Rounded.DeleteOutline,
+                    contentDescription = stringResource(R.string.uninstall_selected_action),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.error,
+                )
                 if (privilegedReady) {
-                    IconButton(onClick = { showBatchMenu = true }) {
-                        Icon(
-                            Icons.Rounded.MoreVert,
-                            contentDescription = stringResource(R.string.more_actions_cd),
-                        )
-                    }
+                ExpressiveIconButton(
+                    onClick = { showBatchMenu = true },
+                    icon = Icons.Rounded.MoreVert,
+                    contentDescription = stringResource(R.string.more_actions_cd),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
                     DropdownMenu(
                         expanded = showBatchMenu,
                         onDismissRequest = { showBatchMenu = false },
@@ -180,33 +187,37 @@ internal fun ManageHeader(
                 }
             },
             actions = {
-                IconButton(onClick = onToggleSearch) {
-                    Icon(
-                        imageVector = if (searchActive) Icons.Rounded.Close else Icons.Rounded.Search,
-                        contentDescription = stringResource(
-                            if (searchActive) R.string.uninstall_search_close_cd
-                            else R.string.uninstall_search_open_cd,
-                        ),
-                    )
-                }
-                IconButton(onClick = onRefresh) {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "Refresh",
-                    )
-                }
-                IconButton(onClick = onOpenBackups) {
-                    Icon(
-                        imageVector = Icons.Rounded.Inventory2,
-                        contentDescription = stringResource(R.string.extract_action_backups),
-                    )
-                }
-                IconButton(onClick = { showOverflowMenu = true }) {
-                    Icon(
-                        imageVector = Icons.Rounded.MoreVert,
-                        contentDescription = stringResource(R.string.more_actions_cd),
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onToggleSearch,
+                    icon = if (searchActive) Icons.Rounded.Close else Icons.Rounded.Search,
+                    contentDescription = stringResource(
+                        if (searchActive) R.string.uninstall_search_close_cd
+                        else R.string.uninstall_search_open_cd,
+                    ),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ExpressiveIconButton(
+                    onClick = onRefresh,
+                    icon = Icons.Rounded.Refresh,
+                    contentDescription = "Refresh",
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ExpressiveIconButton(
+                    onClick = onOpenBackups,
+                    icon = Icons.Rounded.Inventory2,
+                    contentDescription = stringResource(R.string.extract_action_backups),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ExpressiveIconButton(
+                    onClick = { showOverflowMenu = true },
+                    icon = Icons.Rounded.MoreVert,
+                    contentDescription = stringResource(R.string.more_actions_cd),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 DropdownMenu(
                     expanded = showOverflowMenu,
                     onDismissRequest = { showOverflowMenu = false },

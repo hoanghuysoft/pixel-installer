@@ -20,11 +20,12 @@ import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -246,19 +247,20 @@ internal fun CloudSyncAccountSwitchBanners(
                 )
             },
             confirmButton = {
-                Button(
+                ExpressiveButton(
                     onClick = {
                         showTransferConfirmDialog = false
                         onConfirmTransferPro()
                     },
-                ) {
-                    Text(stringResource(R.string.cloud_sync_transfer_pro_confirm_btn))
-                }
+                    text = stringResource(R.string.cloud_sync_transfer_pro_confirm_btn),
+                )
             },
             dismissButton = {
-                OutlinedButton(onClick = { showTransferConfirmDialog = false }) {
-                    Text(stringResource(R.string.dialog_cancel_btn))
-                }
+                ExpressiveButton(
+                    onClick = { showTransferConfirmDialog = false },
+                    text = stringResource(R.string.dialog_cancel_btn),
+                    mode = ButtonMode.Outline,
+                )
             },
         )
     }

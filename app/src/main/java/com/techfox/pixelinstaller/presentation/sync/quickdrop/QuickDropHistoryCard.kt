@@ -29,6 +29,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 
 @Composable
 fun QuickDropHistoryCard(
@@ -194,20 +196,17 @@ fun QuickDropHistoryCard(
                         }
 
                         if (!item.isExpired) {
-                            IconButton(
+                            ExpressiveIconButton(
                                 onClick = {
                                     clipboard.setText(AnnotatedString(item.pinCode))
                                     onCopyPin(item.pinCode)
                                 },
+                                icon = Icons.Rounded.ContentCopy,
+                                contentDescription = stringResource(R.string.quick_drop_copy_pin),
+                                containerColor = Color.Transparent,
+                                contentColor = MaterialTheme.colorScheme.primary,
                                 enabled = !isDeleting,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.ContentCopy,
-                                    contentDescription = stringResource(R.string.quick_drop_copy_pin),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp),
-                                )
-                            }
+                            )
                         }
 
                         IconButton(

@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.setting.SyncOptions
 
 /**
@@ -168,7 +170,7 @@ fun SyncServerHeroCard(
                             }
 
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                IconButton(
+                                ExpressiveIconButton(
                                     onClick = {
                                         serverUrl?.let { url ->
                                             clipboardManager.setText(AnnotatedString(url))
@@ -179,25 +181,19 @@ fun SyncServerHeroCard(
                                             ).show()
                                         }
                                     },
-                                    modifier = Modifier.size(36.dp),
-                                ) {
-                                    Icon(
-                                        Icons.Rounded.ContentCopy,
-                                        contentDescription = stringResource(R.string.sync_server_copy_url),
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                }
+                                    icon = Icons.Rounded.ContentCopy,
+                                    contentDescription = stringResource(R.string.sync_server_copy_url),
+                                    containerColor = Color.Transparent,
+                                    size = 36.dp,
+                                )
 
-                                IconButton(
+                                ExpressiveIconButton(
                                     onClick = onShowQr,
-                                    modifier = Modifier.size(36.dp),
-                                ) {
-                                    Icon(
-                                        Icons.Rounded.QrCode,
-                                        contentDescription = stringResource(R.string.sync_server_qr_btn),
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                }
+                                    icon = Icons.Rounded.QrCode,
+                                    contentDescription = stringResource(R.string.sync_server_qr_btn),
+                                    containerColor = Color.Transparent,
+                                    size = 36.dp,
+                                )
                             }
                         }
                     }

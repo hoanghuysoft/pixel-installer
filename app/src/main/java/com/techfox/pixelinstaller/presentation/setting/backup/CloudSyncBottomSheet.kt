@@ -36,7 +36,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -130,12 +131,12 @@ fun CloudSyncScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = null,
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = onBack,
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                    )
                 },
             )
         },
@@ -327,12 +328,12 @@ fun CloudSyncScreen(
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                                 leadingIcon = { Icon(Icons.Rounded.Lock, contentDescription = null) },
                                 trailingIcon = {
-                                    IconButton(onClick = { showPassphrase = !showPassphrase }) {
-                                        Icon(
-                                            imageVector = if (showPassphrase) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                            contentDescription = null,
-                                        )
-                                    }
+                                    ExpressiveIconButton(
+                                        onClick = { showPassphrase = !showPassphrase },
+                                        icon = if (showPassphrase) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                                        contentDescription = null,
+                                        containerColor = Color.Transparent,
+                                    )
                                 },
                                 modifier = Modifier.fillMaxWidth(),
                             )

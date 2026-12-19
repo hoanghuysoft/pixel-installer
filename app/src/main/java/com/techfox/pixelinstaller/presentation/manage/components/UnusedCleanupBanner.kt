@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CleaningServices
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -24,6 +23,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 
 @Composable
@@ -77,9 +78,11 @@ internal fun UnusedCleanupBanner(
                     color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f),
                 )
             }
-            FilledTonalButton(onClick = onSelectAllUnused) {
-                Text(stringResource(R.string.uninstall_select_all))
-            }
+            ExpressiveButton(
+                onClick = onSelectAllUnused,
+                text = stringResource(R.string.uninstall_select_all),
+                mode = ButtonMode.FilledTonal,
+            )
         }
     }
 }

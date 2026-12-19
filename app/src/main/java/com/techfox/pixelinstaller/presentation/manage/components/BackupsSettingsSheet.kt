@@ -24,7 +24,6 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +48,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.manage.BackupsUiState
@@ -151,9 +151,13 @@ fun BackupsSettingsSheet(
                         .clickable { safeLaunchFolderPicker() },
                     leadingIcon = { Icon(Icons.Rounded.Folder, null) },
                     trailingIcon = {
-                        IconButton(onClick = { safeLaunchFolderPicker() }) {
-                            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
-                        }
+                        ExpressiveIconButton(
+                            onClick = { safeLaunchFolderPicker() },
+                            icon = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     },
                     enabled = true,
                     interactionSource = remember { MutableInteractionSource() }

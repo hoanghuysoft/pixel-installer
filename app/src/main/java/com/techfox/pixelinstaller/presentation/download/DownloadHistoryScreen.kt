@@ -33,7 +33,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -118,18 +119,21 @@ fun DownloadHistoryScreen(
             LargeTopAppBar(
                 title = { Text(stringResource(R.string.download_history_title)) },
                 navigationIcon = {
-                    IconButton(onClick = { val a = context as? android.app.Activity; a?.finish() }) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null)
-                    }
+                    ExpressiveIconButton(
+                        onClick = { val a = context as? android.app.Activity; a?.finish() },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                    )
                 },
                 actions = {
                     if (items.isNotEmpty()) {
-                        IconButton(onClick = { showClearDialog = true }) {
-                            Icon(
-                                Icons.Rounded.DeleteSweep,
-                                contentDescription = stringResource(R.string.download_history_clear_cd),
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { showClearDialog = true },
+                            icon = Icons.Rounded.DeleteSweep,
+                            contentDescription = stringResource(R.string.download_history_clear_cd),
+                            containerColor = Color.Transparent,
+                        )
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -284,12 +288,12 @@ private fun DownloadRow(
                 )
             }
             Box {
-                IconButton(onClick = { menuExpanded = true }) {
-                    Icon(
-                        Icons.Rounded.MoreVert,
-                        contentDescription = stringResource(R.string.download_history_row_menu),
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = { menuExpanded = true },
+                    icon = Icons.Rounded.MoreVert,
+                    contentDescription = stringResource(R.string.download_history_row_menu),
+                    containerColor = Color.Transparent,
+                )
                 DropdownMenu(
                     expanded = menuExpanded,
                     onDismissRequest = { menuExpanded = false },

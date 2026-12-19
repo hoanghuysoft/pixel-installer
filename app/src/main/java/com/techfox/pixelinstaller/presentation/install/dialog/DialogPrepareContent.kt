@@ -8,9 +8,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -32,12 +32,8 @@ import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
@@ -357,23 +353,17 @@ fun DialogPrepareContent(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             // Neutral tonal Cancel button — keeps visual focus on primary Install/Update CTA
-            androidx.compose.material3.FilledTonalButton(
+            ExpressiveButton(
                 onClick = onCancel,
+                text = stringResource(R.string.dialog_cancel_btn),
                 modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-            ) {
-                Text(
-                    text = stringResource(R.string.dialog_cancel_btn),
-                    maxLines = 1,
-                    modifier = Modifier.basicMarquee(),
-                )
-            }
+                mode = ButtonMode.FilledTonal,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
             // Install/Update/Downgrade button
-            Button(
+            ExpressiveButton(
                 onClick = {
                     when {
                         apkInfo.isAbiIncompatible -> showAbiWarningDialog = true
@@ -384,27 +374,16 @@ fun DialogPrepareContent(
                         else -> onInstall()
                     }
                 },
-                modifier = Modifier.weight(1f),
-                enabled = !apkInfo.isBlocked,
-                colors = if (isDowngrade) {
-                    ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError,
-                    )
-                } else {
-                    ButtonDefaults.buttonColors()
+                text = when {
+                    isDowngrade -> stringResource(R.string.dialog_downgrade_btn)
+                    isUpdate -> stringResource(R.string.dialog_update_btn)
+                    else -> stringResource(R.string.dialog_install_btn)
                 },
-            ) {
-                Text(
-                    text = when {
-                        isDowngrade -> stringResource(R.string.dialog_downgrade_btn)
-                        isUpdate -> stringResource(R.string.dialog_update_btn)
-                        else -> stringResource(R.string.dialog_install_btn)
-                    },
-                    maxLines = 1,
-                    modifier = Modifier.basicMarquee(),
-                )
-            }
+                modifier = Modifier.weight(1f),
+                containerColor = if (isDowngrade) MaterialTheme.colorScheme.error else null,
+                contentColor = if (isDowngrade) MaterialTheme.colorScheme.onError else null,
+                enabled = !apkInfo.isBlocked,
+            )
         }
 
         DialogPrepareModals(

@@ -19,7 +19,8 @@ import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -124,21 +125,16 @@ fun SyncOptionsBottomSheet(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                OutlinedButton(
+                ExpressiveButton(
                     onClick = {
                         onDismiss()
                         context.startActivity(Intent(context, SyncActivity::class.java))
                     },
+                    text = stringResource(R.string.setting_sync_control_panel),
                     modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.WifiTethering,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.setting_sync_control_panel))
-                }
+                    mode = ButtonMode.Outline,
+                    icon = Icons.Rounded.WifiTethering,
+                )
             }
         }
     }

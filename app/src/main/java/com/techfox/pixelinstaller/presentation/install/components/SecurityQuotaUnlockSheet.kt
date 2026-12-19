@@ -21,11 +21,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -40,6 +38,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -50,6 +49,8 @@ import androidx.core.content.getSystemService
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingActivity
@@ -156,12 +157,12 @@ fun SecurityQuotaUnlockSheet(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    IconButton(onClick = { isEnteringKey = false }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.logs_back_cd),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = { isEnteringKey = false },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.logs_back_cd),
+                        containerColor = Color.Transparent,
+                    )
                     Text(
                         text = stringResource(R.string.quota_unlock_vt_key_title),
                         style = MaterialTheme.typography.titleLarge,
@@ -190,7 +191,7 @@ fun SecurityQuotaUnlockSheet(
                         }
                     } else null,
                     trailingIcon = {
-                        IconButton(
+                        ExpressiveIconButton(
                             onClick = {
                                 val clipboard = context.getSystemService<ClipboardManager>()
                                 val text = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()?.trim()
@@ -198,12 +199,10 @@ fun SecurityQuotaUnlockSheet(
                                     keyInput = text
                                 }
                             },
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.ContentPaste,
-                                contentDescription = stringResource(R.string.source_download_paste),
-                            )
-                        }
+                            icon = Icons.Rounded.ContentPaste,
+                            contentDescription = stringResource(R.string.source_download_paste),
+                            containerColor = Color.Transparent,
+                        )
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -233,8 +232,7 @@ fun SecurityQuotaUnlockSheet(
                         )
                     }
                 }
-                Button(
-                    enabled = trimmed.length == 64,
+                ExpressiveButton(
                     onClick = {
                         scope.launch {
                             context.dataStore.edit { p ->
@@ -244,11 +242,10 @@ fun SecurityQuotaUnlockSheet(
                             onKeySaved()
                         }
                     },
+                    text = stringResource(R.string.quota_unlock_btn_save_and_scan),
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                ) {
-                    Text(stringResource(R.string.quota_unlock_btn_save_and_scan))
-                }
+                    enabled = trimmed.length == 64,
+                )
             }
         }
     }
@@ -311,7 +308,7 @@ fun VirusTotalQuickKeyDialog(
                         }
                     } else null,
                     trailingIcon = {
-                        IconButton(
+                        ExpressiveIconButton(
                             onClick = {
                                 val clipboard = context.getSystemService<ClipboardManager>()
                                 val text = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()?.trim()
@@ -319,12 +316,10 @@ fun VirusTotalQuickKeyDialog(
                                     keyInput = text
                                 }
                             },
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.ContentPaste,
-                                contentDescription = stringResource(R.string.source_download_paste),
-                            )
-                        }
+                            icon = Icons.Rounded.ContentPaste,
+                            contentDescription = stringResource(R.string.source_download_paste),
+                            containerColor = Color.Transparent,
+                        )
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -357,8 +352,7 @@ fun VirusTotalQuickKeyDialog(
             }
         },
         confirmButton = {
-            Button(
-                enabled = trimmed.length == 64,
+            ExpressiveButton(
                 onClick = {
                     scope.launch {
                         context.dataStore.edit { p ->
@@ -368,9 +362,9 @@ fun VirusTotalQuickKeyDialog(
                         onSaved()
                     }
                 },
-            ) {
-                Text(stringResource(R.string.quota_unlock_btn_save_and_scan))
-            }
+                text = stringResource(R.string.quota_unlock_btn_save_and_scan),
+                enabled = trimmed.length == 64,
+            )
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {

@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
@@ -28,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -41,6 +41,7 @@ import com.techfox.pixelinstaller.core.billing.ProEntitlement
 import com.techfox.pixelinstaller.core.billing.ProProductType
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
 import com.techfox.pixelinstaller.presentation.pro.components.PaywallContent
@@ -94,13 +95,13 @@ fun UpgradeProBottomSheet(
                         .statusBarsPadding()
                         .padding(top = 12.dp, end = 16.dp),
                 ) {
-                    IconButton(onClick = onDismissRequest) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = onDismissRequest,
+                        icon = Icons.Rounded.Close,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                    )
                 }
             }
         }

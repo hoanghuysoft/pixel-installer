@@ -29,11 +29,8 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SupportAgent
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -48,6 +45,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
@@ -59,6 +57,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.domain.model.InstallUiStyle
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
 import com.techfox.pixelinstaller.presentation.install.InstallErrorHelper
@@ -209,7 +210,7 @@ fun DialogFailedContent(
                         }
                     }
 
-                    IconButton(
+                    ExpressiveIconButton(
                         onClick = {
                             scope.launch {
                                 val clip = ClipData.newPlainText("install-error", errorMessage)
@@ -217,18 +218,15 @@ fun DialogFailedContent(
                                 Toast.makeText(context, copiedToast, Toast.LENGTH_SHORT).show()
                             }
                         },
+                        icon = Icons.Rounded.ContentCopy,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
-                            .padding(4.dp)
-                            .size(34.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.ContentCopy,
-                            contentDescription = stringResource(R.string.dialog_failed_copy_error),
-                            tint = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.75f),
-                            modifier = Modifier.size(16.dp),
-                        )
-                    }
+                            .padding(4.dp),
+                        contentDescription = stringResource(R.string.dialog_failed_copy_error),
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.75f),
+                        size = 34.dp,
+                    )
                 }
             }
         }
@@ -236,39 +234,25 @@ fun DialogFailedContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         if (InstallErrorHelper.shouldSuggestShizuku(errorMessage)) {
-            FilledTonalButton(
+            ExpressiveButton(
                 onClick = {
                     context.startActivity(Intent(context, SettingActivity::class.java))
                 },
+                text = stringResource(R.string.install_error_suggest_shizuku_action),
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Terminal,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.install_error_suggest_shizuku_action),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
+                mode = ButtonMode.FilledTonal,
+                icon = Icons.Rounded.Terminal,
+            )
             Spacer(modifier = Modifier.height(8.dp))
         }
 
         if (onFallbackInstall != null) {
-            FilledTonalButton(
+            ExpressiveButton(
                 onClick = onFallbackInstall,
+                text = stringResource(R.string.dialog_failed_fallback_install, "Install via System Installer"),
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.dialog_failed_fallback_install, "Install via System Installer"),
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
+                mode = ButtonMode.FilledTonal,
+            )
             Spacer(modifier = Modifier.height(10.dp))
         }
 
@@ -285,28 +269,19 @@ fun DialogFailedContent(
                 ) {
                     Text(stringResource(R.string.dialog_failed_close))
                 }
-                Button(
+                ExpressiveButton(
                     onClick = onRetry,
+                    text = stringResource(R.string.dialog_failed_retry),
                     modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(12.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.dialog_failed_retry))
-                }
+                    icon = Icons.Rounded.Refresh,
+                )
             }
         } else {
-            Button(
+            ExpressiveButton(
                 onClick = onClose,
+                text = stringResource(R.string.dialog_failed_close),
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-            ) {
-                Text(stringResource(R.string.dialog_failed_close))
-            }
+            )
         }
 
         Spacer(modifier = Modifier.height(4.dp))

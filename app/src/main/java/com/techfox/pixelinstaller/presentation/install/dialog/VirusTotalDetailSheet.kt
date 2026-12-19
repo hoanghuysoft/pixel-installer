@@ -36,7 +36,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -50,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -62,6 +62,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import com.techfox.pixelinstaller.core.domain.model.Verdict
 import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.ApkInfo
@@ -163,13 +166,13 @@ fun VirusTotalDetailSheet(
                     )
                 }
 
-                IconButton(onClick = onDismiss) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onDismiss,
+                    icon = Icons.Rounded.Close,
+                    contentDescription = null,
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
 
             val report = vt.report
@@ -376,7 +379,7 @@ fun VirusTotalDetailSheet(
                             )
                         }
 
-                        IconButton(
+                        ExpressiveIconButton(
                             onClick = {
                                 val clipboard = context.getSystemService<ClipboardManager>()
                                 clipboard?.setPrimaryClip(
@@ -388,15 +391,12 @@ fun VirusTotalDetailSheet(
                                     Toast.LENGTH_SHORT
                                 ).show()
                             },
-                            modifier = Modifier.size(28.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.ContentCopy,
-                                contentDescription = stringResource(R.string.virustotal_detail_copy_sha256),
-                                modifier = Modifier.size(16.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                            icon = Icons.Rounded.ContentCopy,
+                            contentDescription = stringResource(R.string.virustotal_detail_copy_sha256),
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            size = 28.dp,
+                        )
                     }
                 }
             }
@@ -425,40 +425,25 @@ fun VirusTotalDetailSheet(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (apkInfo.sha256.isNotBlank()) {
-                            androidx.compose.material3.FilledTonalButton(
+                            ExpressiveButton(
                                 onClick = { showFpDialog = true },
+                                text = stringResource(
+                                    if (isClean && vt.report?.verdict != Verdict.RISKWARE) R.string.fn_report_button_title
+                                    else R.string.fp_dispute_button_title
+                                ),
                                 modifier = Modifier.weight(1.3f),
-                                shape = RoundedCornerShape(14.dp),
+                                mode = ButtonMode.FilledTonal,
+                                icon = Icons.Rounded.Flag,
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Flag,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(
-                                        if (isClean && vt.report?.verdict != Verdict.RISKWARE) R.string.fn_report_button_title
-                                        else R.string.fp_dispute_button_title
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-
-                        Button(
-                            onClick = onDismiss,
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(14.dp),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.virustotal_detail_close),
-                                maxLines = 1,
                             )
                         }
+
+                        ExpressiveButton(
+                            onClick = onDismiss,
+                            text = stringResource(R.string.virustotal_detail_close),
+                            modifier = Modifier.weight(1f),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                        )
                     }
                 }
             }

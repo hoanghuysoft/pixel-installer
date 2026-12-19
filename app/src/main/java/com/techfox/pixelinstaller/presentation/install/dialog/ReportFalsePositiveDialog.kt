@@ -40,10 +40,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -57,6 +55,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -68,6 +67,9 @@ import androidx.core.content.getSystemService
 import com.techfox.pixelinstaller.core.domain.model.FalsePositiveRequest
 import com.techfox.pixelinstaller.core.network.VirusDetecService
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
@@ -230,7 +232,7 @@ fun ReportFalsePositiveDialog(
                         }
 
                         if (sha256.isNotBlank()) {
-                            IconButton(
+                            ExpressiveIconButton(
                                 onClick = {
                                     val cm = context.getSystemService<ClipboardManager>()
                                     cm?.setPrimaryClip(ClipData.newPlainText("SHA-256", sha256))
@@ -240,15 +242,12 @@ fun ReportFalsePositiveDialog(
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 },
-                                modifier = Modifier.size(36.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.ContentCopy,
-                                    contentDescription = stringResource(R.string.virustotal_detail_copy_sha256),
-                                    modifier = Modifier.size(18.dp),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
+                                icon = Icons.Rounded.ContentCopy,
+                                contentDescription = stringResource(R.string.virustotal_detail_copy_sha256),
+                                containerColor = Color.Transparent,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                size = 36.dp,
+                            )
                         }
                     }
                 }
@@ -429,16 +428,15 @@ fun ReportFalsePositiveDialog(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        OutlinedButton(
+                        ExpressiveButton(
                             onClick = dismissWithAnim,
-                            enabled = !isSubmitting,
-                            shape = RoundedCornerShape(14.dp),
+                            text = stringResource(R.string.fp_btn_cancel),
                             modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp),
-                        ) {
-                            Text(stringResource(R.string.fp_btn_cancel))
-                        }
+                                .weight(1f),
+                            mode = ButtonMode.Outline,
+                            enabled = !isSubmitting,
+                            height = 48.dp,
+                        )
 
                         Button(
                             onClick = {

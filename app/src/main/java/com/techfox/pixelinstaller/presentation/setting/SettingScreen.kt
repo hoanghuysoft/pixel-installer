@@ -24,7 +24,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -199,23 +199,22 @@ private fun SettingUi(
                     )
                 },
                 actions = {
-                    IconButton(onClick = {
-                        if (searchActive) {
-                            searchQuery = ""
-                            searchActive = false
-                        } else {
-                            searchActive = true
-                        }
-                    }) {
-                        Icon(
-                            imageVector = if (searchActive) Icons.Rounded.Close
-                            else Icons.Rounded.Search,
-                            contentDescription = stringResource(
-                                if (searchActive) R.string.uninstall_search_close_cd
-                                else R.string.uninstall_search_open_cd,
-                            ),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = {
+                            if (searchActive) {
+                                searchQuery = ""
+                                searchActive = false
+                            } else {
+                                searchActive = true
+                            }
+                        },
+                        icon = if (searchActive) Icons.Rounded.Close else Icons.Rounded.Search,
+                        contentDescription = stringResource(
+                            if (searchActive) R.string.uninstall_search_close_cd
+                            else R.string.uninstall_search_open_cd,
+                        ),
+                        containerColor = Color.Transparent,
+                    )
                 },
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(

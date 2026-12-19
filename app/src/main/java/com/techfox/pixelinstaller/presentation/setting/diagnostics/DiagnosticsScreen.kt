@@ -22,14 +22,14 @@ import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
@@ -136,35 +136,35 @@ fun DiagnosticsScreen(modifier: Modifier = Modifier) {
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { (context as? Activity)?.finish() }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.back_cd),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = { (context as? Activity)?.finish() },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.back_cd),
+                        containerColor = Color.Transparent,
+                    )
                 },
                 actions = {
                     if (isDebug) {
-                        IconButton(onClick = { throw RuntimeException("Test Crash - ${System.currentTimeMillis()}") }) {
-                            Icon(
-                                imageVector = Icons.Rounded.BugReport,
-                                contentDescription = "Test Crash",
-                                tint = MaterialTheme.colorScheme.error,
-                            )
-                        }
-                    }
-                    IconButton(onClick = ::shareReport) {
-                        Icon(
-                            imageVector = Icons.Rounded.Share,
-                            contentDescription = stringResource(R.string.diagnostics_share),
+                        ExpressiveIconButton(
+                            onClick = { throw RuntimeException("Test Crash - ${System.currentTimeMillis()}") },
+                            icon = Icons.Rounded.BugReport,
+                            contentDescription = "Test Crash",
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.error,
                         )
                     }
-                    IconButton(onClick = ::copyCurrentTab) {
-                        Icon(
-                            imageVector = Icons.Rounded.ContentCopy,
-                            contentDescription = stringResource(R.string.diagnostics_copy),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = ::shareReport,
+                        icon = Icons.Rounded.Share,
+                        contentDescription = stringResource(R.string.diagnostics_share),
+                        containerColor = Color.Transparent,
+                    )
+                    ExpressiveIconButton(
+                        onClick = ::copyCurrentTab,
+                        icon = Icons.Rounded.ContentCopy,
+                        contentDescription = stringResource(R.string.diagnostics_copy),
+                        containerColor = Color.Transparent,
+                    )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
@@ -298,16 +298,15 @@ fun DiagnosticsScreen(modifier: Modifier = Modifier) {
                 )
             },
             confirmButton = {
-                Button(
+                ExpressiveButton(
                     onClick = {
                         Diagnostics.clearCrashLogs(context)
                         crashText = "No crash logs"
                         showClearDialog = false
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                    ),
-                ) { Text(stringResource(R.string.diagnostics_clear)) }
+                    text = stringResource(R.string.diagnostics_clear),
+                    containerColor = MaterialTheme.colorScheme.error,
+                )
             },
             dismissButton = {
                 TextButton(onClick = { showClearDialog = false }) {

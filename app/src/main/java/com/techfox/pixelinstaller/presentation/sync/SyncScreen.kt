@@ -28,8 +28,6 @@ import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -63,6 +61,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.presentation.adaptive.LocalAdaptiveLayoutInfo
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.install.components.PackageDropZone
 import com.techfox.pixelinstaller.presentation.pro.UpgradeProBottomSheet
@@ -311,27 +310,27 @@ fun SyncScreen(
                     containerColor = Color.Transparent,
                 ),
                 navigationIcon = {
-                    IconButton(onClick = { (context as? android.app.Activity)?.finish() }) {
-                        Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.back_cd),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = { (context as? android.app.Activity)?.finish() },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.back_cd),
+                        containerColor = Color.Transparent,
+                    )
                 },
                 actions = {
-                    IconButton(onClick = { showHelpSheet = true }) {
-                        Icon(
-                            Icons.AutoMirrored.Rounded.HelpOutline,
-                            contentDescription = stringResource(R.string.sync_send_how_it_works),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = { showHelpSheet = true },
+                        icon = Icons.AutoMirrored.Rounded.HelpOutline,
+                        contentDescription = stringResource(R.string.sync_send_how_it_works),
+                        containerColor = Color.Transparent,
+                    )
                     if (selectedMode == MODE_LAN) {
-                        IconButton(onClick = { showSettingsSheet = true }) {
-                            Icon(
-                                Icons.Rounded.Tune,
-                                contentDescription = stringResource(R.string.sync_server_settings),
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { showSettingsSheet = true },
+                            icon = Icons.Rounded.Tune,
+                            contentDescription = stringResource(R.string.sync_server_settings),
+                            containerColor = Color.Transparent,
+                        )
                     }
                 },
             )

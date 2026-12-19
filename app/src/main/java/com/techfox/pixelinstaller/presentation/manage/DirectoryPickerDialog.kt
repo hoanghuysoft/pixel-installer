@@ -23,7 +23,6 @@ import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -35,11 +34,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import java.io.File
 
 /**
@@ -101,9 +102,12 @@ fun DirectoryPickerDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (canGoUp) {
-                    IconButton(onClick = { current.parentFile?.let { current = it } }) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.cancel))
-                    }
+                    ExpressiveIconButton(
+                        onClick = { current.parentFile?.let { current = it } },
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.cancel),
+                        containerColor = Color.Transparent,
+                    )
                 }
                 Text(
                     text = current.name.ifBlank { "/" },
@@ -112,9 +116,12 @@ fun DirectoryPickerDialog(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = { showNewFolder = true }) {
-                    Icon(Icons.Rounded.CreateNewFolder, contentDescription = stringResource(R.string.dir_picker_new_folder))
-                }
+                ExpressiveIconButton(
+                    onClick = { showNewFolder = true },
+                    icon = Icons.Rounded.CreateNewFolder,
+                    contentDescription = stringResource(R.string.dir_picker_new_folder),
+                    containerColor = Color.Transparent,
+                )
             }
         },
         text = {

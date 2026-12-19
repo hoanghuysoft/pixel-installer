@@ -17,13 +17,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Storefront
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -111,13 +111,12 @@ fun PackageNamePickerDialog(
                 placeholder = { Text("com.android.vending") },
                 trailingIcon = {
                     if (text.isNotEmpty()) {
-                        IconButton(onClick = { text = "" }) {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { text = "" },
+                            icon = Icons.Rounded.Close,
+                            contentDescription = null,
+                            containerColor = Color.Transparent,
+                        )
                     }
                 },
             )
@@ -200,23 +199,17 @@ fun PackageNamePickerDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                OutlinedButton(
+                ExpressiveButton(
                     onClick = onDismiss,
+                    text = stringResource(R.string.cancel),
                     modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
-                Button(
+                    mode = ButtonMode.Outline,
+                )
+                ExpressiveButton(
                     onClick = { onConfirm(text.trim()) },
+                    text = stringResource(android.R.string.ok),
                     modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Text(
-                        text = stringResource(android.R.string.ok),
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
+                )
             }
         }
     }

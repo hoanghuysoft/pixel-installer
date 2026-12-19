@@ -34,11 +34,9 @@ import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -57,6 +55,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.TrackerInfo
@@ -131,17 +131,14 @@ fun TrackersDetailSheet(
                         )
                     }
 
-                    IconButton(
+                    ExpressiveIconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.size(36.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = stringResource(R.string.cancel),
-                            modifier = Modifier.size(20.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                        icon = Icons.Rounded.Close,
+                        contentDescription = stringResource(R.string.cancel),
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        size = 36.dp,
+                    )
                 }
 
                 // Category Summary Chips (if multiple categories)
@@ -288,13 +285,11 @@ fun TrackersDetailSheet(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Bottom Action
-                Button(
+                ExpressiveButton(
                     onClick = onDismiss,
+                    text = stringResource(android.R.string.ok),
                     modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Text(stringResource(android.R.string.ok))
-                }
+                )
             }
     }
 }

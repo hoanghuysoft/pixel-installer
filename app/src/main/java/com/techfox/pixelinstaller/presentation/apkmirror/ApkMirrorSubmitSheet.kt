@@ -24,10 +24,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkFileWithHash
@@ -317,12 +319,12 @@ fun ApkMirrorSubmitSheet(
                 androidx.compose.foundation.layout.Box(modifier = Modifier.weight(1f)) {
                     ApkMirrorSheetHeader(target = target)
                 }
-                androidx.compose.material3.IconButton(onClick = { showHistorySheet = true }) {
-                    androidx.compose.material3.Icon(
-                        imageVector = Icons.Rounded.History,
-                        contentDescription = androidx.compose.ui.res.stringResource(com.techfox.pixelinstaller.core.R.string.apkmirror_history_title),
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = { showHistorySheet = true },
+                    icon = Icons.Rounded.History,
+                    contentDescription = androidx.compose.ui.res.stringResource(com.techfox.pixelinstaller.core.R.string.apkmirror_history_title),
+                    containerColor = Color.Transparent,
+                )
             }
             Spacer(Modifier.height(16.dp))
 

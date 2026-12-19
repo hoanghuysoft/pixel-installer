@@ -2,6 +2,8 @@ package com.techfox.pixelinstaller.presentation.install
 
 import android.graphics.BitmapFactory
 import android.widget.Toast
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import timber.log.Timber
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
@@ -12,11 +14,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -25,7 +25,6 @@ import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -211,7 +210,7 @@ internal fun HistoryCard(
                 // Quick Launch button / Status
                 val launchIntent = if (entry.success) context.packageManager.getLaunchIntentForPackage(entry.packageName) else null
                 if (launchIntent != null) {
-                    IconButton(
+                    ExpressiveIconButton(
                         onClick = {
                             runCatching {
                                 context.startActivity(launchIntent)
@@ -224,15 +223,12 @@ internal fun HistoryCard(
                                 ).show()
                             }
                         },
-                        modifier = Modifier.size(36.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                            contentDescription = "Open App",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp),
-                        )
-                    }
+                        icon = Icons.AutoMirrored.Rounded.OpenInNew,
+                        contentDescription = "Open App",
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.primary,
+                        size = 36.dp,
+                    )
                 } else {
                     Icon(
                         imageVector = if (entry.success) Icons.Rounded.CheckCircle else Icons.Rounded.Error,

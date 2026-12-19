@@ -10,6 +10,8 @@ import android.os.Environment
 import android.os.Process
 import android.provider.Settings
 import android.widget.Toast
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.util.PermissionSettingsHelper
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -41,7 +43,6 @@ import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -370,25 +371,21 @@ private fun PermissionRow(
             
             if (!item.granted) {
                 Spacer(Modifier.height(16.dp))
-                FilledTonalButton(
+                ExpressiveButton(
                     onClick = onGrant,
-                    shape = RoundedCornerShape(12.dp),
+                    text = stringResource(
+                        if (item.kind == PermKind.Notifications &&
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        ) {
+                            R.string.permissions_grant
+                        } else {
+                            R.string.permissions_open_settings
+                        }
+                    ),
                     modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(vertical = 12.dp)
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (item.kind == PermKind.Notifications &&
-                                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                            ) {
-                                R.string.permissions_grant
-                            } else {
-                                R.string.permissions_open_settings
-                            }
-                        ),
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                }
+                    mode = ButtonMode.FilledTonal,
+                    contentPadding = PaddingValues(vertical = 12.dp),
+                )
             } else {
                 Spacer(Modifier.height(12.dp))
                 Row(

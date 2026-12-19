@@ -27,7 +27,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -40,12 +39,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.copyToClipboard
 import com.techfox.pixelinstaller.R
 
@@ -113,9 +114,13 @@ internal fun InspectorComponentsTab(
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) {
-                        Icon(Icons.Rounded.Close, contentDescription = null)
-                    }
+                    ExpressiveIconButton(
+                        onClick = { query = "" },
+                        icon = Icons.Rounded.Close,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             },
             singleLine = true,
@@ -293,13 +298,13 @@ private fun ComponentCard(
             }
 
             if (item.type == ComponentType.Activity && item.enabled && (item.exported || privilegedReady)) {
-                IconButton(onClick = onLaunch) {
-                    Icon(
-                        Icons.AutoMirrored.Rounded.Launch,
-                        contentDescription = stringResource(R.string.inspector_launch_activity_cd),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onLaunch,
+                    icon = Icons.AutoMirrored.Rounded.Launch,
+                    contentDescription = stringResource(R.string.inspector_launch_activity_cd),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.primary,
+                )
             }
 
             if (privilegedReady) {

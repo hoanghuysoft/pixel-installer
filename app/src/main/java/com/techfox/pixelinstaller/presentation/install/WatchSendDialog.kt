@@ -13,7 +13,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -33,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.ui.theme.PixelInstallerTheme
 
 @Composable
@@ -65,12 +65,13 @@ fun WatchSendDialog(
         confirmButton = {
             when {
                 state is WatchSendState.ConfirmNotWatchApp ->
-                    Button(onClick = onConfirmSend) {
-                        Text(stringResource(R.string.watch_send_anyway))
-                    }
+                    ExpressiveButton(
+                        onClick = onConfirmSend,
+                        text = stringResource(R.string.watch_send_anyway),
+                    )
 
                 state.isTerminal() ->
-                    Button(onClick = onDismiss) { Text(stringResource(android.R.string.ok)) }
+                    ExpressiveButton(onClick = onDismiss, text = stringResource(android.R.string.ok))
             }
         },
         dismissButton = {

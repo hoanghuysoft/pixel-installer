@@ -9,16 +9,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +23,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import androidx.compose.ui.Alignment
@@ -61,19 +62,19 @@ internal fun SheetHeader(scanState: ScanState, onRescan: () -> Unit, onDismiss: 
             }
         }
         if (scanState is ScanState.Ready) {
-            IconButton(onClick = onRescan) {
-                Icon(
-                    imageVector = Icons.Rounded.Refresh,
-                    contentDescription = stringResource(R.string.find_auto_rescan),
-                )
-            }
-        }
-        IconButton(onClick = onDismiss) {
-            Icon(
-                imageVector = Icons.Rounded.Close,
-                contentDescription = stringResource(R.string.cancel),
+            ExpressiveIconButton(
+                onClick = onRescan,
+                icon = Icons.Rounded.Refresh,
+                contentDescription = stringResource(R.string.find_auto_rescan),
+                containerColor = Color.Transparent,
             )
         }
+        ExpressiveIconButton(
+            onClick = onDismiss,
+            icon = Icons.Rounded.Close,
+            contentDescription = stringResource(R.string.cancel),
+            containerColor = Color.Transparent,
+        )
     }
 }
 
@@ -105,12 +106,11 @@ internal fun PermissionBody(onGrant: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
-        OutlinedButton(
+        ExpressiveButton(
             onClick = onGrant,
-            shape = RoundedCornerShape(16.dp),
-        ) {
-            Text(stringResource(R.string.find_auto_grant))
-        }
+            text = stringResource(R.string.find_auto_grant),
+            mode = ButtonMode.Outline,
+        )
     }
 }
 

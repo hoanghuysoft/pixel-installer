@@ -24,7 +24,6 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
@@ -39,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -46,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.install.ActiveDownloadItem
 import com.techfox.pixelinstaller.presentation.install.ActiveDownloadStatus
 import com.techfox.pixelinstaller.presentation.install.DownloadPartProgress
@@ -137,31 +138,31 @@ internal fun ActiveDownloadCard(
                 }
 
                 if (item.status == ActiveDownloadStatus.DOWNLOADING && onPause != null) {
-                    IconButton(onClick = onPause, modifier = Modifier.size(34.dp)) {
-                        Icon(
-                            imageVector = Icons.Rounded.Pause,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = onPause,
+                        icon = Icons.Rounded.Pause,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                        size = 34.dp,
+                    )
                 } else if (item.status == ActiveDownloadStatus.PAUSED && onResume != null) {
-                    IconButton(onClick = onResume, modifier = Modifier.size(34.dp)) {
-                        Icon(
-                            imageVector = Icons.Rounded.PlayArrow,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                }
-
-                IconButton(onClick = onCancel, modifier = Modifier.size(34.dp)) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = stringResource(R.string.remote_download_cancel),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp),
+                    ExpressiveIconButton(
+                        onClick = onResume,
+                        icon = Icons.Rounded.PlayArrow,
+                        contentDescription = null,
+                        containerColor = Color.Transparent,
+                        size = 34.dp,
                     )
                 }
+
+                ExpressiveIconButton(
+                    onClick = onCancel,
+                    icon = Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.remote_download_cancel),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    size = 34.dp,
+                )
             }
 
             // ── Segmented or Linear Horizontal Progress Bar ──

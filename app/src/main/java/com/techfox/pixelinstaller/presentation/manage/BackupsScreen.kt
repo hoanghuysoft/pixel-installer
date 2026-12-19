@@ -44,7 +44,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -77,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.manage.components.BackupsSettingsSheet
 import com.techfox.pixelinstaller.presentation.manage.util.BackupVersionStatus
@@ -114,12 +114,12 @@ fun BackupsScreen(
                     Column {
                         Text(stringResource(R.string.screen_title_backups))
                         if (uiState.oldBackupsCount > 0) {
-                        IconButton(onClick = { pendingCleanOld = true }) {
-                            Icon(
-                                imageVector = Icons.Rounded.CleaningServices,
-                                contentDescription = stringResource(R.string.backup_clean_old_cd),
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { pendingCleanOld = true },
+                            icon = Icons.Rounded.CleaningServices,
+                            contentDescription = stringResource(R.string.backup_clean_old_cd),
+                            containerColor = Color.Transparent,
+                        )
                     }
                     if (uiState.files.isNotEmpty()) {
                             Text(
@@ -135,21 +135,23 @@ fun BackupsScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.cancel),
-                        )
-                    }
+                    ExpressiveIconButton(
+                        onClick = onBack,
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.cancel),
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 },
                 actions = {
-                    IconButton(onClick = { showSettings = true }) {
-                        Icon(
-                            imageVector = Icons.Rounded.Settings,
-                            contentDescription = "Extraction Settings",
-                        )
-                    }
-                    IconButton(
+                    ExpressiveIconButton(
+                        onClick = { showSettings = true },
+                        icon = Icons.Rounded.Settings,
+                        contentDescription = "Extraction Settings",
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    ExpressiveIconButton(
                         onClick = {
                             openContainingFolder(
                                 context = context,
@@ -157,27 +159,28 @@ fun BackupsScreen(
                                 fallbackDir = viewModel.backupsDir,
                             )
                         },
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.FolderOpen,
-                            contentDescription = stringResource(R.string.backup_action_open_folder),
+                        icon = Icons.Rounded.FolderOpen,
+                        contentDescription = stringResource(R.string.backup_action_open_folder),
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (uiState.oldBackupsCount > 0) {
+                        ExpressiveIconButton(
+                            onClick = { pendingCleanOld = true },
+                            icon = Icons.Rounded.CleaningServices,
+                            contentDescription = stringResource(R.string.backup_clean_old_cd),
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (uiState.oldBackupsCount > 0) {
-                        IconButton(onClick = { pendingCleanOld = true }) {
-                            Icon(
-                                imageVector = Icons.Rounded.CleaningServices,
-                                contentDescription = stringResource(R.string.backup_clean_old_cd),
-                            )
-                        }
-                    }
                     if (uiState.files.isNotEmpty()) {
-                        IconButton(onClick = { pendingDeleteAll = true }) {
-                            Icon(
-                                imageVector = Icons.Rounded.DeleteSweep,
-                                contentDescription = stringResource(R.string.backup_action_delete_all),
-                            )
-                        }
+                        ExpressiveIconButton(
+                            onClick = { pendingDeleteAll = true },
+                            icon = Icons.Rounded.DeleteSweep,
+                            contentDescription = stringResource(R.string.backup_action_delete_all),
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 },
             )
@@ -379,24 +382,24 @@ private fun BackupRow(
         },
         trailingContent = {
             androidx.compose.foundation.layout.Row {
-                IconButton(onClick = onInstall) {
-                    Icon(
-                        imageVector = Icons.Rounded.InstallMobile,
-                        contentDescription = stringResource(R.string.backup_action_install),
-                    )
-                }
-                IconButton(onClick = onShare) {
-                    Icon(
-                        imageVector = Icons.Rounded.Share,
-                        contentDescription = stringResource(R.string.backup_action_share),
-                    )
-                }
-                IconButton(onClick = onDelete) {
-                    Icon(
-                        imageVector = Icons.Rounded.Delete,
-                        contentDescription = stringResource(R.string.backup_action_delete),
-                    )
-                }
+                ExpressiveIconButton(
+                    onClick = onInstall,
+                    icon = Icons.Rounded.InstallMobile,
+                    contentDescription = stringResource(R.string.backup_action_install),
+                    containerColor = Color.Transparent,
+                )
+                ExpressiveIconButton(
+                    onClick = onShare,
+                    icon = Icons.Rounded.Share,
+                    contentDescription = stringResource(R.string.backup_action_share),
+                    containerColor = Color.Transparent,
+                )
+                ExpressiveIconButton(
+                    onClick = onDelete,
+                    icon = Icons.Rounded.Delete,
+                    contentDescription = stringResource(R.string.backup_action_delete),
+                    containerColor = Color.Transparent,
+                )
             }
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
