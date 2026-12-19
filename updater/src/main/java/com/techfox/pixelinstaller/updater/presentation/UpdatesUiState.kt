@@ -88,33 +88,36 @@ data class UpdatesUiState(
             .distinct()
             .sortedBy { it.lowercase() }
 
-    val filteredApps: List<TrackedApp>
-        get() {
-            val base = trackedApps.filter { app ->
-                val matchesSearch = searchQuery.isBlank() ||
-                    app.appName.contains(searchQuery, ignoreCase = true) ||
-                    app.packageName.contains(searchQuery, ignoreCase = true)
+    /** Filtered list for one tab's category, so each pager page shows its own list. */
+    fun filteredAppsFor(category: String?): List<TrackedApp> {
+        val base = trackedApps.filter { app ->
+            val matchesSearch = searchQuery.isBlank() ||
+                app.appName.contains(searchQuery, ignoreCase = true) ||
+                app.packageName.contains(searchQuery, ignoreCase = true)
 
-                val matchesCategory = when (selectedCategory) {
-                    null -> true
-                    CATEGORY_INSTALLED -> app.isInstalled
-                    CATEGORY_UPDATES -> app.hasUpdate
-                    else -> app.category?.equals(selectedCategory, ignoreCase = true) == true
-                }
-
-                matchesSearch && matchesCategory
+            val matchesCategory = when (category) {
+                null -> true
+                CATEGORY_INSTALLED -> app.isInstalled
+                CATEGORY_UPDATES -> app.hasUpdate
+                else -> app.category?.equals(category, ignoreCase = true) == true
             }
 
-            return when (sortOption) {
-                AppSortOption.NAME_ASC -> base.sortedBy { it.appName.lowercase() }
-                AppSortOption.NAME_DESC -> base.sortedByDescending { it.appName.lowercase() }
-                AppSortOption.UPDATES_FIRST -> base.sortedWith(
-                    compareByDescending<TrackedApp> { it.hasUpdate }
-                        .thenBy { it.appName.lowercase() }
-                )
-                AppSortOption.LAST_CHECKED -> base.sortedByDescending { it.lastCheckedAt }
-            }
+            matchesSearch && matchesCategory
         }
+
+        return when (sortOption) {
+            AppSortOption.NAME_ASC -> base.sortedBy { it.appName.lowercase() }
+            AppSortOption.NAME_DESC -> base.sortedByDescending { it.appName.lowercase() }
+            AppSortOption.UPDATES_FIRST -> base.sortedWith(
+                compareByDescending<TrackedApp> { it.hasUpdate }
+                    .thenBy { it.appName.lowercase() }
+            )
+            AppSortOption.LAST_CHECKED -> base.sortedByDescending { it.lastCheckedAt }
+        }
+    }
+
+    val filteredApps: List<TrackedApp>
+        get() = filteredAppsFor(selectedCategory)
 
     companion object {
         const val CATEGORY_INSTALLED = "__INSTALLED_ONLY__"

@@ -4,11 +4,15 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -23,7 +27,9 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -47,6 +53,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -60,12 +67,12 @@ import com.techfox.pixelinstaller.core.presentation.adaptive.AdaptiveTwoPane
 import com.techfox.pixelinstaller.core.presentation.adaptive.LocalAdaptiveLayoutInfo
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.core.ui.component.EmptyStateView
+import com.techfox.pixelinstaller.core.ui.component.PrimaryTextTabs
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
 import com.techfox.pixelinstaller.updater.presentation.component.CommunityRadarSection
 import com.techfox.pixelinstaller.updater.presentation.component.TrackedAppCard
 import com.techfox.pixelinstaller.updater.presentation.component.UpdaterSearchBar
-import com.techfox.pixelinstaller.updater.presentation.component.UpdatesFilterBar
 import com.techfox.pixelinstaller.updater.presentation.component.UpdatesSkeleton
 import com.techfox.pixelinstaller.updater.presentation.component.UpdatesTopAppBar
 import com.techfox.pixelinstaller.updater.presentation.dialog.AppFilePickerDialog
@@ -228,109 +235,103 @@ fun UpdatesScreen(
                             focusRequester = searchFocusRequester,
                         )
 
-                        UpdatesFilterBar(
-                            uiState = uiState,
-                            onCategorySelected = viewModel::onCategorySelected,
-                        )
+                        CheckingProgress(uiState = uiState)
 
-                        val showRadar = uiState.searchQuery.isBlank() &&
-                            (uiState.selectedCategory == null || uiState.selectedCategory == UpdatesUiState.CATEGORY_UPDATES) &&
-                            (uiState.totalSideloadedCount > 0 || uiState.radarUpdates.isNotEmpty() || uiState.isScanningRadar)
+                        val allLabel = stringResource(R.string.updates_filter_all)
+                        val installedLabel = stringResource(R.string.updates_filter_installed)
+                        val updatesLabel = stringResource(R.string.updates_filter_updates)
+                        val tabTitles = remember(allLabel, installedLabel, updatesLabel, uiState.installedCount, uiState.updateCount, uiState.categories) {
+                            buildList {
+                                add(allLabel)
+                                add(if (uiState.installedCount > 0) "$installedLabel (${uiState.installedCount})" else installedLabel)
+                                add(if (uiState.updateCount > 0) "$updatesLabel (${uiState.updateCount})" else updatesLabel)
+                                addAll(uiState.categories)
+                            }
+                        }
+                        val tabValues = remember(uiState.categories) {
+                            buildList<String?> {
+                                add(null)
+                                add(UpdatesUiState.CATEGORY_INSTALLED)
+                                add(UpdatesUiState.CATEGORY_UPDATES)
+                                addAll(uiState.categories)
+                            }
+                        }
+                        val selectedTabIndex = tabValues.indexOf(uiState.selectedCategory).takeIf { it >= 0 } ?: 0
 
                         if (uiState.isLoading) {
                             UpdatesSkeleton()
-                        } else if (uiState.trackedApps.isEmpty() && !showRadar) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(Spacing.XXL),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                EmptyStateView(
-                                    icon = Icons.Rounded.CloudDownload,
-                                    title = stringResource(R.string.updates_no_apps_title),
-                                    subtitle = stringResource(R.string.updates_no_apps_subtitle),
-                                    actionLabel = stringResource(R.string.updates_track_first_app),
-                                    onAction = onNavigateToAddApp,
-                                    illustrationRes = com.techfox.pixelinstaller.core.R.drawable.mascot_updates,
-                                )
-                            }
-                        } else if (uiState.trackedApps.isNotEmpty() && uiState.filteredApps.isEmpty() && !showRadar) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(Spacing.XXL),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                EmptyStateView(
-                                    icon = Icons.Rounded.SearchOff,
-                                    title = stringResource(R.string.updates_no_results_title),
-                                    subtitle = if (uiState.searchQuery.isNotBlank()) {
-                                        stringResource(R.string.updates_no_results_subtitle, uiState.searchQuery)
-                                    } else {
-                                        stringResource(R.string.updates_no_apps_subtitle)
-                                    },
+                        } else if (uiState.trackedApps.isEmpty()) {
+                            val showRadar = showRadarFor(uiState, null)
+                            if (!showRadar) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(Spacing.XXL),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    EmptyStateView(
+                                        icon = Icons.Rounded.CloudDownload,
+                                        title = stringResource(R.string.updates_no_apps_title),
+                                        subtitle = stringResource(R.string.updates_no_apps_subtitle),
+                                        actionLabel = stringResource(R.string.updates_track_first_app),
+                                        onAction = onNavigateToAddApp,
+                                        illustrationRes = com.techfox.pixelinstaller.core.R.drawable.mascot_updates,
+                                    )
+                                }
+                            } else {
+                                UpdatesAppList(
+                                    apps = emptyList(),
+                                    showRadar = true,
+                                    showEmptyTrackedItem = true,
+                                    uiState = uiState,
+                                    useTwoPane = useTwoPane,
+                                    onNavigateToAddApp = onNavigateToAddApp,
+                                    onEditCategoryClick = { appToEditCategory = it },
+                                    onFilePickerClick = { appForFilePicker = it },
+                                    viewModel = viewModel,
                                 )
                             }
                         } else {
-                            LazyColumn(
-                                modifier = Modifier.fillMaxSize(),
-                                contentPadding = PaddingValues(
-                                    start = Spacing.L,
-                                    end = Spacing.L,
-                                    top = Spacing.M,
-                                    bottom = 100.dp,
-                                ),
-                                verticalArrangement = Arrangement.spacedBy(Spacing.M),
-                            ) {
-                                if (showRadar) {
-                                    item(key = "__community_radar_section__") {
-                                        CommunityRadarSection(
-                                            updates = uiState.radarUpdates,
-                                            totalSideloadedCount = uiState.totalSideloadedCount,
-                                            checkedSideloadedCount = uiState.checkedSideloadedCount,
-                                            isScanning = uiState.isScanningRadar,
-                                            hasScanned = uiState.hasScannedRadar,
-                                            hasProAccess = uiState.hasRadarProAccess,
-                                            onScanClick = { viewModel.scanCommunityRadar() },
-                                        )
-                                    }
-                                }
-
-                                if (uiState.trackedApps.isEmpty()) {
-                                    item(key = "__empty_tracked_apps__") {
+                            PrimaryTextTabs(
+                                titles = tabTitles,
+                                selectedTabIndex = selectedTabIndex,
+                                onTabSelected = { index ->
+                                    viewModel.onCategorySelected(tabValues.getOrNull(index))
+                                },
+                                modifier = Modifier.weight(1f),
+                            ) { page ->
+                                val category = tabValues.getOrNull(page)
+                                val apps = uiState.filteredAppsFor(category)
+                                val showRadar = showRadarFor(uiState, category)
+                                if (apps.isEmpty() && !showRadar) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .padding(Spacing.XXL),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
                                         EmptyStateView(
-                                            icon = Icons.Rounded.CloudDownload,
-                                            title = stringResource(R.string.updates_no_apps_title),
-                                            subtitle = stringResource(R.string.updates_no_apps_subtitle),
-                                            actionLabel = stringResource(R.string.updates_track_first_app),
-                                            onAction = onNavigateToAddApp,
+                                            icon = Icons.Rounded.SearchOff,
+                                            title = stringResource(R.string.updates_no_results_title),
+                                            subtitle = if (uiState.searchQuery.isNotBlank()) {
+                                                stringResource(R.string.updates_no_results_subtitle, uiState.searchQuery)
+                                            } else {
+                                                stringResource(R.string.updates_no_apps_subtitle)
+                                            },
                                         )
                                     }
                                 } else {
-                                    items(
-                                        items = uiState.filteredApps,
-                                        key = { it.packageName },
-                                    ) { app ->
-                                        TrackedAppCard(
-                                            app = app,
-                                            downloadInfo = uiState.downloadProgressMap[app.packageName],
-                                            isChecking = uiState.checkingPackageNames.contains(app.packageName),
-                                            isSelected = useTwoPane && uiState.selectedAppForDetail?.packageName == app.packageName,
-                                            onClick = { viewModel.selectAppForDetail(app) },
-                                            onUpdateClick = {
-                                                if (app.availableAssets.size > 1) {
-                                                    appForFilePicker = app
-                                                } else {
-                                                    viewModel.downloadAndInstall(context, app)
-                                                }
-                                            },
-                                            onCancelDownloadClick = { viewModel.cancelDownload(app.packageName) },
-                                            onCheckClick = { viewModel.checkSingleUpdate(app.packageName) },
-                                            onDeleteClick = { viewModel.removeTrackedApp(app.packageName) },
-                                            onEditCategoryClick = { appToEditCategory = app },
-                                        )
-                                    }
+                                    UpdatesAppList(
+                                        apps = apps,
+                                        showRadar = showRadar,
+                                        showEmptyTrackedItem = false,
+                                        uiState = uiState,
+                                        useTwoPane = useTwoPane,
+                                        onNavigateToAddApp = onNavigateToAddApp,
+                                        onEditCategoryClick = { appToEditCategory = it },
+                                        onFilePickerClick = { appForFilePicker = it },
+                                        viewModel = viewModel,
+                                    )
                                 }
                             }
                         }
@@ -466,5 +467,120 @@ fun UpdatesScreen(
                 viewModel.saveSourceTokens(gh, gl, cb)
             },
         )
+    }
+}
+
+private fun showRadarFor(uiState: UpdatesUiState, category: String?): Boolean =
+    uiState.searchQuery.isBlank() &&
+        (category == null || category == UpdatesUiState.CATEGORY_UPDATES) &&
+        (uiState.totalSideloadedCount > 0 || uiState.radarUpdates.isNotEmpty() || uiState.isScanningRadar)
+
+@Composable
+private fun CheckingProgress(
+    uiState: UpdatesUiState,
+    modifier: Modifier = Modifier,
+) {
+    if (uiState.isChecking && uiState.checkingProgress != null) {
+        val (current, total) = uiState.checkingProgress
+        val progress = if (total > 0) current.toFloat() / total.toFloat() else 0f
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.L, vertical = Spacing.XS),
+        ) {
+            Text(
+                text = stringResource(R.string.updates_checking_progress, current, total),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Spacer(modifier = Modifier.height(Spacing.XS))
+            val animatedProgress by animateFloatAsState(
+                targetValue = progress.coerceIn(0f, 1f),
+                animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                label = "CheckingProgress",
+            )
+            LinearProgressIndicator(
+                progress = { animatedProgress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(4.dp)
+                    .clip(MaterialTheme.shapes.small),
+            )
+        }
+    }
+}
+
+@Composable
+private fun UpdatesAppList(
+    apps: List<TrackedApp>,
+    showRadar: Boolean,
+    showEmptyTrackedItem: Boolean,
+    uiState: UpdatesUiState,
+    useTwoPane: Boolean,
+    onNavigateToAddApp: () -> Unit,
+    onEditCategoryClick: (TrackedApp) -> Unit,
+    onFilePickerClick: (TrackedApp) -> Unit,
+    viewModel: UpdatesViewModel,
+) {
+    val context = LocalContext.current
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = Spacing.L,
+            end = Spacing.L,
+            top = Spacing.M,
+            bottom = 100.dp,
+        ),
+        verticalArrangement = Arrangement.spacedBy(Spacing.M),
+    ) {
+        if (showRadar) {
+            item(key = "__community_radar_section__") {
+                CommunityRadarSection(
+                    updates = uiState.radarUpdates,
+                    totalSideloadedCount = uiState.totalSideloadedCount,
+                    checkedSideloadedCount = uiState.checkedSideloadedCount,
+                    isScanning = uiState.isScanningRadar,
+                    hasScanned = uiState.hasScannedRadar,
+                    hasProAccess = uiState.hasRadarProAccess,
+                    onScanClick = { viewModel.scanCommunityRadar() },
+                )
+            }
+        }
+
+        if (showEmptyTrackedItem) {
+            item(key = "__empty_tracked_apps__") {
+                EmptyStateView(
+                    icon = Icons.Rounded.CloudDownload,
+                    title = stringResource(R.string.updates_no_apps_title),
+                    subtitle = stringResource(R.string.updates_no_apps_subtitle),
+                    actionLabel = stringResource(R.string.updates_track_first_app),
+                    onAction = onNavigateToAddApp,
+                )
+            }
+        } else {
+            items(
+                items = apps,
+                key = { it.packageName },
+            ) { app ->
+                TrackedAppCard(
+                    app = app,
+                    downloadInfo = uiState.downloadProgressMap[app.packageName],
+                    isChecking = uiState.checkingPackageNames.contains(app.packageName),
+                    isSelected = useTwoPane && uiState.selectedAppForDetail?.packageName == app.packageName,
+                    onClick = { viewModel.selectAppForDetail(app) },
+                    onUpdateClick = {
+                        if (app.availableAssets.size > 1) {
+                            onFilePickerClick(app)
+                        } else {
+                            viewModel.downloadAndInstall(context, app)
+                        }
+                    },
+                    onCancelDownloadClick = { viewModel.cancelDownload(app.packageName) },
+                    onCheckClick = { viewModel.checkSingleUpdate(app.packageName) },
+                    onDeleteClick = { viewModel.removeTrackedApp(app.packageName) },
+                    onEditCategoryClick = { onEditCategoryClick(app) },
+                )
+            }
+        }
     }
 }
