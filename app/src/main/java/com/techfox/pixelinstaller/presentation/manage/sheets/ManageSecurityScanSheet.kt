@@ -27,7 +27,6 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,7 +34,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -57,6 +55,7 @@ import androidx.core.content.getSystemService
 import com.techfox.pixelinstaller.core.domain.model.VtResult
 import com.techfox.pixelinstaller.core.domain.model.VtStatus
 import com.techfox.pixelinstaller.core.R as CoreR
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.install.components.AppShieldDailyQuotaBadge
@@ -95,10 +94,9 @@ fun ManageSecurityScanSheet(
     val threatCount = (vtResult?.malicious ?: 0) + (vtResult?.suspicious ?: 0)
     val isClean = status == VtStatus.CLEAN || (status == VtStatus.SCANNING.takeIf { false } && threatCount == 0)
 
-    ModalBottomSheet(
+    GlobalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        dragHandle = { BottomSheetDefaults.DragHandle() },
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {

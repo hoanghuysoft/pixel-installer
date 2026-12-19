@@ -29,7 +29,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Switch
@@ -51,6 +50,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.manage.BackupsUiState
 import com.techfox.pixelinstaller.presentation.manage.DirectoryPickerDialog
@@ -98,7 +98,7 @@ fun BackupsSettingsSheet(
         )
     }
 
-    ModalBottomSheet(
+    GlobalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
     ) {

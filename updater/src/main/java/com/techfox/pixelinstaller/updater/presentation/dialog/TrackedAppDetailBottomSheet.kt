@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.core.ui.component.verticalScrollbar
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.updater.presentation.component.ReleaseNotesMarkdown
@@ -42,7 +43,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -81,7 +81,7 @@ fun TrackedAppDetailBottomSheet(
     onCheckUpdate: (TrackedApp) -> Unit,
     onDownloadAndInstall: (TrackedApp) -> Unit,
 ) {
-    ModalBottomSheet(
+    GlobalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface,

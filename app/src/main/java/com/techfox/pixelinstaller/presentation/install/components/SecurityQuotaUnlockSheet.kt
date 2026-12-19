@@ -28,7 +28,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,6 +51,7 @@ import androidx.core.content.getSystemService
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingActivity
 import kotlinx.coroutines.launch
@@ -85,10 +85,9 @@ fun SecurityQuotaUnlockSheet(
     val trimmed = keyInput.trim()
     val isValidLength = trimmed.isEmpty() || trimmed.length == 64
 
-    ModalBottomSheet(
+    GlobalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = MaterialTheme.shapes.extraLarge,
     ) {
         Column(
             modifier = Modifier

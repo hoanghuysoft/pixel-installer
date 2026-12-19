@@ -19,14 +19,12 @@ import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Surface
@@ -44,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.manage.sheets.UninstallConfirmDialog
 import com.techfox.pixelinstaller.presentation.manage.BatchExtractState
@@ -82,9 +81,8 @@ internal fun ManageDialogHost(
     }
 
     confirmClearDataTarget?.let { target ->
-        ModalBottomSheet(
+        GlobalBottomSheet(
             onDismissRequest = onDismissClearData,
-            dragHandle = { BottomSheetDefaults.DragHandle() },
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             Column(
@@ -340,9 +338,8 @@ internal fun ManageDialogHost(
     }
 
     if (showBatchClearDataConfirm) {
-        ModalBottomSheet(
+        GlobalBottomSheet(
             onDismissRequest = onDismissBatchClearDataConfirm,
-            dragHandle = { BottomSheetDefaults.DragHandle() },
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             Column(

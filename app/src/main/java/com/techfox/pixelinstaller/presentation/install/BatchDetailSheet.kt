@@ -2,8 +2,6 @@ package com.techfox.pixelinstaller.presentation.install
 
 import android.net.Uri
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -13,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,10 +41,9 @@ internal fun BatchDetailSheet(
             targetValue != SheetValue.Hidden
         },
     )
-    ModalBottomSheet(
+    GlobalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = MaterialTheme.shapes.extraLarge,
     ) {
         ApkInfoContent(
             apkInfo = entry.apkInfo.copy(

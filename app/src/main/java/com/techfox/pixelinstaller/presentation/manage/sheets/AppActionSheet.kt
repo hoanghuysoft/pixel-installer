@@ -22,7 +22,6 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.bridge.AntiSplitBridge
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.composable.AntiSplitPromptDialog
@@ -128,7 +128,7 @@ internal fun AppActionSheet(
     if (asInlinePane) {
         sheetBody(Modifier.fillMaxSize().padding(top = 12.dp))
     } else {
-        ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        GlobalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
             sheetBody(Modifier)
         }
     }
