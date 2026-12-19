@@ -380,7 +380,7 @@ internal fun ManageDialogHost(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     ExpressiveButton(
-                        onClick = onDismissBatchClearData,
+                        onClick = onDismissBatchClearDataConfirm,
                         text = stringResource(R.string.cancel),
                         modifier = Modifier.weight(1f),
                         mode = ButtonMode.Outline,
