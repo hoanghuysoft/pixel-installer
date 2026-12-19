@@ -87,7 +87,7 @@ fun TrackedAppCard(
                 else Color.Transparent,
             )
             .clickable(onClick = onClick)
-            .padding(Spacing.L),
+            .padding(horizontal = Spacing.M, vertical = Spacing.S),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -192,6 +192,43 @@ fun TrackedAppCard(
                     containerColor = Color.Transparent,
                 )
             }
+            // Primary action sits next to the chevron, like the Play Store list.
+            val showPrimaryAction = isDownloading ||
+                (!app.isInstalled && !app.latestDownloadUrl.isNullOrBlank()) ||
+                (app.hasUpdate && !app.latestDownloadUrl.isNullOrBlank())
+            if (showPrimaryAction) {
+                Spacer(modifier = Modifier.width(Spacing.S))
+            }
+            if (isDownloading) {
+                OutlinedButton(
+                    onClick = { onCancelDownloadClick?.invoke() },
+                    shape = MaterialTheme.shapes.medium,
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error,
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(text = stringResource(android.R.string.cancel))
+                }
+            } else if (!app.isInstalled && !app.latestDownloadUrl.isNullOrBlank()) {
+                ExpressiveButton(
+                    onClick = onUpdateClick,
+                    text = stringResource(R.string.updates_card_btn_install),
+                    icon = Icons.Rounded.Download,
+                )
+            } else if (app.hasUpdate && !app.latestDownloadUrl.isNullOrBlank()) {
+                ExpressiveButton(
+                    onClick = onUpdateClick,
+                    text = stringResource(R.string.updates_card_btn_update),
+                    icon = Icons.Rounded.SystemUpdate,
+                )
+            }
         }
 
         // Download status (size/speed • %/ETA). The progress itself rings the icon.
@@ -270,77 +307,43 @@ fun TrackedAppCard(
 
         Spacer(modifier = Modifier.height(Spacing.M))
 
-        // Action buttons below.
+        // Icon actions below.
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (onEditCategoryClick != null) {
-                    ExpressiveIconButton(
-                        onClick = onEditCategoryClick,
-                        icon = Icons.AutoMirrored.Rounded.Label,
-                        contentDescription = "Edit Category",
-                        containerColor = Color.Transparent,
-                    )
-                }
-
+            if (onEditCategoryClick != null) {
                 ExpressiveIconButton(
-                    onClick = onDeleteClick,
-                    icon = Icons.Rounded.DeleteOutline,
-                    contentDescription = stringResource(R.string.updates_card_btn_delete),
+                    onClick = onEditCategoryClick,
+                    icon = Icons.AutoMirrored.Rounded.Label,
+                    contentDescription = "Edit Category",
                     containerColor = Color.Transparent,
-                    contentColor = MaterialTheme.colorScheme.error,
                 )
-
-                IconButton(
-                    onClick = onCheckClick,
-                    enabled = !isChecking,
-                ) {
-                    if (isChecking) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
-                        )
-                    } else {
-                        Icon(
-                            imageVector = Icons.Rounded.Refresh,
-                            contentDescription = stringResource(R.string.updates_card_btn_check),
-                        )
-                    }
-                }
             }
 
-            if (isDownloading) {
-                OutlinedButton(
-                    onClick = { onCancelDownloadClick?.invoke() },
-                    shape = MaterialTheme.shapes.medium,
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = MaterialTheme.colorScheme.error,
-                    ),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Close,
-                        contentDescription = null,
+            ExpressiveIconButton(
+                onClick = onDeleteClick,
+                icon = Icons.Rounded.DeleteOutline,
+                contentDescription = stringResource(R.string.updates_card_btn_delete),
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.error,
+            )
+
+            IconButton(
+                onClick = onCheckClick,
+                enabled = !isChecking,
+            ) {
+                if (isChecking) {
+                    CircularProgressIndicator(
                         modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = stringResource(android.R.string.cancel))
+                } else {
+                    Icon(
+                        imageVector = Icons.Rounded.Refresh,
+                        contentDescription = stringResource(R.string.updates_card_btn_check),
+                    )
                 }
-            } else if (!app.isInstalled && !app.latestDownloadUrl.isNullOrBlank()) {
-                ExpressiveButton(
-                    onClick = onUpdateClick,
-                    text = stringResource(R.string.updates_card_btn_install),
-                    icon = Icons.Rounded.Download,
-                )
-            } else if (app.hasUpdate && !app.latestDownloadUrl.isNullOrBlank()) {
-                ExpressiveButton(
-                    onClick = onUpdateClick,
-                    text = stringResource(R.string.updates_card_btn_update),
-                    icon = Icons.Rounded.SystemUpdate,
-                )
             }
         }
     }

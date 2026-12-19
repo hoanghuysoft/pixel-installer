@@ -526,12 +526,12 @@ private fun UpdatesAppList(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            start = Spacing.L,
-            end = Spacing.L,
+            start = Spacing.S,
+            end = Spacing.S,
             top = Spacing.M,
             bottom = 100.dp,
         ),
-        verticalArrangement = Arrangement.spacedBy(Spacing.M),
+        verticalArrangement = Arrangement.spacedBy(Spacing.S),
     ) {
         if (showRadar) {
             item(key = "__community_radar_section__") {

@@ -912,11 +912,14 @@ private fun InstallUi(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                    .padding(top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
                 com.techfox.pixelinstaller.presentation.pro.components.TrialExpiredBanner()
-                StorageCard()
 
                 if (uiState.obbCopyState !is ObbCopyState.Idle) {
                     ObbCopyCard(
@@ -975,6 +978,7 @@ private fun InstallUi(
                             },
                         )
                     }
+                }
                 }
 
             val actionsLabel = stringResource(R.string.install_tab_actions)
@@ -1092,6 +1096,9 @@ private fun InstallUi(
                             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
+                            item {
+                                StorageCard()
+                            }
                             if (billingManager.isAvailable || isProUser) {
                                 item {
                                     com.techfox.pixelinstaller.presentation.install.components.RecentApksSection(
