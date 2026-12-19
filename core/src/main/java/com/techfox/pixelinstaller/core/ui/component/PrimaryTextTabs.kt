@@ -71,16 +71,20 @@ fun PrimaryTextTabRow(
             // selected tab's text (a bit wider than the text, narrower than
             // the tab). No grey divider line underneath.
             Box(
-                modifier = Modifier
-                    .tabIndicatorOffset(tabPositions[selected])
-                    .fillMaxWidth()
-                    .wrapContentWidth(Alignment.CenterHorizontally)
-                    .padding(horizontal = 12.dp)
-                    .height(4.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = CircleShape,
-                    ),
+                // tabIndicatorOffset is a member extension of TabRowDefaults,
+                // so it only resolves inside its scope.
+                modifier = with(TabRowDefaults) {
+                    Modifier
+                        .tabIndicatorOffset(tabPositions[selected])
+                        .fillMaxWidth()
+                        .wrapContentWidth(Alignment.CenterHorizontally)
+                        .padding(horizontal = 12.dp)
+                        .height(4.dp)
+                        .background(
+                            color = MaterialTheme.colorScheme.primary,
+                            shape = CircleShape,
+                        )
+                },
             )
         },
     ) {
