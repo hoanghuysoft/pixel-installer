@@ -7,7 +7,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
@@ -48,9 +49,13 @@ fun PrimaryTextTabRow(
 ) {
     require(titles.isNotEmpty()) { "PrimaryTextTabRow requires at least one title" }
     val selected = selectedTabIndex.coerceIn(titles.indices)
-    PrimaryTabRow(
+    // Content-sized tabs (not equal-width): each tab wraps its title and they
+    // sit close together on the left, like the reference design. The row scrolls
+    // horizontally when the titles overflow the screen.
+    ScrollableTabRow(
         selectedTabIndex = selected,
         modifier = modifier.fillMaxWidth(),
+        edgePadding = 16.dp,
     ) {
         titles.forEachIndexed { index, title ->
             Tab(
@@ -102,12 +107,16 @@ fun PrimaryTextTabs(
 
     // Swipes drive the external selection back. derivedStateOf keeps the tab row
     // from recomposing on every pixel of a swipe — only the settled page matters.
-    val settledPage by remember {
+    val visiblePage by remember {
         derivedStateOf { pagerState.currentPage }
     }
     val currentSelected by rememberUpdatedState(selected)
+    // Report only the settled page back. Reporting currentPage mid-swipe fires
+    // onTabSelected while the fling is still running, and the LaunchedEffect
+    // above then starts animateScrollToPage against the fling — the pager can
+    // get stuck between pages.
     LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.currentPage }
+        snapshotFlow { pagerState.settledPage }
             .distinctUntilChanged()
             .collect { page -> if (page != currentSelected) onTabSelected(page) }
     }
@@ -115,7 +124,7 @@ fun PrimaryTextTabs(
     Column(modifier = modifier.fillMaxSize()) {
         PrimaryTextTabRow(
             titles = titles,
-            selectedTabIndex = settledPage,
+            selectedTabIndex = visiblePage,
             onTabSelected = onTabSelected,
         )
         HorizontalPager(
