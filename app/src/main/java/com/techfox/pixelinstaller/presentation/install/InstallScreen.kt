@@ -12,6 +12,10 @@ import com.techfox.pixelinstaller.presentation.install.wear.WearApkSender
 import com.techfox.pixelinstaller.util.BiometricGate
 import com.techfox.pixelinstaller.util.SystemIntentInstaller
 import com.techfox.pixelinstaller.core.billing.BillingManager
+import com.techfox.pixelinstaller.core.ui.component.EmptyStateView
+import com.techfox.pixelinstaller.core.ui.component.PrimaryTextTabs
+import com.techfox.pixelinstaller.core.ui.theme.Spacing
+import com.techfox.pixelinstaller.presentation.install.components.DownloadSourceContent
 import com.techfox.pixelinstaller.presentation.install.components.InstallTopBarActions
 import com.techfox.pixelinstaller.presentation.pro.UpgradeProBottomSheet
 import org.koin.compose.koinInject
@@ -41,6 +45,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material.icons.rounded.WifiTethering
@@ -95,6 +100,9 @@ import ru.solrudev.ackpine.splits.SplitPackage
 import ru.solrudev.ackpine.splits.SplitPackage.Companion.toSplitPackage
 import ru.solrudev.ackpine.splits.ZippedApkSplits
 import timber.log.Timber
+
+/** The three pages of the Install home tabs. */
+enum class SourceTab { Actions, Download, History }
 
 @Composable
 fun InstallScreen(
@@ -578,7 +586,7 @@ private fun InstallUi(
     val isBillingAvailable by billingManager.isBillingAvailable.collectAsState()
     var showUpgradeProSheet by rememberSaveable { mutableStateOf(false) }
 
-    var selectedTab by rememberSaveable { mutableStateOf(SourceTab.Local) }
+    var selectedTab by rememberSaveable { mutableStateOf(SourceTab.Actions) }
 
     // Consume URIs delivered via ACTION_VIEW (Chrome downloads, file managers, Gmail). We
     // strict-validate the extension here because the manifest filter also accepts
@@ -901,23 +909,16 @@ private fun InstallUi(
                 maxWidth = 760.dp,
                 modifier = Modifier.fillMaxSize(),
             ) {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = 8.dp,
-                    bottom = 120.dp,
-                ),
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(start = 16.dp, end = 16.dp, top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                item(key = "trial_expired_banner") {
-                    com.techfox.pixelinstaller.presentation.pro.components.TrialExpiredBanner()
-                }
-                item(key = "storage") { StorageCard() }
+                com.techfox.pixelinstaller.presentation.pro.components.TrialExpiredBanner()
+                StorageCard()
 
-            if (uiState.obbCopyState !is ObbCopyState.Idle) {
-                item(key = "obb_copy") {
+                if (uiState.obbCopyState !is ObbCopyState.Idle) {
                     ObbCopyCard(
                         state = uiState.obbCopyState,
                         onDismiss = onDismissObbCopy,
@@ -935,131 +936,186 @@ private fun InstallUi(
                         },
                     )
                 }
-            }
 
-            if (selectedTab == SourceTab.Local && (billingManager.isAvailable || isProUser)) {
-                item(key = "recent_apks") {
-                    com.techfox.pixelinstaller.presentation.install.components.RecentApksSection(
-                        isUnlocked = isProUser,
-                        onPick = onPickFromScan,
-                        onRequirePro = { showUpgradeProSheet = true },
-                        onSeeAll = onStartDeviceScan,
-                    )
-                }
-            }
-
-            item(key = "source_picker") {
-                SourcePicker(
-                    selectedTab = selectedTab,
-                    onTabChange = { selectedTab = it },
-                    showDownloadTab = showDownloadTab,
-                    isParsing = uiState.isLoading,
-                    onSkipParse = if (uiState.isApk) onSkipParseSingle else null,
-                    downloadState = uiState.downloadState,
-                    onFindAutomatic = onStartDeviceScan,
-                    onBrowsePackages = { safeLaunchFilePicker(true) },
-                    onBrowseAll = { safeLaunchFilePicker(false) },
-                    onStartDownload = onDownloadFromUrl,
-                    onCancelDownload = onCancelDownload,
-                    onDismissDownloadError = onDismissDownloadError,
-                    onOpenDownloadHistory = onOpenDownloadHistory,
-                    activeDownloads = activeDownloads,
-                    onPauseDownload = onPauseDownload,
-                    onResumeDownload = onResumeDownload,
-                    onCancelDownloadItem = onCancelDownloadItem,
-                )
-            }
-
-            // Active sessions
-            if (uiState.sessions.isNotEmpty()) {
-                item(key = "sessions_header") {
+                // Active sessions stay visible above the tabs.
+                if (uiState.sessions.isNotEmpty()) {
                     Text(
                         text = stringResource(R.string.install_sessions_header),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 4.dp),
                     )
+                    uiState.sessions.forEach { session ->
+                        val sessionProgress =
+                            uiState.sessionsProgress.find { it.id == session.id }
+                        val fallbackUri = session.originalUri ?: session.uris.firstOrNull() ?: session.filePath?.let { Uri.fromFile(java.io.File(it)) }
+                        SessionCard(
+                            sessionData = session,
+                            sessionProgress = sessionProgress,
+                            onCancel = { onCancel(session.id) },
+                            onRetry = { onRetry(session.id) },
+                            onDismiss = { onDismissSession(session.id) },
+                            onOpenShizuku = {
+                                context.startActivity(Intent(context, SettingActivity::class.java))
+                            },
+                            onFallbackInstall = fallbackUri?.let { apkUri ->
+                                {
+                                    val intent = SystemIntentInstaller.createInstallIntent(context, apkUri)
+                                    val launched = runCatching { context.startActivity(intent) }
+                                        .onFailure { timber.log.Timber.e(it, "Failed to launch system installer fallback") }
+                                        .isSuccess
+                                    if (!launched) {
+                                        Toast.makeText(
+                                            context,
+                                            context.getString(R.string.dialog_fallback_install_unavailable),
+                                            Toast.LENGTH_SHORT,
+                                        ).show()
+                                    }
+                                }
+                            },
+                        )
+                    }
                 }
-                items(
-                    items = uiState.sessions,
-                    key = { it.id }
-                ) { session ->
-                    val sessionProgress =
-                        uiState.sessionsProgress.find { it.id == session.id }
-                    val fallbackUri = session.originalUri ?: session.uris.firstOrNull() ?: session.filePath?.let { Uri.fromFile(java.io.File(it)) }
-                    SessionCard(
-                        sessionData = session,
-                        sessionProgress = sessionProgress,
-                        onCancel = { onCancel(session.id) },
-                        onRetry = { onRetry(session.id) },
-                        onDismiss = { onDismissSession(session.id) },
-                        onOpenShizuku = {
-                            context.startActivity(Intent(context, SettingActivity::class.java))
-                        },
-                        onFallbackInstall = fallbackUri?.let { apkUri ->
-                            {
-                                val intent = SystemIntentInstaller.createInstallIntent(context, apkUri)
-                                val launched = runCatching { context.startActivity(intent) }
-                                    .onFailure { timber.log.Timber.e(it, "Failed to launch system installer fallback") }
-                                    .isSuccess
-                                if (!launched) {
-                                    Toast.makeText(
-                                        context,
-                                        context.getString(R.string.dialog_fallback_install_unavailable),
-                                        Toast.LENGTH_SHORT,
-                                    ).show()
+
+            val actionsLabel = stringResource(R.string.install_tab_actions)
+            val downloadLabel = stringResource(R.string.source_tab_download)
+            val historyLabel = stringResource(R.string.install_history_header)
+            val tabTitles = remember(actionsLabel, downloadLabel, historyLabel, showDownloadTab) {
+                if (showDownloadTab) listOf(actionsLabel, downloadLabel, historyLabel)
+                else listOf(actionsLabel, historyLabel)
+            }
+            val tabValues = remember(showDownloadTab) {
+                if (showDownloadTab) listOf(SourceTab.Actions, SourceTab.Download, SourceTab.History)
+                else listOf(SourceTab.Actions, SourceTab.History)
+            }
+            val selectedTabIndex = tabValues.indexOf(selectedTab).takeIf { it >= 0 } ?: 0
+
+            PrimaryTextTabs(
+                titles = tabTitles,
+                selectedTabIndex = selectedTabIndex,
+                onTabSelected = { index ->
+                    selectedTab = tabValues.getOrNull(index) ?: SourceTab.Actions
+                },
+                modifier = Modifier.weight(1f),
+            ) { page ->
+                when (tabValues.getOrNull(page)) {
+                    SourceTab.Download -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            item {
+                                DownloadSourceContent(
+                                    downloadState = uiState.downloadState,
+                                    onStartDownload = onDownloadFromUrl,
+                                    onCancelDownload = onCancelDownload,
+                                    onDismissDownloadError = onDismissDownloadError,
+                                    onOpenHistory = onOpenDownloadHistory,
+                                    activeDownloads = activeDownloads,
+                                    onPauseDownload = onPauseDownload,
+                                    onResumeDownload = onResumeDownload,
+                                    onCancelItem = onCancelDownloadItem,
+                                )
+                            }
+                        }
+                    }
+                    SourceTab.History -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            if (history.isEmpty()) {
+                                item {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .padding(Spacing.XXL),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        EmptyStateView(
+                                            icon = Icons.Rounded.History,
+                                            title = stringResource(R.string.install_history_empty_title),
+                                            subtitle = stringResource(R.string.install_history_empty_subtitle),
+                                        )
+                                    }
+                                }
+                            } else {
+                                item {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(top = 4.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.install_history_header),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.primary,
+                                        )
+                                        TextButton(onClick = onClearHistory) {
+                                            Text(stringResource(R.string.install_history_clear), style = MaterialTheme.typography.labelMedium)
+                                        }
+                                    }
+                                }
+                                items(
+                                    items = history,
+                                    key = { "history_${it.id}" }
+                                ) { entry ->
+                                    HistoryCard(
+                                        entry = entry,
+                                        modifier = Modifier.animateItem(),
+                                        onReinstall = { file ->
+                                            val fileUri = Uri.fromFile(file)
+                                            val provider = com.techfox.pixelinstaller.presentation.install.util.InstallApkSplitsHelper.buildSplitProvider(
+                                                context,
+                                                fileUri,
+                                                file.extension.lowercase()
+                                            )
+                                            com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logFilePicked(
+                                                file.extension,
+                                                1,
+                                                com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.SOURCE_LOCAL_DOWNLOADS
+                                            )
+                                            onFilePicked(fileUri, provider, file.name)
+                                        },
+                                    )
                                 }
                             }
-                        },
-                        modifier = Modifier.animateItem(),
-                    )
-                }
-            }
-
-            // Install history
-            if (history.isNotEmpty()) {
-                item(key = "history_header") {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.install_history_header),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        TextButton(onClick = onClearHistory) {
-                            Text(stringResource(R.string.install_history_clear), style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                    else -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            if (billingManager.isAvailable || isProUser) {
+                                item {
+                                    com.techfox.pixelinstaller.presentation.install.components.RecentApksSection(
+                                        isUnlocked = isProUser,
+                                        onPick = onPickFromScan,
+                                        onRequirePro = { showUpgradeProSheet = true },
+                                        onSeeAll = onStartDeviceScan,
+                                    )
+                                }
+                            }
+                            item {
+                                LocalSourceContent(
+                                    isParsing = uiState.isLoading,
+                                    onSkipParse = if (uiState.isApk) onSkipParseSingle else null,
+                                    onFindAutomatic = onStartDeviceScan,
+                                    onBrowsePackages = { safeLaunchFilePicker(true) },
+                                    onBrowseAll = { safeLaunchFilePicker(false) },
+                                )
+                            }
                         }
                     }
                 }
-                items(
-                    items = history,
-                    key = { "history_${it.id}" }
-                ) { entry ->
-                    HistoryCard(
-                        entry = entry,
-                        modifier = Modifier.animateItem(),
-                        onReinstall = { file ->
-                            val fileUri = Uri.fromFile(file)
-                            val provider = com.techfox.pixelinstaller.presentation.install.util.InstallApkSplitsHelper.buildSplitProvider(
-                                context,
-                                fileUri,
-                                file.extension.lowercase()
-                            )
-                            com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logFilePicked(
-                                file.extension,
-                                1,
-                                com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.SOURCE_LOCAL_DOWNLOADS
-                            )
-                            onFilePicked(fileUri, provider, file.name)
-                        },
-                    )
-                }
             }
+
             }
             }
 
