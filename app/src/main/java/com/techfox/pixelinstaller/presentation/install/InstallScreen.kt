@@ -84,7 +84,6 @@ import com.techfox.pixelinstaller.data.local.InstallHistoryEntity
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorTarget
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorSubmitSheet
-import com.techfox.pixelinstaller.presentation.composable.CommunityActionButtons
 import com.techfox.pixelinstaller.presentation.composable.SessionCard
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.presentation.install.components.InstallTipOverlay
@@ -867,9 +866,6 @@ private fun InstallUi(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                },
-                navigationIcon = {
-                    CommunityActionButtons()
                 },
                 actions = {
                     InstallTopBarActions(

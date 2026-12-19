@@ -41,7 +41,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.presentation.composable.CommunityActionButtons
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -179,9 +178,6 @@ internal fun ManageHeader(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-            },
-            navigationIcon = {
-                CommunityActionButtons()
             },
             actions = {
                 IconButton(onClick = onToggleSearch) {

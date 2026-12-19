@@ -63,7 +63,6 @@ import com.techfox.pixelinstaller.presentation.composable.UniversalSearchBar
 import com.techfox.pixelinstaller.util.AppIconData
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-import com.techfox.pixelinstaller.presentation.composable.CommunityActionButtons
 import com.techfox.pixelinstaller.presentation.setting.sections.SettingsHubSections
 import com.techfox.pixelinstaller.presentation.setting.sections.AboutSection
 import com.techfox.pixelinstaller.presentation.setting.sections.AdvancedSection
@@ -198,9 +197,6 @@ private fun SettingUi(
                         text = stringResource(R.string.setting_title),
                         style = MaterialTheme.typography.headlineMedium,
                     )
-                },
-                navigationIcon = {
-                    CommunityActionButtons()
                 },
                 actions = {
                     IconButton(onClick = {
