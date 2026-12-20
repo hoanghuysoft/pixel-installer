@@ -10,10 +10,10 @@ import android.os.Build
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.MediaStore
-import android.provider.OpenableColumns
 import android.util.Log
 import androidx.documentfile.provider.DocumentFile
 import java.io.File
+import java.io.FileNotFoundException
 
 object SourceFileDeleter {
     private const val TAG = "SourceFileDeleter"
@@ -26,29 +26,67 @@ object SourceFileDeleter {
                 Log.e(TAG, "No path on file uri: $uri")
                 return false
             }
-            return runCatching {
-                val file = File(path)
-                if (!file.exists()) {
-                    return@runCatching true // Already deleted or doesn't exist
-                }
-                val deleted = file.delete()
-                if (deleted) {
-                    MediaScannerConnection.scanFile(context, arrayOf(path), null, null)
-                }
-                deleted || !file.exists()
-            }.onFailure { Log.e(TAG, "Failed to delete source file: $uri", it) }
+            if (canDirectlyAccessPath(context, path)) {
+                return runCatching {
+                    val file = File(path)
+                    if (!file.exists()) {
+                        notifyMediaStoreDeleted(context, path)
+                        return@runCatching true
+                    }
+                    val deleted = runCatching { file.delete() }.getOrDefault(false)
+                    if (deleted || !file.exists()) {
+                        notifyMediaStoreDeleted(context, path)
+                        true
+                    } else {
+                        false
+                    }
+                }.onFailure { Log.e(TAG, "Failed to delete source file: $uri", it) }
+                    .getOrDefault(false)
+            }
+            // API 30+ without All Files Access on shared storage: do not treat !file.exists() as deleted.
+            val deleted = runCatching {
+                context.contentResolver.delete(
+                    MediaStore.Files.getContentUri("external"),
+                    "${MediaStore.MediaColumns.DATA} = ?",
+                    arrayOf(path),
+                ) > 0
+            }.onFailure { Log.e(TAG, "Failed to delete shared file uri via MediaStore: $uri", it) }
                 .getOrDefault(false)
+            if (deleted) {
+                notifyMediaStoreDeleted(context, path)
+            }
+            return deleted
         }
 
-        // For content:// scheme, check if already non-existent on filesystem
+        // For content:// scheme, resolve real filesystem path if possible
         val resolvedPath = resolveFilePathFromUri(context, uri)
-        if (resolvedPath != null && !File(resolvedPath).exists()) {
+        if (isFileDefinitelyGone(context, uri, resolvedPath)) {
+            notifyMediaStoreDeleted(context, resolvedPath)
             return true
+        }
+
+        // Own FileProvider fast-path (e.g. Find Automatic / Recent APKs)
+        if (uri.authority == "${context.packageName}.fileprovider") {
+            if (resolvedPath != null && canDirectlyAccessPath(context, resolvedPath)) {
+                val file = File(resolvedPath)
+                if (!file.exists() || runCatching { file.delete() }.getOrDefault(false) || !file.exists()) {
+                    notifyMediaStoreDeleted(context, resolvedPath)
+                    return true
+                }
+            }
+            val fpDeleted = runCatching {
+                context.contentResolver.delete(uri, null, null) > 0
+            }.getOrDefault(false)
+            if (fpDeleted && isFileDefinitelyGone(context, uri, resolvedPath)) {
+                notifyMediaStoreDeleted(context, resolvedPath)
+                return true
+            }
         }
 
         runCatching {
             context.contentResolver.takePersistableUriPermission(
-                uri, Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                uri,
+                Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
             )
         }
 
@@ -60,342 +98,119 @@ object SourceFileDeleter {
                 false
             }
         }.getOrDefault(false)
-        if (docDeleted) return true
+        if (docDeleted && isFileDefinitelyGone(context, uri, resolvedPath)) {
+            notifyMediaStoreDeleted(context, resolvedPath)
+            return true
+        }
 
         // 3. DocumentFile delete
         val docFileDeleted = runCatching {
             DocumentFile.fromSingleUri(context, uri)?.delete() == true
         }.getOrDefault(false)
-        if (docFileDeleted) return true
+        if (docFileDeleted && isFileDefinitelyGone(context, uri, resolvedPath)) {
+            notifyMediaStoreDeleted(context, resolvedPath)
+            return true
+        }
 
         // 4. ContentResolver.delete
         val crDeleted = runCatching {
             context.contentResolver.delete(uri, null, null) > 0
         }.getOrDefault(false)
-        if (crDeleted) return true
+        if (crDeleted && isFileDefinitelyGone(context, uri, resolvedPath)) {
+            notifyMediaStoreDeleted(context, resolvedPath)
+            return true
+        }
 
-        // 5. Direct path resolution fallback (e.g. MediaStore DATA column, storage path, MANAGE_EXTERNAL_STORAGE)
-        val directDeleted = runCatching {
-            if (resolvedPath != null) {
+        // 4b. MediaStore ID delete for msf:/msd:/document: document URIs
+        val mediaId = SourceUriPathResolver.extractMediaStoreId(context, uri)
+        if (mediaId != null) {
+            val collections = buildList {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    add(MediaStore.Downloads.EXTERNAL_CONTENT_URI)
+                }
+                add(MediaStore.Files.getContentUri("external"))
+            }
+            for (collection in collections) {
+                val targetUri = ContentUris.withAppendedId(collection, mediaId)
+                runCatching { context.contentResolver.delete(targetUri, null, null) }
+                if (isFileDefinitelyGone(context, uri, resolvedPath)) {
+                    notifyMediaStoreDeleted(context, resolvedPath)
+                    return true
+                }
+            }
+        }
+
+        // 5. Direct path resolution fallback (only when direct filesystem access is permitted)
+        if (resolvedPath != null && canDirectlyAccessPath(context, resolvedPath)) {
+            val directDeleted = runCatching {
                 val file = File(resolvedPath)
-                if (file.exists()) {
-                    if (file.delete()) {
-                        runCatching { context.contentResolver.delete(uri, null, null) }
-                        MediaScannerConnection.scanFile(context, arrayOf(resolvedPath), null, null)
-                        true
-                    } else {
-                        !file.exists()
-                    }
-                } else {
+                if (!file.exists() || file.delete() || !file.exists()) {
+                    runCatching { context.contentResolver.delete(uri, null, null) }
+                    notifyMediaStoreDeleted(context, resolvedPath)
                     true
+                } else {
+                    false
                 }
-            } else {
-                false
-            }
-        }.onFailure { Log.e(TAG, "Failed to delete resolved file from uri: $uri", it) }
-            .getOrDefault(false)
-        if (directDeleted) return true
+            }.onFailure { Log.e(TAG, "Failed to delete resolved file from uri: $uri", it) }
+                .getOrDefault(false)
+            if (directDeleted) return true
+        }
 
-        // Verify if file is actually gone
+        // Final verification
+        val gone = isFileDefinitelyGone(context, uri, resolvedPath)
+        if (!gone) {
+            val directAccess = resolvedPath?.let { canDirectlyAccessPath(context, it) }
+            Log.w(TAG, "Unable to delete source file: uri=$uri resolvedPath=$resolvedPath directAccess=$directAccess")
+        }
+        return gone
+    }
+
+    fun resolveFilePathFromUri(context: Context, uri: Uri): String? =
+        SourceUriPathResolver.resolve(context, uri)
+
+    private fun canDirectlyAccessPath(context: Context, path: String): Boolean {
+        val privateDirs = listOfNotNull(
+            context.cacheDir?.absolutePath,
+            context.filesDir?.absolutePath,
+            context.externalCacheDir?.absolutePath,
+            context.getExternalFilesDir(null)?.absolutePath,
+        )
+        if (privateDirs.any { path.startsWith(it) }) return true
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            true
+        }
+    }
+
+    private fun isFileDefinitelyGone(context: Context, uri: Uri, resolvedPath: String?): Boolean {
+        if (resolvedPath != null && canDirectlyAccessPath(context, resolvedPath)) {
+            return !File(resolvedPath).exists()
+        }
         return runCatching {
-            if (resolvedPath != null) {
-                !File(resolvedPath).exists()
-            } else {
-                context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { false } ?: true
-            }
+            context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { false } ?: true
         }.getOrElse { throwable ->
-            throwable is java.io.FileNotFoundException
+            throwable is FileNotFoundException
         }
     }
 
-    private const val VERIFY_PREFIX_BYTES = 4096
-
-    fun resolveFilePathFromUri(context: Context, uri: Uri): String? {
-        return runCatching {
-            val rawPath = Uri.decode(uri.path) ?: uri.path
-            if (rawPath != null) {
-                val storageIdx = rawPath.indexOf("/storage/")
-                if (storageIdx != -1) {
-                    return rawPath.substring(storageIdx)
-                }
-            }
-
-            if (DocumentsContract.isDocumentUri(context, uri)) {
-                val docId = DocumentsContract.getDocumentId(uri)
-                when {
-                    docId.startsWith("primary:") -> {
-                        val relativePath = Uri.decode(docId.substringAfter("primary:"))
-                        return File(Environment.getExternalStorageDirectory(), relativePath).absolutePath
-                    }
-                    docId.startsWith("raw:") -> {
-                        return Uri.decode(docId.substringAfter("raw:"))
-                    }
-                    docId.startsWith("msf:") || docId.startsWith("msd:") -> {
-                        val mediaId = docId.substringAfter(':').toLongOrNull()
-                        if (mediaId != null) {
-                            queryMediaStorePathById(context, mediaId)?.let { return it }
-                        }
-                    }
-                    uri.authority == "com.android.providers.downloads.documents" -> {
-                        val downloadId = docId.toLongOrNull()
-                        if (downloadId != null) {
-                            for (prefix in arrayOf(
-                                "content://downloads/public_downloads",
-                                "content://downloads/my_downloads",
-                                "content://downloads/all_downloads",
-                            )) {
-                                val downloadUri = ContentUris.withAppendedId(Uri.parse(prefix), downloadId)
-                                queryPathColumns(context, downloadUri)?.let { return it }
-                            }
-                        }
-                    }
-                }
-            }
-
-            queryPathColumns(context, uri)?.let { return it }
-
-            // Android 10–15 DownloadManager notifications (content://downloads/all_downloads/<id>,
-            // FileProvider downloads, etc.) often hide _data and RELATIVE_PATH. Resolve via
-            // DISPLAY_NAME + SIZE + content prefix verification so we only match the exact file.
-            resolveByDisplayNameAndSize(context, uri)?.let { return it }
-
-            null
-        }.getOrNull()
-    }
-
-    private fun queryPathColumns(context: Context, uri: Uri): String? {
-        runCatching {
-            context.contentResolver.query(
-                uri,
-                arrayOf(MediaStore.MediaColumns.DATA),
-                null,
-                null,
-                null,
-            )?.use { cursor ->
-                if (cursor.moveToFirst()) {
-                    val colIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DATA)
-                    if (colIdx != -1) {
-                        val filePath = cursor.getString(colIdx)
-                        if (!filePath.isNullOrBlank()) {
-                            return filePath
-                        }
-                    }
-                }
-            }
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            runCatching {
-                context.contentResolver.query(
-                    uri,
-                    arrayOf(
-                        MediaStore.MediaColumns.RELATIVE_PATH,
-                        MediaStore.MediaColumns.DISPLAY_NAME,
-                    ),
-                    null,
-                    null,
-                    null,
-                )?.use { cursor ->
-                    if (cursor.moveToFirst()) {
-                        val relIdx = cursor.getColumnIndex(MediaStore.MediaColumns.RELATIVE_PATH)
-                        val nameIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DISPLAY_NAME)
-                        val relPath = if (relIdx != -1) cursor.getString(relIdx) else null
-                        val name = if (nameIdx != -1) cursor.getString(nameIdx) else null
-                        if (!relPath.isNullOrBlank() && !name.isNullOrBlank()) {
-                            return File(
-                                File(Environment.getExternalStorageDirectory(), relPath),
-                                name,
-                            ).absolutePath
-                        }
-                    }
-                }
-            }
-        }
-
-        return null
-    }
-
-    private fun queryMediaStorePathById(context: Context, mediaId: Long): String? {
-        val collections = buildList {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                add(MediaStore.Downloads.EXTERNAL_CONTENT_URI)
-            }
-            add(MediaStore.Files.getContentUri("external"))
-        }
-        val selection = "${MediaStore.MediaColumns._ID} = ?"
-        val selectionArgs = arrayOf(mediaId.toString())
-
-        for (collection in collections) {
-            queryMediaStoreSinglePath(context, collection, selection, selectionArgs)?.let { return it }
-        }
-        return null
-    }
-
-    private fun queryMediaStoreSinglePath(
-        context: Context,
-        collection: Uri,
-        selection: String,
-        selectionArgs: Array<String>,
-    ): String? {
-        val projection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            arrayOf(
-                MediaStore.MediaColumns.DATA,
-                MediaStore.MediaColumns.RELATIVE_PATH,
-                MediaStore.MediaColumns.DISPLAY_NAME,
-            )
-        } else {
-            arrayOf(MediaStore.MediaColumns.DATA)
-        }
-        return runCatching {
-            context.contentResolver.query(collection, projection, selection, selectionArgs, null)?.use { cursor ->
-                if (!cursor.moveToFirst()) return@use null
-                extractPathFromCursor(cursor)
-            }
-        }.getOrNull()
-    }
-
-    private fun extractPathFromCursor(cursor: android.database.Cursor): String? {
-        val dataIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DATA)
-        if (dataIdx != -1) {
-            val data = cursor.getString(dataIdx)
-            if (!data.isNullOrBlank()) return data
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val relIdx = cursor.getColumnIndex(MediaStore.MediaColumns.RELATIVE_PATH)
-            val nameIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DISPLAY_NAME)
-            val relPath = if (relIdx != -1) cursor.getString(relIdx) else null
-            val name = if (nameIdx != -1) cursor.getString(nameIdx) else null
-            if (!relPath.isNullOrBlank() && !name.isNullOrBlank()) {
-                return File(File(Environment.getExternalStorageDirectory(), relPath), name).absolutePath
-            }
-        }
-        return null
-    }
-
-    private fun resolveByDisplayNameAndSize(context: Context, uri: Uri): String? {
-        var displayName: String? = null
-        var fileSize: Long = -1L
+    private fun notifyMediaStoreDeleted(context: Context, resolvedPath: String?) {
+        if (resolvedPath.isNullOrBlank()) return
+        val privateDirs = listOfNotNull(
+            context.cacheDir?.absolutePath,
+            context.filesDir?.absolutePath,
+        )
+        if (privateDirs.any { resolvedPath.startsWith(it) }) return
 
         runCatching {
-            context.contentResolver.query(
-                uri,
-                arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
-                null,
-                null,
-                null,
-            )?.use { cursor ->
-                if (cursor.moveToFirst()) {
-                    val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
-                    if (nameIdx != -1) displayName = cursor.getString(nameIdx)
-                    if (sizeIdx != -1 && !cursor.isNull(sizeIdx)) fileSize = cursor.getLong(sizeIdx)
-                }
-            }
-        }
-
-        val safeName = displayName?.trim()?.takeIf {
-            it.isNotEmpty() && !it.contains('/') && !it.contains('\\') && !it.contains("..")
-        } ?: return null
-
-        val uriPrefix = readUriPrefix(context, uri)
-        val candidates = LinkedHashSet<File>()
-
-        // 1. Check the public Downloads directory directly
-        val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-        val directDownload = File(downloadsDir, safeName)
-        if (directDownload.isFile && (fileSize <= 0L || directDownload.length() == fileSize)) {
-            candidates.add(directDownload)
-        }
-
-        // 2. Query MediaStore (Downloads first, then general Files) by DISPLAY_NAME (+ SIZE)
-        val collections = buildList {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                add(MediaStore.Downloads.EXTERNAL_CONTENT_URI)
-            }
-            add(MediaStore.Files.getContentUri("external"))
-        }
-        val projection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            arrayOf(
-                MediaStore.MediaColumns.DATA,
-                MediaStore.MediaColumns.RELATIVE_PATH,
-                MediaStore.MediaColumns.DISPLAY_NAME,
+            context.contentResolver.delete(
+                MediaStore.Files.getContentUri("external"),
+                "${MediaStore.MediaColumns.DATA} = ?",
+                arrayOf(resolvedPath),
             )
-        } else {
-            arrayOf(MediaStore.MediaColumns.DATA)
         }
-        val selection = if (fileSize > 0L) {
-            "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${MediaStore.MediaColumns.SIZE} = ?"
-        } else {
-            "${MediaStore.MediaColumns.DISPLAY_NAME} = ?"
-        }
-        val selectionArgs = if (fileSize > 0L) {
-            arrayOf(safeName, fileSize.toString())
-        } else {
-            arrayOf(safeName)
-        }
-
-        for (collection in collections) {
-            runCatching {
-                context.contentResolver.query(collection, projection, selection, selectionArgs, null)?.use { cursor ->
-                    while (cursor.moveToNext()) {
-                        val path = extractPathFromCursor(cursor) ?: continue
-                        val file = File(path)
-                        if (file.isFile && (fileSize <= 0L || file.length() == fileSize)) {
-                            candidates.add(file)
-                        }
-                    }
-                }
-            }
-        }
-
-        if (candidates.isEmpty()) return null
-
-        // Prefer a candidate whose leading bytes match the source URI stream
-        if (uriPrefix != null) {
-            val matched = candidates.filter { file ->
-                readFilePrefix(file)?.contentEquals(uriPrefix) == true
-            }
-            if (matched.size == 1) {
-                return matched.first().absolutePath
-            }
-            // If multiple identical copies exist, prefer the one in Downloads
-            if (matched.size > 1) {
-                matched.firstOrNull { it.parentFile == downloadsDir }?.let { return it.absolutePath }
-            }
-            return null
-        }
-
-        // If the URI stream can no longer be read, only accept a single unambiguous size-verified match
-        return if (candidates.size == 1 && fileSize > 0L) {
-            candidates.first().absolutePath
-        } else {
-            null
+        runCatching {
+            MediaScannerConnection.scanFile(context, arrayOf(resolvedPath), null, null)
         }
     }
-
-    private fun readUriPrefix(context: Context, uri: Uri): ByteArray? = runCatching {
-        context.contentResolver.openInputStream(uri)?.use { input ->
-            val buf = ByteArray(VERIFY_PREFIX_BYTES)
-            var total = 0
-            while (total < buf.size) {
-                val n = input.read(buf, total, buf.size - total)
-                if (n <= 0) break
-                total += n
-            }
-            if (total > 0) buf.copyOf(total) else null
-        }
-    }.getOrNull()
-
-    private fun readFilePrefix(file: File): ByteArray? = runCatching {
-        file.inputStream().use { input ->
-            val buf = ByteArray(VERIFY_PREFIX_BYTES)
-            var total = 0
-            while (total < buf.size) {
-                val n = input.read(buf, total, buf.size - total)
-                if (n <= 0) break
-                total += n
-            }
-            if (total > 0) buf.copyOf(total) else null
-        }
-    }.getOrNull()
 }

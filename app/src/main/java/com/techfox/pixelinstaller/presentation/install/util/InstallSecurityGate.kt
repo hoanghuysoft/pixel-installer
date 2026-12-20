@@ -60,7 +60,12 @@ fun rememberInstallSecurityGate(
             )
         }
     }
-    val config by prefsFlow.collectAsState(initial = GateConfig(false, false, "", ""))
+    val config by prefsFlow.collectAsState(initial = GateConfig(
+        isPinRequired = false,
+        isBiometricRequired = false,
+        pinHash = "",
+        pinSalt = ""
+    ))
 
     var showPinDialog by remember { mutableStateOf(false) }
     var pendingSuccessAction by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -147,7 +152,12 @@ fun rememberUninstallSecurityGate(
             )
         }
     }
-    val config by prefsFlow.collectAsState(initial = GateConfig(false, false, "", ""))
+    val config by prefsFlow.collectAsState(initial = GateConfig(
+        isPinRequired = false,
+        isBiometricRequired = false,
+        pinHash = "",
+        pinSalt = ""
+    ))
 
     var showPinDialog by remember { mutableStateOf(false) }
     var pendingPkg by remember { mutableStateOf<String?>(null) }

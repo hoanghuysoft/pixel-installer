@@ -3,7 +3,6 @@ package com.techfox.pixelinstaller.presentation.install.components
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -19,8 +18,8 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.ThumbUp
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -38,9 +37,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.domain.model.CommunityTrustProDetails
 import com.techfox.pixelinstaller.core.network.CommunityTrustService
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.domain.trust.ApkTrustIntelStore
 import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
@@ -53,7 +52,6 @@ private data class VoteOption(
     val icon: ImageVector,
 )
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CommunityProBreakdownGrid(
     details: CommunityTrustProDetails,
@@ -111,7 +109,6 @@ private fun BreakdownPill(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CommunityVoteAndShareRow(
     sha256: String,

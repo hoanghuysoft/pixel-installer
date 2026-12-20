@@ -21,7 +21,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.GppGood
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,10 +29,11 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ProgressIndicatorDefaults
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -46,20 +46,21 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
-import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import kotlinx.coroutines.flow.map
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.techfox.pixelinstaller.core.domain.model.VtScanPhase
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.domain.model.VtScanPhase
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.map
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Dedicated BottomSheet showing live virus scan progress with a LinearProgressIndicator
@@ -76,7 +77,10 @@ fun VirusScanProgressBottomSheet(
     onViewDetails: () -> Unit,
     onRetryScan: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
+    )
     val extendedColors = LocalExtendedColors.current
     val vt = apkInfo.vtResult
     val inProgress = vt.isScanInProgress()
@@ -101,7 +105,7 @@ fun VirusScanProgressBottomSheet(
     // Auto-proceed to install shortly after scan finishes clean when opened from Install button.
     LaunchedEffect(pendingInstall, vt?.status) {
         if (pendingInstall && vt?.status == VtStatus.CLEAN) {
-            delay(500)
+            delay(500.milliseconds)
             onProceedInstall()
         }
     }
@@ -264,7 +268,7 @@ fun VirusScanProgressBottomSheet(
                     isClean -> stringResource(R.string.apk_info_vt_clean)
                     isFlagged -> stringResource(
                         R.string.apk_info_vt_chip_flagged,
-                        (vt?.malicious ?: 0) + (vt?.suspicious ?: 0),
+                        vt.malicious + vt.suspicious,
                     )
                     vt?.status == VtStatus.NOT_FOUND -> stringResource(R.string.apk_info_vt_not_found)
                     else -> resolveVtErrorMessage(vt?.errorMessage)

@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.techfox.pixelinstaller.presentation.manage.logs
 
 
@@ -32,10 +31,9 @@ import androidx.compose.material.icons.rounded.HistoryToggleOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -63,9 +61,6 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.data.local.UninstallLogEntity
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
-
-
-
 import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -88,7 +83,6 @@ fun UninstallLogsScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun UninstallLogsUi(
     modifier: Modifier = Modifier,
@@ -97,7 +91,7 @@ private fun UninstallLogsUi(
     onClearAll: () -> Unit = {},
     onDelete: (Long) -> Unit = {},
 ) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     var showClearConfirm by remember { mutableStateOf(false) }
 
     if (showClearConfirm) {
@@ -128,12 +122,10 @@ private fun UninstallLogsUi(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
-                expandedHeight = 120.dp,
+            TopAppBar(
                 title = {
                     Text(
                         text = stringResource(R.string.logs_screen_title),
-                        style = MaterialTheme.typography.headlineMedium,
                     )
                 },
                 navigationIcon = {
@@ -159,7 +151,7 @@ private fun UninstallLogsUi(
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },

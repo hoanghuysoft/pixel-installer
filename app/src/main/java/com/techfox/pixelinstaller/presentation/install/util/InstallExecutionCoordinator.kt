@@ -3,8 +3,8 @@ package com.techfox.pixelinstaller.presentation.install.util
 import android.app.Application
 import android.net.Uri
 import android.widget.Toast
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.domain.manager.ProfileManager
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.SessionData
@@ -22,7 +22,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 import java.util.UUID
 
 object InstallExecutionCoordinator {
@@ -53,23 +52,27 @@ object InstallExecutionCoordinator {
         val profiles = ProfileManager.parseProfiles(prefs?.get(PreferencesKeys.INSTALLER_PROFILES))
         val profile = profiles.find { it.id == currentProfileId }
         val iconPath = InstallSessionManager.cacheIcon(application, apkInfo)
-        val deleteAfterInstall = InstallSessionManager.readDeleteApkPref(application) && !keepApk
+        val deleteAfterInstall =
+            (profile?.deleteApkAfterInstall ?: InstallSessionManager.readDeleteApkPref(application)) && !keepApk
+        val resolvedFilePath = originalUri?.let {
+            com.techfox.pixelinstaller.core.util.SourceFileDeleter.resolveFilePathFromUri(application, it)
+        } ?: originalUri?.path
         val controller = resolveActiveController(currentProfileId)
         // Only the default system installer remains; a stored profile preference
         // for a removed backend is ignored.
         val backendName = "Default"
         if (profile?.preferredBackend != null && profile.preferredBackend != "Default") {
             withContext(Dispatchers.Main) {
-                android.widget.Toast.makeText(
+                Toast.makeText(
                     application,
                     application.getString(R.string.install_engine_fallback_toast, profile.preferredBackend),
-                    android.widget.Toast.LENGTH_LONG,
+                    Toast.LENGTH_LONG,
                 ).show()
             }
         }
         val opType = when {
             apkInfo?.installedVersionCode == null || apkInfo.installedVersionCode == 0L -> "INSTALL"
-            apkInfo.versionCode < (apkInfo.installedVersionCode ?: 0L) -> "DOWNGRADE"
+            apkInfo.versionCode < apkInfo.installedVersionCode -> "DOWNGRADE"
             else -> "UPDATE"
         }
         val sessionData = SessionData(
@@ -83,13 +86,13 @@ object InstallExecutionCoordinator {
             uris = uris,
             originalUri = originalUri,
             deleteAfterInstall = deleteAfterInstall,
-            allowDowngrade = apkInfo?.let { it.installedVersionCode != null && it.versionCode < (it.installedVersionCode ?: 0L) } ?: false,
+            allowDowngrade = false,
             targetUserId = profile?.targetUserId ?: prefs?.get(PreferencesKeys.INSTALL_USER_ID),
             abiOverride = AbiOverrideUtil.sanitize(abiOverride),
             installerMode = backendName,
             operationType = opType,
             fileSizeBytes = apkInfo?.fileSizeBytes ?: 0L,
-            filePath = originalUri?.path,
+            filePath = resolvedFilePath,
             sha256 = apkInfo?.sha256.orEmpty(),
         )
         val hasZipObbs = obbEntries.isNotEmpty() && originalUri != null
@@ -168,50 +171,51 @@ object InstallExecutionCoordinator {
     ) {
         if (picked.isEmpty()) return
         Telemetry.feature(TelemetryEvents.FEATURE_BATCH_INSTALL)
-        val deleteAfterInstall = InstallSessionManager.readDeleteApkPref(application)
         val prefs = try { application.dataStore.data.first() } catch (_: Exception) { null }
         val profile = ProfileManager.parseProfiles(prefs?.get(PreferencesKeys.INSTALLER_PROFILES)).find { it.id == currentProfileId }
+        val deleteAfterInstall =
+            profile?.deleteApkAfterInstall ?: InstallSessionManager.readDeleteApkPref(application)
         InstallSessionManager.writeProfileFlags(application, profile)
         val controller = resolveActiveController(currentProfileId)
         val backendName = "Default"
 
-        for (entry in picked) {
-            val iconPath = InstallSessionManager.cacheIcon(application, entry.apkInfo)
+        for ((uri, fileName, apkInfo, splitUris) in picked) {
+            val iconPath = InstallSessionManager.cacheIcon(application, apkInfo)
             val opType = when {
-                entry.apkInfo.installedVersionCode == null || entry.apkInfo.installedVersionCode == 0L -> "INSTALL"
-                entry.apkInfo.versionCode < (entry.apkInfo.installedVersionCode ?: 0L) -> "DOWNGRADE"
+                apkInfo.installedVersionCode == null || apkInfo.installedVersionCode == 0L -> "INSTALL"
+                apkInfo.versionCode < apkInfo.installedVersionCode -> "DOWNGRADE"
                 else -> "UPDATE"
             }
             val sessionData = SessionData(
                 id = UUID.randomUUID(),
-                name = entry.fileName,
-                appName = entry.apkInfo.appName,
-                packageName = entry.apkInfo.packageName,
-                versionName = entry.apkInfo.versionName,
-                oldVersionName = entry.apkInfo.installedVersionName,
+                name = fileName,
+                appName = apkInfo.appName,
+                packageName = apkInfo.packageName,
+                versionName = apkInfo.versionName,
+                oldVersionName = apkInfo.installedVersionName,
                 iconPath = iconPath,
-                uris = entry.splitUris,
-                originalUri = entry.uri,
+                uris = splitUris,
+                originalUri = uri,
                 deleteAfterInstall = deleteAfterInstall,
-                allowDowngrade = isDowngrade(entry.apkInfo),
+                allowDowngrade = isDowngrade(apkInfo),
                 installerMode = backendName,
                 operationType = opType,
-                fileSizeBytes = entry.apkInfo.fileSizeBytes,
-                filePath = entry.uri.path,
-                sha256 = entry.apkInfo.sha256,
+                fileSizeBytes = apkInfo.fileSizeBytes,
+                filePath = com.techfox.pixelinstaller.core.util.SourceFileDeleter.resolveFilePathFromUri(application, uri) ?: uri.path,
+                sha256 = apkInfo.sha256,
             )
             val batchOnSuccess: (suspend () -> Unit)? = null
 
-            val pkgName = entry.apkInfo.packageName
-            val appLabel = entry.apkInfo.appName.ifBlank { entry.fileName }
+            val pkgName = apkInfo.packageName
+            val appLabel = apkInfo.appName.ifBlank { fileName }
             controller.install(
-                uris = entry.splitUris,
+                uris = splitUris,
                 sessionData = sessionData,
                 scope = scope,
                 context = application,
-                originalUri = entry.uri,
+                originalUri = uri,
                 deleteAfterInstall = deleteAfterInstall,
-                allowDowngrade = isDowngrade(entry.apkInfo),
+                allowDowngrade = isDowngrade(apkInfo),
                 onSuccess = batchOnSuccess,
                 onSessionCreated = { id ->
                     onSessionTracked?.invoke(id, pkgName, appLabel, iconPath)

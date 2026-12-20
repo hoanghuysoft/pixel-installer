@@ -1,7 +1,6 @@
 package com.techfox.pixelinstaller.domain.manager
 
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 object ProfileManager {
@@ -11,7 +10,7 @@ object ProfileManager {
         if (serialized.isNullOrBlank()) return emptyList()
         return try {
             json.decodeFromString(serialized)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             emptyList()
         }
     }
@@ -24,7 +23,7 @@ object ProfileManager {
         if (serialized.isNullOrBlank()) return emptyMap()
         return try {
             json.decodeFromString(serialized)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             emptyMap()
         }
     }

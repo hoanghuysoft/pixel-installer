@@ -17,14 +17,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -42,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -54,10 +51,10 @@ import com.techfox.pixelinstaller.core.billing.ProProductType
 
 @Composable
 fun ProSupporterView(
+    modifier: Modifier = Modifier,
     onManageSubscriptions: () -> Unit,
     onManageCloudSync: () -> Unit = {},
     onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
     planType: ProProductType? = null,
 ) {
     var popped by remember { mutableStateOf(false) }
@@ -81,7 +78,7 @@ fun ProSupporterView(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
-                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_pro),
+                painter = painterResource(R.drawable.mascot_appshield_pro),
                 contentDescription = null,
                 modifier = Modifier
                     .size(120.dp)

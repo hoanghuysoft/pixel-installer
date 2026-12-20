@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,28 +16,22 @@ import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.install.ScanState
 
 @Composable
@@ -62,12 +57,24 @@ internal fun SheetHeader(scanState: ScanState, onRescan: () -> Unit, onDismiss: 
             }
         }
         if (scanState is ScanState.Ready) {
-            ExpressiveIconButton(
-                onClick = onRescan,
-                icon = Icons.Rounded.Refresh,
-                contentDescription = stringResource(R.string.find_auto_rescan),
-                containerColor = Color.Transparent,
-            )
+            if (scanState.isRefreshing) {
+                Box(
+                    modifier = Modifier.size(40.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                    )
+                }
+            } else {
+                ExpressiveIconButton(
+                    onClick = onRescan,
+                    icon = Icons.Rounded.Refresh,
+                    contentDescription = stringResource(R.string.find_auto_rescan),
+                    containerColor = Color.Transparent,
+                )
+            }
         }
         ExpressiveIconButton(
             onClick = onDismiss,
@@ -116,61 +123,26 @@ internal fun PermissionBody(onGrant: () -> Unit) {
 
 @Composable
 internal fun ScanningBody(state: ScanState.Scanning) {
-    var displayPercent by remember { mutableIntStateOf(1) }
-
-    // Mock progress ticker: continuously increments so the UI actively runs
-    LaunchedEffect(Unit) {
-        while (isActive) {
-            val delayMs = when {
-                displayPercent < 20 -> 35L
-                displayPercent < 50 -> 45L
-                displayPercent < 75 -> 65L
-                displayPercent < 90 -> 95L
-                displayPercent < 98 -> 180L
-                else -> 400L
-            }
-            delay(delayMs)
-            if (displayPercent < 99) {
-                displayPercent++
-            }
-        }
-    }
-
-    // Catch up immediately when real progress is further ahead (e.g. 100% on complete)
-    val realPercent = state.progress?.let { (it * 100).toInt().coerceIn(0, 100) }
-    LaunchedEffect(realPercent) {
-        if (realPercent != null && realPercent > displayPercent) {
-            displayPercent = realPercent
-        }
-    }
-
-    val animatedProgress by animateFloatAsState(
-        targetValue = displayPercent / 100f,
-        label = "scanProgressAnimation",
-    )
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 36.dp),
+            .padding(horizontal = 28.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.size(72.dp),
-        ) {
-            CircularProgressIndicator(
-                progress = { animatedProgress },
-                modifier = Modifier.size(72.dp),
-                strokeWidth = 6.dp,
+        val rawProgress = state.progress
+        if (rawProgress == null) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        } else {
+            val animatedProgress by animateFloatAsState(
+                targetValue = rawProgress.coerceIn(0f, 1f),
+                label = "scanLinearProgress",
             )
-            Text(
-                text = "$displayPercent%",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary,
+            LinearProgressIndicator(
+                progress = { animatedProgress },
+                modifier = Modifier.fillMaxWidth(),
             )
         }
-        Spacer(Modifier.height(20.dp))
         Text(
             text = state.status.takeIf { !it.isNullOrBlank() }
                 ?: stringResource(R.string.find_auto_scanning),
@@ -181,12 +153,46 @@ internal fun ScanningBody(state: ScanState.Scanning) {
             overflow = TextOverflow.Ellipsis,
         )
         if (state.foundCount > 0) {
-            Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.find_auto_found_so_far, state.foundCount),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+@Composable
+internal fun InlineScanProgressBanner(
+    status: String?,
+    progress: Float?,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        if (progress == null) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        } else {
+            val animatedProgress by animateFloatAsState(
+                targetValue = progress.coerceIn(0f, 1f),
+                label = "inlineScanProgress",
+            )
+            LinearProgressIndicator(
+                progress = { animatedProgress },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        Text(
+            text = status.takeIf { !it.isNullOrBlank() }
+                ?: stringResource(R.string.find_auto_scanning),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }

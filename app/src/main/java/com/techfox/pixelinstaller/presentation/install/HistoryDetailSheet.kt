@@ -1,20 +1,18 @@
 package com.techfox.pixelinstaller.presentation.install
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.Settings
 import android.text.format.Formatter
 import android.widget.Toast
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import timber.log.Timber
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,30 +33,32 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.core.content.getSystemService
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.data.local.InstallHistoryEntity
+import timber.log.Timber
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryDetailSheet(
     entry: InstallHistoryEntity,
@@ -66,8 +66,8 @@ fun HistoryDetailSheet(
     onReinstall: ((File) -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    val clipboardManager = LocalClipboardManager.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val resources = LocalResources.current
+    val clipboardManager = remember(context) { context.getSystemService<ClipboardManager>() }
     val dateFormat = remember { SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()) }
 
     val iconBitmap = remember(entry.iconPath) {
@@ -98,7 +98,6 @@ fun HistoryDetailSheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(
@@ -234,7 +233,7 @@ fun HistoryDetailSheet(
                                 modifier = Modifier
                                     .size(16.dp)
                                     .clickable {
-                                        clipboardManager.setText(AnnotatedString(entry.errorMessage))
+                                        clipboardManager?.setPrimaryClip(ClipData.newPlainText("Error", entry.errorMessage))
                                         Toast.makeText(context, R.string.history_detail_copied, Toast.LENGTH_SHORT).show()
                                     },
                                 tint = MaterialTheme.colorScheme.error,
@@ -288,7 +287,7 @@ fun HistoryDetailSheet(
                                 Timber.e(e, "Failed to launch app %s", entry.packageName)
                                 Toast.makeText(
                                     context,
-                                    context.getString(R.string.error_cannot_open_app),
+                                    resources.getString(R.string.error_cannot_open_app),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
@@ -345,7 +344,7 @@ fun HistoryDetailSheet(
                             if (!entry.errorMessage.isNullOrBlank()) appendLine("Error: ${entry.errorMessage}")
                             appendLine("Time: ${dateFormat.format(Date(entry.installedAt))}")
                         }
-                        clipboardManager.setText(AnnotatedString(text))
+                        clipboardManager?.setPrimaryClip(ClipData.newPlainText("History", text))
                         Toast.makeText(context, R.string.history_detail_copied, Toast.LENGTH_SHORT).show()
                     },
                     text = stringResource(R.string.history_detail_copy),

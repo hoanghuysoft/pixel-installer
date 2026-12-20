@@ -88,7 +88,7 @@ object AppInspectorLoader {
             pkgInfo.versionCode.toLong()
         }
 
-        val minSdk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) appInfo.minSdkVersion else 0
+        val minSdk = appInfo.minSdkVersion
         val compileSdk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) appInfo.compileSdkVersion else 0
 
         val overview = AppTechnicalOverview(
@@ -172,9 +172,9 @@ object AppInspectorLoader {
 
     private fun detectAbis(appInfo: ApplicationInfo, splits: List<SplitApkItem>): List<String> {
         val found = linkedSetOf<String>()
-        for (split in splits) {
+        for ((_, path) in splits) {
             runCatching {
-                ZipFile(split.path).use { zip ->
+                ZipFile(path).use { zip ->
                     val entries = zip.entries()
                     while (entries.hasMoreElements()) {
                         val name = entries.nextElement().name
@@ -327,7 +327,7 @@ object AppInspectorLoader {
                                 "action" -> if (inIntentFilter && currentTag == "receiver") {
                                     val action = xml.getAttributeValue("http://schemas.android.com/apk/res/android", "name")
                                     if (action in BOOT_ACTIONS && currentComponent != null) {
-                                        bootReceivers.add(currentComponent!!)
+                                        bootReceivers.add(currentComponent)
                                     }
                                 }
                                 "data" -> if (inIntentFilter && (currentTag == "activity" || currentTag == "activity-alias")) {
@@ -357,7 +357,7 @@ object AppInspectorLoader {
                                                     }
                                                     deepLinks.add(
                                                         DeepLinkInfo(
-                                                            activityName = currentComponent!!,
+                                                            activityName = currentComponent,
                                                             uriPattern = uri,
                                                             scheme = scheme,
                                                             host = host,

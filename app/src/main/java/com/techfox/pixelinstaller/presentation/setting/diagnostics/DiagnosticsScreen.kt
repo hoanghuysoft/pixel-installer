@@ -24,12 +24,8 @@ import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
@@ -51,9 +47,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -61,15 +59,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.util.Diagnostics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DiagnosticsScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboard.current
 
@@ -112,7 +112,7 @@ fun DiagnosticsScreen(modifier: Modifier = Modifier) {
                 val clip = android.content.ClipData.newPlainText("diagnostics", text)
                 clipboard.setClipEntry(ClipEntry(clip))
                 snackbarHost.showSnackbar(
-                    message = context.getString(R.string.diagnostics_copied),
+                    message = resources.getString(R.string.diagnostics_copied),
                     duration = SnackbarDuration.Short,
                 )
             }
@@ -262,11 +262,11 @@ fun DiagnosticsScreen(modifier: Modifier = Modifier) {
                     .fillMaxSize()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
-                when {
-                    selectedTab == 0 && isLoadingLogs -> LoadingState()
-                    selectedTab == 0 -> LogList(lines = sessionLines, listState = listState)
-                    selectedTab == 1 && isLoadingCrash -> LoadingState()
-                    selectedTab == 1 -> CrashContent(
+                when (selectedTab) {
+                    0 if isLoadingLogs -> LoadingState()
+                    0 -> LogList(lines = sessionLines, listState = listState)
+                    1 if isLoadingCrash -> LoadingState()
+                    1 -> CrashContent(
                         text = crashText,
                         onClearRequest = { showClearDialog = true },
                     )

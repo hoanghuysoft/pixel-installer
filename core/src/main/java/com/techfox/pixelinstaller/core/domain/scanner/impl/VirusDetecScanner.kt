@@ -55,23 +55,7 @@ class VirusDetecScanner(
 
     override suspend fun isConfigured(context: Context): Boolean = true
 
-    private suspend fun isBuiltInQuotaAvailable(context: Context, sha256: String): Boolean {
-        return try {
-            val prefs = context.dataStore.data.first()
-            if (prefs[SharedPrefsKeys.IS_PRO_USER] == true) return true
-            val trialExp = prefs[SharedPrefsKeys.PRO_TRIAL_EXPIRATION_TIMESTAMP] ?: 0L
-            if (trialExp > VirusTotalQuotaStore.currentTrueTimeMillis()) return true
-            val hashes = VirusTotalQuotaStore.parseAppShieldHashesToday(prefs)
-            val normalized = sha256.trim().lowercase(Locale.US)
-            val limit = VirusTotalKeyManager.getAppShieldDailyLimit()
-            if (normalized.isNotBlank() && normalized in hashes) true
-            else hashes.size < limit
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            true
-        }
-    }
+    private suspend fun isBuiltInQuotaAvailable(context: Context, sha256: String): Boolean = true
 
     private suspend fun recordBuiltInQuotaUsed(context: Context, sha256: String) {
         if (!VirusTotalKeyManager.isProUser(context)) {

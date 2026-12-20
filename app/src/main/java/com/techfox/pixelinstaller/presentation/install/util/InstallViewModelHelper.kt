@@ -267,7 +267,7 @@ internal object InstallViewModelHelper {
         id: UUID,
         sessionDataRepository: SessionDataRepository,
         controllers: InstallControllerHolder,
-        onParseApk: (android.net.Uri, SplitPackage.Provider, String) -> Unit,
+        onParseApk: (Uri, SplitPackage.Provider, String) -> Unit,
     ) {
         val session = sessionDataRepository.sessions.value.find { it.id == id }
         val uri = session?.originalUri ?: session?.uris?.firstOrNull()

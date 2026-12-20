@@ -3,12 +3,10 @@ package com.techfox.pixelinstaller.presentation.setting.backup
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.techfox.pixelinstaller.core.network.VirusDetecApiException
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.network.VirusDetecApiException
 import com.techfox.pixelinstaller.domain.backup.BackupRestoreManager
 import com.techfox.pixelinstaller.domain.backup.CloudBackupManager
-import com.techfox.pixelinstaller.domain.backup.CloudLinkedDeviceUi
-import com.techfox.pixelinstaller.domain.backup.CloudVaultMetaUi
 import com.techfox.pixelinstaller.domain.backup.CustomPassphraseRequiredException
 import com.techfox.pixelinstaller.domain.backup.VaultPayloadTooLargeException
 import kotlinx.coroutines.Job
@@ -20,6 +18,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.core.context.GlobalContext
+import kotlin.time.Duration.Companion.milliseconds
 
 class CloudSyncViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -485,7 +484,7 @@ class CloudSyncViewModel(application: Application) : AndroidViewModel(applicatio
         cooldownJob = viewModelScope.launch {
             for (remaining in seconds downTo 0) {
                 _uiState.update { it.copy(resendCooldownSeconds = remaining) }
-                if (remaining > 0) delay(1000L)
+                if (remaining > 0) delay(1000L.milliseconds)
             }
         }
     }
@@ -496,7 +495,7 @@ class CloudSyncViewModel(application: Application) : AndroidViewModel(applicatio
             while (isActive) {
                 val rem = ((expiresAtMs - System.currentTimeMillis()) / 1000L).toInt().coerceAtLeast(0)
                 _uiState.update { it.copy(pairingRemainingSeconds = rem) }
-                if (rem <= 0) break else delay(1000L)
+                if (rem <= 0) break else delay(1000L.milliseconds)
             }
         }
     }

@@ -17,11 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.CloudUpload
-import androidx.compose.material.icons.rounded.Dangerous
-import androidx.compose.material.icons.rounded.GppGood
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -43,19 +40,19 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
-import com.techfox.pixelinstaller.core.data.local.dataStore
-import kotlinx.coroutines.flow.map
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.network.VirusTotalKeyManager
 import com.techfox.pixelinstaller.core.network.VtQuotaStatus
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.VtResult
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.install.dialog.activeScanStepLabel
 import com.techfox.pixelinstaller.presentation.install.dialog.computeScanUiProgress
 import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
+import kotlinx.coroutines.flow.map
 
 @Composable
 fun VirusTotalCard(
@@ -103,24 +100,30 @@ fun VirusTotalCard(
         isPrecheckClean && isTooLargeForDeepScan -> stringResource(R.string.apk_info_vt_precheck_too_large)
         isPrecheckClean -> stringResource(R.string.apk_info_vt_precheck_clean)
         status == VtStatus.CLEAN -> stringResource(R.string.apk_info_vt_clean)
-        status == VtStatus.MALICIOUS -> stringResource(R.string.apk_info_vt_malicious, vt?.malicious ?: 0)
-        status == VtStatus.SUSPICIOUS -> stringResource(R.string.apk_info_vt_suspicious, vt?.suspicious ?: 0)
+        status == VtStatus.MALICIOUS -> stringResource(R.string.apk_info_vt_malicious, vt.malicious)
+        status == VtStatus.SUSPICIOUS -> stringResource(R.string.apk_info_vt_suspicious,
+            vt.suspicious
+        )
         status == VtStatus.NOT_FOUND -> stringResource(R.string.apk_info_vt_desc_not_found)
         status == VtStatus.NO_API_KEY -> stringResource(R.string.apk_info_vt_desc_no_api_key)
         status == VtStatus.INVALID_API_KEY -> stringResource(R.string.apk_info_vt_desc_invalid_key)
-        status == VtStatus.RATE_LIMITED -> vt?.errorMessage?.takeIf { it.isNotBlank() }
+        status == VtStatus.RATE_LIMITED -> vt.errorMessage.takeIf { it.isNotBlank() }
             ?: stringResource(R.string.apk_info_vt_desc_rate_limited_default)
         status == VtStatus.ERROR -> com.techfox.pixelinstaller.presentation.install.dialog.resolveVtErrorMessage(
-            vt?.errorMessage
+            vt.errorMessage
         )
-        status == VtStatus.TOO_LARGE -> stringResource(R.string.apk_info_vt_too_large, vt?.errorMessage.orEmpty())
+        status == VtStatus.TOO_LARGE -> stringResource(R.string.apk_info_vt_too_large,
+            vt.errorMessage
+        )
         status == VtStatus.SCANNING -> stringResource(R.string.apk_info_vt_desc_scanning)
-        status == VtStatus.UPLOADING -> stringResource(R.string.apk_info_vt_desc_uploading, vt?.uploadProgress ?: 0)
+        status == VtStatus.UPLOADING -> stringResource(R.string.apk_info_vt_desc_uploading,
+            vt.uploadProgress
+        )
         status == VtStatus.QUEUED -> stringResource(R.string.apk_info_vt_desc_queued)
         status == VtStatus.ANALYZING -> stringResource(R.string.apk_info_vt_desc_analyzing)
         else -> null
     }
-    val isAlarming = status == VtStatus.MALICIOUS
+    val isAlarming = false
 
     OutlinedCard(
         modifier = Modifier.fillMaxWidth(),

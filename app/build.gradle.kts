@@ -169,8 +169,10 @@ dependencies {
     implementation(libs.ktor.client.cio)
     implementation(libs.ktor.client.logging)
 
-    // App Updater module — opensource flavor only. Keeps Google Play build free of self-updating code.
-    "opensourceImplementation"(project(":updater"))
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.foundation)
+    implementation(libs.jeziellago.compose.markdown)
 
     implementation(libs.nanohttpd)
     implementation(libs.zxing.core)

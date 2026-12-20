@@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
@@ -83,7 +82,6 @@ fun filterFoundFiles(
     return result
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun FoundApksFilterRow(
     allFiles: List<FoundPackageFile>,
@@ -93,15 +91,38 @@ internal fun FoundApksFilterRow(
 ) {
     if (allFiles.isEmpty()) return
 
-    val availableFilters = remember(allFiles) {
-        val list = mutableListOf<FoundApkFilter>()
-        list.add(FoundApkFilter.All)
-        FoundApkFilter.entries.forEach { f ->
-            if (f != FoundApkFilter.All && countFilterMatches(f, allFiles) > 0) {
-                list.add(f)
+    val counts = remember(allFiles) {
+        var updates = 0
+        var notInstalled = 0
+        var installed = 0
+        var older = 0
+        var bundles = 0
+        var androidAuto = 0
+        val bundleExts = setOf("xapk", "apks", "apkm", "apk+")
+        for (file in allFiles) {
+            when (file.installState) {
+                InstallState.Newer -> updates++
+                InstallState.NotInstalled -> notInstalled++
+                InstallState.SameVersion -> installed++
+                InstallState.Older -> older++
+                InstallState.Unknown -> Unit
             }
+            if (file.extension in bundleExts) bundles++
+            if (file.isAndroidAutoSupported) androidAuto++
         }
-        list
+        mapOf(
+            FoundApkFilter.All to allFiles.size,
+            FoundApkFilter.Updates to updates,
+            FoundApkFilter.NotInstalled to notInstalled,
+            FoundApkFilter.Installed to installed,
+            FoundApkFilter.Older to older,
+            FoundApkFilter.Bundles to bundles,
+            FoundApkFilter.AndroidAuto to androidAuto,
+        )
+    }
+
+    val availableFilters = remember(counts) {
+        FoundApkFilter.entries.filter { it == FoundApkFilter.All || (counts[it] ?: 0) > 0 }
     }
 
     if (availableFilters.size <= 1) return
@@ -116,7 +137,7 @@ internal fun FoundApksFilterRow(
     ) {
         availableFilters.forEachIndexed { index, filter ->
             val isSelected = activeFilter == filter
-            val count = countFilterMatches(filter, allFiles)
+            val count = counts[filter] ?: 0
             val label = stringResource(getFilterLabelRes(filter))
             ToggleButton(
                 checked = isSelected,

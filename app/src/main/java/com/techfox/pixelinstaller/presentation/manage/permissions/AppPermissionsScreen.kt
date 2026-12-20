@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.techfox.pixelinstaller.presentation.manage.permissions
 
 
@@ -22,7 +21,6 @@ import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -42,11 +40,10 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import org.koin.androidx.compose.koinViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppPermissionsScreen(
-    viewModel: AppPermissionsViewModel = koinViewModel(),
     modifier: Modifier = Modifier,
+    viewModel: AppPermissionsViewModel = koinViewModel(),
     onBack: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()

@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import androidx.core.net.toUri
 
 /**
  * Tracks whether this app is the default installer / uninstaller handler and
@@ -41,7 +42,7 @@ class SettingDefaultRoleDelegate(
         val probe = Intent(Intent.ACTION_VIEW).apply {
             addCategory(Intent.CATEGORY_DEFAULT)
             setDataAndType(
-                android.net.Uri.parse("content://storage/emulated/0/test.apk"),
+                "content://storage/emulated/0/test.apk".toUri(),
                 "application/vnd.android.package-archive",
             )
         }
@@ -67,7 +68,7 @@ class SettingDefaultRoleDelegate(
     }
 
     private fun resolveIsDefaultUninstaller(): Boolean {
-        val uri = android.net.Uri.parse("package:com.techfox.pixelinstaller.test")
+        val uri = "package:com.techfox.pixelinstaller.test".toUri()
         val pDelete = Intent(Intent.ACTION_DELETE).apply { addCategory(Intent.CATEGORY_DEFAULT); data = uri }
         val pUninstall = Intent(Intent.ACTION_UNINSTALL_PACKAGE).apply { addCategory(Intent.CATEGORY_DEFAULT); data = uri }
         val pm = application.packageManager

@@ -7,7 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -51,8 +50,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.install.components.SecurityQuotaUnlockSheet
@@ -70,10 +69,10 @@ import org.koin.compose.koinInject
  */
 @Composable
 fun VirusTotalInstallPrompt(
+    modifier: Modifier = Modifier,
     apkInfo: ApkInfo,
     onScan: () -> Unit,
     onOpenScanProgress: () -> Unit = {},
-    modifier: Modifier = Modifier,
     billingManager: BillingManager = koinInject(),
 ) {
     val extendedColors = LocalExtendedColors.current

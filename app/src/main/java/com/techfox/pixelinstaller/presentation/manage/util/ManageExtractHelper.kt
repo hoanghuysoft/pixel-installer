@@ -1,11 +1,9 @@
 package com.techfox.pixelinstaller.presentation.manage.util
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Environment
+import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.install.ApkExtractor
 import com.techfox.pixelinstaller.domain.model.InstalledApp
@@ -13,9 +11,7 @@ import com.techfox.pixelinstaller.presentation.manage.BatchExtractState
 import com.techfox.pixelinstaller.presentation.manage.ExtractMode
 import com.techfox.pixelinstaller.presentation.manage.ExtractState
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
 
@@ -171,7 +167,7 @@ object ManageExtractHelper {
     fun resolveConfiguredOutputDir(context: Context, path: String?): DocumentFile? {
         if (path.isNullOrBlank()) return null
         return if (path.startsWith("content://")) {
-            DocumentFile.fromTreeUri(context, Uri.parse(path))
+            DocumentFile.fromTreeUri(context, path.toUri())
         } else {
             val dir = File(path).apply { if (!exists()) mkdirs() }
             if (dir.isDirectory) DocumentFile.fromFile(dir) else null

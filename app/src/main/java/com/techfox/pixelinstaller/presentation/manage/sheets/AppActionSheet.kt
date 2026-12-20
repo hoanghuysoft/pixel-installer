@@ -1,6 +1,7 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.sheets
 
 import android.content.Context
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,13 +34,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.bridge.AntiSplitBridge
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.composable.AntiSplitPromptDialog
 import com.techfox.pixelinstaller.presentation.install.DeviceUserProfile
 import com.techfox.pixelinstaller.presentation.install.isKnoxOrSecureFolder
 import com.techfox.pixelinstaller.presentation.install.rememberDeviceUserProfiles
+import com.techfox.pixelinstaller.presentation.manage.StorageBreakdown
+import com.techfox.pixelinstaller.presentation.manage.UsageBucket
+import com.techfox.pixelinstaller.presentation.manage.components.StorageChip
+import com.techfox.pixelinstaller.presentation.manage.components.UsageChart
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,7 +76,6 @@ internal fun AppActionSheet(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val launchable = remember(app.packageName) {
         context.packageManager.getLaunchIntentForPackage(app.packageName) != null
     }
@@ -128,7 +131,7 @@ internal fun AppActionSheet(
     if (asInlinePane) {
         sheetBody(Modifier.fillMaxSize().padding(top = 12.dp))
     } else {
-        GlobalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        GlobalBottomSheet(onDismissRequest = onDismiss) {
             sheetBody(Modifier)
         }
     }
@@ -143,6 +146,7 @@ internal fun AppActionSheet(
 
 @Composable
 private fun AppActionSheetBody(
+    modifier: Modifier = Modifier,
     app: InstalledApp,
     context: Context,
     launchable: Boolean,
@@ -172,7 +176,6 @@ private fun AppActionSheetBody(
     onDismiss: () -> Unit,
     onShowAntiSplitPrompt: () -> Unit,
     asInlinePane: Boolean = false,
-    modifier: Modifier = Modifier,
 ) {
     val viewingArea: @Composable () -> Unit = {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -196,17 +199,17 @@ private fun AppActionSheetBody(
                 ) {
                     StorageChip(
                         label = stringResource(R.string.manage_storage_app),
-                        value = android.text.format.Formatter.formatShortFileSize(context, s.appBytes),
+                        value = Formatter.formatShortFileSize(context, s.appBytes),
                         weight = 1f,
                     )
                     StorageChip(
                         label = stringResource(R.string.manage_storage_data),
-                        value = android.text.format.Formatter.formatShortFileSize(context, s.dataBytes),
+                        value = Formatter.formatShortFileSize(context, s.dataBytes),
                         weight = 1f,
                     )
                     StorageChip(
                         label = stringResource(R.string.manage_storage_cache),
-                        value = android.text.format.Formatter.formatShortFileSize(context, s.cacheBytes),
+                        value = Formatter.formatShortFileSize(context, s.cacheBytes),
                         weight = 1f,
                     )
                 }

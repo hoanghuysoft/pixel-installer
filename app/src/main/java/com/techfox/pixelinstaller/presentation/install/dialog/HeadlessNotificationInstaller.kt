@@ -6,19 +6,19 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.domain.manager.AutoApproveApps
+import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.ExternalOpenMode
+import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.install.InstallPromptNotifier
 import com.techfox.pixelinstaller.presentation.install.InstallViewModel
 import com.techfox.pixelinstaller.presentation.install.PendingInstallStore
-import com.techfox.pixelinstaller.domain.model.ApkInfo
-import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import com.techfox.pixelinstaller.presentation.setting.SecurityLevel
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
+import kotlin.time.Duration.Companion.milliseconds
 
 private const val PARSE_TIMEOUT_MS = 30_000L
 private const val LOG = "NotifInstall"
@@ -45,8 +45,8 @@ fun HeadlessNotificationInstall(
             return@LaunchedEffect
         }
 
-        val apkInfo = withTimeoutOrNull(PARSE_TIMEOUT_MS) {
-            viewModel.uiState.map { it.pendingApkInfo }.filterNotNull().first()
+        val apkInfo = withTimeoutOrNull(PARSE_TIMEOUT_MS.milliseconds) {
+            viewModel.uiState.mapNotNull { it.pendingApkInfo }.first()
         }
         if (apkInfo == null) {
             Timber.w("$LOG: no parse result within ${PARSE_TIMEOUT_MS}ms - falling back to the dialog")
@@ -69,8 +69,8 @@ fun HeadlessNotificationInstall(
         if ((!vtDisabled && currentApkInfo.vtResult?.status == VtStatus.SCANNING) ||
             (blockOnTrackers && currentApkInfo.isScanningTrackers)
         ) {
-            val updated = withTimeoutOrNull(2500L) {
-                viewModel.uiState.map { it.pendingApkInfo }.filterNotNull().first {
+            val updated = withTimeoutOrNull(2500L.milliseconds) {
+                viewModel.uiState.mapNotNull { it.pendingApkInfo }.first {
                     // When VirusTotal is on, keep waiting until its scan leaves SCANNING;
                     // when it is off, ignore the stale VirusTotal state entirely.
                     (vtDisabled || it.vtResult?.status != VtStatus.SCANNING) &&

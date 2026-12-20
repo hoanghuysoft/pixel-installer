@@ -1,6 +1,8 @@
 package com.techfox.pixelinstaller.domain.backup
 
 import android.content.Context
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.biometric.BiometricManager
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
@@ -60,6 +62,7 @@ class BackupRestoreManager(
     }
 
 
+    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun createBackup(options: BackupExportOptions, password: String? = null): String {
         val prefs = context.dataStore.data.first()
 
@@ -230,6 +233,7 @@ class BackupRestoreManager(
         return BackupInspectResult.Error("Unsupported or invalid backup format")
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun decryptAndInspect(envelope: EncryptedBackupEnvelope, password: String): BackupInspectResult {
         return try {
             val plainText = BackupCryptoHelper.decrypt(envelope, password)
@@ -345,15 +349,15 @@ class BackupRestoreManager(
 
         // 4. Restore Uninstall Logs
         if (options.restoreUninstallLogs && !backup.uninstallLogs.isNullOrEmpty()) {
-            for (logDto in backup.uninstallLogs) {
+            for ((packageName, appName, success, errorMessage, uninstalledAt) in backup.uninstallLogs) {
                 runCatching {
                     uninstallLogDao.insert(
                         UninstallLogEntity(
-                            packageName = logDto.packageName,
-                            appName = logDto.appName,
-                            success = logDto.success,
-                            errorMessage = logDto.errorMessage,
-                            uninstalledAt = logDto.uninstalledAt,
+                            packageName = packageName,
+                            appName = appName,
+                            success = success,
+                            errorMessage = errorMessage,
+                            uninstalledAt = uninstalledAt,
                         )
                     )
                     uninstallLogsRestoredCount++
@@ -385,12 +389,11 @@ class BackupRestoreManager(
     private fun parseLegacyTrackedApps(jsonString: String): List<TrackedAppBackupDto> {
         val results = mutableListOf<TrackedAppBackupDto>()
         runCatching {
-            val element = json.parseToJsonElement(jsonString)
-            val appArray = when {
-                element is JsonObject && element.containsKey("apps") -> element["apps"]?.jsonArray
-                element is JsonObject && element.containsKey("trackedApps") -> element["trackedApps"]?.jsonArray
-                element is JsonObject && element.containsKey("app_sources") -> element["app_sources"]?.jsonArray
-                element is kotlinx.serialization.json.JsonArray -> element
+            val appArray = when (val element = json.parseToJsonElement(jsonString)) {
+                is JsonObject if element.containsKey("apps") -> element["apps"]?.jsonArray
+                is JsonObject if element.containsKey("trackedApps") -> element["trackedApps"]?.jsonArray
+                is JsonObject if element.containsKey("app_sources") -> element["app_sources"]?.jsonArray
+                is kotlinx.serialization.json.JsonArray -> element
                 else -> null
             }
 

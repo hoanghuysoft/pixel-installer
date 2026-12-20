@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.util.StorageUtil
@@ -56,9 +58,10 @@ import kotlin.math.roundToInt
 @Composable
 internal fun StorageCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var stats by remember { mutableStateOf(StorageUtil.getStorageStats()) }
-    var cacheBytes by remember { mutableStateOf(AppCacheManager.getCacheSizeBytes(context)) }
+    var cacheBytes by remember { mutableLongStateOf(AppCacheManager.getCacheSizeBytes(context)) }
     var isClearing by remember { mutableStateOf(false) }
 
     val onClearCache = {
@@ -70,12 +73,12 @@ internal fun StorageCard(modifier: Modifier = Modifier) {
                 cacheBytes = AppCacheManager.getCacheSizeBytes(context)
                 isClearing = false
                 val msg = if (freed > 0) {
-                    context.getString(
+                    resources.getString(
                         R.string.install_storage_cache_cleared,
                         Formatter.formatShortFileSize(context, freed),
                     )
                 } else {
-                    context.getString(R.string.install_storage_cache_empty)
+                    resources.getString(R.string.install_storage_cache_empty)
                 }
                 Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
             }

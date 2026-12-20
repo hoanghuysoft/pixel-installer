@@ -18,11 +18,7 @@ import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.LockReset
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -35,12 +31,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.setting.blacklist.BlacklistActivity
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsCardGroup
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsNavRow
@@ -50,7 +49,6 @@ import com.techfox.pixelinstaller.presentation.setting.security.components.PinDi
 import com.techfox.pixelinstaller.presentation.setting.security.components.PinDialogMode
 import org.koin.androidx.compose.koinViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SecurityScreen(
     onBack: () -> Unit,
@@ -59,7 +57,8 @@ fun SecurityScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val resources = LocalResources.current
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     // Dialog state
     var activePinDialog by remember { mutableStateOf<PinDialogMode?>(null) }
@@ -90,11 +89,11 @@ fun SecurityScreen(
                 when (mode) {
                     PinDialogMode.Setup -> {
                         viewModel.setupPin(pin)
-                        Toast.makeText(context, context.getString(R.string.pin_dialog_success_set), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, resources.getString(R.string.pin_dialog_success_set), Toast.LENGTH_SHORT).show()
                     }
                     PinDialogMode.Change -> {
                         viewModel.changePin(pin)
-                        Toast.makeText(context, context.getString(R.string.pin_dialog_success_changed), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, resources.getString(R.string.pin_dialog_success_changed), Toast.LENGTH_SHORT).show()
                     }
                     else -> Unit
                 }
@@ -104,7 +103,7 @@ fun SecurityScreen(
                 if (mode is PinDialogMode.Verify && mode.descRes == R.string.pin_dialog_desc_verify_current) {
                     // Disable PIN verified
                     viewModel.disablePin()
-                    Toast.makeText(context, context.getString(R.string.pin_dialog_success_disabled), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, resources.getString(R.string.pin_dialog_success_disabled), Toast.LENGTH_SHORT).show()
                 }
                 activePinDialog = null
             },
@@ -122,9 +121,9 @@ fun SecurityScreen(
                         showRevokeConfirmDialog = false
                         viewModel.revokeOtherAppsInstallPermissions { count ->
                             val msg = if (count > 0) {
-                                context.getString(R.string.setting_revoke_other_installers_toast_success, count)
+                                resources.getString(R.string.setting_revoke_other_installers_toast_success, count)
                             } else {
-                                context.getString(R.string.setting_revoke_other_installers_toast_none)
+                                resources.getString(R.string.setting_revoke_other_installers_toast_none)
                             }
                             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                         }
@@ -145,11 +144,10 @@ fun SecurityScreen(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
                         text = stringResource(R.string.setting_security_screen_title),
-                        style = MaterialTheme.typography.headlineMedium,
                     )
                 },
                 navigationIcon = {
@@ -163,7 +161,7 @@ fun SecurityScreen(
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },
@@ -338,13 +336,13 @@ fun SecurityScreen(
                                         viewModel.toggleSystemInstaller(disable) { success ->
                                             if (success) {
                                                 val msg = if (disable) {
-                                                    context.getString(R.string.setting_disable_system_installer_toast_disabled)
+                                                    resources.getString(R.string.setting_disable_system_installer_toast_disabled)
                                                 } else {
-                                                    context.getString(R.string.setting_disable_system_installer_toast_enabled)
+                                                    resources.getString(R.string.setting_disable_system_installer_toast_enabled)
                                                 }
                                                 Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                                             } else {
-                                                Toast.makeText(context, context.getString(R.string.setting_disable_system_installer_toast_failed), Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, resources.getString(R.string.setting_disable_system_installer_toast_failed), Toast.LENGTH_SHORT).show()
                                             }
                                         }
                                     },

@@ -30,6 +30,7 @@ import org.json.JSONObject
 import org.koin.core.context.GlobalContext
 import timber.log.Timber
 import java.io.File
+import kotlin.time.Duration.Companion.milliseconds
 
 class QuickDropViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -87,7 +88,7 @@ class QuickDropViewModel(application: Application) : AndroidViewModel(applicatio
             state.copy(
                 tier = resolvedTier,
                 sendError = if (clearUpsell) null else state.sendError,
-                showSendProUpsell = if (clearUpsell) false else state.showSendProUpsell,
+                showSendProUpsell = !clearUpsell && state.showSendProUpsell,
             )
         }
     }
@@ -106,7 +107,7 @@ class QuickDropViewModel(application: Application) : AndroidViewModel(applicatio
                             tier = resolvedTier,
                             isLoadingQuota = false,
                             sendError = if (clearUpsell) null else state.sendError,
-                            showSendProUpsell = if (clearUpsell) false else state.showSendProUpsell,
+                            showSendProUpsell = !clearUpsell && state.showSendProUpsell,
                         )
                     }
                 }
@@ -455,7 +456,7 @@ class QuickDropViewModel(application: Application) : AndroidViewModel(applicatio
                     state.copy(activeDrop = updatedActive, recentDrops = updatedHistory)
                 }
                 if (!anyActive) break
-                delay(1000L)
+                delay(1000L.milliseconds)
             }
         }
     }

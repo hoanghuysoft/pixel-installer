@@ -5,7 +5,6 @@ import com.techfox.pixelinstaller.domain.model.TrackerInfo
 import org.json.JSONArray
 import timber.log.Timber
 import java.io.BufferedInputStream
-import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.InputStream
 import java.nio.ByteBuffer

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -21,9 +20,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.composable.BottomBarItem
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import kotlinx.coroutines.launch
@@ -35,7 +34,6 @@ fun ManageVisibleTabsBottomSheet(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val hiddenTabs by produceState(initialValue = com.techfox.pixelinstaller.presentation.composable.HiddenTabsCache.current, context) {
         context.dataStore.data.collect { prefs ->
@@ -51,7 +49,6 @@ fun ManageVisibleTabsBottomSheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier

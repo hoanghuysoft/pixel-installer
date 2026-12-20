@@ -79,7 +79,7 @@ class ApkMirrorUploadNotifier(private val context: Context) {
         if (!isEdge && now >= prev && now - prev < 250L) return
         lastProgressMs[notificationId] = now
 
-        val isProcessing = totalBytes > 0L && bytesSent >= totalBytes
+        val isProcessing = totalBytes in 1..bytesSent
         val indeterminate = totalBytes <= 0L || isProcessing
         val percent = if (totalBytes > 0L) {
             ((bytesSent * 100L) / totalBytes).toInt().coerceIn(0, 100)

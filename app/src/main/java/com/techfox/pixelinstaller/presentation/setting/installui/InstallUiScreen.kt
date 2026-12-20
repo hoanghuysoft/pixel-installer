@@ -21,11 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.TaskAlt
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -37,6 +33,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -46,10 +43,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.presentation.adaptive.AdaptiveTwoPane
 import com.techfox.pixelinstaller.core.presentation.adaptive.LocalAdaptiveLayoutInfo
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
-import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.domain.model.ExternalOpenMode
 import com.techfox.pixelinstaller.domain.model.InstallUiStyle
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
@@ -97,7 +95,6 @@ fun InstallUiScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun InstallUiContent(
     modifier: Modifier = Modifier,
@@ -116,7 +113,7 @@ private fun InstallUiContent(
     onShowDownloadTabChange: (Boolean) -> Unit = {},
     onBack: () -> Unit = {},
 ) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     // The card only exists in this mode, so everything about where it sits belongs to it.
     val cardIsShown = mode == ExternalOpenMode.Dialog
     val adaptiveInfo = LocalAdaptiveLayoutInfo.current
@@ -239,11 +236,10 @@ private fun InstallUiContent(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
                         text = stringResource(R.string.install_ui_screen_title),
-                        style = MaterialTheme.typography.headlineMedium,
                     )
                 },
                 navigationIcon = {
@@ -257,7 +253,7 @@ private fun InstallUiContent(
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },

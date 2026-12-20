@@ -33,7 +33,10 @@ import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.presentation.install.InstallActivity
 import com.techfox.pixelinstaller.presentation.manage.ManageActivity
 import com.techfox.pixelinstaller.presentation.setting.SettingActivity
+import com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository
+import com.techfox.pixelinstaller.updater.presentation.UpdatesActivity
 import com.techfox.pixelinstaller.util.extension.disableSceneTransition
+import org.koin.java.KoinJavaComponent
 
 internal object HiddenTabsCache {
     @Volatile
@@ -53,7 +56,7 @@ enum class BottomBarItem(
         isAlwaysVisible = true,
     ),
     Updates(
-        activityClass = runCatching { Class.forName("com.techfox.pixelinstaller.updater.presentation.UpdatesActivity") }.getOrNull(),
+        activityClass = UpdatesActivity::class.java,
         label = CoreR.string.nav_updates,
         icon = Icons.Rounded.RocketLaunch,
     ),
@@ -86,12 +89,8 @@ fun BottomBar(
 
     val updateCount by produceState(initialValue = 0) {
         runCatching {
-            val repoClass = Class.forName("com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository")
-            val repo = org.koin.java.KoinJavaComponent.get<Any>(repoClass)
-            val method = repoClass.getMethod("getUpdateCount")
-            @Suppress("UNCHECKED_CAST")
-            val flow = method.invoke(repo) as? kotlinx.coroutines.flow.Flow<Int>
-            flow?.collect { value = it }
+            val repo = KoinJavaComponent.get<AppUpdateRepository>(AppUpdateRepository::class.java)
+            repo.getUpdateCount().collect { value = it }
         }
     }
 

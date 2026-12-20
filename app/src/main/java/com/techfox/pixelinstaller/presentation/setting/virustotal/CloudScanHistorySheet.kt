@@ -28,15 +28,10 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,13 +43,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.techfox.pixelinstaller.core.domain.model.ScanHistoryItem
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.domain.model.ScanHistoryItem
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import kotlinx.coroutines.launch
@@ -66,7 +65,6 @@ fun CloudScanHistorySheet(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val deletedToast = stringResource(R.string.cloud_scan_history_deleted_toast)
 
     var items by remember { mutableStateOf<List<ScanHistoryItem>>(emptyList()) }
@@ -138,7 +136,6 @@ fun CloudScanHistorySheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier

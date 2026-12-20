@@ -1,4 +1,4 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.sheets
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButtonGroup
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButtonGroupItem
 
 data class AppActionItem(
     val icon: ImageVector,
@@ -56,57 +59,19 @@ fun AppQuickActionsRow(
     items: List<AppActionItem>,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    ExpressiveButtonGroup(
+        items = items.map { action ->
+            ExpressiveButtonGroupItem(
+                label = action.label,
+                icon = action.icon,
+                enabled = action.enabled,
+                onClick = action.onClick,
+            )
+        },
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        for (item in items) {
-            Surface(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(16.dp))
-                    .clickable(enabled = item.enabled, onClick = item.onClick),
-                shape = RoundedCornerShape(16.dp),
-                color = if (item.enabled) {
-                    MaterialTheme.colorScheme.surfaceContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f)
-                },
-                border = BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                ),
-            ) {
-                Column(
-                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Icon(
-                        imageVector = item.icon,
-                        contentDescription = item.label,
-                        tint = if (item.enabled) item.iconTint else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        modifier = Modifier.size(24.dp),
-                    )
-                    Text(
-                        text = item.label,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Medium,
-                        color = if (item.enabled) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                        },
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
-    }
+    )
 }
 
 @Composable
@@ -264,7 +229,7 @@ fun AppActionDangerCard(
                     .weight(1f)
                     .height(44.dp),
                 shape = RoundedCornerShape(12.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                contentPadding = PaddingValues(horizontal = 8.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError,
@@ -290,7 +255,7 @@ fun AppActionDangerCard(
                     .weight(1f)
                     .height(44.dp),
                 shape = RoundedCornerShape(12.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                contentPadding = PaddingValues(horizontal = 8.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
                     contentColor = if (isBlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                 ),

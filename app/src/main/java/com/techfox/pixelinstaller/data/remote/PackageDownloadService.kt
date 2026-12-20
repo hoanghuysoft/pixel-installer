@@ -11,7 +11,7 @@ import java.io.File
  * up to 4 parallel connections) when supported by the server, and falls back transparently
  * to a single stream otherwise. Supports Pause/Resume via [downloadWithSegments].
  */
-class PackageDownloadService(private val client: HttpClient) {
+class PackageDownloadService(client: HttpClient) {
 
     private val engine = SegmentedDownloadEngine(client)
 

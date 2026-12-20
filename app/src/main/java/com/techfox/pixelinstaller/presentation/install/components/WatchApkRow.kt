@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
+import android.os.Environment
 import android.text.format.Formatter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -108,7 +109,7 @@ private fun WatchApkRowWearPreview() {
     PixelInstallerTheme {
         WatchApkRow(
             file = FoundPackageFile(
-                path = "/sdcard/Download/watchface.apk",
+                path = "${Environment.getExternalStorageDirectory().path}/Download/watchface.apk",
                 name = "watchface.apk",
                 sizeBytes = 4_200_000,
                 modifiedMillis = 0L,
@@ -126,7 +127,7 @@ private fun WatchApkRowPhoneAppPreview() {
     PixelInstallerTheme {
         WatchApkRow(
             file = FoundPackageFile(
-                path = "/sdcard/Download/instagram.apk",
+                path = "${Environment.getExternalStorageDirectory().path}/Download/instagram.apk",
                 name = "instagram.apk",
                 sizeBytes = 92_000_000,
                 modifiedMillis = 0L,

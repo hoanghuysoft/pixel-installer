@@ -86,7 +86,7 @@ class ApkMirrorUploadManager(
 
     /**
      * Starts an upload in [appScope]. Ownership of [tempDir] transfers to this manager,
-     * which deletes [tempDir] in `finally` after the upload completes or is cancelled.
+     * which deletes [tempDir] in `finally` after the upload completes or is canceled.
      */
     fun startUpload(
         target: ApkMirrorTarget,

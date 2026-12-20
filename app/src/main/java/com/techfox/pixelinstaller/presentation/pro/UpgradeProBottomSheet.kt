@@ -13,13 +13,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -27,6 +22,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
@@ -34,6 +31,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.billing.BillingPurchaseResult
@@ -41,9 +40,9 @@ import com.techfox.pixelinstaller.core.billing.ProEntitlement
 import com.techfox.pixelinstaller.core.billing.ProProductType
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.openUriSafely
-import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
 import com.techfox.pixelinstaller.presentation.pro.components.PaywallContent
 import com.techfox.pixelinstaller.presentation.pro.components.ProBoundOtherAccountView
 import com.techfox.pixelinstaller.presentation.pro.components.ProCelebrationContent

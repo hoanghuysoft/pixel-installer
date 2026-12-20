@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
 import android.content.Context
+import android.os.Environment
 import android.text.format.Formatter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -91,8 +92,13 @@ internal fun FoundRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val sizeStr = Formatter.formatShortFileSize(context, file.sizeBytes)
-                val dateStr = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(file.modifiedMillis))
+                val sizeStr = remember(file.sizeBytes) {
+                    Formatter.formatShortFileSize(context, file.sizeBytes)
+                }
+                val dateFormat = remember { DateFormat.getDateInstance(DateFormat.MEDIUM) }
+                val dateStr = remember(file.modifiedMillis) {
+                    dateFormat.format(Date(file.modifiedMillis))
+                }
                 Text(
                     text = "${file.extension.uppercase()} · $sizeStr · $dateStr",
                     style = MaterialTheme.typography.bodySmall,
@@ -142,15 +148,16 @@ internal fun formatSourceDirectory(path: String, context: Context): String {
     val parent = file.parentFile ?: return ""
     val parentPath = parent.absolutePath
 
+    val externalRoot = Environment.getExternalStorageDirectory().path.trimEnd('/') + "/"
     val storagePrefixes = listOf(
         "/storage/emulated/0/",
-        "/sdcard/",
+        externalRoot,
         "/storage/self/primary/"
-    )
+    ).distinct()
     for (prefix in storagePrefixes) {
         if (parentPath.startsWith(prefix, ignoreCase = true)) {
             val rel = parentPath.removePrefix(prefix).trim('/')
-            return if (rel.isEmpty()) context.getString(R.string.source_folder_root) else rel
+            return rel.ifEmpty { context.getString(R.string.source_folder_root) }
         }
     }
 

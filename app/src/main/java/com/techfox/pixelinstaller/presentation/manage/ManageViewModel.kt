@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.techfox.pixelinstaller.presentation.manage
 
 import android.app.Application
@@ -35,6 +34,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -52,9 +52,9 @@ class ManageViewModel(
 
     private val notifier = UninstallNotifier(application)
 
-    private val _apps = MutableStateFlow<List<InstalledApp>>(emptyList())
+    private val _apps = MutableStateFlow(InstalledAppsLoader.getCachedApps())
     private val _searchQuery = MutableStateFlow("")
-    private val _isLoading = MutableStateFlow(true)
+    private val _isLoading = MutableStateFlow(_apps.value.isEmpty())
     private val _isRefreshing = MutableStateFlow(false)
     private val _appFilter = MutableStateFlow(setOf(AppFilter.User))
     private val _unusedFilter = MutableStateFlow(UnusedFilter.Off)
@@ -84,15 +84,32 @@ class ManageViewModel(
         .map { InstallBlacklist.read(it) }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptySet())
 
+    @Suppress("UNCHECKED_CAST")
+    private val filteredAppsFlow = combine(
+        listOf(_apps, _searchQuery, _appFilter, blacklist, _sortBy, _sortDirection, _unusedFilter, _techFilters),
+    ) { f ->
+        ManageFilterHelper.filterApps(
+            apps = f[0] as List<InstalledApp>,
+            query = f[1] as String,
+            appFilter = f[2] as Set<AppFilter>,
+            blocked = f[3] as Set<String>,
+            sortBy = f[4] as UninstallSortBy,
+            direction = f[5] as SortDirection,
+            unusedFilter = f[6] as UnusedFilter,
+            techFilters = f[7] as Set<TechFilter>,
+        )
+    }.flowOn(Dispatchers.Default)
+
     val uiState: StateFlow<ManageUiState> = combine(
         listOf(
             _apps, _searchQuery, _isLoading, _appFilter, _selectedPackages,
             _sortBy, _sortDirection, _usageAccess, _systemAppPrompt, _extractState,
             _privilegedReady, _privilegedActionResult, _groupBy, _batchExtractState, _isRefreshing,
-            blacklist, _unusedFilter, _techFilters,
-        )
+            _unusedFilter, _techFilters, filteredAppsFlow,
+        ),
     ) { flows ->
-        ManageFilterHelper.buildManageUiState(flows)
+        @Suppress("UNCHECKED_CAST")
+        ManageFilterHelper.buildManageUiStateWithFiltered(flows[17] as List<InstalledApp>, flows)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ManageUiState())
 
     init {
@@ -106,7 +123,7 @@ class ManageViewModel(
             _unusedFilter.value = savedPrefs.unusedFilter
             _techFilters.value = savedPrefs.techFilters
         }
-        loadInstalledApps()
+        loadInstalledApps(isRefresh = _apps.value.isNotEmpty())
         refreshPrivilegedReady()
     }
 
@@ -429,7 +446,10 @@ class ManageViewModel(
                 packageUninstaller = packageUninstaller,
                 uninstallLogDao = uninstallLogDao,
                 notifier = notifier,
-                onSuccess = { _apps.value = _apps.value.filter { it.packageName != packageName } },
+                onSuccess = {
+                    InstalledAppsLoader.removeCachedPackage(packageName)
+                    _apps.value = _apps.value.filter { it.packageName != packageName }
+                },
             )
         }
     }
@@ -446,7 +466,10 @@ class ManageViewModel(
                 uninstallLogDao = uninstallLogDao,
                 notifier = notifier,
                 apps = _apps.value,
-                onAppRemoved = { removedPkg -> _apps.value = _apps.value.filter { it.packageName != removedPkg } },
+                onAppRemoved = { removedPkg ->
+                    InstalledAppsLoader.removeCachedPackage(removedPkg)
+                    _apps.value = _apps.value.filter { it.packageName != removedPkg }
+                },
             )
         }
     }
@@ -459,7 +482,10 @@ class ManageViewModel(
             packageUninstaller = packageUninstaller,
             uninstallLogDao = uninstallLogDao,
             notifier = notifier,
-            onAppRemoved = { removedPkg -> _apps.value = _apps.value.filter { it.packageName != removedPkg } },
+            onAppRemoved = { removedPkg ->
+                InstalledAppsLoader.removeCachedPackage(removedPkg)
+                _apps.value = _apps.value.filter { it.packageName != removedPkg }
+            },
         )
     }
 

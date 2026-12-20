@@ -11,10 +11,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Code
@@ -56,11 +52,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.domain.model.Finding
 import com.techfox.pixelinstaller.core.domain.model.ScanReport
 import com.techfox.pixelinstaller.core.domain.model.SeverityLevel
 import com.techfox.pixelinstaller.core.domain.model.Verdict
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
 
@@ -184,6 +180,7 @@ fun SecurityFindingCard(
 ) {
     val extendedColors = LocalExtendedColors.current
     val context = LocalContext.current
+    val copiedMessage = stringResource(R.string.history_detail_copied)
     var expanded by remember { mutableStateOf(false) }
     val evidence = finding.evidence?.takeIf { it.isNotBlank() }
 
@@ -302,7 +299,7 @@ fun SecurityFindingCard(
                                     onClick = {
                                         val cm = context.getSystemService<ClipboardManager>()
                                         cm?.setPrimaryClip(ClipData.newPlainText("Evidence", evidence))
-                                        Toast.makeText(context, context.getString(R.string.history_detail_copied), Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
                                     },
                                     icon = Icons.Rounded.ContentCopy,
                                     contentDescription = stringResource(R.string.finding_copy_evidence_desc),

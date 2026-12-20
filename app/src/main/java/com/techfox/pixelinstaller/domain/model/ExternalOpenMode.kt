@@ -4,13 +4,13 @@ package com.techfox.pixelinstaller.domain.model
  * How an install opened from another app (file manager, browser, share sheet) asks for
  * confirmation.
  *
- * Modelled on InstallerX-Revived's `InstallMode` (both projects are GPL-3.0). Their enum also
+ * Modeled on InstallerX-Revived's `InstallMode` (both projects are GPL-3.0). Their enum also
  * carries `AutoDialog` and `Ignore`; ours does not — [com.techfox.pixelinstaller.presentation
  * .setting.PreferencesKeys.AUTO_CONFIRM_EXTERNAL_INSTALL] already covers auto-dialog, and
  * "ignore" (hand the intent back to the system installer) is not something this app offers.
  */
 enum class ExternalOpenMode(val value: String) {
-    /** Current behaviour: the translucent install dialog appears over the calling app. */
+    /** Current behavior: the translucent install dialog appears over the calling app. */
     Dialog("dialog"),
 
     /**
@@ -23,7 +23,7 @@ enum class ExternalOpenMode(val value: String) {
      * Like [Notification] but installs immediately, reporting progress in the notification.
      * Falls back to [Notification]'s prompt when the package carries a risk the user has not
      * accepted yet (downgrade, signature mismatch) — silently installing those is not
-     * something a mode switch should authorise.
+     * something a mode switch should authorize.
      */
     AutoNotification("auto_notification");
 

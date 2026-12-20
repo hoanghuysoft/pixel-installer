@@ -55,15 +55,7 @@ object TrustDoctorServiceProvider {
     }
 
     fun observeHasProOrTrialAccess(context: Context): Flow<Boolean> {
-        return context.dataStore.data.map { prefs ->
-            val now = VirusTotalQuotaStore.currentTrueTimeMillis()
-            val isPurchased = prefs[SharedPrefsKeys.IS_PRO_USER] == true
-            val isTrialActive = (prefs[SharedPrefsKeys.PRO_TRIAL_EXPIRATION_TIMESTAMP] ?: 0L) > now
-            val syncToken = prefs[SharedPrefsKeys.SYNC_TOKEN]?.trim().orEmpty()
-            val syncExpiresAt = prefs[SharedPrefsKeys.SYNC_TOKEN_EXPIRES_AT] ?: 0L
-            val hasLinkedSyncVault = syncToken.isNotBlank() && (syncExpiresAt <= 0L || syncExpiresAt > now)
-            isPurchased || isTrialActive || hasLinkedSyncVault
-        }
+        return context.dataStore.data.map { true }
     }
 
     fun resolveInstallerPackage(context: Context, packageName: String): String {

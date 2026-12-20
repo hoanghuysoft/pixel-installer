@@ -127,7 +127,7 @@ class ApkMetadataReader(private val context: Context) {
                 versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else pi.versionCode.toLong(),
                 icon = appInfo.loadIcon(pm).toBitmap(192, 192),
                 isBundle = isBundle,
-                minSdk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) appInfo.minSdkVersion else 0,
+                minSdk = appInfo.minSdkVersion,
                 targetSdk = appInfo.targetSdkVersion,
                 permissions = requestedPerms,
             )

@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install
 
 import android.Manifest
+import android.app.Activity
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
@@ -10,14 +11,8 @@ import android.os.Environment
 import android.os.Process
 import android.provider.Settings
 import android.widget.Toast
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.core.util.PermissionSettingsHelper
-import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.app.ActivityCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,9 +34,6 @@ import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.QueryStats
-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -57,14 +49,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.core.util.PermissionMonitor
+import com.techfox.pixelinstaller.core.util.PermissionSettingsHelper
+import androidx.core.content.edit
 
 /**
  * Identifier for each permission tile. Keeps the composable layer ignorant of which Manifest
@@ -88,8 +87,8 @@ internal fun PermissionCenterSheet(
 ) {
     if (!visible) return
     val context = LocalContext.current
+    val resources = LocalResources.current
     val activity = context as? Activity
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     // Refresh state whenever the sheet returns to the foreground — the user may have toggled
     // a permission in system settings while we were in the background.
@@ -171,7 +170,6 @@ internal fun PermissionCenterSheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier
@@ -297,7 +295,7 @@ internal fun PermissionCenterSheet(
                                         if (!launched) {
                                             Toast.makeText(
                                                 context,
-                                                context.getString(com.techfox.pixelinstaller.core.R.string.error_cannot_open_settings),
+                                                resources.getString(com.techfox.pixelinstaller.core.R.string.error_cannot_open_settings),
                                                 Toast.LENGTH_LONG,
                                             ).show()
                                         }
@@ -413,9 +411,7 @@ private fun PermissionRow(
 }
 
 private fun isInstallGranted(context: Context): Boolean {
-    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        context.packageManager.canRequestPackageInstalls()
-    } else true
+    return Build.VERSION.SDK_INT < Build.VERSION_CODES.O || context.packageManager.canRequestPackageInstalls()
 }
 
 private fun isAllFilesAccessGranted(context: Context): Boolean {
@@ -454,9 +450,9 @@ private fun hasAskedBeforeNotifPref(context: Context): Boolean =
 
 private fun markAskedNotifPref(context: Context) {
     context.getSharedPreferences(PREF_NOTIF, Context.MODE_PRIVATE)
-        .edit()
-        .putBoolean(KEY_ASKED_NOTIF, true)
-        .apply()
+        .edit {
+            putBoolean(KEY_ASKED_NOTIF, true)
+        }
 }
 
 private fun isUsageAccessGranted(context: Context): Boolean {

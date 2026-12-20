@@ -136,7 +136,7 @@ class ApkMirrorService(
 
             val call = client.newCall(req)
             try {
-                val (raw, isSuccessful, code) = suspendCancellableCoroutine<Triple<String, Boolean, Int>> { cont ->
+                val (raw, isSuccessful, code) = suspendCancellableCoroutine { cont ->
                     cont.invokeOnCancellation { call.cancel() }
                     call.enqueue(object : Callback {
                         override fun onFailure(call: Call, e: IOException) {

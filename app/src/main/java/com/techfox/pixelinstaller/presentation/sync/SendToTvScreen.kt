@@ -31,7 +31,6 @@ import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.Pin
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -56,11 +55,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.core.net.toUri
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter
@@ -69,14 +70,15 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SendToTvScreen(
     initialPackageUri: Uri? = null,
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
 
     var pendingUri by remember(initialPackageUri) { mutableStateOf(initialPackageUri) }
@@ -123,7 +125,7 @@ internal fun SendToTvScreen(
             host.endsWith(".local")
 
         if (host.isBlank() || !isValidHost || port !in 1..65535) {
-            val err = context.getString(R.string.tv_sync_error_invalid_input)
+            val err = resources.getString(R.string.tv_sync_error_invalid_input)
             if (isFromQr) Toast.makeText(context, err, Toast.LENGTH_SHORT).show() else manualError = err
             return
         }
@@ -144,7 +146,7 @@ internal fun SendToTvScreen(
                 isSuccess = false
                 showManualDialog = false
             } else {
-                val err = context.getString(R.string.tv_sync_error_connect_failed)
+                val err = resources.getString(R.string.tv_sync_error_connect_failed)
                 if (isFromQr) Toast.makeText(context, err, Toast.LENGTH_SHORT).show() else manualError = err
             }
         }
@@ -162,7 +164,7 @@ internal fun SendToTvScreen(
             if (!PackageFileFilter.isSupportedPackage(context, uri, name)) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.install_unsupported_file),
+                    resources.getString(R.string.install_unsupported_file),
                     Toast.LENGTH_LONG,
                 ).show()
             } else {
@@ -222,7 +224,7 @@ internal fun SendToTvScreen(
                 fallbackApkLauncher.launch("application/vnd.android.package-archive")
             }.isSuccess
             if (!fallbackLaunched) {
-                Toast.makeText(context, context.getString(R.string.error_no_file_picker), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.error_no_file_picker), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -258,7 +260,7 @@ internal fun SendToTvScreen(
 
     LaunchedEffect(scanned) {
         val target = scanned ?: return@LaunchedEffect
-        val parsed = runCatching { Uri.parse(target) }.getOrNull() ?: return@LaunchedEffect
+        val parsed = runCatching { target.toUri() }.getOrNull() ?: return@LaunchedEffect
         val host = parsed.host
         if (host.isNullOrBlank()) return@LaunchedEffect
         val port = parsed.port.takeIf { it > 0 } ?: 8787
@@ -277,7 +279,7 @@ internal fun SendToTvScreen(
                 uploadEta = null
                 break
             }
-            delay(2500)
+            delay(2500.milliseconds)
         }
     }
 
@@ -415,7 +417,7 @@ internal fun SendToTvScreen(
                         }
 
                         TvScreenMode.Connected -> {
-                            val host = scanned?.let { Uri.parse(it).host } ?: "Android TV"
+                            val host = scanned?.toUri()?.host ?: "Android TV"
                             Column(
                                 verticalArrangement = Arrangement.spacedBy(16.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -448,7 +450,7 @@ internal fun SendToTvScreen(
                         TvScreenMode.Success -> Unit
 
                         TvScreenMode.Error -> {
-                            val host = scanned?.let { Uri.parse(it).host } ?: "Android TV"
+                            val host = scanned?.toUri()?.host ?: "Android TV"
                             Column(
                                 verticalArrangement = Arrangement.spacedBy(16.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,

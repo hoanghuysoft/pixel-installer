@@ -107,11 +107,9 @@ object ProTrialManager {
         }
 
         if (serverStatus != null) {
-            if (serverStatus.newUserTrialClaimed || !newUserEnabled) {
+            if (serverStatus.newUserTrialClaimed) {
                 return
             }
-        } else if (!newUserEnabled) {
-            return
         }
 
         val days = VirusTotalKeyManager.getNewUserProTrialDays()

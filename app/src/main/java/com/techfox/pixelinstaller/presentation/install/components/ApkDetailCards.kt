@@ -1,11 +1,11 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
+import android.text.format.Formatter
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,8 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CallMerge
 import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.CallMerge
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.ExpandLess
@@ -41,16 +41,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.AndroidVersionUtil
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.SplitEntry
 import com.techfox.pixelinstaller.domain.model.SplitType
@@ -59,8 +60,6 @@ import com.techfox.pixelinstaller.presentation.install.InstallTargetPicker
 import com.techfox.pixelinstaller.presentation.install.dialog.components.SmartSplitOptimizerBar
 import com.techfox.pixelinstaller.presentation.install.dialog.components.splitChipLabel
 import com.techfox.pixelinstaller.presentation.install.rememberDeviceUserProfiles
-import android.text.format.Formatter
-import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun sectionCardBorder() = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -235,7 +234,6 @@ fun DetailsCard(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AbisCard(
     abis: List<String>,
@@ -355,7 +353,7 @@ fun SplitsCard(
                         .fillMaxWidth()
                         .padding(bottom = 6.dp),
                     mode = ButtonMode.Outline,
-                    icon = Icons.Rounded.CallMerge,
+                    icon = Icons.AutoMirrored.Rounded.CallMerge,
                 )
             }
             splits.forEachIndexed { index, split ->

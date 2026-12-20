@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -79,6 +80,7 @@ fun SyncLanRadarStage(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val clipboard = LocalClipboardManager.current
     val isRunning = uiState.state == SyncState.RUNNING
     val isStarting = uiState.state == SyncState.STARTING
@@ -246,7 +248,7 @@ fun SyncLanRadarStage(
                                                 clipboard.setText(AnnotatedString(url))
                                                 Toast.makeText(
                                                     context,
-                                                    context.getString(R.string.sync_server_url_copied),
+                                                    resources.getString(R.string.sync_server_url_copied),
                                                     Toast.LENGTH_SHORT,
                                                 ).show()
                                             },

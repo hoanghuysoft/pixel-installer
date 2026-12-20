@@ -8,12 +8,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,19 +20,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.DirectionsCar
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material.icons.rounded.AdminPanelSettings
-import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -49,17 +42,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
 import com.techfox.pixelinstaller.presentation.install.components.UpdateDiffDialogPill
-import com.techfox.pixelinstaller.presentation.install.dialog.AbiIncompatibleDialog
+import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DialogPrepareContent(
     apkInfo: ApkInfo,
@@ -100,17 +93,24 @@ fun DialogPrepareContent(
             },
             label = "VersionAnimation",
         ) { (update, downgrade, newVersion) ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
+                val oldVersionLabel = if (installedVersionCode != null && installedVersionCode > 0) {
+                    "${installedVersionName ?: "?"} ($installedVersionCode)"
+                } else {
+                    installedVersionName ?: "?"
+                }
+                val newVersionLabel = "$newVersion (${apkInfo.versionCode})"
                 when {
                     downgrade -> {
                         Text(
                             text = stringResource(
                                 R.string.dialog_version_downgrade,
-                                installedVersionName ?: "?",
-                                newVersion,
+                                oldVersionLabel,
+                                newVersionLabel,
                             ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.error,
@@ -118,29 +118,33 @@ fun DialogPrepareContent(
                         )
                     }
                     update -> {
-                        Text(
-                            text = installedVersionName ?: "?",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier
-                                .padding(horizontal = 4.dp)
-                                .size(15.dp),
-                        )
-                        Text(
-                            text = newVersion,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.SemiBold,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = oldVersionLabel,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier
+                                    .padding(horizontal = 4.dp)
+                                    .size(15.dp),
+                            )
+                            Text(
+                                text = newVersionLabel,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
                     }
                     else -> {
                         Text(
-                            text = "$newVersion (${apkInfo.versionCode})",
+                            text = newVersionLabel,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -152,6 +156,7 @@ fun DialogPrepareContent(
                         text = " • $sizeText",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
                     )
                 }
             }

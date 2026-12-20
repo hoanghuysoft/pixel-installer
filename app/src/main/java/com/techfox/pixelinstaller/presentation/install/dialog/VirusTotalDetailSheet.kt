@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.install.dialog
 
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -29,18 +30,17 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.GppGood
-import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,8 +51,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -60,13 +60,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.domain.model.Verdict
-import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.core.util.openUriSafely
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtEngineResult
 import com.techfox.pixelinstaller.domain.model.VtResult
@@ -87,9 +85,13 @@ fun VirusTotalDetailSheet(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val uriHandler = LocalUriHandler.current
     val extendedColors = LocalExtendedColors.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
+    )
 
     val totalEngines = vt.malicious + vt.suspicious + vt.harmless + vt.undetected
     val threatCount = vt.malicious + vt.suspicious
@@ -179,7 +181,7 @@ fun VirusTotalDetailSheet(
             if (report != null) {
                 SecurityFindingsSection(report = report)
             } else {
-                val showLegacyEngineHeader = vt.report == null || sortedEngines.isNotEmpty()
+                val showLegacyEngineHeader = true
 
                 if (showLegacyEngineHeader) {
                     // ── Status Banner Card ──
@@ -383,11 +385,11 @@ fun VirusTotalDetailSheet(
                             onClick = {
                                 val clipboard = context.getSystemService<ClipboardManager>()
                                 clipboard?.setPrimaryClip(
-                                    android.content.ClipData.newPlainText("SHA-256", apkInfo.sha256)
+                                    ClipData.newPlainText("SHA-256", apkInfo.sha256)
                                 )
                                 Toast.makeText(
                                     context,
-                                    context.getString(R.string.virustotal_detail_sha256_copied),
+                                    resources.getString(R.string.virustotal_detail_sha256_copied),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             },
@@ -468,7 +470,7 @@ fun VirusTotalDetailSheet(
 private fun VtCounterBadge(
     label: String,
     count: Int,
-    color: androidx.compose.ui.graphics.Color,
+    color: Color,
     modifier: Modifier = Modifier,
 ) {
     Row(

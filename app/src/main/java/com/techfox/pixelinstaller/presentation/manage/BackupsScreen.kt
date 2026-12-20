@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.techfox.pixelinstaller.presentation.manage
 
 
@@ -7,33 +6,24 @@ import android.net.Uri
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.DriveFileRenameOutline
-import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.rounded.InstallMobile
@@ -42,21 +32,15 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,26 +53,23 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import com.techfox.pixelinstaller.BuildConfig
-import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.presentation.composable.SettingsSection
-import com.techfox.pixelinstaller.presentation.manage.components.BackupsSettingsSheet
-import com.techfox.pixelinstaller.presentation.manage.util.BackupVersionStatus
-import com.techfox.pixelinstaller.core.R as CoreR
-import com.techfox.pixelinstaller.core.ui.ApkFileIconData
+import androidx.core.net.toUri
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
 import coil3.request.ImageRequest
+import com.techfox.pixelinstaller.BuildConfig
+import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.ApkFileIconData
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
+import com.techfox.pixelinstaller.presentation.manage.components.BackupStatusBadge
+import com.techfox.pixelinstaller.presentation.manage.components.BackupsSettingsSheet
 import org.koin.androidx.compose.koinViewModel
 import java.io.File
+import com.techfox.pixelinstaller.core.R as CoreR
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BackupsScreen(
     modifier: Modifier = Modifier,
@@ -101,7 +82,6 @@ fun BackupsScreen(
     var pendingCleanOld by remember { mutableStateOf(false) }
     var pendingDelete by remember { mutableStateOf<BackupFile?>(null) }
     var showSettings by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
@@ -244,7 +224,6 @@ fun BackupsScreen(
     if (showSettings) {
         BackupsSettingsSheet(
             uiState = uiState,
-            sheetState = sheetState,
             onDismiss = { showSettings = false },
             onSetOutputPath = viewModel::setExtractorOutputPath,
             onSetFilenameTemplate = viewModel::setExtractorFilenameTemplate,
@@ -444,7 +423,7 @@ private fun openContainingFolder(
     fallbackDir: File,
 ) {
     if (customPath.startsWith("content://")) {
-        val treeUri = Uri.parse(customPath)
+        val treeUri = customPath.toUri()
         val docUri = androidx.documentfile.provider.DocumentFile.fromTreeUri(context, treeUri)?.uri ?: treeUri
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(docUri, "vnd.android.document/directory")
@@ -468,8 +447,9 @@ private fun openContainingFolder(
         "Download/PixelInstaller/Extracted"
     }
 
-    val safUri = Uri.parse("content://com.android.externalstorage.documents/document/" + Uri.encode("primary:$relativePath"))
-    val safRootUri = Uri.parse("content://com.android.externalstorage.documents/root/primary")
+    val safUri =
+        ("content://com.android.externalstorage.documents/document/" + Uri.encode("primary:$relativePath")).toUri()
+    val safRootUri = "content://com.android.externalstorage.documents/root/primary".toUri()
 
     // 1. Try opening the specific directory via DocumentsUI SAF
     val directoryIntent = Intent(Intent.ACTION_VIEW).apply {

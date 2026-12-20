@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -50,6 +51,7 @@ fun SyncServerHeroCard(
     subtitleOverride: String? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val clipboardManager = LocalClipboardManager.current
     val isRunning = state == SyncState.RUNNING
 
@@ -176,7 +178,7 @@ fun SyncServerHeroCard(
                                             clipboardManager.setText(AnnotatedString(url))
                                             Toast.makeText(
                                                 context,
-                                                context.getString(R.string.sync_server_url_copied),
+                                                resources.getString(R.string.sync_server_url_copied),
                                                 Toast.LENGTH_SHORT
                                             ).show()
                                         }

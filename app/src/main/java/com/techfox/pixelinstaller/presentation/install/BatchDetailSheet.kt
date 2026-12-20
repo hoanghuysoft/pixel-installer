@@ -2,17 +2,15 @@ package com.techfox.pixelinstaller.presentation.install
 
 import android.net.Uri
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import com.techfox.pixelinstaller.domain.model.InstallerProfile
-import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
+import com.techfox.pixelinstaller.domain.model.InstallerProfile
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,15 +33,8 @@ internal fun BatchDetailSheet(
     // We maintain a local set of active split URIs for this sheet.
     var currentSplits by remember(entry.splitUris) { mutableStateOf(entry.splitUris.toSet()) }
 
-    val sheetState = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true,
-        confirmValueChange = { targetValue ->
-            targetValue != SheetValue.Hidden
-        },
-    )
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         ApkInfoContent(
             apkInfo = entry.apkInfo.copy(

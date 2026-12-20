@@ -2,8 +2,8 @@ package com.techfox.pixelinstaller.presentation.setting.backup
 
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,11 +33,8 @@ import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -56,7 +53,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -65,18 +65,18 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.billing.BillingManager
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.domain.backup.CloudVaultMetaUi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import org.koin.compose.koinInject
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.TimeZone
+import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CloudSyncScreen(
     onBack: () -> Unit,
@@ -85,6 +85,7 @@ fun CloudSyncScreen(
     billingManager: BillingManager = koinInject(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val state by cloudViewModel.uiState.collectAsState()
     val isBillingAvailable by billingManager.isBillingAvailable.collectAsState()
     var showPassphrase by remember { mutableStateOf(false) }
@@ -98,7 +99,7 @@ fun CloudSyncScreen(
     LaunchedEffect(state.isSignedIn) {
         if (!state.isSignedIn) return@LaunchedEffect
         while (isActive) {
-            delay(5_000L)
+            delay(5_000L.milliseconds)
             cloudViewModel.pollLinkedDevicesQuietly()
         }
     }
@@ -394,7 +395,7 @@ fun CloudSyncScreen(
             activeProDevices = state.activeProDevices,
             maxProDevices = state.maxProDevices,
             onSlotsPurchased = {
-                Toast.makeText(context, context.getString(R.string.cloud_sync_slot_added_toast), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.cloud_sync_slot_added_toast), Toast.LENGTH_SHORT).show()
                 cloudViewModel.refreshAccessAndVault()
             },
             onError = { msg ->
@@ -453,9 +454,10 @@ private fun CloudSyncBackupActionCard(
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                         )
+                        val currentLocale = LocalConfiguration.current.locales[0]
                         val displayDevice = meta.updatedByDeviceName
                             .ifBlank { "Device" }
-                            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+                            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(currentLocale) else it.toString() }
                         Text(
                             text = stringResource(
                                 R.string.cloud_vault_status_device,
@@ -518,9 +520,12 @@ private fun CloudSyncBackupActionCard(
 private fun formatLocalBackupTime(isoTimestamp: String): String {
     if (isoTimestamp.isBlank()) return "—"
     return runCatching {
-        val instant = Instant.parse(isoTimestamp)
-        val local = instant.atZone(ZoneId.systemDefault())
-        DateTimeFormatter.ofPattern("MMM d, HH:mm", Locale.getDefault()).format(local)
+        val cleaned = isoTimestamp.substringBefore('.').substringBefore('Z').substringBefore('+')
+        val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
+        val date = parser.parse(cleaned) ?: error("Unparseable date")
+        SimpleDateFormat("MMM d, HH:mm", Locale.getDefault()).format(date)
     }.getOrElse {
         isoTimestamp.take(16).replace('T', ' ')
     }

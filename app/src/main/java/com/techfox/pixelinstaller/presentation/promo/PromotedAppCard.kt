@@ -2,13 +2,9 @@ package com.techfox.pixelinstaller.presentation.promo
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -23,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Launch
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,12 +37,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.util.openUriSafely
-import com.techfox.pixelinstaller.R
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PromotedAppCard(
     app: PromotedApp,
@@ -243,7 +238,7 @@ fun PromotedAppCard(
 
 private fun openAppStoreOrReleases(context: Context, app: PromotedApp) {
     if (app.playStoreUrl != null) {
-        val playIntent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${app.packageName}")).apply {
+        val playIntent = Intent(Intent.ACTION_VIEW, "market://details?id=${app.packageName}".toUri()).apply {
             setPackage("com.android.vending")
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }

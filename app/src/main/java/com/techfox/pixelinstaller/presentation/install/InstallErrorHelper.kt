@@ -395,7 +395,7 @@ object InstallErrorHelper {
     }
 
     /**
-     * A stable, non-localised name for a failure kind, for telemetry.
+     * A stable, non-localized name for a failure kind, for telemetry.
      */
     fun failureKey(failure: InstallFailure): String = InstallErrorClassifier.failureKey(failure)
 

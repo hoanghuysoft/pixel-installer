@@ -85,6 +85,7 @@ fun RecentApksSection(
     onRequirePro: () -> Unit,
     onSeeAll: () -> Unit,
     modifier: Modifier = Modifier,
+    refreshKey: Int = 0,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -101,7 +102,7 @@ fun RecentApksSection(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(refreshTick) {
+    LaunchedEffect(refreshTick, refreshKey) {
         val loaded = if (ApkScanner.hasAllFilesAccess(context)) {
             withContext(Dispatchers.IO) {
                 val files = runCatching { ApkScanner.scanRecent(context, limit = 8) }.getOrDefault(emptyList())

@@ -1,14 +1,10 @@
 package com.techfox.pixelinstaller.presentation.install.dialog
 
-import android.content.ClipData
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,9 +30,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -44,9 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -54,11 +49,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
-import kotlinx.coroutines.launch
 
 private const val GITHUB_REPO_URL = "https://github.com/pass-with-high-score/universal-installer"
 private const val GITHUB_NEW_ISSUE_URL = "$GITHUB_REPO_URL/issues/new"
@@ -140,7 +134,11 @@ fun InstallSupportBottomSheet(
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
+    )
+
 
     val reportText = InstallSupportHelper.buildErrorReport(target, errorMessage)
 
@@ -249,7 +247,7 @@ fun InstallSupportBottomSheet(
                 title = stringResource(R.string.dialog_support_github_title),
                 subtitle = stringResource(R.string.dialog_support_github_sub),
                 onClick = {
-                    val issueTitle = Uri.encode("[Bug]: Install failed - ${target?.appName ?: target?.packageName ?: "Unknown"}")
+                    val issueTitle = Uri.encode("[Bug]: Install failed - ${target?.appName ?: "Unknown"}")
                     val issueBody = Uri.encode(reportText)
                     val url = "$GITHUB_NEW_ISSUE_URL?title=$issueTitle&body=$issueBody"
                     context.openUriSafely(url)

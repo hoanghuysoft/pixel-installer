@@ -20,14 +20,10 @@ import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,6 +38,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 
 private data class InstallerPreset(val packageName: String, val labelRes: Int)
@@ -58,7 +57,6 @@ fun PackageNamePickerDialog(
     onConfirm: (String) -> Unit,
 ) {
     var text by remember { mutableStateOf(initialValue) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val presets = remember {
         listOf(
             InstallerPreset("com.android.vending", R.string.setting_shizuku_installer_preset_play),
@@ -73,7 +71,6 @@ fun PackageNamePickerDialog(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(

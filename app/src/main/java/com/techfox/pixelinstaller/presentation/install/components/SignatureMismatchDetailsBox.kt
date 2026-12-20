@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -91,6 +92,7 @@ private fun SignatureCertSection(
     isIncoming: Boolean,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val dateFmt = remember { DateFormat.getDateInstance(DateFormat.MEDIUM) }
     val validity = remember(cert.validFromMs, cert.validUntilMs) {
         if (cert.validFromMs > 0L && cert.validUntilMs > 0L) {
@@ -214,7 +216,7 @@ private fun SignatureCertSection(
                         cm.setPrimaryClip(ClipData.newPlainText("SHA-256", cert.formattedSha256))
                         Toast.makeText(
                             context,
-                            context.getString(R.string.dialog_menu_sha256_copied),
+                            resources.getString(R.string.dialog_menu_sha256_copied),
                             Toast.LENGTH_SHORT,
                         ).show()
                     },

@@ -40,7 +40,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.Color
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -115,7 +115,7 @@ private fun ThemeUi(
     onThemePresetChanged: (AppThemePreset) -> Unit = {},
     onBack: () -> Unit = {},
 ) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val systemDark = isSystemInDarkTheme()
     val effectiveDark = when (themeMode) {
         ThemeMode.System -> systemDark
@@ -127,11 +127,10 @@ private fun ThemeUi(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
                         text = stringResource(R.string.theme_screen_title),
-                        style = MaterialTheme.typography.headlineMedium,
                     )
                 },
                 navigationIcon = {
@@ -145,7 +144,7 @@ private fun ThemeUi(
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },
@@ -299,7 +298,7 @@ private fun ThemeColorSwatch(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
-    val scheme = remember(preset, isDark) { getPresetColorScheme(isDark, preset) }
+    val scheme = getPresetColorScheme(darkTheme = isDark, preset = preset)
     val nameRes = when (preset) {
         AppThemePreset.Blue -> R.string.theme_preset_blue
         AppThemePreset.Green -> R.string.theme_preset_green

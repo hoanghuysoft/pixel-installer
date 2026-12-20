@@ -16,7 +16,6 @@ import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -39,7 +38,6 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.presentation.setting.profile.edit.ProfileEditActivity
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfilePickerCard(
     profiles: List<InstallerProfile>,

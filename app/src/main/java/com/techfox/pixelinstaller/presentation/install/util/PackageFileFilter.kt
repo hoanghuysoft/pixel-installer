@@ -40,13 +40,11 @@ object PackageFileFilter {
     )
 
     fun isSupportedExtension(extension: String?): Boolean {
-        if (extension.isNullOrBlank()) return false
-        return extension.lowercase() in SUPPORTED_PACKAGE_EXTENSIONS
+        return !extension.isNullOrBlank() && extension.lowercase() in SUPPORTED_PACKAGE_EXTENSIONS
     }
 
     fun isKnownNonPackageExtension(extension: String?): Boolean {
-        if (extension.isNullOrBlank()) return false
-        return extension.lowercase() in KNOWN_NON_PACKAGE_EXTENSIONS
+        return !extension.isNullOrBlank() && extension.lowercase() in KNOWN_NON_PACKAGE_EXTENSIONS
     }
 
     /**
@@ -132,14 +130,12 @@ object PackageFileFilter {
             }
         }.getOrDefault(false)
 
-        if (hasMagicBytes) return true
-        return hasValidExt
+        return hasMagicBytes || hasValidExt
     }
 
     private fun checkZipMagicBytes(stream: InputStream): Boolean {
         val header = ByteArray(2)
         val read = stream.read(header)
-        if (read < 2) return false
-        return header[0] == 0x50.toByte() && header[1] == 0x4B.toByte()
+        return read >= 2 && header[0] == 0x50.toByte() && header[1] == 0x4B.toByte()
     }
 }

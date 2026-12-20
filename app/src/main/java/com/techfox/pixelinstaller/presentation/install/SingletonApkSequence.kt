@@ -50,6 +50,10 @@ class SingletonApkSequence(private val uri: Uri, context: Context) : CloseableSe
     private fun parseViaCachedCopy(): Apk? {
         val cached = try {
             val dir = File(applicationContext.cacheDir, "apk_parse_fallback").apply { mkdirs() }
+            val cutoff = System.currentTimeMillis() - 60 * 60 * 1000L
+            dir.listFiles()?.forEach { old ->
+                if (old.lastModified() < cutoff) runCatching { old.delete() }
+            }
             val file = File(dir, "src_${System.currentTimeMillis()}.apk")
             applicationContext.contentResolver.openInputStream(uri)?.use { input ->
                 file.outputStream().use { output -> input.copyTo(output) }

@@ -1,12 +1,6 @@
 package com.techfox.pixelinstaller.presentation.install
 
-import android.content.Intent
-import android.text.format.Formatter
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,15 +12,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AdminPanelSettings
-import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.DirectionsCar
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.SupportAgent
-import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -37,26 +24,23 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
-import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.core.util.openUriSafely
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
-import com.techfox.pixelinstaller.core.domain.model.SignatureStatus
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.domain.model.SignatureStatus
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.domain.model.VtStatus
@@ -64,10 +48,10 @@ import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorContributeCard
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
 import com.techfox.pixelinstaller.presentation.install.components.AbisCard
 import com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection
-import com.techfox.pixelinstaller.presentation.install.components.ApkInfoDetailSectionBar
-import com.techfox.pixelinstaller.presentation.install.components.ApkInfoHeader
 import com.techfox.pixelinstaller.presentation.install.components.ApkInfoChipsRow
+import com.techfox.pixelinstaller.presentation.install.components.ApkInfoDetailSectionBar
 import com.techfox.pixelinstaller.presentation.install.components.ApkInfoFooter
+import com.techfox.pixelinstaller.presentation.install.components.ApkInfoHeader
 import com.techfox.pixelinstaller.presentation.install.components.ApkInfoModals
 import com.techfox.pixelinstaller.presentation.install.components.DetailsCard
 import com.techfox.pixelinstaller.presentation.install.components.InstallBlockedBanner
@@ -83,11 +67,9 @@ import com.techfox.pixelinstaller.presentation.install.dialog.DialogKeepApkOptio
 import com.techfox.pixelinstaller.presentation.install.dialog.TrackerScanCard
 import com.techfox.pixelinstaller.presentation.install.dialog.VirusTotalInstallPrompt
 import com.techfox.pixelinstaller.presentation.install.dialog.isScanInProgress
-import com.techfox.pixelinstaller.presentation.setting.SettingActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ApkInfoContent(
     apkInfo: ApkInfo,

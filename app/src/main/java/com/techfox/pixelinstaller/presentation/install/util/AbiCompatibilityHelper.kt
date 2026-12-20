@@ -41,8 +41,7 @@ object AbiCompatibilityHelper {
         apkAbis: List<String>,
         deviceAbis: Array<String> = Build.SUPPORTED_ABIS,
     ): Boolean {
-        if (apkAbis.isEmpty() || deviceAbis.isEmpty()) return true
-        return apkAbis.any { apkAbi -> matches(apkAbi, deviceAbis) }
+        return apkAbis.isEmpty() || deviceAbis.isEmpty() || apkAbis.any { apkAbi -> matches(apkAbi, deviceAbis) }
     }
 
     fun isDevice32BitOnly(deviceAbis: Array<String> = Build.SUPPORTED_ABIS): Boolean {

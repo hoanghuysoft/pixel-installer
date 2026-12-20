@@ -1,4 +1,4 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,10 +20,7 @@ import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -39,11 +36,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ManageHeader(
     isSelectionMode: Boolean,
@@ -165,26 +160,14 @@ internal fun ManageHeader(
             ),
         )
     } else {
-        LargeTopAppBar(
+        TopAppBar(
             modifier = modifier,
-            expandedHeight = 140.dp,
             title = {
-                val isExpanded = LocalTextStyle.current.fontSize >= 25.sp
-                if (isExpanded) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            text = stringResource(R.string.screen_title_uninstall),
-                            style = MaterialTheme.typography.headlineMedium,
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                    }
-                } else {
-                    Text(
-                        text = stringResource(R.string.screen_title_uninstall),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                Text(
+                    text = stringResource(R.string.screen_title_uninstall),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             },
             actions = {
                 ExpressiveIconButton(
@@ -243,7 +226,7 @@ internal fun ManageHeader(
             scrollBehavior = scrollBehavior,
             colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = MaterialTheme.colorScheme.background,
-                scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
             ),
         )
     }

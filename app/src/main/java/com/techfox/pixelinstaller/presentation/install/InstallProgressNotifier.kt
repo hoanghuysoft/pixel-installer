@@ -30,6 +30,7 @@ import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Posts and updates a persistent notification for installs that the user backgrounded
@@ -88,7 +89,7 @@ class InstallProgressNotifier(
         refreshProgressNotification()
 
         scope.launch {
-            delay(STALE_TIMEOUT_MS)
+            delay(STALE_TIMEOUT_MS.milliseconds)
             val current = tracked[sessionId]
             if (current != null && !current.sawInList) {
                 Timber.w("Stale tracked install for %s — auto-finishing after timeout", current.packageName)
@@ -111,7 +112,7 @@ class InstallProgressNotifier(
 
     /**
      * Single observer multiplexed across all tracked sessions. Started lazily on the
-     * first [track] call and cancelled when the last one untracks, so we don't burn
+     * first [track] call and canceled when the last one untracks, so we don't burn
      * a coroutine when nothing is in flight.
      */
     private fun ensureObserverRunning() {
@@ -139,11 +140,11 @@ class InstallProgressNotifier(
                             }
                         } else if (entry.sawInList) {
                             // Was in the repo, now gone — controller removed it on success
-                            // (or user cancelled, which we collapse into success).
+                            // (or user canceled, which we collapse into success).
                             finishTracked(entry, success = true, errorText = null)
                         } else if (System.currentTimeMillis() - entry.trackedAt > STALE_TIMEOUT_MS) {
                             // Session never appeared in the repo within the timeout window.
-                            // The install likely completed (or was cancelled) before the
+                            // The install likely completed (or was canceled) before the
                             // observer could see it. Clean up the stuck notification.
                             Timber.w("Stale tracked install for %s — auto-finishing", entry.packageName)
                             finishTracked(entry, success = true, errorText = null)
@@ -207,14 +208,13 @@ class InstallProgressNotifier(
     }
 
     private fun refreshProgressNotification() {
-        if (!canPost()) return
         val notification = buildProgressNotification()
         if (notification == null) {
             nm.cancel(NOTIF_ID_PROGRESS)
             InstallProgressService.stop(context)
             return
         }
-        nm.notify(NOTIF_ID_PROGRESS, notification)
+        safeNotify(NOTIF_ID_PROGRESS, notification)
     }
 
     private fun postResultNotification(entry: TrackedInstall, success: Boolean, errorText: String?) {
@@ -236,7 +236,16 @@ class InstallProgressNotifier(
             .setAutoCancel(true)
             .setContentIntent(buildResultIntent(entry, success))
         loadIconBitmap(entry.iconPath)?.let { builder.setLargeIcon(it) }
-        nm.notify(nextResultId(), builder.build())
+        safeNotify(nextResultId(), builder.build())
+    }
+
+    private fun safeNotify(id: Int, notification: Notification) {
+        if (!canPost()) return
+        try {
+            nm.notify(id, notification)
+        } catch (e: SecurityException) {
+            Timber.w(e, "Notification permission rejected when posting notification %d", id)
+        }
     }
 
     private fun buildOpenAppIntent(sessionId: UUID): PendingIntent {

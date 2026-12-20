@@ -1,13 +1,8 @@
 package com.techfox.pixelinstaller.presentation.install.util
 
-import android.content.ContentResolver
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
-import android.provider.DocumentsContract
-import android.provider.MediaStore
 import android.widget.Toast
-import androidx.documentfile.provider.DocumentFile
 import com.techfox.pixelinstaller.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,27 +12,44 @@ import java.io.File
 object SourceFileDeleter {
 
     fun deleteSourceFile(context: Context, uri: Uri): Boolean {
-        val realSource = AppCacheManager.resolveOriginalSourceForStaged(uri)
-        if (realSource != null) {
+        val staged = AppCacheManager.resolveStagedSource(uri)
+        if (staged != null) {
             // Remove our staged cache copy, then delete the user's real external APK file.
             com.techfox.pixelinstaller.core.util.SourceFileDeleter.deleteSourceFile(context, uri)
-            val deleted = com.techfox.pixelinstaller.core.util.SourceFileDeleter.deleteSourceFile(context, realSource)
+            var deleted = com.techfox.pixelinstaller.core.util.SourceFileDeleter.deleteSourceFile(
+                context,
+                staged.originalUri,
+            )
+            if (!deleted && staged.resolvedPath != null) {
+                deleted = com.techfox.pixelinstaller.core.util.SourceFileDeleter.deleteSourceFile(
+                    context,
+                    Uri.fromFile(File(staged.resolvedPath)),
+                )
+            }
             if (deleted) {
                 AppCacheManager.forgetStagedSource(uri)
             }
-            Timber.d("Deleted staged=$uri, realSource=$realSource, success=$deleted")
+            Timber.d(
+                "Deleted staged=%s, originalUri=%s, resolvedPath=%s, success=%s",
+                uri,
+                staged.originalUri,
+                staged.resolvedPath,
+                deleted,
+            )
             return deleted
         }
         return com.techfox.pixelinstaller.core.util.SourceFileDeleter.deleteSourceFile(context, uri)
     }
 
-
     suspend fun deleteSourceFileAndWarn(context: Context, uri: Uri) {
-        val fileSize = resolveUriFileSize(context, uri)
-        if (deleteSourceFile(context, uri)) {
-            Timber.d("Deleted source file: $uri")
+        val deleted = withContext(Dispatchers.IO) {
+            deleteSourceFile(context, uri)
+        }
+        if (deleted) {
+            Timber.d("Deleted source file: %s", uri)
             return
         }
+        Timber.w("Failed to delete source file: %s", uri)
         withContext(Dispatchers.Main) {
             Toast.makeText(
                 context,
@@ -46,12 +58,4 @@ object SourceFileDeleter {
             ).show()
         }
     }
-
-    private fun resolveUriFileSize(context: Context, uri: Uri): Long = runCatching {
-        when (uri.scheme) {
-            ContentResolver.SCHEME_FILE -> uri.path?.let { File(it).length() } ?: 0L
-            ContentResolver.SCHEME_CONTENT -> DocumentFile.fromSingleUri(context, uri)?.length() ?: 0L
-            else -> 0L
-        }
-    }.getOrDefault(0L)
 }

@@ -50,20 +50,16 @@ class InstallWearDelegate(
     fun scanForApks(force: Boolean = false) {
         if (!force && _apkScanState.value is ScanState.Ready) return
         scanJob?.cancel()
-        _apkScanState.value = ScanState.Scanning()
+        val current = _apkScanState.value
+        _apkScanState.value = if (current is ScanState.Ready) {
+            current.copy(isRefreshing = true, status = application.getString(R.string.find_auto_scanning_mediastore), progress = 0.05f)
+        } else {
+            ScanState.Scanning()
+        }
         scanJob = scope.launch {
-            val readyState = InstallScanHelper.performDeviceScan(application) { status, count, progress ->
-                _apkScanState.value = ScanState.Scanning(status = status, foundCount = count, progress = progress)
+            InstallScanHelper.streamDeviceScan(application) { newState ->
+                _apkScanState.value = newState
             }
-            if (readyState is ScanState.Ready) {
-                _apkScanState.value = ScanState.Scanning(
-                    status = application.getString(R.string.find_auto_count, readyState.files.size),
-                    foundCount = readyState.files.size,
-                    progress = 1.0f,
-                )
-                kotlinx.coroutines.delay(300)
-            }
-            _apkScanState.value = readyState
         }
     }
 

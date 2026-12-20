@@ -22,6 +22,7 @@ import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.core.graphics.createBitmap
 
 @Composable
 fun QrCode(
@@ -33,12 +34,12 @@ fun QrCode(
     var bitmap by remember(data, fgColor, bgColor) { mutableStateOf<Bitmap?>(null) }
     
     LaunchedEffect(data, fgColor, bgColor) {
-        if (data.isNotEmpty()) {
-            bitmap = withContext(Dispatchers.Default) {
+        bitmap = if (data.isNotEmpty()) {
+            withContext(Dispatchers.Default) {
                 generateQrCode(data, fgColor, bgColor)
             }
         } else {
-            bitmap = null
+            null
         }
     }
     
@@ -69,7 +70,7 @@ private fun generateQrCode(data: String, fgColor: Int, bgColor: Int): Bitmap? = 
     for (y in 0 until matrix.height) for (x in 0 until matrix.width) {
         pixels[y * matrix.width + x] = if (matrix.get(x, y)) fgColor else bgColor
     }
-    Bitmap.createBitmap(matrix.width, matrix.height, Bitmap.Config.ARGB_8888).apply {
+    createBitmap(matrix.width, matrix.height).apply {
         setPixels(pixels, 0, matrix.width, 0, 0, matrix.width, matrix.height)
     }
 }.getOrNull()

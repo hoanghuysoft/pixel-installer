@@ -1,15 +1,16 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.components
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Block
@@ -21,7 +22,6 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
@@ -29,13 +29,14 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
@@ -44,11 +45,12 @@ import com.techfox.pixelinstaller.presentation.manage.AppFilter
 import com.techfox.pixelinstaller.presentation.manage.GroupBy
 import com.techfox.pixelinstaller.presentation.manage.ManageUiState
 import com.techfox.pixelinstaller.presentation.manage.UninstallSortBy
+import com.techfox.pixelinstaller.presentation.manage.UnusedFilter
 import com.techfox.pixelinstaller.presentation.manage.appFilterLabel
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun ManageScreenContent(
+    modifier: Modifier = Modifier,
     uiState: ManageUiState,
     searchActive: Boolean,
     searchFocusRequester: FocusRequester,
@@ -63,17 +65,24 @@ internal fun ManageScreenContent(
     onShowActions: (InstalledApp) -> Unit,
     onToggleSelection: (String) -> Unit,
     onSelectAllFiltered: () -> Unit = {},
-    modifier: Modifier = Modifier,
+    onOpenFilter: () -> Unit = {},
     activePackageName: String? = null,
 ) {
     Column(
         modifier = modifier.fillMaxSize()
     ) {
         if (!uiState.isSelectionMode) {
+            val hasActiveFilters = uiState.sortBy != UninstallSortBy.Name ||
+                uiState.sortDirection != com.techfox.pixelinstaller.presentation.manage.SortDirection.Asc ||
+                uiState.groupBy != GroupBy.None ||
+                uiState.unusedFilter != UnusedFilter.Off ||
+                uiState.techFilters.isNotEmpty()
             StatsBanner(
                 apps = uiState.filteredApps,
                 sortBy = uiState.sortBy,
                 direction = uiState.sortDirection,
+                hasActiveFilters = hasActiveFilters,
+                onOpenFilter = onOpenFilter,
             )
         }
 
@@ -88,12 +97,13 @@ internal fun ManageScreenContent(
 
         if (!uiState.isSelectionMode) {
             val entries = AppFilter.entries
-            FlowRow(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 entries.forEachIndexed { index, filter ->
                     val selected = filter in uiState.appFilter
@@ -118,7 +128,10 @@ internal fun ManageScreenContent(
                             modifier = Modifier.size(ToggleButtonDefaults.IconSize),
                         )
                         Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-                        Text(stringResource(appFilterLabel(filter)))
+                        Text(
+                            text = stringResource(appFilterLabel(filter)),
+                            maxLines = 1,
+                        )
                     }
                 }
             }
@@ -185,6 +198,7 @@ internal fun ManageScreenContent(
                     selectedPackages = uiState.selectedPackages,
                     blockedPackages = blockedPackages,
                     groupBy = uiState.groupBy,
+                    sortBy = uiState.sortBy,
                     isRefreshing = uiState.isRefreshing,
                     listState = listState,
                     onRefresh = onRefresh,

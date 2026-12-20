@@ -1,7 +1,6 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -25,8 +24,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.techfox.pixelinstaller.core.billing.BillingManager
-import org.koin.compose.koinInject
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -36,15 +33,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
+import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.domain.model.VtEngineResult
 import com.techfox.pixelinstaller.domain.model.VtResult
 import com.techfox.pixelinstaller.domain.model.VtStatus
+import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
+import org.koin.compose.koinInject
 
 @Composable
 fun VtBreakdownSection(vt: VtResult, warningColor: Color, cleanColor: Color) {

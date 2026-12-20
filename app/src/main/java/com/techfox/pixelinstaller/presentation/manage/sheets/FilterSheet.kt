@@ -1,13 +1,12 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
-package com.techfox.pixelinstaller.presentation.manage
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+
+package com.techfox.pixelinstaller.presentation.manage.sheets
 
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,23 +14,33 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
+import com.techfox.pixelinstaller.presentation.manage.AppFilter
+import com.techfox.pixelinstaller.presentation.manage.GroupBy
+import com.techfox.pixelinstaller.presentation.manage.SortDirection
+import com.techfox.pixelinstaller.presentation.manage.TechFilter
+import com.techfox.pixelinstaller.presentation.manage.UninstallSortBy
+import com.techfox.pixelinstaller.presentation.manage.UnusedFilter
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun FilterSheet(
     sortBy: UninstallSortBy,
@@ -51,7 +60,6 @@ internal fun FilterSheet(
 ) {
     val context = LocalContext.current
     val resource = LocalResources.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val isDefaultState = sortBy == UninstallSortBy.Name &&
         direction == SortDirection.Asc &&
@@ -62,7 +70,6 @@ internal fun FilterSheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier
@@ -93,34 +100,47 @@ internal fun FilterSheet(
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(Modifier.height(8.dp))
+            val sortOptions = listOf(
+                UninstallSortBy.Name to stringResource(R.string.uninstall_sort_name),
+                UninstallSortBy.Size to stringResource(R.string.uninstall_sort_size),
+                UninstallSortBy.InstalledAt to stringResource(R.string.uninstall_sort_installed),
+                UninstallSortBy.LastUpdated to stringResource(R.string.uninstall_sort_last_updated),
+                UninstallSortBy.LastUsed to stringResource(R.string.uninstall_sort_last_used),
+            )
             Row(
                 modifier = Modifier
                     .horizontalScroll(rememberScrollState())
                     .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                SortChip(UninstallSortBy.Name, sortBy, direction, stringResource(R.string.uninstall_sort_name)) {
-                    onSortChange(UninstallSortBy.Name)
-                }
-                SortChip(UninstallSortBy.Size, sortBy, direction, stringResource(R.string.uninstall_sort_size)) {
-                    onSortChange(UninstallSortBy.Size)
-                }
-                SortChip(UninstallSortBy.InstalledAt, sortBy, direction, stringResource(R.string.uninstall_sort_installed)) {
-                    onSortChange(UninstallSortBy.InstalledAt)
-                }
-                SortChip(UninstallSortBy.LastUpdated, sortBy, direction, stringResource(R.string.uninstall_sort_last_updated)) {
-                    onSortChange(UninstallSortBy.LastUpdated)
-                }
-                SortChip(UninstallSortBy.LastUsed, sortBy, direction, stringResource(R.string.uninstall_sort_last_used)) {
-                    if (!usageGranted) {
-                        Toast.makeText(
-                            context,
-                            resource.getString(R.string.uninstall_sort_usage_toast),
-                            Toast.LENGTH_LONG,
-                        ).show()
-                        onRequestUsageAccess()
-                    } else {
-                        onSortChange(UninstallSortBy.LastUsed)
+                sortOptions.forEachIndexed { index, (option, label) ->
+                    val isSelected = sortBy == option
+                    val arrow = if (isSelected) {
+                        if (direction == SortDirection.Asc) " ↑" else " ↓"
+                    } else ""
+                    ToggleButton(
+                        checked = isSelected,
+                        onCheckedChange = {
+                            if (option == UninstallSortBy.LastUsed && !usageGranted) {
+                                Toast.makeText(
+                                    context,
+                                    resource.getString(R.string.uninstall_sort_usage_toast),
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                                onRequestUsageAccess()
+                            } else {
+                                onSortChange(option)
+                            }
+                        },
+                        shapes = when (index) {
+                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                            sortOptions.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                        },
+                        modifier = Modifier.semantics { role = Role.RadioButton },
+                    ) {
+                        Text(text = "$label$arrow", maxLines = 1)
                     }
                 }
             }
@@ -132,16 +152,18 @@ internal fun FilterSheet(
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(Modifier.height(8.dp))
+            val unusedOptions = UnusedFilter.entries
             Row(
                 modifier = Modifier
                     .horizontalScroll(rememberScrollState())
                     .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                UnusedFilter.entries.forEach { option ->
-                    FilterChip(
-                        selected = unusedFilter == option,
-                        onClick = {
+                unusedOptions.forEachIndexed { index, option ->
+                    ToggleButton(
+                        checked = unusedFilter == option,
+                        onCheckedChange = {
                             if (option != UnusedFilter.Off && !usageGranted) {
                                 Toast.makeText(
                                     context,
@@ -153,8 +175,15 @@ internal fun FilterSheet(
                                 onUnusedFilterChange(option)
                             }
                         },
-                        label = { Text(unusedFilterLabel(option)) },
-                    )
+                        shapes = when (index) {
+                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                            unusedOptions.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                        },
+                        modifier = Modifier.semantics { role = Role.RadioButton },
+                    ) {
+                        Text(text = unusedFilterLabel(option), maxLines = 1)
+                    }
                 }
             }
 
@@ -165,17 +194,26 @@ internal fun FilterSheet(
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(Modifier.height(8.dp))
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+            val techOptions = TechFilter.entries
+            Row(
+                modifier = Modifier
+                    .horizontalScroll(rememberScrollState())
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                TechFilter.entries.forEach { filter ->
-                    FilterChip(
-                        selected = filter in techFilters,
-                        onClick = { onToggleTechFilter(filter) },
-                        label = { Text(techFilterLabel(filter)) },
-                    )
+                techOptions.forEachIndexed { index, filter ->
+                    ToggleButton(
+                        checked = filter in techFilters,
+                        onCheckedChange = { onToggleTechFilter(filter) },
+                        shapes = when (index) {
+                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                            techOptions.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                        },
+                    ) {
+                        Text(text = techFilterLabel(filter), maxLines = 1)
+                    }
                 }
             }
 

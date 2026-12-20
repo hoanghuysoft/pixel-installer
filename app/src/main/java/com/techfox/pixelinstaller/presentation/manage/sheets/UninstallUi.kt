@@ -1,7 +1,9 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
-package com.techfox.pixelinstaller.presentation.manage
+@file:OptIn(ExperimentalFoundationApi::class)
+
+package com.techfox.pixelinstaller.presentation.manage.sheets
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -52,8 +54,24 @@ import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorTarget
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorSubmitSheet
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
+import com.techfox.pixelinstaller.presentation.install.util.rememberUninstallSecurityGate
+import com.techfox.pixelinstaller.presentation.manage.AppFilter
+import com.techfox.pixelinstaller.presentation.manage.ExtractState
+import com.techfox.pixelinstaller.presentation.manage.GroupBy
+import com.techfox.pixelinstaller.presentation.manage.ManageUiState
+import com.techfox.pixelinstaller.presentation.manage.StorageBreakdown
+import com.techfox.pixelinstaller.presentation.manage.TechFilter
+import com.techfox.pixelinstaller.presentation.manage.UninstallSortBy
+import com.techfox.pixelinstaller.presentation.manage.UnusedFilter
+import com.techfox.pixelinstaller.presentation.manage.UsageBucket
+import com.techfox.pixelinstaller.presentation.manage.components.ManageDialogHost
+import com.techfox.pixelinstaller.presentation.manage.components.ManageHeader
+import com.techfox.pixelinstaller.presentation.manage.components.ManageScreenContent
+import com.techfox.pixelinstaller.presentation.manage.components.ManageSnackbars
 import com.techfox.pixelinstaller.presentation.manage.export.DebloatApplyAction
 import com.techfox.pixelinstaller.presentation.manage.export.ManageExportSheet
+import com.techfox.pixelinstaller.presentation.manage.launchInstalledApp
+import com.techfox.pixelinstaller.presentation.manage.openAppInfoSettings
 import kotlinx.coroutines.launch
 
 
@@ -109,7 +127,7 @@ internal fun UninstallUi(
     onDismissSystemApp: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     var showFilterSheet by remember { mutableStateOf(false) }
     var showExportSheet by remember { mutableStateOf(false) }
     var showBatchConfirm by remember { mutableStateOf(false) }
@@ -130,7 +148,7 @@ internal fun UninstallUi(
     val extractInProgress = uiState.extractState is ExtractState.Running
     // Biometric gate state — flag tracked per-attempt rather than per-target so toggling
     // the Settings switch applies on the next uninstall without re-composing.
-    val uninstallGate = com.techfox.pixelinstaller.presentation.install.util.rememberUninstallSecurityGate(context)
+    val uninstallGate = rememberUninstallSecurityGate(context)
     val gatedUninstall: (String) -> Unit = { pkg ->
         val name = uiState.apps.firstOrNull { it.packageName == pkg }?.appName ?: pkg
         uninstallGate(pkg, name, onUninstall)
@@ -140,7 +158,7 @@ internal fun UninstallUi(
     // later is just appending another ActionRow; lifting the dialogs to this level avoided
     // duplicating them inside every card composition.
 
-    com.techfox.pixelinstaller.presentation.manage.ManageDialogHost(
+    ManageDialogHost(
         confirmUninstallTarget = confirmUninstallTarget,
         onConfirmUninstall = { targetPkg ->
             confirmUninstallTarget = null
@@ -275,7 +293,7 @@ internal fun UninstallUi(
         actionTarget?.let { target -> renderActionSheet(target, false) }
     }
 
-    com.techfox.pixelinstaller.presentation.manage.ManageSnackbars(
+    ManageSnackbars(
         batchExtractState = uiState.batchExtractState,
         privilegedActionResult = uiState.privilegedActionResult,
         extractState = uiState.extractState,
@@ -341,7 +359,7 @@ internal fun UninstallUi(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
-                com.techfox.pixelinstaller.presentation.manage.ManageHeader(
+                ManageHeader(
                     isSelectionMode = uiState.isSelectionMode,
                     selectedCount = uiState.selectedPackages.size,
                     isAllSelected = uiState.isAllSelected,
@@ -375,41 +393,8 @@ internal fun UninstallUi(
                     onOpenExport = { showExportSheet = true },
                 )
             },
-            floatingActionButtonPosition = if (adaptiveInfo.useNavigationRail) FabPosition.Start else FabPosition.End,
-            floatingActionButton = {
-                if (!uiState.isSelectionMode && !uiState.isLoading) {
-                    val haptic = LocalHapticFeedback.current
-                    Surface(
-                        shape = FloatingActionButtonDefaults.shape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        shadowElevation = 6.dp,
-                        modifier = Modifier
-                            .then(if (adaptiveInfo.useNavigationRail) Modifier.navigationBarsPadding() else Modifier)
-                            .size(56.dp)
-                            .clip(FloatingActionButtonDefaults.shape)
-                            .combinedClickable(
-                                role = Role.Button,
-                                onClick = { showFilterSheet = true },
-                                onLongClick = {
-                                    haptic.performHapticFeedback(
-                                        HapticFeedbackType.LongPress
-                                    )
-                                    coroutineScope.launch { listState.scrollToItem(0) }
-                                },
-                            ),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Rounded.FilterList,
-                                contentDescription = stringResource(R.string.uninstall_filter_cd),
-                            )
-                        }
-                    }
-                }
-            },
         ) { innerPadding ->
-            com.techfox.pixelinstaller.presentation.manage.ManageScreenContent(
+            ManageScreenContent(
                 uiState = uiState,
                 searchActive = searchActive,
                 searchFocusRequester = searchFocusRequester,
@@ -424,6 +409,7 @@ internal fun UninstallUi(
                 onShowActions = { actionTarget = it },
                 onToggleSelection = onToggleSelection,
                 onSelectAllFiltered = onSelectAllFiltered,
+                onOpenFilter = { showFilterSheet = true },
                 activePackageName = if (useTwoPane) actionTarget?.packageName else null,
                 modifier = Modifier.padding(innerPadding),
             )

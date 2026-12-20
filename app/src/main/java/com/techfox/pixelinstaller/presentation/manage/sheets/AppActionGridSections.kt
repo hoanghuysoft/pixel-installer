@@ -1,4 +1,4 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.sheets
 
 import android.content.Context
 import android.content.Intent
@@ -30,10 +30,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import kotlinx.coroutines.flow.map
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,6 +47,7 @@ import com.techfox.pixelinstaller.presentation.install.DeviceUserProfile
 import com.techfox.pixelinstaller.presentation.manage.inspector.AppInspectorActivity
 import com.techfox.pixelinstaller.presentation.manage.inspector.InspectorTab
 import com.techfox.pixelinstaller.presentation.manage.permissions.AppPermissionsActivity
+import com.techfox.pixelinstaller.presentation.manage.resolveInstallerInfo
 import com.techfox.pixelinstaller.util.AndroidAutoCompat
 
 @Composable
@@ -66,6 +67,7 @@ internal fun AppUtilityActionsSection(
     onShowAntiSplitPrompt: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val resources = LocalResources.current
     val storeInfo = remember(app.installerPackage, app.packageName) {
         resolveInstallerInfo(app.installerPackage, app.packageName)
     }
@@ -79,7 +81,10 @@ internal fun AppUtilityActionsSection(
                     AppActionItem(
                         icon = Icons.Rounded.Store,
                         iconTint = MaterialTheme.colorScheme.primary,
-                        label = stringResource(R.string.manage_action_open_in_store, info.displayName),
+                        label = stringResource(
+                            R.string.manage_action_open_in_store,
+                            info.displayName
+                        ),
                         onClick = {
                             runCatching {
                                 context.startActivity(
@@ -90,7 +95,7 @@ internal fun AppUtilityActionsSection(
                                     context.copyToClipboard(url)
                                     Toast.makeText(
                                         context,
-                                        context.getString(CoreR.string.error_cannot_open_link_copied),
+                                        resources.getString(CoreR.string.error_cannot_open_link_copied),
                                         Toast.LENGTH_SHORT,
                                     ).show()
                                 }
@@ -104,7 +109,10 @@ internal fun AppUtilityActionsSection(
                     AppActionItem(
                         icon = Icons.Rounded.Android,
                         iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        label = stringResource(R.string.manage_action_installer_source, info.displayName),
+                        label = stringResource(
+                            R.string.manage_action_installer_source,
+                            info.displayName
+                        ),
                         onClick = {},
                     )
                 )
@@ -153,7 +161,11 @@ internal fun AppUtilityActionsSection(
                 label = stringResource(R.string.manage_action_inspector),
                 subtitle = stringResource(R.string.manage_action_inspector_sub),
                 onClick = {
-                    val intent = AppInspectorActivity.createIntent(context, app.packageName, InspectorTab.Overview)
+                    val intent = AppInspectorActivity.createIntent(
+                        context,
+                        app.packageName,
+                        InspectorTab.Overview
+                    )
                     runCatching { context.startActivity(intent) }
                     onDismiss()
                 },
@@ -166,7 +178,11 @@ internal fun AppUtilityActionsSection(
                 label = stringResource(R.string.manage_action_components),
                 subtitle = stringResource(R.string.manage_action_components_sub),
                 onClick = {
-                    val intent = AppInspectorActivity.createIntent(context, app.packageName, InspectorTab.Components)
+                    val intent = AppInspectorActivity.createIntent(
+                        context,
+                        app.packageName,
+                        InspectorTab.Components
+                    )
                     runCatching { context.startActivity(intent) }
                     onDismiss()
                 },

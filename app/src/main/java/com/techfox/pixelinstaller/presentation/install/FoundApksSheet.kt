@@ -5,14 +5,11 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -26,15 +23,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.CheckBox
-import androidx.compose.material.icons.rounded.CheckBoxOutlineBlank
 import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.material.icons.rounded.InstallMobile
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -43,10 +34,6 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SheetValue
@@ -54,7 +41,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TriStateCheckbox
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,8 +51,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -81,19 +68,19 @@ import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
+import com.techfox.pixelinstaller.core.util.PermissionMonitor
 import com.techfox.pixelinstaller.presentation.install.components.FoundApkFilter
 import com.techfox.pixelinstaller.presentation.install.components.FoundApksFilterRow
 import com.techfox.pixelinstaller.presentation.install.components.FoundRow
+import com.techfox.pixelinstaller.presentation.install.components.InlineScanProgressBanner
 import com.techfox.pixelinstaller.presentation.install.components.PermissionBody
 import com.techfox.pixelinstaller.presentation.install.components.ScanningBody
 import com.techfox.pixelinstaller.presentation.install.components.SheetHeader
 import com.techfox.pixelinstaller.presentation.install.components.filterFoundFiles
-import com.techfox.pixelinstaller.core.ui.ApkFileIconData
-import com.techfox.pixelinstaller.core.util.PermissionMonitor
-import coil3.compose.SubcomposeAsyncImage
-import coil3.compose.SubcomposeAsyncImageContent
-import java.text.DateFormat
-import java.util.Date
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -109,13 +96,11 @@ internal fun FoundApksSheet(
     if (scanState is ScanState.Idle) return
     val context = LocalContext.current
     val activity = context as? android.app.Activity
-    val isScanning = scanState is ScanState.Scanning
-    val sheetState = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true,
-        confirmValueChange = { targetValue ->
-            if (targetValue == SheetValue.Hidden) !isScanning else true
-        },
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
+
 
     LifecycleResumeEffect(Unit) {
         PermissionMonitor.stop()
@@ -125,7 +110,7 @@ internal fun FoundApksSheet(
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        dismissOnBackPress = !isScanning,
+        dismissOnBackPress = true,
     ) {
         // Intentionally no horizontal padding on the outer Column — each body applies its
         // own so the Ready state's bottom bar can span edge-to-edge.
@@ -146,6 +131,9 @@ internal fun FoundApksSheet(
                 is ScanState.Scanning -> ScanningBody(scanState)
                 is ScanState.Ready -> ResultsBody(
                     files = scanState.files,
+                    isRefreshing = scanState.isRefreshing,
+                    scanStatus = scanState.status,
+                    scanProgress = scanState.progress,
                     onPickOne = onPick,
                     onPickMany = onPickMany,
                     onDeleteMany = onDeleteMany,
@@ -161,13 +149,16 @@ internal fun FoundApksSheet(
 @Composable
 private fun ResultsBody(
     files: List<FoundPackageFile>,
+    isRefreshing: Boolean = false,
+    scanStatus: String? = null,
+    scanProgress: Float? = null,
     onPickOne: (FoundPackageFile) -> Unit,
     onPickMany: (List<FoundPackageFile>) -> Unit,
     onDeleteMany: (List<FoundPackageFile>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    if (files.isEmpty()) {
+    if (files.isEmpty() && !isRefreshing) {
         Column(
             modifier = modifier
                 .fillMaxWidth()
@@ -192,7 +183,7 @@ private fun ResultsBody(
 
     // Selection lives inside the sheet — no need to hoist to the VM since it's transient
     // UI state that resets every time the sheet opens.
-    var selected by remember(files) { mutableStateOf(setOf<String>()) }
+    var selected by remember { mutableStateOf(setOf<String>()) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var activeFilter by rememberSaveable { mutableStateOf(FoundApkFilter.All) }
@@ -206,7 +197,7 @@ private fun ResultsBody(
         if (searchQuery.isBlank()) {
             debouncedQuery = ""
         } else {
-            kotlinx.coroutines.delay(300)
+            kotlinx.coroutines.delay(300.milliseconds)
             debouncedQuery = searchQuery
         }
     }
@@ -234,6 +225,12 @@ private fun ResultsBody(
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
+        AnimatedVisibility(visible = isRefreshing) {
+            InlineScanProgressBanner(
+                status = scanStatus,
+                progress = scanProgress,
+            )
+        }
         // ── Search bar ──────────────────────────────────────
         OutlinedTextField(
             value = searchQuery,
@@ -312,7 +309,7 @@ private fun ResultsBody(
             Spacer(Modifier.width(4.dp))
             Text(
                 text = if (searchQuery.isBlank() && activeFilter == FoundApkFilter.All) "${selected.size} / ${files.size}"
-                       else "${filteredSelected} / ${filteredFiles.size}",
+                       else "$filteredSelected / ${filteredFiles.size}",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )

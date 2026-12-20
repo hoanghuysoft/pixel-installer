@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
 import com.techfox.pixelinstaller.R
+import androidx.core.net.toUri
 
 private const val EXTERNAL_STORAGE_DOCUMENTS_AUTHORITY = "com.android.externalstorage.documents"
 
@@ -14,7 +15,7 @@ internal fun formatExtractorOutputPath(
     if (path.isBlank()) return context.getString(R.string.backup_output_path_default)
     if (!path.startsWith("content://")) return path
 
-    val uri = Uri.parse(path)
+    val uri = path.toUri()
     readableExternalStoragePath(
         uri = uri,
         internalStorageLabel = context.getString(R.string.backup_output_path_internal_storage),

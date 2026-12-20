@@ -20,9 +20,9 @@ import kotlinx.coroutines.launch
 fun createBillingManager(context: Context): BillingManager = NoOpBillingManager(context)
 
 private class NoOpBillingManager(context: Context) : BillingManager {
-    private val _isProUser = MutableStateFlow(false)
+    private val _isProUser = MutableStateFlow(true)
     override val isProUser: StateFlow<Boolean> = _isProUser.asStateFlow()
-    private val _proEntitlement = MutableStateFlow<ProEntitlement>(ProEntitlement.Free)
+    private val _proEntitlement = MutableStateFlow<ProEntitlement>(ProEntitlement.Purchased(null))
     override val proEntitlement: StateFlow<ProEntitlement> = _proEntitlement.asStateFlow()
     override val yearlyPrice: StateFlow<String?> = MutableStateFlow(null)
     override val lifetimePrice: StateFlow<String?> = MutableStateFlow(null)
@@ -31,14 +31,9 @@ private class NoOpBillingManager(context: Context) : BillingManager {
     init {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             context.dataStore.data.collectLatest { prefs ->
-                val isPurchasedPro = prefs[SharedPrefsKeys.IS_PRO_USER] ?: false
                 val planType = ProProductType.entries.find { it.name == prefs[SharedPrefsKeys.PRO_PLAN_TYPE] }
-                _proEntitlement.value = if (isPurchasedPro) {
-                    ProEntitlement.Purchased(planType)
-                } else {
-                    ProEntitlement.Free
-                }
-                _isProUser.value = isPurchasedPro
+                _proEntitlement.value = ProEntitlement.Purchased(planType)
+                _isProUser.value = true
             }
         }
     }

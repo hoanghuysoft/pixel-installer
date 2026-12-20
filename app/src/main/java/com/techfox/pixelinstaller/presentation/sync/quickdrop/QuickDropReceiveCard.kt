@@ -5,7 +5,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -54,10 +53,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.util.openUriSafely
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuickDropReceiveCard(
     uiState: QuickDropUiState,
@@ -228,7 +226,6 @@ fun QuickDropReceiveCard(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ResolvedDropDetailsCard(
     resolved: ResolvedDropUi,

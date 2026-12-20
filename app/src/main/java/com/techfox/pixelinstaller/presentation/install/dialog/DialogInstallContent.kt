@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.presentation.adaptive.FoldablePosture
 import com.techfox.pixelinstaller.core.presentation.adaptive.LocalAdaptiveLayoutInfo
@@ -102,7 +103,6 @@ fun SheetEntryAnimation(enabled: Boolean, content: @Composable () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DialogInstallContent(
     uiState: InstallUiState,
@@ -131,6 +131,7 @@ fun DialogInstallContent(
     onScanVirusTotal: (Context) -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val prefs by context.dataStore.data.collectAsState(initial = null)
     val isUsingSystemInstaller = prefs?.let {
         it[com.techfox.pixelinstaller.presentation.setting.PreferencesKeys.USE_SHIZUKU] != true &&
@@ -195,7 +196,7 @@ fun DialogInstallContent(
             if (!fallbackLaunched) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.error_no_file_picker),
+                    resources.getString(R.string.error_no_file_picker),
                     Toast.LENGTH_SHORT,
                 ).show()
             }
@@ -215,7 +216,7 @@ fun DialogInstallContent(
                 scope.launch {
                     DialogInstallUriHelper.parseAndPush(context, outputUri, viewModel)
                 }
-                Toast.makeText(context, context.getString(R.string.antisplit_merge_success), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.antisplit_merge_success), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -380,7 +381,7 @@ fun DialogInstallContent(
                                         Timber.e(e, "Failed to launch app %s", pkg)
                                         Toast.makeText(
                                             context,
-                                            context.getString(R.string.error_cannot_open_app),
+                                            resources.getString(R.string.error_cannot_open_app),
                                             Toast.LENGTH_SHORT
                                         ).show()
                                     }
@@ -407,7 +408,7 @@ fun DialogInstallContent(
                                     if (!launched) {
                                         Toast.makeText(
                                             context,
-                                            context.getString(R.string.dialog_fallback_install_unavailable),
+                                            resources.getString(R.string.dialog_fallback_install_unavailable),
                                             Toast.LENGTH_SHORT,
                                         ).show()
                                     }

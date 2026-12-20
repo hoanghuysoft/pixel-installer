@@ -1,7 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install.dialog
 
 /**
- * Per-package installer-source override map serialised as one entry per line:
+ * Per-package installer-source override map serialized as one entry per line:
  * `pkg=installer\npkg=installer\n…`. Lightweight by design — no JSON dep needed
  * for a flat string→string map, and human-readable in dumpsys.
  *

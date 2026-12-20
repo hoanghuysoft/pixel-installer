@@ -10,7 +10,6 @@ import androidx.appfunctions.AppFunctionInvalidArgumentException
 import androidx.appfunctions.AppFunctionService
 import androidx.appfunctions.AppFunctionServiceEntryPoint
 import androidx.core.net.toUri
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.data.local.DownloadHistoryDao
 import com.techfox.pixelinstaller.data.local.InstallHistoryDao
 import com.techfox.pixelinstaller.data.local.UninstallLogDao

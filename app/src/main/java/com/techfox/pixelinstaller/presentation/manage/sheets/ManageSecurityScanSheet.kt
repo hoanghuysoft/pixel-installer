@@ -11,40 +11,31 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.GppGood
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.network.VirusTotalKeyManager
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -52,24 +43,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
-import com.techfox.pixelinstaller.core.domain.model.VtResult
-import com.techfox.pixelinstaller.core.domain.model.VtStatus
-import com.techfox.pixelinstaller.core.R as CoreR
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
-import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.presentation.install.components.AppShieldDailyQuotaBadge
-import com.techfox.pixelinstaller.presentation.install.dialog.resolveVtErrorMessage
-import com.techfox.pixelinstaller.presentation.install.components.SecurityFindingsSection
-import com.techfox.pixelinstaller.presentation.install.components.SignatureTrustPanel
-import com.techfox.pixelinstaller.presentation.install.components.VtBreakdownSection
-import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.domain.model.VtResult
+import com.techfox.pixelinstaller.core.domain.model.VtStatus
+import com.techfox.pixelinstaller.core.network.VirusTotalKeyManager
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
+import com.techfox.pixelinstaller.domain.model.InstalledApp
+import com.techfox.pixelinstaller.presentation.install.components.AppShieldDailyQuotaBadge
+import com.techfox.pixelinstaller.presentation.install.components.SecurityFindingsSection
+import com.techfox.pixelinstaller.presentation.install.components.SignatureTrustPanel
+import com.techfox.pixelinstaller.presentation.install.components.VtBreakdownSection
+import com.techfox.pixelinstaller.presentation.install.dialog.resolveVtErrorMessage
+import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
 import com.techfox.pixelinstaller.util.AppIconData
+import com.techfox.pixelinstaller.core.R as CoreR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,8 +73,8 @@ fun ManageSecurityScanSheet(
     onRescan: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val extendedColors = LocalExtendedColors.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val status = vtResult?.status ?: VtStatus.SCANNING
     val isScanning = status == VtStatus.SCANNING ||
@@ -93,11 +85,9 @@ fun ManageSecurityScanSheet(
     val totalEngines = (vtResult?.malicious ?: 0) + (vtResult?.suspicious ?: 0) +
         (vtResult?.harmless ?: 0) + (vtResult?.undetected ?: 0)
     val threatCount = (vtResult?.malicious ?: 0) + (vtResult?.suspicious ?: 0)
-    val isClean = status == VtStatus.CLEAN || (status == VtStatus.SCANNING.takeIf { false } && threatCount == 0)
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -431,7 +421,7 @@ fun ManageSecurityScanSheet(
                                 onClick = {
                                     val cm = context.getSystemService<ClipboardManager>()
                                     cm?.setPrimaryClip(android.content.ClipData.newPlainText("SHA-256", sha256))
-                                    Toast.makeText(context, context.getString(R.string.virustotal_detail_sha256_copied), Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, resources.getString(R.string.virustotal_detail_sha256_copied), Toast.LENGTH_SHORT).show()
                                 },
                                 icon = Icons.Rounded.ContentCopy,
                                 contentDescription = null,

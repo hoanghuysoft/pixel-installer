@@ -2,7 +2,7 @@ package com.techfox.pixelinstaller.util
 
 import android.content.Context
 import android.os.Build
-import android.util.Log
+import timber.log.Timber
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -11,7 +11,8 @@ import java.util.Date
 import java.util.Locale
 
 class CrashHandler private constructor(
-    private val context: Context,
+    private val filesDir: File,
+    private val deviceInfo: String,
     private val defaultHandler: Thread.UncaughtExceptionHandler?,
 ) : Thread.UncaughtExceptionHandler {
 
@@ -27,10 +28,16 @@ class CrashHandler private constructor(
             if (instance == null) {
                 synchronized(this) {
                     if (instance == null) {
+                        val appContext = context.applicationContext
                         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
-                        instance = CrashHandler(context.applicationContext, defaultHandler)
-                        Thread.setDefaultUncaughtExceptionHandler(instance)
-                        Log.i(TAG, "Crash handler installed")
+                        val handler = CrashHandler(
+                            filesDir = appContext.filesDir,
+                            deviceInfo = buildDeviceInfo(appContext),
+                            defaultHandler = defaultHandler,
+                        )
+                        instance = handler
+                        Thread.setDefaultUncaughtExceptionHandler(handler)
+                        Timber.tag(TAG).i("Crash handler installed")
                     }
                 }
             }
@@ -48,22 +55,41 @@ class CrashHandler private constructor(
         fun clearCrashLogs(context: Context) {
             try {
                 File(context.filesDir, CRASH_LOG_FILE).delete()
-                Log.i(TAG, "Crash logs cleared")
+                Timber.tag(TAG).i("Crash logs cleared")
             } catch (e: Exception) {
-                Log.e(TAG, "Error clearing crash logs", e)
+                Timber.tag(TAG).e(e, "Error clearing crash logs")
+            }
+        }
+
+        private fun buildDeviceInfo(context: Context): String = buildString {
+            appendLine("  Model: ${Build.MODEL}")
+            appendLine("  Manufacturer: ${Build.MANUFACTURER}")
+            appendLine("  Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
+            appendLine("  Brand: ${Build.BRAND}")
+            appendLine("  Device: ${Build.DEVICE}")
+            try {
+                val pi = context.packageManager.getPackageInfo(context.packageName, 0)
+                val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    pi.longVersionCode.toString()
+                } else {
+                    @Suppress("DEPRECATION") pi.versionCode.toString()
+                }
+                appendLine("  App Version: ${pi.versionName} ($code)")
+            } catch (_: Exception) {
+                appendLine("  App Version: Unknown")
             }
         }
     }
 
     override fun uncaughtException(thread: Thread, throwable: Throwable) {
         try {
-            Log.e(TAG, "=== UNCAUGHT EXCEPTION ===")
-            Log.e(TAG, "Thread: ${thread.name} (id=${thread.id})")
-            Log.e(TAG, "Exception: ${throwable.javaClass.simpleName}: ${throwable.message}")
-            Log.e(TAG, getStackTraceString(throwable))
+            Timber.tag(TAG).e("=== UNCAUGHT EXCEPTION ===")
+            Timber.tag(TAG).e("Thread: ${thread.name} (id=${thread.id})")
+            Timber.tag(TAG).e("Exception: ${throwable.javaClass.simpleName}: ${throwable.message}")
+            Timber.tag(TAG).e(getStackTraceString(throwable))
             saveCrashToFile(thread, throwable)
         } catch (e: Exception) {
-            Log.e(TAG, "Error in crash handler", e)
+            Timber.tag(TAG).e(e, "Error in crash handler")
         } finally {
             defaultHandler?.uncaughtException(thread, throwable)
         }
@@ -71,13 +97,12 @@ class CrashHandler private constructor(
 
     private fun saveCrashToFile(thread: Thread, throwable: Throwable) {
         try {
-            val file = File(context.filesDir, CRASH_LOG_FILE)
+            val file = File(filesDir, CRASH_LOG_FILE)
             if (file.exists() && file.length() > MAX_CRASH_LOG_SIZE) {
-                val backup = File(context.filesDir, "${CRASH_LOG_FILE}.old")
+                val backup = File(filesDir, "${CRASH_LOG_FILE}.old")
                 file.renameTo(backup)
             }
             val timestamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(Date())
-            val deviceInfo = buildDeviceInfo()
             val stackTrace = getStackTraceString(throwable)
             val crashReport = buildString {
                 appendLine("=".repeat(60))
@@ -96,7 +121,7 @@ class CrashHandler private constructor(
             }
             file.appendText(crashReport)
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to save crash to file", e)
+            Timber.tag(TAG).e(e, "Failed to save crash to file")
         }
     }
 
@@ -105,24 +130,5 @@ class CrashHandler private constructor(
         val pw = PrintWriter(sw)
         throwable.printStackTrace(pw)
         return sw.toString()
-    }
-
-    private fun buildDeviceInfo(): String = buildString {
-        appendLine("  Model: ${Build.MODEL}")
-        appendLine("  Manufacturer: ${Build.MANUFACTURER}")
-        appendLine("  Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
-        appendLine("  Brand: ${Build.BRAND}")
-        appendLine("  Device: ${Build.DEVICE}")
-        try {
-            val pi = context.packageManager.getPackageInfo(context.packageName, 0)
-            val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                pi.longVersionCode.toString()
-            } else {
-                @Suppress("DEPRECATION") pi.versionCode.toString()
-            }
-            appendLine("  App Version: ${pi.versionName} ($code)")
-        } catch (_: Exception) {
-            appendLine("  App Version: Unknown")
-        }
     }
 }

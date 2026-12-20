@@ -1,4 +1,4 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.dialogs
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -38,6 +38,7 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.util.AppIconData
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import com.techfox.pixelinstaller.presentation.manage.SystemAppPrompt
 
 
 /**

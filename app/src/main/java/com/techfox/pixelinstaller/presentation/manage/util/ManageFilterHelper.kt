@@ -117,6 +117,35 @@ object ManageFilterHelper {
             unusedFilter = unusedFilter,
             techFilters = techFilters,
         )
+        return buildManageUiStateWithFiltered(filtered, flows)
+    }
+
+    fun buildManageUiStateWithFiltered(
+        filtered: List<InstalledApp>,
+        flows: Array<Any?>,
+    ): ManageUiState {
+        @Suppress("UNCHECKED_CAST")
+        val apps = flows[0] as List<InstalledApp>
+        val query = flows[1] as String
+        val loading = flows[2] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val appFilter = flows[3] as Set<AppFilter>
+        @Suppress("UNCHECKED_CAST")
+        val selected = flows[4] as Set<String>
+        val sortBy = flows[5] as UninstallSortBy
+        val direction = flows[6] as SortDirection
+        val usage = flows[7] as Boolean
+        val prompt = flows[8] as SystemAppPrompt?
+        val extract = flows[9] as ExtractState
+        val privReady = flows[10] as Boolean
+        val privResult = flows[11] as PrivilegedActionResult?
+        val groupBy = flows[12] as GroupBy
+        val batchExtract = flows[13] as BatchExtractState
+        val refreshing = flows[14] as Boolean
+        val unusedFilter = flows[15] as UnusedFilter
+        @Suppress("UNCHECKED_CAST")
+        val techFilters = flows[16] as Set<TechFilter>
+
         return ManageUiState(
             apps = apps,
             filteredApps = filtered,
@@ -128,7 +157,7 @@ object ManageFilterHelper {
             techFilters = techFilters,
             selectedPackages = selected,
             isSelectionMode = selected.isNotEmpty(),
-            isAllSelected = filtered.isNotEmpty() && selected.containsAll(filtered.map { it.packageName }.toSet()),
+            isAllSelected = filtered.isNotEmpty() && filtered.all { it.packageName in selected },
             sortBy = sortBy,
             sortDirection = direction,
             groupBy = groupBy,
@@ -153,41 +182,41 @@ object ManageFilterHelper {
         nowMillis: Long = System.currentTimeMillis(),
     ): List<InstalledApp> {
         val unusedThresholdMs = unusedFilter.days * DAY_MS
+        val wantUser = AppFilter.User in appFilter
+        val wantSystem = AppFilter.System in appFilter
+        val hasTypeFilter = wantUser || wantSystem
+        val wantDisabled = AppFilter.Disabled in appFilter
+        val wantBlocked = AppFilter.Blocked in appFilter
+        val wantUnused = unusedFilter != UnusedFilter.Off
+        val wantSplit = TechFilter.SplitApk in techFilters
+        val wantSideloaded = TechFilter.Sideloaded in techFilters
+        val wantOldSdk = TechFilter.OldTargetSdk in techFilters
+        val want32Bit = TechFilter.Bit32Only in techFilters
+        val hasQuery = query.isNotBlank()
+
         val filtered = apps.filter { app ->
-            val typeFilters = appFilter.filter { it == AppFilter.User || it == AppFilter.System }
-            val matchesType = if (typeFilters.isEmpty()) {
-                true
-            } else {
-                (AppFilter.User in appFilter && !app.isSystemApp) ||
-                    (AppFilter.System in appFilter && app.isSystemApp)
-            }
+            val matchesType = !hasTypeFilter || (wantUser && !app.isSystemApp) || (wantSystem && app.isSystemApp)
+            val matchesState = if (wantDisabled) !app.enabled else app.enabled
+            if (wantBlocked && app.packageName !in blocked) return@filter false
+            if (!matchesType || !matchesState) return@filter false
 
-            val matchesState = if (AppFilter.Disabled in appFilter) {
-                !app.enabled
-            } else {
-                app.enabled
-            }
-
-            if (AppFilter.Blocked in appFilter && app.packageName !in blocked) return@filter false
-            if (!(matchesType && matchesState)) return@filter false
-
-            if (unusedFilter != UnusedFilter.Off) {
+            if (wantUnused) {
                 val lastActivity = maxOf(app.lastUsedAt, app.installedAt)
                 if (lastActivity <= 0L || (nowMillis - lastActivity) < unusedThresholdMs) {
                     return@filter false
                 }
             }
 
-            if (TechFilter.SplitApk in techFilters && !app.hasSplits) return@filter false
-            if (TechFilter.Sideloaded in techFilters && (app.isSystemApp || app.installerPackage == PLAY_STORE_PACKAGE)) {
+            if (wantSplit && !app.hasSplits) return@filter false
+            if (wantSideloaded && (app.isSystemApp || app.installerPackage == PLAY_STORE_PACKAGE)) {
                 return@filter false
             }
-            if (TechFilter.OldTargetSdk in techFilters && (app.targetSdk <= 0 || app.targetSdk >= OLD_TARGET_SDK_THRESHOLD)) {
+            if (wantOldSdk && (app.targetSdk !in 1..<OLD_TARGET_SDK_THRESHOLD)) {
                 return@filter false
             }
-            if (TechFilter.Bit32Only in techFilters && !app.is32BitOnly) return@filter false
+            if (want32Bit && !app.is32BitOnly) return@filter false
 
-            if (query.isBlank()) return@filter true
+            if (!hasQuery) return@filter true
             app.appName.contains(query, ignoreCase = true) ||
                 app.packageName.contains(query, ignoreCase = true)
         }
@@ -199,13 +228,16 @@ object ManageFilterHelper {
         sortBy: UninstallSortBy,
         direction: SortDirection,
     ): List<InstalledApp> {
-        val nameKey: (InstalledApp) -> String = { it.appName.lowercase() }
         val comparator: Comparator<InstalledApp> = when (sortBy) {
-            UninstallSortBy.Name -> compareBy(nameKey)
-            UninstallSortBy.Size -> compareBy<InstalledApp> { it.sizeBytes }.thenBy(nameKey)
-            UninstallSortBy.InstalledAt -> compareBy<InstalledApp> { it.installedAt }.thenBy(nameKey)
-            UninstallSortBy.LastUpdated -> compareBy<InstalledApp> { it.lastUpdatedAt }.thenBy(nameKey)
-            UninstallSortBy.LastUsed -> compareBy<InstalledApp> { it.lastUsedAt }.thenBy(nameKey)
+            UninstallSortBy.Name -> compareBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
+            UninstallSortBy.Size -> compareBy<InstalledApp> { it.sizeBytes }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
+            UninstallSortBy.InstalledAt -> compareBy<InstalledApp> { it.installedAt }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
+            UninstallSortBy.LastUpdated -> compareBy<InstalledApp> { it.lastUpdatedAt }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
+            UninstallSortBy.LastUsed -> compareBy<InstalledApp> { it.lastUsedAt }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
         }
         val sorted = list.sortedWith(comparator)
         return if (direction == SortDirection.Asc) sorted else sorted.reversed()

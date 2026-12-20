@@ -12,7 +12,7 @@ object InstallErrorClassifier {
     private val PM_ERROR_CODE_REGEX = Regex("""\b(INSTALL_(?:PARSE_)?FAILED_[A-Z0-9_]+)\b""")
 
     /**
-     * A stable, non-localised name for a failure kind, for telemetry.
+     * A stable, non-localized name for a failure kind, for telemetry.
      */
     fun failureKey(failure: InstallFailure): String {
         if (InstallErrorHelper.isFrpFailure(failure)) {

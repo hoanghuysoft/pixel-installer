@@ -43,9 +43,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -64,9 +66,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.domain.model.FalsePositiveRequest
 import com.techfox.pixelinstaller.core.network.VirusDetecService
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
@@ -88,8 +90,12 @@ fun ReportFalsePositiveDialog(
     virusDetecService: VirusDetecService = koinInject(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
+    )
     val resolvedInstallSource = remember(packageName, installSource) {
         installSource?.takeIf { it.isNotBlank() } ?: resolveInstallSource(context, packageName)
     }
@@ -238,7 +244,7 @@ fun ReportFalsePositiveDialog(
                                     cm?.setPrimaryClip(ClipData.newPlainText("SHA-256", sha256))
                                     Toast.makeText(
                                         context,
-                                        context.getString(R.string.virustotal_detail_sha256_copied),
+                                        resources.getString(R.string.virustotal_detail_sha256_copied),
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 },
@@ -460,14 +466,14 @@ fun ReportFalsePositiveDialog(
                                             isSubmitting = false
                                             Toast.makeText(
                                                 context,
-                                                res.message.ifBlank { context.getString(R.string.fp_success_toast) },
+                                                res.message.ifBlank { resources.getString(R.string.fp_success_toast) },
                                                 Toast.LENGTH_LONG
                                             ).show()
                                             dismissWithAnim()
                                         }
                                         .onFailure { err ->
                                             isSubmitting = false
-                                            errorMessage = err.message ?: context.getString(R.string.fp_error_submit_failed)
+                                            errorMessage = err.message ?: resources.getString(R.string.fp_error_submit_failed)
                                         }
                                 }
                             },

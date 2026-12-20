@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.download
 
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.text.format.Formatter
@@ -31,11 +32,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -49,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -57,24 +56,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.content.getSystemService
-import com.techfox.pixelinstaller.core.ui.ApkFileIconData
-import com.techfox.pixelinstaller.BuildConfig
-import com.techfox.pixelinstaller.IntentHandoff
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
 import coil3.request.ImageRequest
+import com.techfox.pixelinstaller.BuildConfig
+import com.techfox.pixelinstaller.IntentHandoff
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.ApkFileIconData
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.data.local.DownloadHistoryEntity
-
-
-
 import org.koin.androidx.compose.koinViewModel
 import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DownloadHistoryScreen(
     modifier: Modifier = Modifier,
@@ -83,7 +79,7 @@ fun DownloadHistoryScreen(
     val context = LocalContext.current
     val resource = LocalResources.current
     val items by viewModel.items.collectAsState()
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     var showClearDialog by remember { mutableStateOf(false) }
     var pendingDelete by remember { mutableStateOf<DownloadHistoryEntity?>(null) }
 
@@ -116,7 +112,7 @@ fun DownloadHistoryScreen(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = { Text(stringResource(R.string.download_history_title)) },
                 navigationIcon = {
                     ExpressiveIconButton(
@@ -139,7 +135,7 @@ fun DownloadHistoryScreen(
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },

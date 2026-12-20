@@ -10,7 +10,6 @@ import android.provider.MediaStore
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import com.techfox.pixelinstaller.core.util.WatchAppCheck
 import com.techfox.pixelinstaller.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -21,6 +20,10 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * State of a found APK relative to what's currently installed on the device.
@@ -57,21 +60,28 @@ data class FoundPackageFile(
 
 object ApkScanner {
 
+    private const val EMIT_THROTTLE_MS = 150L
+    private const val ENRICH_EMIT_THROTTLE_MS = 180L
+    private const val MAX_WALK_PARALLELISM = 4
+    private const val MAX_ENRICH_PARALLELISM = 8
+
     private val SUPPORTED_EXTENSIONS = setOf("apk", "apks", "xapk", "apkm", "apk+")
-    private val ARCHIVE_EXTENSIONS = setOf("apks", "xapk", "apkm", "apk+")
+
+    private val PRIORITY_DIR_NAMES = setOf(
+        "download", "downloads", "telegram", "whatsapp", "documents",
+        "apk", "apks", "backup", "backups",
+    )
 
     private val IGNORED_DIR_NAMES = setOf(
         "android", "dcim", "pictures", "movies", "music", "podcasts",
         "alarms", "ringtones", "notifications", "audiobooks",
-        ".thumbnails", "cache", ".cache", ".git"
+        ".thumbnails", "cache", ".cache", ".git",
     )
 
     private fun isExcludedDir(name: String): Boolean {
         val lower = name.lowercase()
-        return lower.startsWith(".") || lower.equals("android", ignoreCase = true) || lower in IGNORED_DIR_NAMES
+        return lower.startsWith(".") || lower == "android" || lower in IGNORED_DIR_NAMES
     }
-
-
 
     fun hasAllFilesAccess(context: Context): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -96,32 +106,21 @@ object ApkScanner {
         }
     }
 
+    internal fun buildInstalledVersionMap(pm: PackageManager): Map<String, Long> =
+        ApkScanCache.buildInstalledVersionMap(pm)
+
     /**
      * Fast, lightweight scan for the Install screen's "Recent APKs" section.
-     * Only runs when storage access is already granted: queries MediaStore plus the
-     * Downloads directory (up to 1 subfolder deep so freshly downloaded files appear
-     * before MediaStore indexes them), then enriches only the newest [limit] files.
+     * Queries MediaStore plus shallow Downloads, then enriches only the newest [limit] files.
      */
     suspend fun scanRecent(
         context: Context,
         limit: Int = 5,
     ): List<FoundPackageFile> = withContext(Dispatchers.IO) {
         if (!hasAllFilesAccess(context)) return@withContext emptyList()
-        val foundMap = LinkedHashMap<String, FoundPackageFile>()
+        val foundMap = ConcurrentHashMap<String, FoundPackageFile>()
         scanMediaStore(context).forEach { foundMap[it.path] = it }
-
-        val downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-        if (downloadDir != null && downloadDir.exists() && downloadDir.canRead()) {
-            downloadDir.listFiles()?.forEach { child ->
-                if (child.isFile) {
-                    addIfPackageFile(child, foundMap)
-                } else if (child.isDirectory && !isExcludedDir(child.name)) {
-                    child.listFiles()?.forEach { nested ->
-                        if (nested.isFile) addIfPackageFile(nested, foundMap)
-                    }
-                }
-            }
-        }
+        scanDownloadsShallow(foundMap)
 
         val newest = foundMap.values
             .filter { File(it.path).exists() }
@@ -129,90 +128,159 @@ object ApkScanner {
             .take(limit)
 
         val pm = context.packageManager
+        val installedVersions = buildInstalledVersionMap(pm)
         newest.map { file ->
-            if (file.extension == "apk") enrichWithPackageInfo(pm, file) else file
+            if (file.extension == "apk") ApkScanCache.enrichWithPackageInfo(pm, file, installedVersions) else file
         }
     }
 
-    /**
-     * Finds installable package files quickly by querying MediaStore and scanning
-     * common user download directories directly, falling back to a bounded recursive scan
-     * if MediaStore yields no results. Enriches metadata in parallel to minimize latency.
-     */
     suspend fun scan(
         context: Context,
         onProgress: (status: String, foundCount: Int, progress: Float?) -> Unit = { _, _, _ -> },
+    ): List<FoundPackageFile> = scanProgressive(context) { files, status, progress, _ ->
+        if (status != null) {
+            onProgress(status, files.size, progress)
+        }
+    }
+
+    suspend fun scanProgressive(
+        context: Context,
+        onUpdate: (files: List<FoundPackageFile>, status: String?, progress: Float?, isDone: Boolean) -> Unit,
     ): List<FoundPackageFile> = withContext(Dispatchers.IO) {
-        val foundMap = LinkedHashMap<String, FoundPackageFile>()
-
-        // 1. Fast path: MediaStore query (fetches all indexed APKs on the device in milliseconds)
-        onProgress(context.getString(R.string.find_auto_scanning_mediastore), 0, 0.05f)
-        scanMediaStore(context).forEach { foundMap[it.path] = it }
-        onProgress(context.getString(R.string.find_auto_scanning_storage), foundMap.size, 0.10f)
-
-        // 2. Comprehensive filesystem walk across all volume roots (excluding heavy media folders).
-        val roots = collectVolumeRoots(context)
-        val walkMaxProgress = 0.40f
-
-        val topDirs = roots.flatMap { root ->
-            root.listFiles { f -> f.isDirectory && !isExcludedDir(f.name) }?.toList() ?: emptyList()
-        }
-        val totalTopDirs = topDirs.size.coerceAtLeast(1)
-        var topDirsProcessed = 0
-
-        for (root in roots) {
-            currentCoroutineContext().ensureActive()
-            val dirs = root.listFiles { f -> f.isDirectory && !isExcludedDir(f.name) } ?: emptyArray()
-            for (dir in dirs) {
-                currentCoroutineContext().ensureActive()
-                val currentP = 0.10f + (walkMaxProgress - 0.10f) * (topDirsProcessed.toFloat() / totalTopDirs)
-                onProgress(context.getString(R.string.find_auto_scanning_folder, dir.name), foundMap.size, currentP)
-                scanRecursive(dir, foundMap, depth = 1, maxDepth = 6) { subDir ->
-                    onProgress(context.getString(R.string.find_auto_scanning_folder, subDir.name), foundMap.size, currentP)
-                }
-                topDirsProcessed++
-            }
-
-            // Direct files in volume root
-            root.listFiles { f -> f.isFile }?.forEach { addIfPackageFile(it, foundMap) }
-
-            // Specifically scan Android/media (e.g. WhatsApp Documents) since Android/ is skipped at root level
-            val androidMedia = File(root, "Android/media")
-            if (androidMedia.exists() && androidMedia.canRead()) {
-                scanRecursive(androidMedia, foundMap, depth = 0, maxDepth = 5) { subDir ->
-                    onProgress(context.getString(R.string.find_auto_scanning_folder, subDir.name), foundMap.size, walkMaxProgress)
-                }
-            }
-        }
-
-        if (foundMap.isEmpty()) {
-            onProgress("", 0, 1.0f)
-            return@withContext emptyList()
-        }
-
-        // 4. Enrich APK metadata concurrently (limited parallelism to avoid I/O starvation)
         val pm = context.packageManager
-        val rawList = foundMap.values.toList()
-        val enrichDispatcher = Dispatchers.IO.limitedParallelism(8)
-        val completedCount = java.util.concurrent.atomic.AtomicInteger(0)
+        val installedVersions = buildInstalledVersionMap(pm)
+        val lastEmitMs = AtomicLong(0L)
+
+        // Phase 0: Emit instant cached results if available
+        val cached = ApkScanCache.getValidCachedResults(installedVersions)
+        if (cached.isNotEmpty()) {
+            onUpdate(cached, context.getString(R.string.find_auto_scanning_mediastore), 0.05f, false)
+        }
+
+        // Phase 1: Fast path — MediaStore + shallow Download/
+        val foundMap = ConcurrentHashMap<String, FoundPackageFile>()
+        scanMediaStore(context).forEach { raw ->
+            foundMap[raw.path] = applyCachedMetadata(raw, installedVersions)
+        }
+        scanDownloadsShallow(foundMap, installedVersions)
+
+        if (foundMap.isNotEmpty() || cached.isEmpty()) {
+            val fastSnapshot = snapshotSorted(foundMap)
+            lastEmitMs.set(System.currentTimeMillis())
+            onUpdate(fastSnapshot, context.getString(R.string.find_auto_scanning_storage), 0.20f, false)
+        }
+
+        // Phase 2: Parallel prioritized disk walk
+        val roots = collectVolumeRoots(context)
+        val walkTasks = buildList<Pair<File, Int>> {
+            for (root in roots) {
+                root.listFiles { f -> f.isFile }?.forEach { file ->
+                    addIfPackageFile(file, foundMap, installedVersions)
+                }
+                root.listFiles { f -> f.isDirectory && !isExcludedDir(f.name) }
+                    ?.sortedBy { if (it.name.lowercase() in PRIORITY_DIR_NAMES) 0 else 1 }
+                    ?.forEach { dir -> add(dir to 1) }
+                val androidMedia = File(root, "Android/media")
+                if (androidMedia.exists() && androidMedia.canRead()) {
+                    add(androidMedia to 0)
+                }
+            }
+        }
+
+        val totalTasks = walkTasks.size.coerceAtLeast(1)
+        val completedDirs = AtomicInteger(0)
+        val foundNew = AtomicBoolean(false)
+        val walkDispatcher = Dispatchers.IO.limitedParallelism(MAX_WALK_PARALLELISM)
 
         coroutineScope {
-            rawList.map { file ->
-                async(enrichDispatcher) {
+            walkTasks.map { (dir, startDepth) ->
+                async(walkDispatcher) {
                     currentCoroutineContext().ensureActive()
-                    val enriched = if (file.extension == "apk") enrichWithPackageInfo(pm, file) else file
-                    val done = completedCount.incrementAndGet()
-                    val enrichProgress = 0.40f + 0.60f * (done.toFloat() / rawList.size)
-                    onProgress(
-                        context.getString(R.string.find_auto_scanning_enrich, done, rawList.size),
-                        foundMap.size,
-                        enrichProgress,
-                    )
-                    enriched
+                    val maxDepth = if (startDepth == 0) 5 else 6
+                    scanRecursive(dir, foundMap, installedVersions, startDepth, maxDepth, foundNew)
+                    val done = completedDirs.incrementAndGet()
+                    val now = System.currentTimeMillis()
+                    val prev = lastEmitMs.get()
+                    if (now - prev >= EMIT_THROTTLE_MS && lastEmitMs.compareAndSet(prev, now)) {
+                        val progress = 0.20f + 0.35f * (done.toFloat() / totalTasks)
+                        val shouldSendFiles = foundNew.getAndSet(false)
+                        if (shouldSendFiles || done == totalTasks) {
+                            onUpdate(
+                                snapshotSorted(foundMap),
+                                context.getString(R.string.find_auto_scanning_folder, dir.name),
+                                progress,
+                                false,
+                            )
+                        }
+                    }
                 }
             }.awaitAll()
-        }.sortedByDescending { it.modifiedMillis }
+        }
+
+        // Phase 3: Parallel cache-first enrichment
+        val toEnrich = foundMap.values.filter { it.extension == "apk" && it.packageName == null }
+        if (toEnrich.isNotEmpty()) {
+            val enrichTotal = toEnrich.size
+            val enrichDone = AtomicInteger(0)
+            val enrichDispatcher = Dispatchers.IO.limitedParallelism(MAX_ENRICH_PARALLELISM)
+            val enrichStatus = context.getString(R.string.find_auto_scanning_enrich, 0, enrichTotal)
+            onUpdate(snapshotSorted(foundMap), enrichStatus, 0.55f, false)
+
+            coroutineScope {
+                toEnrich.map { file ->
+                    async(enrichDispatcher) {
+                        currentCoroutineContext().ensureActive()
+                        val enriched = ApkScanCache.enrichWithPackageInfo(pm, file, installedVersions)
+                        foundMap[file.path] = enriched
+                        val done = enrichDone.incrementAndGet()
+                        val now = System.currentTimeMillis()
+                        val prev = lastEmitMs.get()
+                        if (now - prev >= ENRICH_EMIT_THROTTLE_MS && lastEmitMs.compareAndSet(prev, now)) {
+                            val progress = 0.55f + 0.43f * (done.toFloat() / enrichTotal)
+                            onUpdate(
+                                snapshotSorted(foundMap),
+                                context.getString(R.string.find_auto_scanning_enrich, done, enrichTotal),
+                                progress,
+                                false,
+                            )
+                        }
+                    }
+                }.awaitAll()
+            }
+        }
+
+        // Phase 4: Finalize
+        val finalList = snapshotSorted(foundMap)
+        ApkScanCache.saveResults(finalList)
+        onUpdate(finalList, null, 1.0f, true)
+        finalList
     }
+
+    private fun snapshotSorted(map: ConcurrentHashMap<String, FoundPackageFile>): List<FoundPackageFile> {
+        return map.values.sortedByDescending { it.modifiedMillis }
+    }
+
+    private fun scanDownloadsShallow(
+        out: ConcurrentHashMap<String, FoundPackageFile>,
+        installedVersions: Map<String, Long>? = null,
+    ) {
+        val downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        if (downloadDir == null || !downloadDir.exists() || !downloadDir.canRead()) return
+        downloadDir.listFiles()?.forEach { child ->
+            if (child.isFile) {
+                addIfPackageFile(child, out, installedVersions)
+            } else if (child.isDirectory && !isExcludedDir(child.name)) {
+                child.listFiles()?.forEach { nested ->
+                    if (nested.isFile) addIfPackageFile(nested, out, installedVersions)
+                }
+            }
+        }
+    }
+
+    private fun applyCachedMetadata(
+        file: FoundPackageFile,
+        installedVersions: Map<String, Long>?,
+    ): FoundPackageFile = ApkScanCache.applyCachedMetadata(file, installedVersions)
 
     private fun scanMediaStore(context: Context): List<FoundPackageFile> {
         val out = mutableListOf<FoundPackageFile>()
@@ -223,7 +291,6 @@ object ApkScanner {
             MediaStore.Files.FileColumns.SIZE,
             MediaStore.Files.FileColumns.DATE_MODIFIED,
         )
-
         val nameCol = MediaStore.Files.FileColumns.DISPLAY_NAME
         val selection = SUPPORTED_EXTENSIONS.joinToString(" OR ") { "$nameCol LIKE '%.$it'" }
         val sortOrder = "${MediaStore.Files.FileColumns.DATE_MODIFIED} DESC"
@@ -255,7 +322,7 @@ object ApkScanner {
                                 sizeBytes = if (size > 0L) size else file.length(),
                                 modifiedMillis = modifiedMillis,
                                 extension = ext,
-                            )
+                            ),
                         )
                     }
                 }
@@ -266,34 +333,31 @@ object ApkScanner {
         return out
     }
 
-
-
-    private fun addIfPackageFile(file: File, out: MutableMap<String, FoundPackageFile>) {
+    private fun addIfPackageFile(
+        file: File,
+        out: ConcurrentHashMap<String, FoundPackageFile>,
+        installedVersions: Map<String, Long>? = null,
+        foundNew: AtomicBoolean? = null,
+    ) {
         val ext = file.extension.lowercase()
-        if (ext in SUPPORTED_EXTENSIONS) {
-            val path = file.absolutePath
-            if (!out.containsKey(path)) {
-                out[path] = FoundPackageFile(
-                    path = path,
-                    name = file.name,
-                    sizeBytes = file.length(),
-                    modifiedMillis = file.lastModified(),
-                    extension = ext,
-                )
-            }
+        if (ext !in SUPPORTED_EXTENSIONS) return
+        val path = file.absolutePath
+        if (out.containsKey(path)) return
+        val raw = FoundPackageFile(
+            path = path,
+            name = file.name,
+            sizeBytes = file.length(),
+            modifiedMillis = file.lastModified(),
+            extension = ext,
+        )
+        val entry = applyCachedMetadata(raw, installedVersions)
+        if (out.putIfAbsent(path, entry) == null) {
+            foundNew?.set(true)
         }
     }
 
-    /**
-     * Returns root directories for every readable mounted volume — primary emulated storage,
-     * SD cards, and (when the system mounts them as a regular volume) OTG drives. Falls back
-     * to the primary volume only on API 24–29 for non-primary volumes, since
-     * [android.os.storage.StorageVolume.getDirectory] is API 30+.
-     */
     private fun collectVolumeRoots(context: Context): List<File> {
         val out = LinkedHashSet<File>()
-        
-        // 1. StorageManager API (API 24+)
         val sm = context.getSystemService(Context.STORAGE_SERVICE) as? StorageManager
         if (sm != null) {
             for (vol in sm.storageVolumes) {
@@ -307,8 +371,7 @@ object ApkScanner {
                 if (dir != null && dir.exists() && dir.canRead()) out.add(dir)
             }
         }
-        
-        // 2. ContextCompat API to catch all external volumes (e.g. SD cards on older APIs)
+
         val externalDirs = ContextCompat.getExternalFilesDirs(context, null)
         for (dir in externalDirs) {
             if (dir != null) {
@@ -328,82 +391,13 @@ object ApkScanner {
         return out.toList()
     }
 
-    private fun enrichWithPackageInfo(
-        pm: PackageManager,
-        file: FoundPackageFile,
-    ): FoundPackageFile {
-        val archive = runCatching {
-            val flags = PackageManager.GET_CONFIGURATIONS or PackageManager.GET_SERVICES
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.getPackageArchiveInfo(file.path, PackageManager.PackageInfoFlags.of(flags.toLong()))
-            } else {
-                @Suppress("DEPRECATION") pm.getPackageArchiveInfo(file.path, flags)
-            }
-        }.getOrNull() ?: return file
-
-        val pkgName = archive.packageName.takeIf { it.isNotBlank() } ?: return file
-        val archiveCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            archive.longVersionCode
-        } else {
-            @Suppress("DEPRECATION") archive.versionCode.toLong()
-        }
-        val installedCode = runCatching {
-            val installed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.getPackageInfo(pkgName, PackageManager.PackageInfoFlags.of(0L))
-            } else {
-                @Suppress("DEPRECATION") pm.getPackageInfo(pkgName, 0)
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                installed.longVersionCode
-            } else {
-                @Suppress("DEPRECATION") installed.versionCode.toLong()
-            }
-        }.getOrNull()
-
-        val state = when {
-            installedCode == null -> InstallState.NotInstalled
-            archiveCode == installedCode -> InstallState.SameVersion
-            archiveCode > installedCode -> InstallState.Newer
-            else -> InstallState.Older
-        }
-
-        val hasCarService = archive.services?.any { service ->
-            service.name.contains("MediaBrowserService", ignoreCase = true) ||
-                service.name.contains("CarAppService", ignoreCase = true) ||
-                service.name.contains("CarService", ignoreCase = true)
-        } == true
-
-        val isAa = if (hasCarService) true else runCatching {
-            java.util.zip.ZipFile(file.path).use { zip ->
-                val entry = zip.getEntry("AndroidManifest.xml")
-                if (entry != null) {
-                    val bytes = zip.getInputStream(entry).use { it.readBytes() }
-                    val text = String(bytes, Charsets.ISO_8859_1)
-                    text.contains("com.google.android.gms.car") ||
-                        text.contains("androidx.car.app") ||
-                        text.contains("MediaBrowserService") ||
-                        text.contains("CarAppService") ||
-                        text.contains("automotive_app_desc")
-                } else false
-            }
-        }.getOrDefault(false)
-
-        return file.copy(
-            packageName = pkgName,
-            versionCode = archiveCode,
-            versionName = archive.versionName,
-            installState = state,
-            isAndroidAutoSupported = isAa,
-            isWearOsSupported = archive.reqFeatures?.any { it.name == WatchAppCheck.WATCH_FEATURE } == true,
-        )
-    }
-
     private suspend fun scanRecursive(
         dir: File,
-        out: MutableMap<String, FoundPackageFile>,
+        out: ConcurrentHashMap<String, FoundPackageFile>,
+        installedVersions: Map<String, Long>,
         depth: Int,
         maxDepth: Int,
-        onDirectoryVisited: ((File) -> Unit)? = null,
+        foundNew: AtomicBoolean,
     ) {
         currentCoroutineContext().ensureActive()
         if (depth > maxDepth) return
@@ -416,12 +410,10 @@ object ApkScanner {
                 if (name.startsWith(".")) continue
                 if (depth == 0 && name.equals("Android", ignoreCase = true)) continue
                 if (name.lowercase() in IGNORED_DIR_NAMES) continue
-                onDirectoryVisited?.invoke(child)
-                scanRecursive(child, out, depth + 1, maxDepth, onDirectoryVisited)
+                scanRecursive(child, out, installedVersions, depth + 1, maxDepth, foundNew)
             } else {
-                addIfPackageFile(child, out)
+                addIfPackageFile(child, out, installedVersions, foundNew)
             }
         }
     }
-
 }

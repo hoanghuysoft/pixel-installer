@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -24,11 +22,9 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,7 +52,7 @@ internal fun ManageExportSheet(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val resources = LocalResources.current
     var selectedFormat by remember { mutableStateOf(AppExportFormat.Json) }
     var pendingSaveContent by remember { mutableStateOf<String?>(null) }
     var importedPreset by remember { mutableStateOf<DebloatPreset?>(null) }
@@ -71,7 +68,7 @@ internal fun ManageExportSheet(
                     out.write(content.toByteArray(Charsets.UTF_8))
                 }
             }.onSuccess {
-                Toast.makeText(context, context.getString(R.string.manage_export_saved_toast), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.manage_export_saved_toast), Toast.LENGTH_SHORT).show()
             }.onFailure { err ->
                 Toast.makeText(context, err.message ?: "Export failed", Toast.LENGTH_SHORT).show()
             }
@@ -90,7 +87,7 @@ internal fun ManageExportSheet(
         }.onFailure { err ->
             Toast.makeText(
                 context,
-                context.getString(R.string.debloat_import_invalid, err.message ?: ""),
+                resources.getString(R.string.debloat_import_invalid, err.message ?: ""),
                 Toast.LENGTH_LONG,
             ).show()
         }
@@ -98,7 +95,6 @@ internal fun ManageExportSheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier

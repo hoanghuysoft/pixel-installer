@@ -5,9 +5,6 @@ import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.fragment.app.FragmentActivity
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -16,20 +13,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.techfox.pixelinstaller.core.domain.ThemeMode
+import androidx.fragment.app.FragmentActivity
 import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.domain.AppThemePreset
+import com.techfox.pixelinstaller.core.domain.ThemeMode
 import com.techfox.pixelinstaller.core.presentation.adaptive.ProvideAdaptiveLayoutInfo
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorUploadManager
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorUploadNotifier
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorSubmitSheet
 import com.techfox.pixelinstaller.ui.theme.PixelInstallerTheme
 import com.techfox.pixelinstaller.util.LocaleHelper
+import com.techfox.pixelinstaller.util.extension.disableSceneTransition
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.koin.core.context.GlobalContext
-import com.techfox.pixelinstaller.util.extension.disableSceneTransition
 
 abstract class BaseActivity : FragmentActivity() {
 

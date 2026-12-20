@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,18 +32,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
-import androidx.compose.ui.res.stringResource
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.Security
-import kotlinx.coroutines.launch
+import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
+import com.techfox.pixelinstaller.domain.model.InstallUiStyle
 import com.techfox.pixelinstaller.presentation.install.AttachedObb
 import com.techfox.pixelinstaller.presentation.install.DialogStage
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
 import com.techfox.pixelinstaller.presentation.install.InstallUiState
+import com.techfox.pixelinstaller.review.AppReview
+import com.techfox.pixelinstaller.review.ReviewGate
+import com.techfox.pixelinstaller.review.ReviewGate.recordPrompted
+import com.techfox.pixelinstaller.review.ReviewLauncher
+import com.techfox.pixelinstaller.review.SoftReviewCard
+import com.techfox.pixelinstaller.telemetry.Telemetry
+import com.techfox.pixelinstaller.telemetry.TelemetryEvents
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun generateDialogParams(
@@ -72,7 +82,7 @@ fun generateDialogParams(
     onGrantInstallPermission: () -> Unit = {},
     onMergeSplits: (() -> Unit)? = null,
     onSubmitToApkMirror: (() -> Unit)? = null,
-    uiStyle: com.techfox.pixelinstaller.domain.model.InstallUiStyle = com.techfox.pixelinstaller.domain.model.InstallUiStyle.Dialog,
+    uiStyle: InstallUiStyle = InstallUiStyle.Dialog,
     onChangeEngine: (() -> Unit)? = null,
     onOpenSecurity: (() -> Unit)? = null,
     onOpenAdvanced: (() -> Unit)? = null,
@@ -287,28 +297,28 @@ fun generateDialogParams(
                             )
                         }
                         LaunchedEffect(dialogTarget.sessionId) {
-                            if (!com.techfox.pixelinstaller.review.ReviewGate.isDialogTriggerEnabled()) {
+                            if (!ReviewGate.isDialogTriggerEnabled()) {
                                 return@LaunchedEffect
                             }
-                            if (com.techfox.pixelinstaller.review.ReviewGate.isSoftCardEligible(context)) {
-                                com.techfox.pixelinstaller.review.AppReview.prepare()
+                            if (ReviewGate.isSoftCardEligible(context)) {
+                                AppReview.prepare()
                                 showSoftReviewCard = true
                             } else if (
-                                !com.techfox.pixelinstaller.review.ReviewGate.isCustomUiEnabled() &&
-                                com.techfox.pixelinstaller.review.ReviewGate.isEligible(context)
+                                !ReviewGate.isCustomUiEnabled() &&
+                                ReviewGate.isEligible(context)
                             ) {
                                 val activity = context as? android.app.Activity ?: return@LaunchedEffect
                                 nativeReviewLaunched = true
-                                com.techfox.pixelinstaller.review.AppReview.prepare()
-                                kotlinx.coroutines.delay(350)
-                                if (com.techfox.pixelinstaller.review.ReviewGate.consumePendingPrompt(context)) {
-                                    com.techfox.pixelinstaller.review.AppReview.launch(activity)
-                                    val installs = com.techfox.pixelinstaller.review.ReviewGate.getSuccessfulInstallCount(context)
-                                    com.techfox.pixelinstaller.review.ReviewGate.recordPrompted(context)
-                                    com.techfox.pixelinstaller.telemetry.Telemetry.feature(
-                                        com.techfox.pixelinstaller.telemetry.TelemetryEvents.FEATURE_REVIEW_PROMPT
+                                AppReview.prepare()
+                                delay(350.milliseconds)
+                                if (ReviewGate.consumePendingPrompt(context)) {
+                                    AppReview.launch(activity)
+                                    val installs = ReviewGate.getSuccessfulInstallCount(context)
+                                    recordPrompted(context)
+                                    Telemetry.feature(
+                                        TelemetryEvents.FEATURE_REVIEW_PROMPT
                                     )
-                                    com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logReviewPromptTriggered(
+                                    AnalyticsHelper.logReviewPromptTriggered(
                                         triggerReason = "dialog_install_success",
                                         totalSuccessfulInstalls = installs,
                                     )
@@ -323,7 +333,7 @@ fun generateDialogParams(
                                         canOpen = true
                                         return@LaunchedEffect
                                     }
-                                    kotlinx.coroutines.delay(250)
+                                    delay(250.milliseconds)
                                 }
                             }
                         }
@@ -336,33 +346,33 @@ fun generateDialogParams(
                             onDone = onCloseAfterResult,
                             reviewCard = if (showSoftReviewCard) {
                                 {
-                                    com.techfox.pixelinstaller.review.SoftReviewCard(
+                                    SoftReviewCard(
                                         compact = true,
                                         onRateClick = {
                                             showSoftReviewCard = false
                                             val activity = context as? android.app.Activity
                                             if (activity != null) {
                                                 scope.launch {
-                                                    com.techfox.pixelinstaller.review.ReviewLauncher.handleSoftRateClick(
+                                                    ReviewLauncher.handleSoftRateClick(
                                                         activity = activity,
                                                         source = "soft_card_dialog_success",
                                                     )
                                                 }
                                             } else {
-                                                com.techfox.pixelinstaller.review.ReviewLauncher.openPlayStoreForReview(context)
+                                                ReviewLauncher.openPlayStoreForReview(context)
                                             }
                                         },
                                         onReportIssueClick = {
                                             showSoftReviewCard = false
                                             scope.launch {
-                                                com.techfox.pixelinstaller.review.ReviewGate.recordSoftPromptDismissed(context)
+                                                ReviewGate.recordSoftPromptDismissed(context)
                                             }
-                                            com.techfox.pixelinstaller.review.ReviewLauncher.openFeedbackChannel(context)
+                                            ReviewLauncher.openFeedbackChannel(context)
                                         },
                                         onDismissClick = {
                                             showSoftReviewCard = false
                                             scope.launch {
-                                                com.techfox.pixelinstaller.review.ReviewGate.recordSoftPromptDismissed(context)
+                                                ReviewGate.recordSoftPromptDismissed(context)
                                             }
                                         },
                                     )

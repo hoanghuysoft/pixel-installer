@@ -51,7 +51,7 @@ object SafObbWriter {
                 ?: return@withContext Result.failure(IOException("Cannot open output stream"))
             var totalBytes = 0L
             try {
-                os.buffered(BUFFER_BYTES).use<java.io.BufferedOutputStream, Unit> { bufOs ->
+                os.buffered(BUFFER_BYTES).use { bufOs ->
                     val buf = ByteArray(BUFFER_BYTES)
                     while (true) {
                         coroutineContext.ensureActive()

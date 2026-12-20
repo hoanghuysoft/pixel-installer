@@ -17,7 +17,7 @@ import com.techfox.pixelinstaller.core.network.VirusTotalService
 import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingViewModel
 import com.techfox.pixelinstaller.data.remote.PackageDownloadService
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
-import com.techfox.pixelinstaller.data.remote.VirusDetecService
+import com.techfox.pixelinstaller.data.remote.VirusDetectService
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorService
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorUploadManager
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorUploadNotifier
@@ -111,14 +111,14 @@ val appModule = module {
         }
     }
     single {
-        VirusDetecService(
+        VirusDetectService(
             client = get(),
             deviceIdProvider = { DeviceIdProvider.getDeviceId(androidContext()) },
             proTokenProvider = { com.techfox.pixelinstaller.core.network.ProTokenStore.getValidToken(androidContext()) },
         )
     }
     single { VirusTotalService(get()) }
-    single { VirusDetecScanner(get<VirusDetecService>()) }
+    single { VirusDetecScanner(get<VirusDetectService>()) }
     single { VirusTotalScanner(get<VirusTotalService>()) }
     single { OfflineStaticScanner() }
     single { MockSecurityScanner() }

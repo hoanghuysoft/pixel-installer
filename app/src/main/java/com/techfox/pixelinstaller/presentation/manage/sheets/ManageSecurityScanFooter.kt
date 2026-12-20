@@ -47,7 +47,7 @@ internal fun ManageSecurityScanFooter(
     var showReportDialog by remember { mutableStateOf(false) }
     val status = vtResult?.status
     val hasVerdict = status in setOf(VtStatus.CLEAN, VtStatus.MALICIOUS, VtStatus.SUSPICIOUS)
-    val isCleanVerdict = status == VtStatus.CLEAN && vtResult?.report?.verdict != Verdict.RISKWARE
+    val isCleanVerdict = status == VtStatus.CLEAN && vtResult.report?.verdict != Verdict.RISKWARE
 
     HorizontalDivider(
         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),

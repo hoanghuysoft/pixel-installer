@@ -4,12 +4,11 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -20,151 +19,26 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import com.materialkolor.PaletteStyle
+import com.materialkolor.material3.rememberDynamicColorScheme
 import com.techfox.pixelinstaller.core.domain.AppThemePreset
 
-val LightColorScheme = lightColorScheme(
-    primary = PrimaryLight,
-    onPrimary = OnPrimaryLight,
-    primaryContainer = PrimaryContainerLight,
-    onPrimaryContainer = OnPrimaryContainerLight,
-    secondary = SecondaryLight,
-    onSecondary = OnSecondaryLight,
-    secondaryContainer = SecondaryContainerLight,
-    onSecondaryContainer = OnSecondaryContainerLight,
-    tertiary = TertiaryLight,
-    onTertiary = OnTertiaryLight,
-    tertiaryContainer = TertiaryContainerLight,
-    onTertiaryContainer = OnTertiaryContainerLight,
-    error = ErrorLight,
-    onError = OnErrorLight,
-    errorContainer = ErrorContainerLight,
-    onErrorContainer = OnErrorContainerLight,
-    background = BackgroundLight,
-    onBackground = OnBackgroundLight,
-    surface = SurfaceLight,
-    onSurface = OnSurfaceLight,
-    surfaceVariant = SurfaceVariantLight,
-    onSurfaceVariant = OnSurfaceVariantLight,
-    outline = OutlineLight,
-    outlineVariant = OutlineVariantLight,
-    surfaceContainerLowest = SurfaceContainerLowestLight,
-    surfaceContainerLow = SurfaceContainerLowLight,
-    surfaceContainer = SurfaceContainerLight,
-    surfaceContainerHigh = SurfaceContainerHighLight,
-    surfaceContainerHighest = SurfaceContainerHighestLight,
-)
-
-val DarkColorScheme = darkColorScheme(
-    primary = PrimaryDark,
-    onPrimary = OnPrimaryDark,
-    primaryContainer = PrimaryContainerDark,
-    onPrimaryContainer = OnPrimaryContainerDark,
-    secondary = SecondaryDark,
-    onSecondary = OnSecondaryDark,
-    secondaryContainer = SecondaryContainerDark,
-    onSecondaryContainer = OnSecondaryContainerDark,
-    tertiary = TertiaryDark,
-    onTertiary = OnTertiaryDark,
-    tertiaryContainer = TertiaryContainerDark,
-    onTertiaryContainer = OnTertiaryContainerDark,
-    error = ErrorDark,
-    onError = OnErrorDark,
-    errorContainer = ErrorContainerDark,
-    onErrorContainer = OnErrorContainerDark,
-    background = BackgroundDark,
-    onBackground = OnBackgroundDark,
-    surface = SurfaceDark,
-    onSurface = OnSurfaceDark,
-    surfaceVariant = SurfaceVariantDark,
-    onSurfaceVariant = OnSurfaceVariantDark,
-    outline = OutlineDark,
-    outlineVariant = OutlineVariantDark,
-    surfaceContainerLowest = SurfaceContainerLowestDark,
-    surfaceContainerLow = SurfaceContainerLowDark,
-    surfaceContainer = SurfaceContainerDark,
-    surfaceContainerHigh = SurfaceContainerHighDark,
-    surfaceContainerHighest = SurfaceContainerHighestDark,
-)
-
-val BlueLightColorScheme = LightColorScheme.copy(
-    primary = Color(0xFF0284C7),
-    primaryContainer = Color(0xFFE0F2FE),
-    onPrimaryContainer = Color(0xFF0369A1),
-    secondary = Color(0xFF0F766E),
-    secondaryContainer = Color(0xFFCCFBF1),
-    tertiary = Color(0xFF6366F1),
-)
-
-val BlueDarkColorScheme = DarkColorScheme.copy(
-    primary = Color(0xFF38BDF8),
-    primaryContainer = Color(0xFF0369A1),
-    onPrimaryContainer = Color(0xFFE0F2FE),
-    secondary = Color(0xFF2DD4BF),
-    secondaryContainer = Color(0xFF0F766E),
-    tertiary = Color(0xFF818CF8),
-)
-
-val GreenLightColorScheme = LightColorScheme.copy(
-    primary = Color(0xFF34A853),
-    primaryContainer = Color(0xFFC8E6C9),
-    onPrimaryContainer = Color(0xFF0B3D1E),
-    secondary = Color(0xFF0891B2),
-    secondaryContainer = Color(0xFFECFEFF),
-    tertiary = Color(0xFFCA8A04),
-)
-
-val GreenDarkColorScheme = DarkColorScheme.copy(
-    primary = Color(0xFF81C995),
-    primaryContainer = Color(0xFF1E6B3A),
-    onPrimaryContainer = Color(0xFFC8E6C9),
-    secondary = Color(0xFF22D3EE),
-    secondaryContainer = Color(0xFF0891B2),
-    tertiary = Color(0xFFFDE047),
-)
-
-val RedLightColorScheme = LightColorScheme.copy(
-    primary = Color(0xFFDC2626),
-    primaryContainer = Color(0xFFFEE2E2),
-    onPrimaryContainer = Color(0xFF7F1D1D),
-    secondary = Color(0xFFD97706),
-    secondaryContainer = Color(0xFFFEF3C7),
-    tertiary = Color(0xFF2563EB),
-)
-
-val RedDarkColorScheme = DarkColorScheme.copy(
-    primary = Color(0xFFFCA5A5),
-    primaryContainer = Color(0xFFB91C1C),
-    onPrimaryContainer = Color(0xFFFEE2E2),
-    secondary = Color(0xFFF59E0B),
-    secondaryContainer = Color(0xFF78350F),
-    tertiary = Color(0xFF60A5FA),
-)
-
-val PurpleLightColorScheme = LightColorScheme.copy(
-    primary = Color(0xFF7C3AED),
-    primaryContainer = Color(0xFFEDE9FE),
-    onPrimaryContainer = Color(0xFF2E1065),
-    secondary = Color(0xFFDB2777),
-    secondaryContainer = Color(0xFFFCE7F3),
-    tertiary = Color(0xFF059669),
-)
-
-val PurpleDarkColorScheme = DarkColorScheme.copy(
-    primary = Color(0xFFC084FC),
-    primaryContainer = Color(0xFF6B21A8),
-    onPrimaryContainer = Color(0xFFEDE9FE),
-    secondary = Color(0xFFF472B6),
-    secondaryContainer = Color(0xFF831843),
-    tertiary = Color(0xFF34D399),
-)
-
-fun getPresetColorScheme(darkTheme: Boolean, preset: AppThemePreset): ColorScheme {
-    return when (preset) {
-        AppThemePreset.Blue -> if (darkTheme) BlueDarkColorScheme else BlueLightColorScheme
-        AppThemePreset.Green -> if (darkTheme) GreenDarkColorScheme else GreenLightColorScheme
-        AppThemePreset.Red -> if (darkTheme) RedDarkColorScheme else RedLightColorScheme
-        AppThemePreset.Purple -> if (darkTheme) PurpleDarkColorScheme else PurpleLightColorScheme
-    }
+@Composable
+fun getPresetColorScheme(
+    darkTheme: Boolean,
+    preset: AppThemePreset,
+    isAmoled: Boolean = false,
+    paletteStyle: PaletteStyle = PaletteStyle.TonalSpot,
+): ColorScheme {
+    val seedColor = Color(preset.seedColorHex)
+    return rememberDynamicColorScheme(
+        seedColor = seedColor,
+        isDark = darkTheme,
+        isAmoled = darkTheme && isAmoled,
+        primary = seedColor,
+        neutral = Color(0xFF808080),
+        style = paletteStyle,
+    )
 }
 
 // M3 Expressive shapes: generous corner radii
@@ -201,23 +75,33 @@ val DarkExtendedColors = ExtendedColors(
     success = SuccessDark,
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PixelInstallerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     amoledMode: Boolean = false,
     themePreset: AppThemePreset = AppThemePreset.Green,
-    content: @Composable () -> Unit
+    paletteStyle: PaletteStyle = PaletteStyle.TonalSpot,
+    content: @Composable () -> Unit,
 ) {
-    val colorScheme = when {
+    val baseScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            remember(context, darkTheme) {
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            }
         }
         else -> {
-            getPresetColorScheme(darkTheme, themePreset)
+            getPresetColorScheme(
+                darkTheme = darkTheme,
+                preset = themePreset,
+                isAmoled = darkTheme && amoledMode,
+                paletteStyle = paletteStyle,
+            )
         }
-    }.let { baseScheme ->
+    }
+    val colorScheme = remember(baseScheme, darkTheme, amoledMode) {
         if (darkTheme && amoledMode) {
             baseScheme.copy(
                 background = Color.Black,
@@ -226,7 +110,7 @@ fun PixelInstallerTheme(
                 surfaceContainerLow = Color(0xFF0F0F0F),
                 surfaceContainer = Color(0xFF141414),
                 surfaceContainerHigh = Color(0xFF1C1C1C),
-                surfaceContainerHighest = Color(0xFF262626)
+                surfaceContainerHighest = Color(0xFF262626),
             )
         } else {
             baseScheme
@@ -244,13 +128,13 @@ fun PixelInstallerTheme(
 
     CompositionLocalProvider(
         LocalExtendedColors provides extendedColors,
-        LocalDensity provides customDensity
+        LocalDensity provides customDensity,
     ) {
-        MaterialTheme(
+        MaterialExpressiveTheme(
             colorScheme = colorScheme,
             typography = Typography,
             shapes = ExpressiveShapes,
-            content = content
+            content = content,
         )
     }
 }

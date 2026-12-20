@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import com.techfox.pixelinstaller.core.util.openUriSafely
+import androidx.core.net.toUri
 
 /**
  * Universal Anti-Split Bridge / Protocol Constants.
@@ -127,7 +128,7 @@ object AntiSplitBridge {
     fun parseResult(resultCode: Int, data: Intent?): MergeResult? {
         if (resultCode != Activity.RESULT_OK || data == null) return null
         val outputUri: Uri? = data.data
-            ?: data.getStringExtra(EXTRA_OUTPUT_URI)?.let { Uri.parse(it) }
+            ?: data.getStringExtra(EXTRA_OUTPUT_URI)?.toUri()
         val outputPath = data.getStringExtra(EXTRA_OUTPUT_PATH)
         val packageName = data.getStringExtra(EXTRA_RESULT_PACKAGE)
         val isSuccess = data.getBooleanExtra(EXTRA_SUCCESS, outputUri != null || outputPath != null)

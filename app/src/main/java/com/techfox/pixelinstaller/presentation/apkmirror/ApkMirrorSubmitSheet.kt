@@ -11,8 +11,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.dataStore
@@ -94,14 +93,14 @@ fun ApkMirrorSubmitSheet(
     uploadManager: ApkMirrorUploadManager = koinInject(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val targetKey = remember(target) { uploadManager.targetKey(target) }
     val allUploads by uploadManager.uploads.collectAsState()
     val trackedJob = allUploads[targetKey]
 
     var localState by remember(target) {
-        mutableStateOf<ApkMirrorSubmitState>(
+        mutableStateOf(
             if (service.isConfigured()) ApkMirrorSubmitState.Preparing
             else ApkMirrorSubmitState.NotConfigured,
         )
@@ -185,7 +184,7 @@ fun ApkMirrorSubmitSheet(
             ApkMirrorPackager.cleanup(ownedTempDir)
             ownedTempDir = null
             localState = ApkMirrorSubmitState.Success(
-                message = context.getString(com.techfox.pixelinstaller.core.R.string.apkmirror_already_submitted),
+                message = resources.getString(com.techfox.pixelinstaller.core.R.string.apkmirror_already_submitted),
             )
             return@LaunchedEffect
         }
@@ -230,7 +229,7 @@ fun ApkMirrorSubmitSheet(
 
                     else -> {
                         ApkMirrorSubmitState.Error(
-                            message = context.getString(com.techfox.pixelinstaller.core.R.string.apkmirror_err_not_uploadable),
+                            message = resources.getString(com.techfox.pixelinstaller.core.R.string.apkmirror_err_not_uploadable),
                         )
                     }
                 }
@@ -252,7 +251,7 @@ fun ApkMirrorSubmitSheet(
 
         is ApkMirrorUploadJobState.Succeeded -> ApkMirrorSubmitState.Success(
             if (trackedJob.likelyReceivedOnTimeout) {
-                context.getString(com.techfox.pixelinstaller.core.R.string.apkmirror_upload_timeout_likely_received)
+                resources.getString(com.techfox.pixelinstaller.core.R.string.apkmirror_upload_timeout_likely_received)
             } else {
                 trackedJob.message
             }
@@ -302,8 +301,6 @@ fun ApkMirrorSubmitSheet(
 
     GlobalBottomSheet(
         onDismissRequest = dismissCleanly,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(
             modifier = Modifier
@@ -328,7 +325,7 @@ fun ApkMirrorSubmitSheet(
             }
             Spacer(Modifier.height(16.dp))
 
-            when (val state = effectiveState) {
+            when (effectiveState) {
                 is ApkMirrorSubmitState.NotConfigured -> {
                     ApkMirrorNotConfiguredBody(onClose = dismissCleanly)
                 }
@@ -338,13 +335,13 @@ fun ApkMirrorSubmitSheet(
                 }
 
                 is ApkMirrorSubmitState.Checking -> {
-                    ApkMirrorLoadingBody(isChecking = true, fileCount = state.fileCount)
+                    ApkMirrorLoadingBody(isChecking = true, fileCount = effectiveState.fileCount)
                 }
 
                 is ApkMirrorSubmitState.AlreadyExists -> {
                     ApkMirrorAlreadyExistsBody(
-                        link = state.link,
-                        rows = state.rows,
+                        link = effectiveState.link,
+                        rows = effectiveState.rows,
                         onOpenLink = { url -> context.openUriSafely(url) },
                         onClose = dismissCleanly,
                     )
@@ -352,15 +349,15 @@ fun ApkMirrorSubmitSheet(
 
                 is ApkMirrorSubmitState.Blacklisted -> {
                     ApkMirrorBlacklistedBody(
-                        reason = state.reason,
-                        rows = state.rows,
+                        reason = effectiveState.reason,
+                        rows = effectiveState.rows,
                         onClose = dismissCleanly,
                     )
                 }
 
                 is ApkMirrorSubmitState.ReadyToUpload -> {
                     ApkMirrorReadyFormBody(
-                        rows = state.rows,
+                        rows = effectiveState.rows,
                         fullName = fullName,
                         onFullNameChange = { fullName = it },
                         email = email,
@@ -375,8 +372,8 @@ fun ApkMirrorSubmitSheet(
 
                 is ApkMirrorSubmitState.Uploading -> {
                     ApkMirrorUploadingBody(
-                        bytesSent = state.bytesSent,
-                        totalBytes = state.totalBytes,
+                        bytesSent = effectiveState.bytesSent,
+                        totalBytes = effectiveState.totalBytes,
                         onCancelUpload = {
                             uploadManager.cancelUpload(targetKey)
                             onDismiss()
@@ -387,16 +384,16 @@ fun ApkMirrorSubmitSheet(
 
                 is ApkMirrorSubmitState.Success -> {
                     ApkMirrorSuccessBody(
-                        message = state.message,
+                        message = effectiveState.message,
                         onDone = dismissCleanly,
                     )
                 }
 
                 is ApkMirrorSubmitState.Error -> {
                     ApkMirrorErrorBody(
-                        message = state.message,
-                        link = state.link,
-                        canRetry = state.link.isNullOrBlank(),
+                        message = effectiveState.message,
+                        link = effectiveState.link,
+                        canRetry = effectiveState.link.isNullOrBlank(),
                         onOpenLink = { url -> context.openUriSafely(url) },
                         onRetry = {
                             uploadManager.clearFinished(targetKey)

@@ -30,7 +30,7 @@ data class UninstallOptions(
 
 object ManageUninstallHelper {
 
-    suspend fun readUninstallOptions(context: Context): UninstallOptions = UninstallOptions()
+    fun readUninstallOptions(context: Context): UninstallOptions = UninstallOptions()
 
     suspend fun uninstallSingle(
         context: Context,

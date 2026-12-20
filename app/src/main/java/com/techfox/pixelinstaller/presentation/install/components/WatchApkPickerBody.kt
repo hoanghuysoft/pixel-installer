@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
+import android.os.Environment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -82,7 +83,7 @@ private fun MutedText(text: String, modifier: Modifier = Modifier) {
 
 private val previewFiles = listOf(
     FoundPackageFile(
-        path = "/sdcard/Download/watchface.apk",
+        path = "${Environment.getExternalStorageDirectory().path}/Download/watchface.apk",
         name = "watchface.apk",
         sizeBytes = 4_200_000,
         modifiedMillis = 0L,
@@ -90,7 +91,7 @@ private val previewFiles = listOf(
         isWearOsSupported = true,
     ),
     FoundPackageFile(
-        path = "/sdcard/Download/instagram.apk",
+        path = "${Environment.getExternalStorageDirectory().path}/Download/instagram.apk",
         name = "instagram.apk",
         sizeBytes = 92_000_000,
         modifiedMillis = 0L,

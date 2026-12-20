@@ -33,6 +33,7 @@ import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.time.Duration.Companion.milliseconds
 
 class InstallScanDelegate(
     private val application: Application,
@@ -240,20 +241,16 @@ class InstallScanDelegate(
 
     fun startDeviceScan(context: Context) {
         deviceScanJob?.cancel()
-        _scanState.value = ScanState.Scanning()
+        val current = _scanState.value
+        _scanState.value = if (current is ScanState.Ready) {
+            current.copy(isRefreshing = true, status = application.getString(R.string.find_auto_scanning_mediastore), progress = 0.05f)
+        } else {
+            ScanState.Scanning()
+        }
         deviceScanJob = scope.launch {
-            val readyState = InstallScanHelper.performDeviceScan(application) { status, count, progress ->
-                _scanState.value = ScanState.Scanning(status = status, foundCount = count, progress = progress)
+            InstallScanHelper.streamDeviceScan(application) { newState ->
+                _scanState.value = newState
             }
-            if (readyState is ScanState.Ready) {
-                _scanState.value = ScanState.Scanning(
-                    status = application.getString(R.string.find_auto_count, readyState.files.size),
-                    foundCount = readyState.files.size,
-                    progress = 1.0f,
-                )
-                kotlinx.coroutines.delay(300)
-            }
-            _scanState.value = readyState
         }
     }
 
@@ -265,9 +262,13 @@ class InstallScanDelegate(
 
     fun deleteFoundFiles(context: Context, files: List<FoundPackageFile>) {
         if (files.isEmpty()) return
+        val deletedPaths = files.flatMap { listOfNotNull(it.path, it.originalPath) }.toSet()
+        val current = _scanState.value
+        if (current is ScanState.Ready) {
+            _scanState.value = current.copy(files = current.files.filterNot { it.path in deletedPaths })
+        }
         scope.launch {
             InstallScanHelper.deleteFoundFiles(files)
-            startDeviceScan(context)
         }
     }
 

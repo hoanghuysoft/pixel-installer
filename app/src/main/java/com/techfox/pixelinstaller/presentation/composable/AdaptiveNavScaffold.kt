@@ -32,12 +32,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.presentation.adaptive.LocalAdaptiveLayoutInfo
-import com.techfox.pixelinstaller.core.util.InstallationSourceHelper
-import com.techfox.pixelinstaller.BuildConfig
+import com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository
 import com.techfox.pixelinstaller.util.extension.disableSceneTransition
+import org.koin.java.KoinJavaComponent
 
 /**
  * Top-level navigation chrome that adapts between:
@@ -101,12 +100,8 @@ private fun AppNavigationRail(
 
     val updateCount by produceState(initialValue = 0) {
         runCatching {
-            val repoClass = Class.forName("com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository")
-            val repo = org.koin.java.KoinJavaComponent.get<Any>(repoClass)
-            val method = repoClass.getMethod("getUpdateCount")
-            @Suppress("UNCHECKED_CAST")
-            val flow = method.invoke(repo) as? kotlinx.coroutines.flow.Flow<Int>
-            flow?.collect { value = it }
+            val repo = KoinJavaComponent.get<AppUpdateRepository>(AppUpdateRepository::class.java)
+            repo.getUpdateCount().collect { value = it }
         }
     }
 

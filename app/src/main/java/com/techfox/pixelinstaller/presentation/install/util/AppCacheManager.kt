@@ -22,20 +22,36 @@ object AppCacheManager {
     private const val EXTERNAL_APKS_DIR = "external_apks"
     private const val STAGED_MAX_AGE_MS = 24 * 60 * 60 * 1000L // 24 hours
 
-    // Maps staged cache file path -> original external source URI (resolved to file:// when possible)
-    // so delete-after-install removes the user's real APK instead of only deleting our cache copy.
-    private val stagedToSource = ConcurrentHashMap<String, Uri>()
+    data class StagedSource(val originalUri: Uri, val resolvedPath: String?)
 
-    fun resolveOriginalSourceForStaged(uri: Uri): Uri? {
+    // Maps staged cache file path -> original external source URI and resolved path (when available)
+    // so delete-after-install can try both the content URI and direct filesystem path.
+    private val stagedToSource = ConcurrentHashMap<String, StagedSource>()
+
+    fun resolveStagedSource(uri: Uri): StagedSource? {
         if (uri.scheme != ContentResolver.SCHEME_FILE) return null
         val path = uri.path ?: return null
         return stagedToSource[path]
     }
 
+    fun resolveOriginalSourceForStaged(uri: Uri): Uri? = resolveStagedSource(uri)?.originalUri
+
     fun forgetStagedSource(uri: Uri) {
         if (uri.scheme == ContentResolver.SCHEME_FILE) {
             uri.path?.let { stagedToSource.remove(it) }
         }
+    }
+
+    /**
+     * Deletes a staged copy inside [EXTERNAL_APKS_DIR] only (never touches the user's source file).
+     */
+    fun deleteStagedCopyOnly(context: Context, uri: Uri) {
+        if (uri.scheme != ContentResolver.SCHEME_FILE) return
+        val path = uri.path ?: return
+        val stagedDir = File(context.cacheDir, EXTERNAL_APKS_DIR).absolutePath
+        if (!path.startsWith(stagedDir)) return
+        stagedToSource.remove(path)
+        runCatching { File(path).delete() }
     }
 
     /**
@@ -55,16 +71,16 @@ object AppCacheManager {
                 .take(40)
             val dst = File(dir, "staged_${System.currentTimeMillis()}_$safeBaseName.$ext")
 
-            // Resolve real external file path while we still hold transient read permission on `uri`
+            // Resolve real external file path while we still hold transient read permission on `uri`,
+            // while keeping the original content:// URI so DocumentsContract/MediaStore deletion still works.
             val resolvedPath = com.techfox.pixelinstaller.core.util.SourceFileDeleter.resolveFilePathFromUri(context, uri)
-            val sourceUri = if (resolvedPath != null) Uri.fromFile(File(resolvedPath)) else uri
 
             context.contentResolver.openInputStream(uri)?.use { input ->
                 dst.outputStream().use { output -> input.copyTo(output, bufferSize = 128 * 1024) }
             } ?: return@withContext null
 
-            stagedToSource[dst.absolutePath] = sourceUri
-            Timber.d("Staged external URI $uri -> ${dst.absolutePath} (realSource=$sourceUri)")
+            stagedToSource[dst.absolutePath] = StagedSource(originalUri = uri, resolvedPath = resolvedPath)
+            Timber.d("Staged external URI $uri -> ${dst.absolutePath} (resolvedPath=$resolvedPath)")
 
             Uri.fromFile(dst)
         } catch (e: Exception) {

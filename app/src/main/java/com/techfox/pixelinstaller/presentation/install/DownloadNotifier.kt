@@ -102,8 +102,8 @@ class DownloadNotifier(private val context: Context) {
     fun notifyDone(fileName: String, targetUri: Uri? = null) {
         val nm = nm ?: return
         lastProgressMs = 0L
-        // Post under a FRESH id. The ongoing progress notification is explicitly cancelled
-        // afterwards — avoids MIUI's occasional refusal to downgrade an ongoing notification.
+        // Post under a FRESH id. The ongoing progress notification is explicitly canceled
+        // afterward — avoids MIUI's occasional refusal to downgrade an ongoing notification.
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
             .setContentTitle(context.getString(R.string.download_notif_done_title))

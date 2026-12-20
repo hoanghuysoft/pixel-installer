@@ -1,4 +1,4 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.components
 
 import android.text.format.Formatter
 import androidx.compose.animation.core.animateFloatAsState
@@ -28,7 +28,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -48,6 +47,8 @@ import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.manage.sheets.UninstallConfirmDialog
 import com.techfox.pixelinstaller.presentation.manage.BatchExtractState
 import com.techfox.pixelinstaller.presentation.manage.ExtractState
+import com.techfox.pixelinstaller.presentation.manage.dialogs.SystemAppDialog
+import com.techfox.pixelinstaller.presentation.manage.SystemAppPrompt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -159,17 +160,16 @@ internal fun ManageDialogHost(
     }
 
     if (extractState is ExtractState.Running) {
-        val runningState = extractState
         AlertDialog(
             onDismissRequest = { /* Cannot dismiss, it's running */ },
-            title = { Text(stringResource(R.string.extract_progress_title, runningState.appName)) },
+            title = { Text(stringResource(R.string.extract_progress_title, extractState.appName)) },
             text = {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    if (runningState.totalBytes > 0) {
-                        val progress = runningState.bytesCopied.toFloat() / runningState.totalBytes.toFloat()
+                    if (extractState.totalBytes > 0) {
+                        val progress = extractState.bytesCopied.toFloat() / extractState.totalBytes.toFloat()
                         val animatedProgress by animateFloatAsState(
                             targetValue = progress.coerceIn(0f, 1f),
                             animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
@@ -181,7 +181,7 @@ internal fun ManageDialogHost(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "${Formatter.formatShortFileSize(context, runningState.bytesCopied)} / ${Formatter.formatShortFileSize(context, runningState.totalBytes)}",
+                            text = "${Formatter.formatShortFileSize(context, extractState.bytesCopied)} / ${Formatter.formatShortFileSize(context, extractState.totalBytes)}",
                             style = MaterialTheme.typography.bodySmall
                         )
                     } else {

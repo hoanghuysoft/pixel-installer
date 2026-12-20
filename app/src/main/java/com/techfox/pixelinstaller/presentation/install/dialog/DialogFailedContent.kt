@@ -17,12 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
@@ -46,10 +44,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,10 +85,10 @@ fun DialogFailedContent(
     val copiedToast = stringResource(R.string.dialog_failed_copied)
     var showSupportSheet by remember { mutableStateOf(false) }
 
-    val secondaryAction = when {
-        uiStyle == InstallUiStyle.Dialog && onOpenAdvanced != null ->
+    val secondaryAction = when (uiStyle) {
+        InstallUiStyle.Dialog if onOpenAdvanced != null ->
             Triple(Icons.Rounded.Settings, stringResource(R.string.action_open_advanced_settings), onOpenAdvanced)
-        uiStyle == InstallUiStyle.Sheet && onOpenDetails != null ->
+        InstallUiStyle.Sheet if onOpenDetails != null ->
             Triple(Icons.Rounded.Info, stringResource(R.string.dialog_menu_details), onOpenDetails)
         else -> null
     }

@@ -157,19 +157,8 @@ object InstallApkSplitsHelper {
                 }
             }
             splitCount = entries.size
-            if (entries.isEmpty() && baseApkUri != null) {
-                splitEntries.add(
-                    SplitEntry(
-                        name = "Base APK",
-                        type = SplitType.Base,
-                        uri = baseApkUri,
-                        sizeBytes = fileSize.coerceAtLeast(0L),
-                    )
-                )
-            }
 
-            for (entry in entries) {
-                val apk = entry.apk
+            for ((_, apk) in entries) {
                 if (ackpinePackageName.isEmpty()) {
                     ackpinePackageName = when (apk) {
                         is Apk.Base -> apk.packageName

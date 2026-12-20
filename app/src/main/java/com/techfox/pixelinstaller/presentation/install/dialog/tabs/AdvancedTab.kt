@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CallMerge
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AdminPanelSettings
-import androidx.compose.material.icons.rounded.CallMerge
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Person
@@ -187,7 +187,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.advancedTab(
                                 .fillMaxWidth()
                                 .padding(horizontal = 12.dp, vertical = 6.dp),
                             mode = ButtonMode.Outline,
-                            icon = Icons.Rounded.CallMerge,
+                            icon = Icons.AutoMirrored.Rounded.CallMerge,
                         )
                     }
                     SplitChipPicker(

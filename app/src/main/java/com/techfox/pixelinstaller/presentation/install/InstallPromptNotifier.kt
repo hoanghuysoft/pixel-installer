@@ -83,10 +83,13 @@ class InstallPromptNotifier(
             runCatching { BitmapFactory.decodeFile(path) }.getOrNull()?.let(builder::setLargeIcon)
         }
 
-        return runCatching {
+        return try {
             nm.notify(notificationId(entry.id), builder.build())
             true
-        }.getOrElse { e ->
+        } catch (e: SecurityException) {
+            Timber.w(e, "Notification permission rejected when posting install prompt")
+            false
+        } catch (e: Exception) {
             Timber.e(e, "Failed to post install prompt")
             false
         }

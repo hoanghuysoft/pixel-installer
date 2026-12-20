@@ -1,6 +1,5 @@
 package com.techfox.pixelinstaller.presentation.install.dialog
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -18,12 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.ErrorOutline
-import android.content.Intent
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -31,13 +25,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
-import com.techfox.pixelinstaller.core.ui.component.ButtonMode
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.presentation.install.InstallErrorHelper
-import com.techfox.pixelinstaller.presentation.setting.SettingActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -46,14 +37,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ButtonMode
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
-import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 private fun TargetIcon(iconPath: String?, sizeDp: Int = 64) {
@@ -297,15 +292,14 @@ fun DialogSuccessContent(
     // would silently fail and the user would just see the dialog dismiss.
     val countdownActive = canOpen && autoOpenCountdownStartSeconds != null
     var remaining by remember(autoOpenCountdownStartSeconds, canOpen) {
-        mutableStateOf(autoOpenCountdownStartSeconds.takeIf { countdownActive } ?: 0)
+        mutableIntStateOf(autoOpenCountdownStartSeconds.takeIf { countdownActive } ?: 0)
     }
     var keepApk by remember(target.sessionId) { mutableStateOf(false) }
     LaunchedEffect(countdownActive, autoOpenCountdownStartSeconds) {
-        val start = autoOpenCountdownStartSeconds
-        if (!countdownActive || start == null) return@LaunchedEffect
-        remaining = start
+        if (!countdownActive) return@LaunchedEffect
+        remaining = autoOpenCountdownStartSeconds
         while (remaining > 0) {
-            kotlinx.coroutines.delay(1000)
+            kotlinx.coroutines.delay(1000.milliseconds)
             remaining -= 1
         }
         onOpen(keepApk)
@@ -317,10 +311,10 @@ fun DialogSuccessContent(
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_success),
+        Image(
+            painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_success),
             contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            contentScale = ContentScale.Fit,
             modifier = Modifier
                 .size(104.dp)
                 .graphicsLayer {

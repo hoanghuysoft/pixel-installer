@@ -55,11 +55,9 @@ fun WatchSendSheet(
     onDismiss: () -> Unit,
 ) {
     var wearOnly by rememberSaveable { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier

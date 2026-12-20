@@ -1,152 +1,43 @@
-@file:OptIn(
-    androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
-    androidx.compose.foundation.ExperimentalFoundationApi::class,
-)
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.components
 
 
 
-import android.content.Intent
-import android.net.Uri
-import android.provider.Settings
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
+import android.text.format.DateUtils
+import android.text.format.Formatter
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Launch
-import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
-import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteForever
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.FilterList
-import androidx.compose.material.icons.rounded.FolderZip
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Inventory2
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.PowerSettingsNew
-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.DirectionsCar
-import androidx.compose.material.icons.rounded.SelectAll
-import androidx.compose.material.icons.rounded.Stop
-import com.techfox.pixelinstaller.util.AndroidAutoCompat
-import androidx.compose.material.icons.rounded.CloudUpload
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Store
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.FloatingActionButtonDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SearchBar
-import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.activity.compose.BackHandler
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.presentation.composable.UniversalSearchBar
-import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
-import com.techfox.pixelinstaller.presentation.composable.ShimmerBox
-import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsActivity
-import com.techfox.pixelinstaller.presentation.manage.permissions.AppPermissionsActivity
-import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.presentation.manage.UninstallSortBy
 import com.techfox.pixelinstaller.util.AppIconData
-import com.techfox.pixelinstaller.util.BiometricGate
-import coil3.compose.SubcomposeAsyncImage
-import coil3.compose.SubcomposeAsyncImageContent
-import coil3.request.ImageRequest
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
-import com.techfox.pixelinstaller.util.extension.getDisplayName
-import org.koin.androidx.compose.koinViewModel
 
 
 @Composable
@@ -160,6 +51,7 @@ internal fun AppCard(
     onToggleSelect: () -> Unit,
     modifier: Modifier = Modifier,
     isActiveDetail: Boolean = false,
+    sortBy: UninstallSortBy = UninstallSortBy.Name,
     index: Int = 0,
     count: Int = 1,
 ) {
@@ -204,23 +96,20 @@ internal fun AppCard(
                 )
             }
 
-            SubcomposeAsyncImage(
-                model = ImageRequest.Builder(context)
+            val imageRequest = remember(app.packageName) {
+                ImageRequest.Builder(context)
                     .data(AppIconData(app.packageName))
-                    .build(),
+                    .build()
+            }
+            val fallbackPainter = rememberVectorPainter(Icons.Rounded.Android)
+            AsyncImage(
+                model = imageRequest,
                 contentDescription = app.appName,
+                placeholder = fallbackPainter,
+                error = fallbackPainter,
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(44.dp)
                     .clip(MaterialTheme.shapes.medium),
-                error = {
-                    Icon(
-                        imageVector = Icons.Rounded.Android,
-                        contentDescription = null,
-                        modifier = Modifier.size(48.dp),
-                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-                    )
-                },
-                success = { SubcomposeAsyncImageContent() },
             )
 
             // App info
@@ -294,69 +183,82 @@ internal fun AppCard(
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                // Version + size on one line — both are "static" identifiers, always known.
-                val versionSizeLine = buildList {
-                    if (app.versionName.isNotBlank()) add("v${app.versionName}")
-                    if (app.sizeBytes > 0) {
-                        add(android.text.format.Formatter.formatShortFileSize(context, app.sizeBytes))
-                    }
-                }.joinToString(" · ")
-                if (versionSizeLine.isNotEmpty()) {
-                    Text(
-                        text = versionSizeLine,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                // Installed date + last-used time. Last-used is omitted when the user hasn't
-                // granted Usage access (we get 0 from UsageStatsManager in that case).
-                val dateParts = buildList {
-                    if (app.installedAt > 0) {
-                        add(stringResource(
-                            R.string.uninstall_row_installed,
-                            android.text.format.DateUtils.formatDateTime(
+                // Single smart metadata line: version + the most relevant date for the current sort.
+                val dateResAndValue: Pair<Int, String>? = when (sortBy) {
+                    UninstallSortBy.LastUsed -> if (app.lastUsedAt > 0) {
+                        val rel = remember(app.lastUsedAt) {
+                            DateUtils.getRelativeTimeSpanString(
+                                app.lastUsedAt,
+                                System.currentTimeMillis(),
+                                DateUtils.MINUTE_IN_MILLIS,
+                                DateUtils.FORMAT_ABBREV_RELATIVE,
+                            ).toString()
+                        }
+                        R.string.uninstall_row_used to rel
+                    } else null
+                    UninstallSortBy.InstalledAt -> if (app.installedAt > 0) {
+                        val date = remember(app.installedAt) {
+                            DateUtils.formatDateTime(
                                 context,
                                 app.installedAt,
-                                android.text.format.DateUtils.FORMAT_SHOW_DATE or
-                                    android.text.format.DateUtils.FORMAT_ABBREV_MONTH,
+                                DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH,
                             )
-                        ))
-                    }
-                    // Only surface "Updated" when it actually differs from the install date —
-                    // a never-updated app has lastUpdateTime == firstInstallTime, so showing
-                    // both would just be noise.
-                    if (app.lastUpdatedAt > 0 && app.lastUpdatedAt != app.installedAt) {
-                        add(stringResource(
-                            R.string.uninstall_row_updated,
-                            android.text.format.DateUtils.formatDateTime(
-                                context,
-                                app.lastUpdatedAt,
-                                android.text.format.DateUtils.FORMAT_SHOW_DATE or
-                                    android.text.format.DateUtils.FORMAT_ABBREV_MONTH,
-                            )
-                        ))
-                    }
-                    if (app.lastUsedAt > 0) {
-                        val rel = android.text.format.DateUtils.getRelativeTimeSpanString(
-                            app.lastUsedAt,
-                            System.currentTimeMillis(),
-                            android.text.format.DateUtils.MINUTE_IN_MILLIS,
-                            android.text.format.DateUtils.FORMAT_ABBREV_RELATIVE,
-                        ).toString()
-                        add(stringResource(R.string.uninstall_row_used, rel))
+                        }
+                        R.string.uninstall_row_installed to date
+                    } else null
+                    else -> when {
+                        app.lastUpdatedAt > 0 && app.lastUpdatedAt != app.installedAt -> {
+                            val date = remember(app.lastUpdatedAt) {
+                                DateUtils.formatDateTime(
+                                    context,
+                                    app.lastUpdatedAt,
+                                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH,
+                                )
+                            }
+                            R.string.uninstall_row_updated to date
+                        }
+                        app.installedAt > 0 -> {
+                            val date = remember(app.installedAt) {
+                                DateUtils.formatDateTime(
+                                    context,
+                                    app.installedAt,
+                                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH,
+                                )
+                            }
+                            R.string.uninstall_row_installed to date
+                        }
+                        else -> null
                     }
                 }
-                if (dateParts.isNotEmpty()) {
+                val dateLabel = dateResAndValue?.let { (resId, value) -> stringResource(resId, value) }
+                val metaLine = remember(app.versionName, dateLabel) {
+                    buildList {
+                        if (app.versionName.isNotBlank()) add("v${app.versionName}")
+                        if (!dateLabel.isNullOrBlank()) add(dateLabel)
+                    }.joinToString(" · ")
+                }
+                if (metaLine.isNotEmpty()) {
                     Text(
-                        text = dateParts.joinToString(" · "),
+                        text = metaLine,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+            }
+
+            if (app.sizeBytes > 0) {
+                val sizeLabel = remember(app.sizeBytes) {
+                    Formatter.formatShortFileSize(context, app.sizeBytes)
+                }
+                Text(
+                    text = sizeLabel,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
             }
 
         }

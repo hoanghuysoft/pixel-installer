@@ -36,6 +36,7 @@ import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.domain.certs.OfficialCertContributor
 import com.techfox.pixelinstaller.ui.theme.PixelInstallerTheme
+import com.techfox.pixelinstaller.updater.presentation.UpdatesActivity
 import com.techfox.pixelinstaller.util.LocaleHelper
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -199,8 +200,7 @@ class MainActivity : ComponentActivity() {
                                     "sync" -> SyncActivity::class.java
                                     "send_tv", "tv" -> SendToTvActivity::class.java
                                     "uninstall" -> ManageActivity::class.java
-                                    "updates" -> runCatching { Class.forName("com.techfox.pixelinstaller.updater.presentation.UpdatesActivity") }.getOrNull()
-                                        ?: InstallActivity::class.java
+                                    "updates" -> UpdatesActivity::class.java
                                     else -> InstallActivity::class.java
                                 }
                             } else {

@@ -21,7 +21,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.presentation.install.util.AbiCompatibilityHelper
 
 @Composable
 fun AbiIncompatibleBanner(

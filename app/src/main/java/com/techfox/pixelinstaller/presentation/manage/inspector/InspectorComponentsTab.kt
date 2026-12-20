@@ -1,7 +1,6 @@
 package com.techfox.pixelinstaller.presentation.manage.inspector
 
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -41,14 +40,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.copyToClipboard
-import com.techfox.pixelinstaller.R
 
 private enum class ComponentSection { Activities, Services, Receivers, Providers, DeepLinks }
 
@@ -62,6 +63,7 @@ internal fun InspectorComponentsTab(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var section by remember { mutableStateOf(ComponentSection.Activities) }
     var query by remember { mutableStateOf("") }
     var exportedOnly by remember { mutableStateOf(false) }
@@ -191,14 +193,14 @@ internal fun InspectorComponentsTab(
                         DeepLinkRow(
                             link = link,
                             onTest = {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link.uriPattern)).apply {
+                                val intent = Intent(Intent.ACTION_VIEW, link.uriPattern.toUri()).apply {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
                                 runCatching { context.startActivity(intent) }.onFailure {
                                     context.copyToClipboard(link.uriPattern)
                                     Toast.makeText(
                                         context,
-                                        context.getString(R.string.manage_copied_toast, link.uriPattern),
+                                        resources.getString(R.string.manage_copied_toast, link.uriPattern),
                                         Toast.LENGTH_SHORT,
                                     ).show()
                                 }
@@ -220,7 +222,7 @@ internal fun InspectorComponentsTab(
                                 context.copyToClipboard(item.className)
                                 Toast.makeText(
                                     context,
-                                    context.getString(R.string.manage_copied_toast, item.shortName),
+                                    resources.getString(R.string.manage_copied_toast, item.shortName),
                                     Toast.LENGTH_SHORT,
                                 ).show()
                             },
@@ -365,7 +367,7 @@ private fun DeepLinkRow(link: DeepLinkInfo, onTest: () -> Unit) {
 }
 
 @Composable
-private fun SmallTag(text: String, bg: androidx.compose.ui.graphics.Color, fg: androidx.compose.ui.graphics.Color) {
+private fun SmallTag(text: String, bg: Color, fg: Color) {
     Surface(color = bg, shape = RoundedCornerShape(6.dp)) {
         Text(
             text = text,

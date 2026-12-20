@@ -1,53 +1,47 @@
 package com.techfox.pixelinstaller.presentation.install
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.core.content.ContextCompat
+import androidx.datastore.preferences.core.edit
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.base.BaseActivity
+import com.techfox.pixelinstaller.bridge.AntiSplitBridge
+import com.techfox.pixelinstaller.core.billing.BillingManager
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.presentation.composable.AdaptiveNavScaffold
+import com.techfox.pixelinstaller.presentation.composable.AntiSplitPromptDialog
+import com.techfox.pixelinstaller.presentation.composable.BottomBarItem
+import com.techfox.pixelinstaller.presentation.install.components.DefaultInstallerPromptCard
+import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import com.techfox.pixelinstaller.review.AppReview
 import com.techfox.pixelinstaller.review.ReviewGate
 import com.techfox.pixelinstaller.telemetry.Telemetry
 import com.techfox.pixelinstaller.telemetry.TelemetryEvents
-import com.techfox.pixelinstaller.presentation.composable.AdaptiveNavScaffold
-import com.techfox.pixelinstaller.presentation.composable.BottomBarItem
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.androidx.viewmodel.ext.android.viewModel
-import android.app.Activity
-import android.net.Uri
-import android.widget.Toast
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.datastore.preferences.core.edit
-import com.techfox.pixelinstaller.core.billing.BillingManager
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
-import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.bridge.AntiSplitBridge
-import com.techfox.pixelinstaller.presentation.composable.AntiSplitPromptDialog
-import com.techfox.pixelinstaller.presentation.install.components.DefaultInstallerPromptCard
-import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
-import com.techfox.pixelinstaller.util.extension.disableSceneTransition
-import kotlinx.coroutines.delay
 import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.solrudev.ackpine.splits.SplitPackage.Companion.toSplitPackage
+import kotlin.time.Duration.Companion.milliseconds
 
 class InstallActivity : BaseActivity() {
 
@@ -60,7 +54,7 @@ class InstallActivity : BaseActivity() {
     val antiSplitLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
+        if (result.resultCode == RESULT_OK) {
             val mergeResult = AntiSplitBridge.parseResult(result.resultCode, result.data)
             val outputUri = mergeResult?.outputUri
             if (outputUri != null) {
@@ -161,7 +155,7 @@ class InstallActivity : BaseActivity() {
         }
     }
 
-    private suspend fun maybeShowDefaultInstallerPrompt() {
+    private fun maybeShowDefaultInstallerPrompt() {
         // The default-installer prompt only fired when a privileged backend
         // (Shizuku/Root) was ready but Pixel Installer was not the default
         // installer. With only the Default backend there is no privileged
@@ -179,20 +173,20 @@ class InstallActivity : BaseActivity() {
                 launch {
                     if (!promptClaimedInSession && AppReview.isAvailable && ReviewGate.hasPendingPrompt(this@InstallActivity)) {
                         AppReview.prepare()
-                        delay(PENDING_RESUME_DELAY_MS)
+                        delay(PENDING_RESUME_DELAY_MS.milliseconds)
                         if (!promptClaimedInSession && ReviewGate.consumePendingPrompt(this@InstallActivity)) {
                             promptClaimedInSession = true
                             launchNativeReview(triggerReason = "pending_queue_resume")
                             return@launch
                         }
                     }
-                    delay(1_000L)
+                    delay(1_000L.milliseconds)
                     maybeShowDefaultInstallerPrompt()
                 }
                 // Live install completion observer while InstallActivity is in the foreground.
                 if (AppReview.isAvailable) {
                     ReviewGate.opportunities.collect {
-                        val settled = withTimeoutOrNull(QUIET_TIMEOUT_MS) {
+                        val settled = withTimeoutOrNull(QUIET_TIMEOUT_MS.milliseconds) {
                             viewModel.uiState.first {
                                 it.sessions.isEmpty() && it.pendingApkInfo == null
                             }

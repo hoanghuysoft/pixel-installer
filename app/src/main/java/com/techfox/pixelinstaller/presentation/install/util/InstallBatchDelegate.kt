@@ -3,9 +3,7 @@ package com.techfox.pixelinstaller.presentation.install.util
 import android.app.Application
 import android.content.Context
 import android.net.Uri
-import android.widget.Toast
 import com.techfox.pixelinstaller.core.util.StorageUtil
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.install.BatchInstallState
 import com.techfox.pixelinstaller.presentation.install.controller.BaseInstallController
 import kotlinx.coroutines.CoroutineScope

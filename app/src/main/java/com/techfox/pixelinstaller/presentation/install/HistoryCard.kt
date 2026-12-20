@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -61,6 +62,7 @@ internal fun HistoryCard(
         SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
     }
     val context = LocalContext.current
+    val resources = LocalResources.current
     var showDetailSheet by rememberSaveable(entry.id) { mutableStateOf(false) }
 
     Card(
@@ -218,7 +220,7 @@ internal fun HistoryCard(
                                 Timber.e(e, "Failed to launch app %s", entry.packageName)
                                 Toast.makeText(
                                     context,
-                                    context.getString(R.string.error_cannot_open_app),
+                                    resources.getString(R.string.error_cannot_open_app),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }

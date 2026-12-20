@@ -57,10 +57,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.presentation.install.wear.WearApkSender
 import com.techfox.pixelinstaller.presentation.manage.ManageActivity
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
@@ -68,7 +67,6 @@ import com.techfox.pixelinstaller.presentation.setting.security.util.SystemInsta
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlin.random.Random
 import org.koin.androidx.compose.koinViewModel
 
 enum class InstallFeatureTipType(
@@ -115,7 +113,7 @@ enum class InstallFeatureTipType(
     companion object {
         fun availableTips(): List<InstallFeatureTipType> {
             return entries.filter { tip ->
-                if (tip == WEAR_OS) WearApkSender.isAvailable else true
+                tip != WEAR_OS
             }
         }
     }

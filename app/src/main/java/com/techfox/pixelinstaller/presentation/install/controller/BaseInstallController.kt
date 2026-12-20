@@ -1,31 +1,19 @@
 package com.techfox.pixelinstaller.presentation.install.controller
 
-import android.content.ContentResolver
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
-import android.provider.DocumentsContract
-import android.widget.Toast
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.data.local.InstallHistoryDao
-import com.techfox.pixelinstaller.presentation.install.InstallErrorHelper
-import com.techfox.pixelinstaller.data.local.InstallHistoryEntity
 import com.techfox.pixelinstaller.domain.model.SessionData
 import com.techfox.pixelinstaller.domain.repository.SessionDataRepository
-import com.techfox.pixelinstaller.review.ReviewGate
+import com.techfox.pixelinstaller.presentation.install.InstallErrorHelper
 import com.techfox.pixelinstaller.telemetry.Telemetry
 import com.techfox.pixelinstaller.telemetry.TelemetryEvents
-import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filterIsInstance
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import ru.solrudev.ackpine.installer.InstallFailure
 import ru.solrudev.ackpine.installer.PackageInstaller
 import ru.solrudev.ackpine.installer.getSession
@@ -36,8 +24,8 @@ import ru.solrudev.ackpine.session.await
 import ru.solrudev.ackpine.session.progress
 import ru.solrudev.ackpine.session.state
 import timber.log.Timber
-import java.io.File
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 
 abstract class BaseInstallController(
     protected val context: Context,
@@ -59,9 +47,9 @@ abstract class BaseInstallController(
      */
     open val requiresInstallPermission: Boolean get() = false
 
-    private val sessionStartTimes = mutableMapOf<UUID, Long>()
-    private val sessionFileTypes = mutableMapOf<UUID, String>()
-    private val sessionFileSizes = mutableMapOf<UUID, Long>()
+    private val sessionStartTimes = ConcurrentHashMap<UUID, Long>()
+    private val sessionFileTypes = ConcurrentHashMap<UUID, String>()
+    private val sessionFileSizes = ConcurrentHashMap<UUID, Long>()
 
     /**
      * @param method overridden only where one controller drives more than one backend.
@@ -121,11 +109,11 @@ abstract class BaseInstallController(
         )
     }
 
-    private val activeSessions = mutableMapOf<UUID, ProgressSession<InstallFailure>>()
-    private val sessionUris = mutableMapOf<UUID, List<Uri>>()
-    private val originalFileUris = mutableMapOf<UUID, Uri>()
-    private val deleteFlags = mutableMapOf<UUID, Boolean>()
-    private val successHooks = mutableMapOf<UUID, suspend () -> Unit>()
+    private val activeSessions = ConcurrentHashMap<UUID, ProgressSession<InstallFailure>>()
+    private val sessionUris = ConcurrentHashMap<UUID, List<Uri>>()
+    private val originalFileUris = ConcurrentHashMap<UUID, Uri>()
+    private val deleteFlags = ConcurrentHashMap<UUID, Boolean>()
+    private val successHooks = ConcurrentHashMap<UUID, suspend () -> Unit>()
 
     /**
      * @param allowDowngrade one-shot consent from the "downgrade detected" dialog. ORed with the
@@ -173,7 +161,7 @@ abstract class BaseInstallController(
             onSessionCreated?.invoke(session.id)
             val fileType = originalUri?.lastPathSegment?.substringAfterLast('.', "") ?: "apk"
             val fileSizeBytes = originalUri?.let { uri ->
-                runCatching { context?.contentResolver?.openFileDescriptor(uri, "r")?.statSize }.getOrNull() ?: 0L
+                runCatching { context?.contentResolver?.openFileDescriptor(uri, "r")?.use { it.statSize } }.getOrNull() ?: 0L
             } ?: 0L
             reportInstallStarted(uris.size, id = session.id, fileType = fileType, fileSizeBytes = fileSizeBytes)
             awaitSession(session, scope, context)
@@ -268,7 +256,9 @@ abstract class BaseInstallController(
                 if (activeSessions.containsKey(data.id)) continue
                 val session = packageInstaller.getSession(data.id) ?: continue
                 activeSessions[session.id] = session
-                awaitSession(session, scope)
+                data.originalUri?.let { originalFileUris[session.id] = it }
+                deleteFlags[session.id] = data.deleteAfterInstall
+                awaitSession(session, scope, this@BaseInstallController.context)
             }
         }
     }
@@ -301,7 +291,13 @@ abstract class BaseInstallController(
                                 Timber.e(it, "Install success hook failed")
                             }
                         }
-                        deleteSourceFileIfNeeded(session.id, context)
+                        deleteSourceFileIfNeeded(session.id, sessionData, context)
+                        (originalFileUris[session.id] ?: sessionData?.originalUri)?.let {
+                            com.techfox.pixelinstaller.presentation.install.util.AppCacheManager.deleteStagedCopyOnly(
+                                context ?: this@BaseInstallController.context,
+                                it,
+                            )
+                        }
                         autoOpenAppIfNeeded(sessionData?.packageName, context)
                         sessionDataRepository.removeSessionData(session.id)
                         activeSessions.remove(session.id)
@@ -335,6 +331,9 @@ abstract class BaseInstallController(
                             context, errorInfo, result.failure, telemetryMethod.equals("shizuku", true)
                         )
                         handleError("${shown.title}\n${shown.guidance}", session.id)
+                        originalFileUris[session.id]?.let {
+                            com.techfox.pixelinstaller.presentation.install.util.AppCacheManager.deleteStagedCopyOnly(context, it)
+                        }
                         activeSessions.remove(session.id)
                         sessionUris.remove(session.id)
                         originalFileUris.remove(session.id)
@@ -407,11 +406,21 @@ abstract class BaseInstallController(
     protected suspend fun deleteSourceFileAndWarn(context: Context, uri: Uri) =
         com.techfox.pixelinstaller.presentation.install.util.SourceFileDeleter.deleteSourceFileAndWarn(context, uri)
 
-    private suspend fun deleteSourceFileIfNeeded(sessionId: UUID, context: Context?) {
-        if (deleteFlags[sessionId] != true || context == null) return
-        val uri = originalFileUris[sessionId] ?: return
-        deleteFlags.remove(sessionId)
-        deleteSourceFileAndWarn(context, uri)
+    private suspend fun deleteSourceFileIfNeeded(
+        sessionId: UUID,
+        sessionData: SessionData?,
+        context: Context?,
+    ) {
+        val shouldDelete = deleteFlags.remove(sessionId) ?: sessionData?.deleteAfterInstall ?: false
+        if (!shouldDelete) return
+        val uri = originalFileUris[sessionId] ?: sessionData?.originalUri
+        if (uri == null) {
+            Timber.w("deleteAfterInstall enabled for %s but originalUri is null", sessionId)
+            return
+        }
+        val effectiveContext = context ?: this.context
+        Timber.d("Deleting source APK for session %s: %s", sessionId, uri)
+        deleteSourceFileAndWarn(effectiveContext, uri)
     }
 
     private fun handleError(message: String?, sessionId: UUID) {

@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,6 +47,7 @@ fun QuickDropTab(
     viewModel: QuickDropViewModel = viewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val uiState by viewModel.uiState.collectAsState()
     val adaptiveInfo = LocalAdaptiveLayoutInfo.current
 
@@ -67,7 +69,7 @@ fun QuickDropTab(
             if (!fallback) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.error_no_file_picker),
+                    resources.getString(R.string.error_no_file_picker),
                     Toast.LENGTH_SHORT,
                 ).show()
             }
@@ -99,7 +101,7 @@ fun QuickDropTab(
             onCancelDrop = viewModel::cancelActiveDrop,
             onUpgradePro = onUpgradePro,
             onPinCopied = {
-                Toast.makeText(context, context.getString(R.string.quick_drop_pin_copied), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.quick_drop_pin_copied), Toast.LENGTH_SHORT).show()
             },
         )
     }
@@ -117,7 +119,7 @@ fun QuickDropTab(
             items = uiState.recentDrops,
             deletingDropIds = uiState.deletingDropIds,
             onCopyPin = {
-                Toast.makeText(context, context.getString(R.string.quick_drop_pin_copied), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.quick_drop_pin_copied), Toast.LENGTH_SHORT).show()
             },
             onDeleteItem = viewModel::deleteHistoryDrop,
             onClearExpired = viewModel::clearExpiredHistory,

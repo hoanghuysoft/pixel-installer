@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.techfox.pixelinstaller.presentation.manage
 
 
@@ -107,7 +106,7 @@ class UninstallNotifier(private val context: Context) {
             .setSilent(true)
 
     private fun post(id: Int, notification: Notification) {
-        // Explicit permission check directly above the notify call — lint recognises this
+        // Explicit permission check directly above the notify call — lint recognizes this
         // pattern and no longer requires @SuppressLint("MissingPermission").
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)

@@ -1,6 +1,5 @@
 package com.techfox.pixelinstaller.presentation.setting.security.components
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.background
@@ -17,14 +16,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,12 +36,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import com.techfox.pixelinstaller.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 
 const val PIN_DEFAULT_LENGTH = 4
 
@@ -62,9 +59,9 @@ sealed interface PinDialogMode {
     data object Change : PinDialogMode
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PinDialog(
+    modifier: Modifier = Modifier,
     mode: PinDialogMode,
     onDismiss: () -> Unit,
     /** For Verify mode: returns true if PIN is correct, false otherwise */
@@ -72,7 +69,6 @@ fun PinDialog(
     /** For Setup and Change modes: called with the confirmed new PIN */
     onPinConfirmed: ((String) -> Unit)? = null,
     onSuccess: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
     var currentPin by remember { mutableStateOf("") }
@@ -97,17 +93,17 @@ fun PinDialog(
                 animationSpec = keyframes {
                     durationMillis = 400
                     0f at 0
-                    -20f at 50
+                    20f at 50
                     20f at 100
-                    -15f at 150
+                    15f at 150
                     15f at 200
-                    -10f at 250
+                    10f at 250
                     10f at 300
-                    -5f at 350
+                    5f at 350
                     0f at 400
                 },
             )
-            delay(500)
+            delay(500.milliseconds)
             currentPin = ""
             isError = false
         }

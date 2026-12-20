@@ -4,12 +4,19 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import com.techfox.pixelinstaller.presentation.install.util.AppCacheManager
 import com.techfox.pixelinstaller.presentation.install.InstallViewModel
 import com.techfox.pixelinstaller.presentation.install.util.InstallApkSplitsHelper
 import com.techfox.pixelinstaller.util.extension.getDisplayName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.core.net.toUri
+import com.techfox.pixelinstaller.core.network.DownloadProgress
+import com.techfox.pixelinstaller.core.network.DownloadResult
+import com.techfox.pixelinstaller.core.network.NetworkApkDownloader
+import com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter
+import java.io.IOException
 
 object DialogInstallUriHelper {
 
@@ -30,7 +37,7 @@ object DialogInstallUriHelper {
 
                 val text = source.getStringExtra(Intent.EXTRA_TEXT)?.trim()
                 if (!text.isNullOrBlank()) {
-                    extractHttpUrl(text)?.let { runCatching { Uri.parse(it) }.getOrNull() }?.let(out::add)
+                    extractHttpUrl(text)?.let { runCatching { it.toUri() }.getOrNull() }?.let(out::add)
                 }
             }
             Intent.ACTION_SEND_MULTIPLE ->
@@ -50,7 +57,7 @@ object DialogInstallUriHelper {
                 } else {
                     val text = item.text?.toString()?.trim()
                     if (!text.isNullOrBlank()) {
-                        extractHttpUrl(text)?.let { runCatching { Uri.parse(it) }.getOrNull() }?.let(out::add)
+                        extractHttpUrl(text)?.let { runCatching { it.toUri() }.getOrNull() }?.let(out::add)
                     }
                 }
             }
@@ -80,10 +87,7 @@ object DialogInstallUriHelper {
         if (uri.scheme == "http" || uri.scheme == "https") return true
         val segment = uri.lastPathSegment ?: uri.path.orEmpty()
         val ext = segment.substringAfterLast('.', "").lowercase()
-        if (ext.isNotEmpty() && com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter.isKnownNonPackageExtension(ext)) {
-            return false
-        }
-        return true
+        return !(ext.isNotEmpty() && PackageFileFilter.isKnownNonPackageExtension(ext))
     }
 
     fun forwardIncomingUris(source: Intent?, target: Intent) {
@@ -106,29 +110,35 @@ object DialogInstallUriHelper {
         context: Context,
         uri: Uri,
         viewModel: InstallViewModel,
-        onDownloadProgress: ((com.techfox.pixelinstaller.core.network.DownloadProgress) -> Unit)? = null,
+        onDownloadProgress: ((DownloadProgress) -> Unit)? = null,
     ) {
         val originalDisplayName = context.contentResolver.getDisplayName(uri).ifBlank {
             uri.lastPathSegment?.substringAfterLast('/') ?: "package.apk"
         }
 
-        val targetUri = if (uri.scheme == "http" || uri.scheme == "https") {
-            val downloader = com.techfox.pixelinstaller.core.network.NetworkApkDownloader(context)
-            when (val result = downloader.download(uri.toString(), onDownloadProgress ?: {})) {
-                is com.techfox.pixelinstaller.core.network.DownloadResult.Success -> {
-                    Uri.fromFile(result.file)
-                }
-                is com.techfox.pixelinstaller.core.network.DownloadResult.Error -> {
-                    throw java.io.IOException(result.message, result.throwable)
-                }
-                com.techfox.pixelinstaller.core.network.DownloadResult.Cancelled -> {
-                    return
+        val targetUri = when (uri.scheme) {
+            "http", "https" -> {
+                val downloader = NetworkApkDownloader(context)
+                when (val result = downloader.download(uri.toString(), onDownloadProgress ?: {})) {
+                    is DownloadResult.Success -> {
+                        Uri.fromFile(result.file)
+                    }
+
+                    is DownloadResult.Error -> {
+                        throw IOException(result.message, result.throwable)
+                    }
+
+                    DownloadResult.Cancelled -> {
+                        return
+                    }
                 }
             }
-        } else if (uri.scheme == "content" && !isAppInternalUri(context, uri)) {
-            AppCacheManager.stageExternalUri(context, uri, originalDisplayName) ?: uri
-        } else {
-            uri
+            "content" if !isAppInternalUri(context, uri) -> {
+                AppCacheManager.stageExternalUri(context, uri, originalDisplayName) ?: uri
+            }
+            else -> {
+                uri
+            }
         }
 
         val displayName = if (targetUri.scheme == "file") {
@@ -139,12 +149,12 @@ object DialogInstallUriHelper {
 
         viewModel.setPendingOriginalUri(targetUri)
 
-        if (!com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter.isSupportedPackage(context, targetUri, displayName)) {
+        if (!PackageFileFilter.isSupportedPackage(context, targetUri, displayName)) {
             withContext(Dispatchers.Main) {
-                android.widget.Toast.makeText(
+                Toast.makeText(
                     context,
                     context.getString(com.techfox.pixelinstaller.R.string.install_unsupported_file),
-                    android.widget.Toast.LENGTH_LONG,
+                    Toast.LENGTH_LONG,
                 ).show()
             }
             viewModel.dialogParseFailed(context.getString(com.techfox.pixelinstaller.R.string.install_unsupported_file))
@@ -152,7 +162,7 @@ object DialogInstallUriHelper {
         }
 
         val rawExt = displayName.substringAfterLast('.', "").lowercase()
-        val ext = if (com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter.isSupportedExtension(rawExt)) rawExt else "apk"
+        val ext = if (PackageFileFilter.isSupportedExtension(rawExt)) rawExt else "apk"
         val splitProvider = runCatching {
             InstallApkSplitsHelper.buildSplitProvider(context, targetUri, ext)
         }.getOrElse { e ->
@@ -176,12 +186,12 @@ object DialogInstallUriHelper {
         val targetUri = Uri.fromFile(file)
         viewModel.setPendingOriginalUri(targetUri)
 
-        if (!com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter.isSupportedPackageFile(file, fileName)) {
+        if (!PackageFileFilter.isSupportedPackageFile(file, fileName)) {
             withContext(Dispatchers.Main) {
-                android.widget.Toast.makeText(
+                Toast.makeText(
                     context,
                     context.getString(com.techfox.pixelinstaller.R.string.install_unsupported_file),
-                    android.widget.Toast.LENGTH_LONG,
+                    Toast.LENGTH_LONG,
                 ).show()
             }
             viewModel.dialogParseFailed(context.getString(com.techfox.pixelinstaller.R.string.install_unsupported_file))
@@ -189,7 +199,7 @@ object DialogInstallUriHelper {
         }
 
         val rawExt = fileName.substringAfterLast('.', "").lowercase()
-        val ext = if (com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter.isSupportedExtension(rawExt)) rawExt else "apk"
+        val ext = if (PackageFileFilter.isSupportedExtension(rawExt)) rawExt else "apk"
         val splitProvider = runCatching {
             InstallApkSplitsHelper.buildSplitProvider(context, targetUri, ext)
         }.getOrElse { e ->

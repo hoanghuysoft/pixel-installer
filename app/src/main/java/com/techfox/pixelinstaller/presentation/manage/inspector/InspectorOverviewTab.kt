@@ -4,11 +4,9 @@ import android.content.Context
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -37,16 +35,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.util.AndroidVersionUtil
 import com.techfox.pixelinstaller.core.util.copyToClipboard
-import com.techfox.pixelinstaller.R
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun InspectorOverviewTab(
     overview: AppTechnicalOverview,
@@ -54,6 +52,7 @@ internal fun InspectorOverviewTab(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -217,7 +216,7 @@ internal fun InspectorOverviewTab(
                             .clip(RoundedCornerShape(8.dp))
                             .clickable {
                                 context.copyToClipboard(split.path)
-                                Toast.makeText(context, context.getString(R.string.manage_copied_toast, split.name), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, resources.getString(R.string.manage_copied_toast, split.name), Toast.LENGTH_SHORT).show()
                             }
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -287,13 +286,14 @@ internal fun CopyableInfoRow(
     value: String,
     monospace: Boolean = false,
 ) {
+    val resources = LocalResources.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .clickable {
                 context.copyToClipboard(value)
-                Toast.makeText(context, context.getString(R.string.manage_copied_toast, label), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.manage_copied_toast, label), Toast.LENGTH_SHORT).show()
             }
             .padding(vertical = 6.dp),
     ) {

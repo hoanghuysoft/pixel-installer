@@ -52,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -85,6 +86,7 @@ fun SyncScreen(
     initialQuickDropUri: Uri? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val uiState by viewModel.uiState.collectAsState()
     val qdState by quickDropViewModel.uiState.collectAsState()
     val recentlyReceived by viewModel.recentlyReceived.collectAsState()
@@ -163,8 +165,8 @@ fun SyncScreen(
     LaunchedEffect(recentlyReceived) {
         recentlyReceived?.let { file ->
             val result = snackbarHostState.showSnackbar(
-                message = context.getString(R.string.sync_receive_file_received_toast, file.name),
-                actionLabel = context.getString(R.string.sync_receive_btn_install),
+                message = resources.getString(R.string.sync_receive_file_received_toast, file.name),
+                actionLabel = resources.getString(R.string.sync_receive_btn_install),
                 duration = SnackbarDuration.Long,
             )
             if (result == SnackbarResult.ActionPerformed) {
@@ -192,7 +194,7 @@ fun SyncScreen(
         } else {
             val launched = runCatching { lanFilePicker.launch(arrayOf("*/*")) }.isSuccess
             if (!launched && runCatching { lanFallbackPicker.launch("*/*") }.isFailure) {
-                Toast.makeText(context, context.getString(R.string.error_no_file_picker), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.error_no_file_picker), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -211,7 +213,7 @@ fun SyncScreen(
     val launchQuickDropPicker = {
         val launched = runCatching { qdFilePicker.launch(arrayOf("*/*")) }.isSuccess
         if (!launched && runCatching { qdFallbackPicker.launch("*/*") }.isFailure) {
-            Toast.makeText(context, context.getString(R.string.error_no_file_picker), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, resources.getString(R.string.error_no_file_picker), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -268,7 +270,7 @@ fun SyncScreen(
             items = qdState.recentDrops,
             deletingDropIds = qdState.deletingDropIds,
             onCopyPin = {
-                Toast.makeText(context, context.getString(R.string.quick_drop_pin_copied), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.quick_drop_pin_copied), Toast.LENGTH_SHORT).show()
             },
             onDeleteItem = quickDropViewModel::deleteHistoryDrop,
             onClearExpired = quickDropViewModel::clearExpiredHistory,
@@ -415,7 +417,7 @@ fun SyncScreen(
                                 onPinCopied = {
                                     Toast.makeText(
                                         context,
-                                        context.getString(R.string.quick_drop_pin_copied),
+                                        resources.getString(R.string.quick_drop_pin_copied),
                                         Toast.LENGTH_SHORT,
                                     ).show()
                                 },

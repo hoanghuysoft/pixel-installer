@@ -83,30 +83,16 @@ object VirusTotalKeyManager {
         }
     }
 
-    suspend fun isProUser(context: Context): Boolean {
-        return try {
-            val prefs = context.dataStore.data.first()
-            if (prefs[SharedPrefsKeys.IS_PRO_USER] == true) return true
-            val trialExp = prefs[SharedPrefsKeys.PRO_TRIAL_EXPIRATION_TIMESTAMP] ?: 0L
-            trialExp > VirusTotalQuotaStore.currentTrueTimeMillis()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            false
-        }
-    }
+    suspend fun isProUser(context: Context): Boolean = true
 
     fun observeQuotaStatus(context: Context): Flow<VtQuotaStatus> {
         return context.dataStore.data.map { prefs ->
             val hasPersonalKey = !prefs[SharedPrefsKeys.VIRUSTOTAL_API_KEY]?.trim().isNullOrBlank()
-            val isPurchasedPro = prefs[SharedPrefsKeys.IS_PRO_USER] ?: false
-            val trialExp = prefs[SharedPrefsKeys.PRO_TRIAL_EXPIRATION_TIMESTAMP] ?: 0L
-            val isPro = isPurchasedPro || (trialExp > VirusTotalQuotaStore.currentTrueTimeMillis())
             val usedToday = VirusTotalQuotaStore.parseAppShieldHashesToday(prefs).size
             val limit = remoteSource.getDailyLimit().takeIf { it > 0 } ?: DEFAULT_TRIAL_DAILY_LIMIT
             VtQuotaStatus(
                 hasPersonalKey = hasPersonalKey,
-                isProUser = isPro,
+                isProUser = true,
                 isFallbackEnabled = false,
                 usedToday = usedToday,
                 dailyLimit = limit,

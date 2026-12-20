@@ -1,9 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
-import android.content.Intent
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -12,11 +10,9 @@ import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Memory
-import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -25,15 +21,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.techfox.pixelinstaller.core.util.AndroidVersionUtil
-import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.util.AndroidVersionUtil
 import com.techfox.pixelinstaller.domain.model.ApkInfo
-import com.techfox.pixelinstaller.presentation.setting.SettingActivity
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ApkInfoChipsRow(
+    modifier: Modifier = Modifier,
     apkInfo: ApkInfo,
     isExpanded: Boolean,
     isDowngrade: Boolean,
@@ -43,7 +37,6 @@ fun ApkInfoChipsRow(
     onExpandSection: (ApkDetailSection) -> Unit,
     onOpenSettings: () -> Unit = {},
     onOpenDetail: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current

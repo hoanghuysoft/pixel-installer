@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -24,7 +25,6 @@ import java.io.InputStream
 import java.io.RandomAccessFile
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
-import kotlin.coroutines.coroutineContext
 
 data class DownloadSegment(
     val startByte: Long,
@@ -171,7 +171,9 @@ internal class SegmentedDownloadEngine(
                 parts.add(MutablePart(seg.startByte, seg.currentByte, seg.endByte))
             }
         } else {
-            RandomAccessFile(destination, "rw").use { it.setLength(totalBytes) }
+            withContext(Dispatchers.IO) {
+                RandomAccessFile(destination, "rw").use { it.setLength(totalBytes) }
+            }
             val initialCount = minOf(
                 maxConnections,
                 (totalBytes / MIN_PART_SIZE_BYTES).toInt().coerceAtLeast(1),
@@ -273,7 +275,7 @@ internal class SegmentedDownloadEngine(
         var attempt = 0
         var lastError: Throwable? = null
         while (attempt < MAX_PART_RETRIES && !part.isDone) {
-            coroutineContext.ensureActive()
+            currentCoroutineContext().ensureActive()
             try {
                 val rangeStart = part.current
                 val rangeEnd = part.end
@@ -291,7 +293,7 @@ internal class SegmentedDownloadEngine(
                         raf.seek(rangeStart)
                         val buffer = ByteArray(BUFFER_SIZE)
                         while (true) {
-                            coroutineContext.ensureActive()
+                            currentCoroutineContext().ensureActive()
                             // Re-read part.end dynamically in case another worker split our range!
                             val remaining = part.end - part.current + 1L
                             if (remaining <= 0L) break
@@ -343,7 +345,7 @@ internal class SegmentedDownloadEngine(
                 val buffer = ByteArray(BUFFER_SIZE)
                 var n = input.read(buffer)
                 while (n >= 0) {
-                    coroutineContext.ensureActive()
+                    currentCoroutineContext().ensureActive()
                     out.write(buffer, 0, n)
                     read += n
                     val now = System.currentTimeMillis()

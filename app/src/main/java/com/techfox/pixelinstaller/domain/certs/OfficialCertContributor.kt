@@ -91,7 +91,7 @@ object OfficialCertContributor {
                 }
             }
             .onFailure { err ->
-                // Backend may be offline or returning 404 prior to rollout; swallow silently.
+                // Backend may be offline or returning 404 prior to roll out; swallow silently.
                 Timber.d("OfficialCertContributor network call skipped: ${err.message}")
             }
     }
@@ -100,8 +100,7 @@ object OfficialCertContributor {
         lastContributedAtMillis: Long,
         nowMillis: Long,
     ): Boolean {
-        if (lastContributedAtMillis <= 0L) return true
-        return (nowMillis - lastContributedAtMillis) >= THROTTLE_INTERVAL_MS
+        return lastContributedAtMillis <= 0L || (nowMillis - lastContributedAtMillis) >= THROTTLE_INTERVAL_MS
     }
 
     internal fun collectOfficialPlayStoreCerts(
@@ -115,7 +114,7 @@ object OfficialCertContributor {
         val result = ArrayList<CertContributionItem>(minOf(installedPackages.size, maxEntries))
         for (pkg in installedPackages) {
             if (result.size >= maxEntries) break
-            val pkgName = pkg.packageName?.trim().orEmpty()
+            val pkgName = pkg.packageName.trim()
             if (pkgName.isEmpty()) continue
 
             val appInfo = pkg.applicationInfo ?: continue

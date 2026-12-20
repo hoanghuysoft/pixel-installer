@@ -1,5 +1,8 @@
 package com.techfox.pixelinstaller.domain.backup
 
+import android.os.Build
+import android.util.Base64
+import androidx.annotation.RequiresApi
 import java.security.GeneralSecurityException
 import java.security.SecureRandom
 import javax.crypto.Cipher
@@ -26,6 +29,7 @@ object BackupCryptoHelper {
 
     private val secureRandom = SecureRandom()
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun encrypt(plainText: String, password: String): EncryptedBackupEnvelope {
         val salt = ByteArray(SALT_LENGTH_BYTES).also { secureRandom.nextBytes(it) }
         val iv = ByteArray(IV_LENGTH_BYTES).also { secureRandom.nextBytes(it) }
@@ -48,6 +52,7 @@ object BackupCryptoHelper {
         )
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun decrypt(envelope: EncryptedBackupEnvelope, password: String): String {
         try {
             val salt = Base64Compat.decode(envelope.salt)
@@ -76,19 +81,21 @@ object BackupCryptoHelper {
 }
 
 internal object Base64Compat {
+    @RequiresApi(Build.VERSION_CODES.O)
     fun encode(bytes: ByteArray): String {
         return try {
             java.util.Base64.getEncoder().encodeToString(bytes)
-        } catch (e: Throwable) {
-            android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+        } catch (_: Throwable) {
+            Base64.encodeToString(bytes, Base64.NO_WRAP)
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun decode(str: String): ByteArray {
         return try {
             java.util.Base64.getDecoder().decode(str.trim())
-        } catch (e: Throwable) {
-            android.util.Base64.decode(str.trim(), android.util.Base64.NO_WRAP)
+        } catch (_: Throwable) {
+            Base64.decode(str.trim(), Base64.NO_WRAP)
         }
     }
 }

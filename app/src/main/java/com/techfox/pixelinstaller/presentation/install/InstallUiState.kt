@@ -62,7 +62,7 @@ data class DialogTarget(
     val packageName: String,
     val appName: String,
     val iconPath: String?,
-    val apkUri: android.net.Uri? = null,
+    val apkUri: Uri? = null,
     val deleteAfterInstall: Boolean = false,
 )
 
@@ -130,22 +130,27 @@ sealed interface ScanState {
         val foundCount: Int = 0,
         val progress: Float? = null,
     ) : ScanState
-    data class Ready(val files: List<FoundPackageFile>) : ScanState
+    data class Ready(
+        val files: List<FoundPackageFile>,
+        val isRefreshing: Boolean = false,
+        val status: String? = null,
+        val progress: Float? = null,
+    ) : ScanState
 }
 
 data class AttachedObb(
-    val uri: android.net.Uri,
+    val uri: Uri,
     val fileName: String,
     val sizeBytes: Long,
 )
 
 /** Single entry in a batch install — one APK parsed + resolved + user-toggleable. */
 data class BatchApkEntry(
-    val uri: android.net.Uri,
+    val uri: Uri,
     val fileName: String,
     val apkInfo: ApkInfo,
     /** URIs resolved from ackpine's SplitPackage — what the installer session receives. */
-    val splitUris: List<android.net.Uri>,
+    val splitUris: List<Uri>,
     val selected: Boolean = true,
     val parseError: String? = null,
     /**
@@ -158,7 +163,7 @@ data class BatchApkEntry(
 
 sealed interface BatchInstallState {
     data object Idle : BatchInstallState
-    data class Parsing(val uris: List<android.net.Uri>, val processed: Int, val total: Int) : BatchInstallState
+    data class Parsing(val uris: List<Uri>, val processed: Int, val total: Int) : BatchInstallState
     data class Ready(val entries: List<BatchApkEntry>) : BatchInstallState
 }
 
@@ -208,7 +213,7 @@ data class InstallUiState(
     val obbCopyState: ObbCopyState = ObbCopyState.Idle,
     val attachedObbFiles: List<AttachedObb> = emptyList(),
     val batchState: BatchInstallState = BatchInstallState.Idle,
-    val batchDetailUri: android.net.Uri? = null,
+    val batchDetailUri: Uri? = null,
     /** Current stage of the dialog install flow. */
     val dialogStage: DialogStage = DialogStage.None,
     /** Whether to merge split APKs from multiple files into a single session. */

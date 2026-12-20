@@ -34,7 +34,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -54,8 +53,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.network.apkmirror.ApkMirrorSubmissionHistory
-import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.core.network.apkmirror.ApkMirrorSubmissionRecord
+import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorService
 import kotlinx.coroutines.launch
@@ -72,7 +71,6 @@ fun ApkMirrorHistorySheet(
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val recordsFlow = remember(context) { ApkMirrorSubmissionHistory.observeRecords(context) }
     val records by recordsFlow.collectAsState(initial = emptyList())
@@ -90,15 +88,15 @@ fun ApkMirrorHistorySheet(
                     val allMd5s = pending.flatMap { it.md5s }.distinct()
                     if (allMd5s.isNotEmpty()) {
                         service.checkUploadable(allMd5s).onSuccess { map ->
-                            for (rec in pending) {
-                                val items = rec.md5s.mapNotNull { map[it] }
+                            for ((id, _, _, _, md5s, _, status) in pending) {
+                                val items = md5s.mapNotNull { map[it] }
                                 val publishedItem = items.firstOrNull { it.isDupeOrSimilar }
                                 val blacklistedItem = items.firstOrNull { it.isBlacklisted }
                                 when {
                                     publishedItem != null -> {
                                         ApkMirrorSubmissionHistory.updateRecordStatus(
                                             context = context,
-                                            recordId = rec.id,
+                                            recordId = id,
                                             status = ApkMirrorSubmissionRecord.STATUS_PUBLISHED,
                                             link = publishedItem.link,
                                         )
@@ -106,7 +104,7 @@ fun ApkMirrorHistorySheet(
                                     blacklistedItem != null -> {
                                         ApkMirrorSubmissionHistory.updateRecordStatus(
                                             context = context,
-                                            recordId = rec.id,
+                                            recordId = id,
                                             status = ApkMirrorSubmissionRecord.STATUS_REJECTED,
                                             statusNote = blacklistedItem.reason,
                                         )
@@ -114,8 +112,8 @@ fun ApkMirrorHistorySheet(
                                     else -> {
                                         ApkMirrorSubmissionHistory.updateRecordStatus(
                                             context = context,
-                                            recordId = rec.id,
-                                            status = rec.status,
+                                            recordId = id,
+                                            status = status,
                                         )
                                     }
                                 }
@@ -141,8 +139,6 @@ fun ApkMirrorHistorySheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(
             modifier = Modifier

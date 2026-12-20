@@ -1,36 +1,32 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.presentation.manage.AppCard
 import com.techfox.pixelinstaller.presentation.manage.GroupBy
-import com.techfox.pixelinstaller.presentation.manage.GroupHeader
+import com.techfox.pixelinstaller.presentation.manage.UninstallSortBy
 import com.techfox.pixelinstaller.presentation.manage.resolveInstallerInfo
+import com.techfox.pixelinstaller.presentation.pro.components.TrialExpiredBanner
 
 @OptIn(
-    ExperimentalMaterial3Api::class,
     ExperimentalMaterial3ExpressiveApi::class,
-    ExperimentalFoundationApi::class,
 )
 @Composable
 internal fun AppListLayout(
@@ -39,6 +35,7 @@ internal fun AppListLayout(
     selectedPackages: Set<String>,
     blockedPackages: Set<String>,
     groupBy: GroupBy,
+    sortBy: UninstallSortBy = UninstallSortBy.Name,
     isRefreshing: Boolean,
     listState: LazyListState,
     onRefresh: () -> Unit,
@@ -48,6 +45,16 @@ internal fun AppListLayout(
     activePackageName: String? = null,
 ) {
     val sideloadLabel = stringResource(R.string.manage_group_other)
+    val groupedApps = remember(filteredApps, groupBy, sideloadLabel) {
+        if (groupBy == GroupBy.Installer) {
+            filteredApps.groupBy { app ->
+                resolveInstallerInfo(app.installerPackage, app.packageName)
+                    ?.displayName ?: sideloadLabel
+            }.toSortedMap()
+        } else {
+            emptyMap()
+        }
+    }
     val pullRefreshState = rememberPullToRefreshState()
     PullToRefreshBox(
         isRefreshing = isRefreshing,
@@ -72,17 +79,10 @@ internal fun AppListLayout(
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
             item(key = "trial_expired_banner") {
-                com.techfox.pixelinstaller.presentation.pro.components.TrialExpiredBanner()
+                TrialExpiredBanner()
             }
             if (groupBy == GroupBy.Installer) {
-                // Group-by-installer view. We compute the bucket label per app
-                // (known store → display name; everything else → sideload), then
-                // sort groups by name so the order is stable across loads.
-                val grouped = filteredApps.groupBy { app ->
-                    resolveInstallerInfo(app.installerPackage, app.packageName)
-                        ?.displayName ?: sideloadLabel
-                }.toSortedMap()
-                grouped.entries.forEachIndexed { groupIndex, (groupName, apps) ->
+                groupedApps.entries.forEachIndexed { groupIndex, (groupName, apps) ->
                     if (groupIndex > 0) {
                         item(key = "spacer:$groupName") {
                             Spacer(Modifier.height(10.dp))
@@ -108,6 +108,7 @@ internal fun AppListLayout(
                             onLongClick = { onToggleSelection(app.packageName) },
                             onToggleSelect = { onToggleSelection(app.packageName) },
                             modifier = Modifier.animateItem(),
+                            sortBy = sortBy,
                             index = index,
                             count = apps.size,
                         )
@@ -128,6 +129,7 @@ internal fun AppListLayout(
                         onLongClick = { onToggleSelection(app.packageName) },
                         onToggleSelect = { onToggleSelection(app.packageName) },
                         modifier = Modifier.animateItem(),
+                        sortBy = sortBy,
                         index = index,
                         count = filteredApps.size,
                     )

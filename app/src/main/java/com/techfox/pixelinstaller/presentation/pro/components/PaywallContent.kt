@@ -121,7 +121,7 @@ fun PaywallContent(
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_pro),
+                painter = painterResource(R.drawable.mascot_appshield_pro),
                 contentDescription = null,
                 modifier = Modifier.size(96.dp),
                 contentScale = ContentScale.Fit,
@@ -172,27 +172,27 @@ fun PaywallContent(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             PaywallMascotBenefitRow(
-                mascotRes = com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_safe,
+                mascotRes = R.drawable.mascot_appshield_safe,
                 title = stringResource(R.string.pro_big_benefit_shield_title),
                 desc = stringResource(R.string.pro_big_benefit_shield_desc),
             )
             PaywallMascotBenefitRow(
-                mascotRes = com.techfox.pixelinstaller.core.R.drawable.mascot_quick_drop,
+                mascotRes = R.drawable.mascot_quick_drop,
                 title = stringResource(R.string.pro_big_benefit_quick_drop_title),
                 desc = stringResource(R.string.pro_big_benefit_quick_drop_desc),
             )
             PaywallMascotBenefitRow(
-                mascotRes = com.techfox.pixelinstaller.core.R.drawable.mascot_cloud_sync,
+                mascotRes = R.drawable.mascot_cloud_sync,
                 title = stringResource(R.string.pro_big_benefit_cloud_sync_title),
                 desc = stringResource(R.string.pro_big_benefit_cloud_sync_desc),
             )
             PaywallMascotBenefitRow(
-                mascotRes = com.techfox.pixelinstaller.core.R.drawable.mascot_doctor,
+                mascotRes = R.drawable.mascot_doctor,
                 title = stringResource(R.string.pro_big_benefit_doctor_radar_title),
                 desc = stringResource(R.string.pro_big_benefit_doctor_radar_desc),
             )
             PaywallMascotBenefitRow(
-                mascotRes = com.techfox.pixelinstaller.core.R.drawable.mascot_stats_storage,
+                mascotRes = R.drawable.mascot_stats_storage,
                 title = stringResource(R.string.pro_big_benefit_debloater_support_title),
                 desc = stringResource(R.string.pro_big_benefit_debloater_support_desc),
             )

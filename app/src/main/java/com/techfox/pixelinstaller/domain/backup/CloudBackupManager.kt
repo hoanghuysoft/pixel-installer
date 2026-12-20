@@ -2,6 +2,7 @@ package com.techfox.pixelinstaller.domain.backup
 
 import android.content.Context
 import android.os.Build
+import androidx.annotation.RequiresApi
 import com.techfox.pixelinstaller.core.billing.ProStatusStore
 import com.techfox.pixelinstaller.core.network.SyncTokenStore
 import com.techfox.pixelinstaller.core.network.sync.CloudSyncService
@@ -182,6 +183,7 @@ class CloudBackupManager(
         )
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun encryptAndUploadVault(
         customPassphrase: String? = null,
         expectedRevision: String?,
@@ -190,7 +192,7 @@ class CloudBackupManager(
         runCatching {
             val isCustom = !customPassphrase.isNullOrBlank()
             val effectiveKey = if (isCustom) {
-                customPassphrase!!.trim()
+                customPassphrase.trim()
             } else {
                 SyncTokenStore.getSyncKey(context)
                     ?: throw CustomPassphraseRequiredException()
@@ -228,6 +230,7 @@ class CloudBackupManager(
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun downloadAndRestoreVault(
         customPassphrase: String? = null,
         options: BackupRestoreOptions = BackupRestoreOptions(),

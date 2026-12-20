@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.core.content.FileProvider
 import com.techfox.pixelinstaller.BuildConfig
+import com.techfox.pixelinstaller.presentation.install.ApkScanCache
 import com.techfox.pixelinstaller.presentation.install.ApkScanner
 import com.techfox.pixelinstaller.presentation.install.FoundPackageFile
 import com.techfox.pixelinstaller.presentation.install.ScanState
@@ -31,6 +32,36 @@ object InstallScanHelper {
         return ScanState.Ready(results)
     }
 
+    suspend fun streamDeviceScan(
+        context: Context,
+        onState: (ScanState) -> Unit,
+    ) {
+        if (!ApkScanner.hasAllFilesAccess(context)) {
+            onState(ScanState.PermissionNeeded)
+            return
+        }
+        try {
+            ApkScanner.scanProgressive(context) { files, status, progress, isDone ->
+                if (files.isEmpty() && !isDone) {
+                    onState(ScanState.Scanning(status = status, foundCount = 0, progress = progress))
+                } else {
+                    onState(
+                        ScanState.Ready(
+                            files = files,
+                            isRefreshing = !isDone,
+                            status = status,
+                            progress = progress,
+                        ),
+                    )
+                }
+            }
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: Throwable) {
+            onState(ScanState.Ready(emptyList()))
+        }
+    }
+
     fun resolveUriForFile(context: Context, file: File): Uri {
         return runCatching {
             FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.fileprovider", file)
@@ -52,5 +83,6 @@ object InstallScanHelper {
                 runCatching { File(entry.originalPath).delete() }
             }
         }
+        ApkScanCache.invalidatePaths(files.flatMap { listOfNotNull(it.path, it.originalPath) })
     }
 }

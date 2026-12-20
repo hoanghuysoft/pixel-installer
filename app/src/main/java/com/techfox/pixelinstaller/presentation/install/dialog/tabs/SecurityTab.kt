@@ -80,7 +80,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.securityTab(
             VtStatus.INVALID_API_KEY -> {
                 if (isPro && !hasCustomKey) {
                     stringResource(R.string.vt_cloud_keys_temporary_unavailable)
-                } else if (vtResult?.status == VtStatus.INVALID_API_KEY) {
+                } else if (vtResult.status == VtStatus.INVALID_API_KEY) {
                     stringResource(R.string.apk_info_vt_invalid_key)
                 } else {
                     stringResource(R.string.apk_info_vt_no_api_key)

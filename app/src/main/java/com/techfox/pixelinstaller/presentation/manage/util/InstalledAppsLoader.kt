@@ -3,25 +3,52 @@ package com.techfox.pixelinstaller.presentation.manage.util
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import com.techfox.pixelinstaller.domain.model.InstalledApp
-import com.techfox.pixelinstaller.util.AndroidAutoCompat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import java.io.File
 
 object InstalledAppsLoader {
 
+    private const val MAX_LOAD_PARALLELISM = 8
+    private const val CAR_APP_META_KEY = "com.google.android.gms.car.application"
+
+    @Volatile
+    private var cachedApps: List<InstalledApp> = emptyList()
+
+    fun getCachedApps(): List<InstalledApp> = cachedApps
+
+    fun removeCachedPackage(packageName: String) {
+        val current = cachedApps
+        if (current.isEmpty()) return
+        cachedApps = current.filterNot { it.packageName == packageName }
+    }
+
     suspend fun loadInstalledApps(context: Context): List<InstalledApp> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
-        val installedInfos = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            pm.getInstalledApplications(
-                PackageManager.ApplicationInfoFlags.of(0)
-            )
-        } else {
-            @Suppress("DEPRECATION")
-            pm.getInstalledApplications(0)
+
+        val packages: List<PackageInfo> = runCatching {
+            val flags = PackageManager.GET_META_DATA
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(flags.toLong()))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getInstalledPackages(flags)
+            }
+        }.getOrElse {
+            // Fallback without GET_META_DATA in case a device hits TransactionTooLargeException.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(0L))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getInstalledPackages(0)
+            }
         }
 
         // Last-used lookup: single batch query over the past year
@@ -47,75 +74,71 @@ object InstalledAppsLoader {
                 carList.mapNotNull { it.serviceInfo?.packageName }).toSet()
         }.getOrDefault(emptySet())
 
-        installedInfos.map { appInfo ->
-            val pkgInfo = try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    pm.getPackageInfo(
-                        appInfo.packageName,
-                        PackageManager.PackageInfoFlags.of(0)
+        val loadDispatcher = Dispatchers.IO.limitedParallelism(MAX_LOAD_PARALLELISM)
+        val result = coroutineScope {
+            packages.mapNotNull { pkgInfo ->
+                val appInfo = pkgInfo.applicationInfo ?: return@mapNotNull null
+                async(loadDispatcher) {
+                    val pkgName = pkgInfo.packageName
+                    val sourceDir = appInfo.sourceDir
+                    val baseSize = if (!sourceDir.isNullOrBlank()) {
+                        runCatching { File(sourceDir).length() }.getOrDefault(0L)
+                    } else 0L
+                    val splitsSize = appInfo.splitSourceDirs?.sumOf { path ->
+                        runCatching { File(path).length() }.getOrDefault(0L)
+                    } ?: 0L
+
+                    val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        pkgInfo.longVersionCode
+                    } else {
+                        @Suppress("DEPRECATION") pkgInfo.versionCode.toLong()
+                    }
+                    val nativeLibName = appInfo.nativeLibraryDir?.let { File(it).name.lowercase() }
+                    val is32BitOnly = nativeLibName == "arm" || nativeLibName == "x86"
+
+                    var installer: String? = null
+                    var initiating: String? = null
+                    var originating: String? = null
+                    try {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                            val sourceInfo = pm.getInstallSourceInfo(pkgName)
+                            installer = sourceInfo.installingPackageName
+                            initiating = sourceInfo.initiatingPackageName
+                            originating = sourceInfo.originatingPackageName
+                        } else {
+                            @Suppress("DEPRECATION")
+                            installer = pm.getInstallerPackageName(pkgName)
+                        }
+                    } catch (_: Exception) { null }
+
+                    val hasCarMeta = appInfo.metaData?.containsKey(CAR_APP_META_KEY) == true
+                    val isAaSupported = autoServicePackages.contains(pkgName) || hasCarMeta
+
+                    InstalledApp(
+                        packageName = pkgName,
+                        appName = appInfo.loadLabel(pm).toString(),
+                        versionName = pkgInfo.versionName ?: "",
+                        versionCode = versionCode,
+                        isSystemApp = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
+                        sizeBytes = baseSize + splitsSize,
+                        minSdk = appInfo.minSdkVersion,
+                        targetSdk = appInfo.targetSdkVersion,
+                        is32BitOnly = is32BitOnly,
+                        installedAt = pkgInfo.firstInstallTime,
+                        lastUpdatedAt = pkgInfo.lastUpdateTime,
+                        lastUsedAt = lastUsedMap[pkgName] ?: 0L,
+                        hasSplits = !appInfo.splitSourceDirs.isNullOrEmpty(),
+                        enabled = appInfo.enabled,
+                        installerPackage = installer,
+                        initiatingPackage = initiating,
+                        originatingPackage = originating,
+                        isAndroidAutoSupported = isAaSupported,
                     )
-                } else {
-                    @Suppress("DEPRECATION")
-                    pm.getPackageInfo(appInfo.packageName, 0)
                 }
-            } catch (_: Exception) { null }
-
-            val sourceDir = appInfo.sourceDir
-            val baseSize = if (!sourceDir.isNullOrBlank()) {
-                runCatching { File(sourceDir).length() }.getOrDefault(0L)
-            } else 0L
-            val splitsSize = appInfo.splitSourceDirs?.sumOf { path ->
-                runCatching { File(path).length() }.getOrDefault(0L)
-            } ?: 0L
-            val sizeBytes = baseSize + splitsSize
-
-            val versionCode = if (pkgInfo != null) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pkgInfo.longVersionCode
-                else @Suppress("DEPRECATION") pkgInfo.versionCode.toLong()
-            } else 0L
-            val minSdk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) appInfo.minSdkVersion else 0
-            val nativeLibName = appInfo.nativeLibraryDir?.let { File(it).name.lowercase() }
-            val is32BitOnly = nativeLibName == "arm" || nativeLibName == "x86"
-
-            var installer: String? = null
-            var initiating: String? = null
-            var originating: String? = null
-
-            try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    val sourceInfo = pm.getInstallSourceInfo(appInfo.packageName)
-                    installer = sourceInfo.installingPackageName
-                    initiating = sourceInfo.initiatingPackageName
-                    originating = sourceInfo.originatingPackageName
-                } else {
-                    @Suppress("DEPRECATION")
-                    installer = pm.getInstallerPackageName(appInfo.packageName)
-                }
-            } catch (_: Exception) { null }
-
-            val isAaSupported = autoServicePackages.contains(appInfo.packageName) ||
-                AndroidAutoCompat.supportsAndroidAuto(context, appInfo.packageName)
-
-            InstalledApp(
-                packageName = appInfo.packageName,
-                appName = appInfo.loadLabel(pm).toString(),
-                versionName = pkgInfo?.versionName ?: "",
-                versionCode = versionCode,
-                isSystemApp = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
-                sizeBytes = sizeBytes,
-                minSdk = minSdk,
-                targetSdk = appInfo.targetSdkVersion,
-                is32BitOnly = is32BitOnly,
-                installedAt = pkgInfo?.firstInstallTime ?: 0L,
-                lastUpdatedAt = pkgInfo?.lastUpdateTime ?: 0L,
-                lastUsedAt = lastUsedMap[appInfo.packageName] ?: 0L,
-                hasSplits = !appInfo.splitSourceDirs.isNullOrEmpty(),
-                enabled = appInfo.enabled,
-                installerPackage = installer,
-                initiatingPackage = initiating,
-                originatingPackage = originating,
-                isAndroidAutoSupported = isAaSupported,
-            )
+            }.awaitAll()
         }
+
+        cachedApps = result
+        result
     }
 }

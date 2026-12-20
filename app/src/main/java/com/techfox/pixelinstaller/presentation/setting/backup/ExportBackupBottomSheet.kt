@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
@@ -30,28 +32,27 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.ui.graphics.Color
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -68,12 +69,10 @@ fun ExportBackupBottomSheet(
     onConfirmExportPasswordChanged: (String) -> Unit,
     onStartExport: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var showPassword by remember { mutableStateOf(false) }
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier
@@ -176,13 +175,26 @@ fun ExportBackupBottomSheet(
                     }
 
                     if (uiState.isEncrypted) {
+                        val passwordState = rememberTextFieldState(uiState.exportPassword)
+                        val confirmPasswordState = rememberTextFieldState(uiState.confirmExportPassword)
+                        val obfuscationMode = if (showPassword) {
+                            TextObfuscationMode.Visible
+                        } else {
+                            TextObfuscationMode.Hidden
+                        }
+
+                        LaunchedEffect(passwordState) {
+                            snapshotFlow { passwordState.text.toString() }.collect { onExportPasswordChanged(it) }
+                        }
+                        LaunchedEffect(confirmPasswordState) {
+                            snapshotFlow { confirmPasswordState.text.toString() }.collect { onConfirmExportPasswordChanged(it) }
+                        }
+
                         Spacer(modifier = Modifier.height(12.dp))
-                        OutlinedTextField(
-                            value = uiState.exportPassword,
-                            onValueChange = onExportPasswordChanged,
+                        OutlinedSecureTextField(
+                            state = passwordState,
                             label = { Text(stringResource(R.string.backup_password_label)) },
-                            singleLine = true,
-                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                            textObfuscationMode = obfuscationMode,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                             trailingIcon = {
                                 ExpressiveIconButton(
@@ -196,12 +208,10 @@ fun ExportBackupBottomSheet(
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
-                        OutlinedTextField(
-                            value = uiState.confirmExportPassword,
-                            onValueChange = onConfirmExportPasswordChanged,
+                        OutlinedSecureTextField(
+                            state = confirmPasswordState,
                             label = { Text(stringResource(R.string.backup_confirm_password_label)) },
-                            singleLine = true,
-                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                            textObfuscationMode = obfuscationMode,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                             isError = uiState.exportPasswordError != null,
                             supportingText = uiState.exportPasswordError?.let { { Text(it) } },

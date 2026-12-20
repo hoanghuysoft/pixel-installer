@@ -1,5 +1,7 @@
 package com.techfox.pixelinstaller.presentation.setting.backup
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techfox.pixelinstaller.domain.backup.BackupExportOptions
@@ -54,7 +56,7 @@ data class BackupUiState(
 
 class BackupViewModel(
     private val backupRestoreManager: BackupRestoreManager,
-    private val trackedAppsDataSource: TrackedAppsBackupDataSource,
+    trackedAppsDataSource: TrackedAppsBackupDataSource,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -107,6 +109,7 @@ class BackupViewModel(
     fun setRestoreUninstallLogs(value: Boolean) = _uiState.update { it.copy(restoreUninstallLogs = value) }
     fun setDecryptPassword(value: String) = _uiState.update { it.copy(decryptPassword = value, decryptError = null) }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun startExport() {
         val state = _uiState.value
         if (state.isEncrypted) {
@@ -210,6 +213,7 @@ class BackupViewModel(
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun decryptPendingEnvelope() {
         val envelope = _uiState.value.pendingEnvelope ?: return
         val password = _uiState.value.decryptPassword

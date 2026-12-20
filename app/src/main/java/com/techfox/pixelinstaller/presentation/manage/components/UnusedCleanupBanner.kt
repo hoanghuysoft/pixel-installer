@@ -1,4 +1,4 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.components
 
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +26,7 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.InstalledApp
+import com.techfox.pixelinstaller.presentation.manage.UnusedFilter
 
 @Composable
 internal fun UnusedCleanupBanner(

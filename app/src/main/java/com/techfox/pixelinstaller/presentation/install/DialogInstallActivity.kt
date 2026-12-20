@@ -4,18 +4,14 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.widget.Toast
-import com.techfox.pixelinstaller.core.util.StorageUtil
-import com.techfox.pixelinstaller.R
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -27,26 +23,29 @@ import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
-import com.techfox.pixelinstaller.presentation.install.util.InstallSessionManager
+import com.techfox.pixelinstaller.IntentHandoff
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.domain.AppThemePreset
 import com.techfox.pixelinstaller.core.domain.ThemeMode
-import com.techfox.pixelinstaller.core.util.PermissionMonitor
-import com.techfox.pixelinstaller.IntentHandoff
+import com.techfox.pixelinstaller.core.presentation.adaptive.ProvideAdaptiveLayoutInfo
+import com.techfox.pixelinstaller.core.util.StorageUtil
+import com.techfox.pixelinstaller.domain.manager.AutoApproveApps
 import com.techfox.pixelinstaller.domain.model.ExternalOpenMode
 import com.techfox.pixelinstaller.domain.model.InstallUiStyle
 import com.techfox.pixelinstaller.domain.model.VtStatus
-import com.techfox.pixelinstaller.presentation.install.dialog.detectInstallRisks
-import com.techfox.pixelinstaller.core.presentation.adaptive.ProvideAdaptiveLayoutInfo
+import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallActivityHelper
 import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallContent
+import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallFallbackDialog
 import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallUriHelper
-import com.techfox.pixelinstaller.presentation.install.dialog.InsufficientStorageDialog
 import com.techfox.pixelinstaller.presentation.install.dialog.HeadlessNotificationInstall
 import com.techfox.pixelinstaller.presentation.install.dialog.InstallRisk
-import com.techfox.pixelinstaller.presentation.install.util.SourceFileDeleter
+import com.techfox.pixelinstaller.presentation.install.dialog.InsufficientStorageDialog
+import com.techfox.pixelinstaller.presentation.install.dialog.detectInstallRisks
 import com.techfox.pixelinstaller.presentation.install.util.CallerAppDetector
-import com.techfox.pixelinstaller.domain.manager.AutoApproveApps
+import com.techfox.pixelinstaller.presentation.install.util.SourceFileDeleter
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import com.techfox.pixelinstaller.presentation.setting.SecurityLevel
 import com.techfox.pixelinstaller.util.LocaleHelper
@@ -58,12 +57,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallActivityHelper
-import com.techfox.pixelinstaller.presentation.install.dialog.DialogInstallFallbackDialog
-import androidx.fragment.app.FragmentActivity
 import timber.log.Timber
-import java.io.FileNotFoundException
-import java.io.IOException
+import kotlin.time.Duration.Companion.milliseconds
 
 class DialogInstallActivity : FragmentActivity() {
 
@@ -100,6 +95,7 @@ class DialogInstallActivity : FragmentActivity() {
         profileId: String? = null,
     ): Boolean = DialogInstallActivityHelper.canInstallPackages(this, prefs, profileId)
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun openInstallPermissionSettings() =
         DialogInstallActivityHelper.openInstallPermissionSettings(this)
 
@@ -114,7 +110,7 @@ class DialogInstallActivity : FragmentActivity() {
         Timber.i("$LOG: firing install from the notification action")
         viewModel.confirmInstall(trackDialogTarget = true)
         lifecycleScope.launch {
-            val target = withTimeoutOrNull(SESSION_ID_TIMEOUT_MS) {
+            val target = withTimeoutOrNull(SESSION_ID_TIMEOUT_MS.milliseconds) {
                 viewModel.dialogTarget.filterNotNull().first()
             }
             if (target != null) {
@@ -142,6 +138,7 @@ class DialogInstallActivity : FragmentActivity() {
         super.attachBaseContext(LocaleHelper.wrap(newBase))
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -339,7 +336,6 @@ class DialogInstallActivity : FragmentActivity() {
 
             LaunchedEffect(uiState.dialogStage, autoConfirmExternalInstall, isCallerAutoApproved, autoOpenAfterInstall, vtDisabledForAutoInstall, uiState.pendingApkInfo) {
                 val apkInfo = uiState.pendingApkInfo
-                val vtDisabled = vtDisabledForAutoInstall
                 // Risks are a pure function of the APK info and the settings, so refresh the
                 // remembered blocked list whenever the effect re-runs (e.g. the VirusTotal
                 // toggle changed in another window): VT risks drop when disabled and return
@@ -349,12 +345,12 @@ class DialogInstallActivity : FragmentActivity() {
                         apkInfo,
                         strictVirusTotalCheck,
                         blockOnTrackers,
-                        vtDisabled,
+                        vtDisabledForAutoInstall,
                     )
                 }
                 // With VirusTotal disabled a stale SCANNING/verdict from an earlier session
                 // must not delay auto-install or block it with raw VirusTotal counts.
-                val isScanning = (!vtDisabled && apkInfo?.vtResult?.status == VtStatus.SCANNING) ||
+                val isScanning = (!vtDisabledForAutoInstall && apkInfo?.vtResult?.status == VtStatus.SCANNING) ||
                     (blockOnTrackers && apkInfo?.isScanningTrackers == true)
                 if (isScanning) return@LaunchedEffect
 
@@ -362,9 +358,9 @@ class DialogInstallActivity : FragmentActivity() {
                     apkInfo,
                     strictVirusTotalCheck,
                     blockOnTrackers,
-                    vtDisabled,
+                    vtDisabledForAutoInstall,
                 ) else emptyList()
-                val hasVtFlags = !vtDisabled && apkInfo?.vtResult?.let { it.malicious > 0 || it.suspicious > 0 } == true
+                val hasVtFlags = !vtDisabledForAutoInstall && apkInfo?.vtResult?.let { it.malicious > 0 || it.suspicious > 0 } == true
                 val hasSecurityFlags = risks.isNotEmpty() || hasVtFlags
                 val shouldAutoInstall = (autoConfirmExternalInstall || isCallerAutoApproved) && !securityGate.isPinRequired && !hasSecurityFlags && !isRetry
                 if (hasSecurityFlags && (autoConfirmExternalInstall || isCallerAutoApproved)) {

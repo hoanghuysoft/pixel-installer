@@ -2,7 +2,6 @@ package com.techfox.pixelinstaller.presentation.install.components
 
 import android.content.ClipboardManager
 import android.content.Context
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -10,27 +9,26 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,7 +38,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -49,10 +46,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
+import androidx.core.net.toUri
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.install.ActiveDownloadItem
 import com.techfox.pixelinstaller.presentation.install.ActiveDownloadStatus
 import com.techfox.pixelinstaller.presentation.install.DownloadState
@@ -97,9 +94,7 @@ internal fun DownloadSourceContent(
     val isLegacyRunning = downloadState is DownloadState.Running
 
     val items: List<ActiveDownloadItem> = remember(activeDownloads, downloadState, lastSubmittedUrl) {
-        if (activeDownloads.isNotEmpty()) {
-            activeDownloads
-        } else {
+        activeDownloads.ifEmpty {
             when (downloadState) {
                 is DownloadState.Preparing -> listOf(
                     ActiveDownloadItem(
@@ -109,6 +104,7 @@ internal fun DownloadSourceContent(
                         status = ActiveDownloadStatus.PREPARING,
                     )
                 )
+
                 is DownloadState.Running -> listOf(
                     ActiveDownloadItem(
                         id = downloadState.url,
@@ -121,6 +117,7 @@ internal fun DownloadSourceContent(
                         status = ActiveDownloadStatus.DOWNLOADING,
                     )
                 )
+
                 else -> emptyList()
             }
         }
@@ -134,16 +131,17 @@ internal fun DownloadSourceContent(
             .animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // ── Header + Active Count Pill ──
+        // ── Header + Active Count Pill + History shortcut ──
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 text = stringResource(R.string.source_download_header),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
             )
             AnimatedVisibility(visible = items.isNotEmpty()) {
                 Surface(
@@ -159,19 +157,75 @@ internal fun DownloadSourceContent(
                     )
                 }
             }
+            TextButton(onClick = onOpenHistory) {
+                Icon(
+                    imageVector = Icons.Rounded.History,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.install_history_header),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
         }
 
-        // ── URL Input Field ──
+        // ── URL Input Field (with inline Paste / Clear) ──
         OutlinedTextField(
             value = url,
             onValueChange = {
                 if (error != null) onDismissDownloadError()
                 url = it
             },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 112.dp),
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 1,
+            maxLines = 3,
             placeholder = { Text(stringResource(R.string.source_download_hint)) },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Rounded.Link,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
+            trailingIcon = {
+                if (url.isNotEmpty()) {
+                    IconButton(
+                        onClick = {
+                            if (error != null) onDismissDownloadError()
+                            url = ""
+                        },
+                        enabled = canQueueMore,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Clear,
+                            contentDescription = stringResource(R.string.cancel),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                } else {
+                    IconButton(
+                        onClick = {
+                            pasteFromClipboard(context)?.let {
+                                if (error != null) onDismissDownloadError()
+                                url = it
+                            } ?: Toast.makeText(
+                                context,
+                                resource.getString(R.string.remote_download_clipboard_empty),
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        },
+                        enabled = canQueueMore,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.ContentPaste,
+                            contentDescription = stringResource(R.string.source_download_paste),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            },
             enabled = canQueueMore,
             shape = RoundedCornerShape(16.dp),
             keyboardOptions = KeyboardOptions(
@@ -180,83 +234,39 @@ internal fun DownloadSourceContent(
             ),
             isError = error != null,
             supportingText = error?.let { { Text(it, color = MaterialTheme.colorScheme.error) } },
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                unfocusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                disabledContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                focusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                unfocusedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                disabledTextColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
-                focusedPlaceholderColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.6f),
-                unfocusedPlaceholderColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.6f),
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent,
-                disabledIndicatorColor = Color.Transparent,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.6f),
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
             ),
         )
 
-        // ── Start / Paste Row ──
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Button(
-                onClick = {
-                    val trimmed = url.trim()
-                    if (trimmed.isBlank()) return@Button
-                    lastSubmittedUrl = trimmed
-                    pendingStart = true
-                    onStartDownload(trimmed)
-                    val accepted = trimmed.startsWith("http://", ignoreCase = true) ||
-                        trimmed.startsWith("https://", ignoreCase = true)
-                    if (!accepted) {
-                        pendingStart = false
-                    } else {
-                        pendingStart = false
-                        url = ""
-                    }
-                },
-                enabled = canQueueMore && url.isNotBlank(),
-                modifier = Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = 52.dp),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                if (isPreparing) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp,
-                    )
-                    Spacer(Modifier.width(8.dp))
+        // ── Primary Start Download Button ──
+        ExpressiveButton(
+            onClick = {
+                val trimmed = url.trim()
+                if (trimmed.isBlank()) return@ExpressiveButton
+                lastSubmittedUrl = trimmed
+                pendingStart = true
+                onStartDownload(trimmed)
+                val accepted = trimmed.startsWith("http://", ignoreCase = true) ||
+                    trimmed.startsWith("https://", ignoreCase = true)
+                if (!accepted) {
+                    pendingStart = false
                 } else {
-                    Icon(
-                        imageVector = Icons.Rounded.Download,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
+                    pendingStart = false
+                    url = ""
                 }
-                Text(
-                    text = stringResource(R.string.source_download_start),
-                    style = MaterialTheme.typography.titleSmall,
-                )
-            }
-            ExpressiveIconButton(
-                onClick = {
-                    pasteFromClipboard(context)?.let { url = it }
-                        ?: Toast.makeText(
-                            context,
-                            resource.getString(R.string.remote_download_clipboard_empty),
-                            Toast.LENGTH_SHORT,
-                        ).show()
-                },
-                icon = Icons.Rounded.ContentPaste,
-                contentDescription = stringResource(R.string.source_download_paste),
-                containerColor = Color.Transparent,
-                size = 52.dp,
-                enabled = canQueueMore,
-            )
-        }
+            },
+            text = stringResource(R.string.source_download_start),
+            mode = ButtonMode.Normal,
+            icon = if (isPreparing) null else Icons.Rounded.Download,
+            enabled = canQueueMore && url.isNotBlank(),
+            height = 52.dp,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         // ── Parallel Active Downloads Queue ──
         if (items.isNotEmpty()) {
@@ -276,22 +286,11 @@ internal fun DownloadSourceContent(
                 }
             }
         }
-
-        Spacer(Modifier.height(2.dp))
-        ExpressiveButton(
-            onClick = onOpenHistory,
-            text = stringResource(R.string.download_history_open_button),
-            modifier = Modifier
-                .fillMaxWidth(),
-            mode = ButtonMode.Outline,
-            icon = Icons.Rounded.History,
-            height = 48.dp,
-        )
     }
 }
 
 private fun extractDisplayFileName(url: String): String {
-    val segment = runCatching { Uri.parse(url).lastPathSegment }.getOrNull()
+    val segment = runCatching { url.toUri().lastPathSegment }.getOrNull()
         ?.substringBefore('?')
         ?.trim()
         .orEmpty()

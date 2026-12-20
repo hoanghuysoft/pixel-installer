@@ -1,20 +1,11 @@
 package com.techfox.pixelinstaller.presentation.setting
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,12 +14,9 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -39,43 +27,30 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.telemetry.Telemetry
+import com.techfox.pixelinstaller.core.billing.BillingManager
+import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
+import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.domain.model.ExternalOpenMode
 import com.techfox.pixelinstaller.domain.model.InstallUiStyle
 import com.techfox.pixelinstaller.presentation.composable.EmptyStateView
-import com.techfox.pixelinstaller.core.billing.BillingManager
-import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
-import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.composable.UniversalSearchBar
-import com.techfox.pixelinstaller.util.AppIconData
+import com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel
+import com.techfox.pixelinstaller.presentation.setting.components.SettingProBanner
+import com.techfox.pixelinstaller.presentation.setting.components.SettingSheetsHost
+import com.techfox.pixelinstaller.presentation.setting.components.matchesQuery
+import com.techfox.pixelinstaller.presentation.setting.sections.SettingsHubSections
+import com.techfox.pixelinstaller.telemetry.Telemetry
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-import com.techfox.pixelinstaller.presentation.setting.sections.SettingsHubSections
-import com.techfox.pixelinstaller.presentation.setting.sections.AboutSection
-import com.techfox.pixelinstaller.presentation.setting.sections.AdvancedSection
-import com.techfox.pixelinstaller.presentation.setting.sections.ProfilesSection
-import com.techfox.pixelinstaller.presentation.setting.sections.InstallSection
-import com.techfox.pixelinstaller.presentation.setting.sections.InterfaceSection
-import com.techfox.pixelinstaller.presentation.setting.sections.PrivacySection
-import com.techfox.pixelinstaller.presentation.setting.sections.SecuritySection
-import com.techfox.pixelinstaller.presentation.setting.sections.SyncSection
-import com.techfox.pixelinstaller.presentation.setting.sections.BackupSection
-import com.techfox.pixelinstaller.presentation.setting.components.SettingSheetsHost
-import com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel
-import com.techfox.pixelinstaller.presentation.setting.components.*
+import kotlin.time.Duration.Companion.milliseconds
+
 @Composable
 fun SettingScreen(
     modifier: Modifier = Modifier,
@@ -127,7 +102,6 @@ fun SettingScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SettingUi(
     modifier: Modifier = Modifier,
@@ -167,7 +141,7 @@ private fun SettingUi(
     LaunchedEffect(Unit) {
         billingManager.startConnection()
     }
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     // Settings search. Filters per-item (discrete rows hide individually) and per-section
@@ -181,7 +155,7 @@ private fun SettingUi(
     LaunchedEffect(searchActive) {
         if (searchActive) {
             // Small delay to ensure the search bar is mounted before requesting focus.
-            kotlinx.coroutines.delay(100)
+            kotlinx.coroutines.delay(100.milliseconds)
             runCatching { searchFocusRequester.requestFocus() }
         }
     }
@@ -190,12 +164,10 @@ private fun SettingUi(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
-                expandedHeight = 120.dp,
+            TopAppBar(
                 title = {
                     Text(
                         text = stringResource(R.string.setting_title),
-                        style = MaterialTheme.typography.headlineMedium,
                     )
                 },
                 actions = {
@@ -219,7 +191,7 @@ private fun SettingUi(
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },

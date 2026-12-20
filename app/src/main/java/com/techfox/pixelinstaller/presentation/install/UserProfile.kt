@@ -18,8 +18,7 @@ data class DeviceUserProfile(
 )
 
 fun isKnoxOrSecureFolder(userId: Int): Boolean {
-    if (userId <= 0) return false
-    return try {
+    return userId > 0 && try {
         val clazz = Class.forName("com.samsung.android.knox.SemPersonaManager")
         val isSecure = clazz.getMethod("isSecureFolderId", Int::class.javaPrimitiveType).invoke(null, userId) as? Boolean ?: false
         val isKnox = clazz.getMethod("isKnoxId", Int::class.javaPrimitiveType).invoke(null, userId) as? Boolean ?: false
@@ -44,7 +43,13 @@ fun loadDeviceUserProfiles(context: Context): List<DeviceUserProfile> {
 private fun getUsersFromUserManager(context: Context, ownId: Int): List<DeviceUserProfile> {
     val um = context.getSystemService(Context.USER_SERVICE) as? UserManager ?: return emptyList()
     val ownHandle = Process.myUserHandle()
-    val ownName = runCatching { um.userName }.getOrNull()?.takeIf { it.isNotBlank() }
+    val ownName = try {
+        um.userName.takeIf { it.isNotBlank() }
+    } catch (_: SecurityException) {
+        null
+    } catch (_: Exception) {
+        null
+    }
     val handles: List<UserHandle> = runCatching { um.userProfiles }.getOrElse { listOf(ownHandle) }
     return handles.map { handle ->
         val id = getUserId(handle)

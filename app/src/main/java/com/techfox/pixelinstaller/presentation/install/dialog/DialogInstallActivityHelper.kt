@@ -3,22 +3,21 @@ package com.techfox.pixelinstaller.presentation.install.dialog
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
-import android.provider.Settings
+import androidx.annotation.RequiresApi
 import androidx.datastore.preferences.core.Preferences
-import com.techfox.pixelinstaller.presentation.install.InstallViewModel
+import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.util.PermissionMonitor
 import com.techfox.pixelinstaller.core.util.PermissionSettingsHelper
+import com.techfox.pixelinstaller.presentation.install.InstallViewModel
 import com.techfox.pixelinstaller.presentation.install.util.InstallSessionManager
-import com.techfox.pixelinstaller.core.data.local.dataStore
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.FileNotFoundException
 import java.io.IOException
+import kotlin.time.Duration.Companion.milliseconds
 
 object DialogInstallActivityHelper {
 
@@ -55,6 +54,7 @@ object DialogInstallActivityHelper {
         return "Default" to true
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun openInstallPermissionSettings(activity: Activity) {
         PermissionMonitor.start(activity) { activity.packageManager.canRequestPackageInstalls() }
         PermissionSettingsHelper.openInstallPermission(activity)
@@ -138,7 +138,7 @@ object DialogInstallActivityHelper {
             }
             dialogStage is com.techfox.pixelinstaller.presentation.install.DialogStage.Installing -> {
                 scope.launch {
-                    val target = dialogTarget ?: withTimeoutOrNull(5000L) {
+                    val target = dialogTarget ?: withTimeoutOrNull(5000L.milliseconds) {
                         viewModel.dialogTarget.filterNotNull().first()
                     }
                     if (target != null) {

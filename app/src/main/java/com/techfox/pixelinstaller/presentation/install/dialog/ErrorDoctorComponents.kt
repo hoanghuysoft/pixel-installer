@@ -2,11 +2,9 @@ package com.techfox.pixelinstaller.presentation.install.dialog
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,7 +39,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.datastore.preferences.core.edit
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.network.intel.DiagnoseRequest
@@ -49,7 +49,6 @@ import com.techfox.pixelinstaller.core.network.intel.DiagnoseResponse
 import com.techfox.pixelinstaller.core.network.intel.DoctorAction
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.util.DeviceCompat
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.presentation.install.InstallErrorClassifier
 import com.techfox.pixelinstaller.presentation.pro.UpgradeProBottomSheet
@@ -354,7 +353,7 @@ internal suspend fun executeDoctorAction(
             context.dataStore.edit { it[PreferencesKeys.SHIZUKU_UNINSTALL_KEEP_DATA] = true }
             if (packageName.isNotBlank()) {
                 toast(context, R.string.error_doctor_uninstall_manual_toast)
-                startSafely(context, Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName")))
+                startSafely(context, Intent(Intent.ACTION_DELETE, "package:$packageName".toUri()))
             }
             onDismiss()
         }

@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 /**
  * Package names the user has chosen never to install.
  *
- * Deliberately *not* modelled as an [com.techfox.pixelinstaller.presentation.install.dialog.InstallRisk].
+ * Deliberately *not* modeled as an [com.techfox.pixelinstaller.presentation.install.dialog.InstallRisk].
  * A risk is something you warn about and let the user push past — the risk dialog's whole shape is
  * "here is the problem, Install anyway". A blacklist that can be clicked through is not a
  * blacklist. This blocks the install outright and the only way forward is to remove the entry.

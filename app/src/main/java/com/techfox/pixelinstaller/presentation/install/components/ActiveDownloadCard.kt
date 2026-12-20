@@ -1,6 +1,5 @@
 package com.techfox.pixelinstaller.presentation.install.components
 
-import android.net.Uri
 import android.text.format.Formatter
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
@@ -45,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.install.ActiveDownloadItem
@@ -61,7 +61,7 @@ internal fun ActiveDownloadCard(
     val context = LocalContext.current
     val percent = item.progressPercent
     val host = remember(item.url) {
-        runCatching { Uri.parse(item.url).host }.getOrNull().orEmpty()
+        runCatching { item.url.toUri().host }.getOrNull().orEmpty()
     }
 
     Surface(

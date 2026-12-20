@@ -6,7 +6,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +43,6 @@ import com.techfox.pixelinstaller.R
  * split-screen can drag APK / APKS / XAPK / APKM / ZIP files straight from Files, Telegram,
  * or Chrome into Pixel Installer.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PackageDropZone(
     onUrisDropped: (List<Uri>) -> Unit,

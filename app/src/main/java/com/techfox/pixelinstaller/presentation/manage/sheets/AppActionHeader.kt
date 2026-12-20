@@ -1,6 +1,8 @@
-package com.techfox.pixelinstaller.presentation.manage
+package com.techfox.pixelinstaller.presentation.manage.sheets
 
 import android.content.Context
+import android.text.format.DateUtils
+import android.text.format.Formatter
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -36,10 +38,10 @@ import coil3.request.ImageRequest
 
 @Composable
 fun AppActionHeader(
+    modifier: Modifier = Modifier,
     app: InstalledApp,
     context: Context,
     isBlocked: Boolean = false,
-    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
@@ -121,7 +123,7 @@ fun AppActionHeader(
                 val versionSizeLine = buildList {
                     if (versionCopyValue.isNotBlank()) add(versionCopyValue)
                     if (app.sizeBytes > 0) {
-                        add(android.text.format.Formatter.formatShortFileSize(context, app.sizeBytes))
+                        add(Formatter.formatShortFileSize(context, app.sizeBytes))
                     }
                 }.joinToString(" · ")
                 if (versionSizeLine.isNotBlank()) {
@@ -153,11 +155,11 @@ fun AppActionHeader(
                 add(
                     stringResource(
                         R.string.uninstall_row_installed,
-                        android.text.format.DateUtils.formatDateTime(
+                        DateUtils.formatDateTime(
                             context,
                             app.installedAt,
-                            android.text.format.DateUtils.FORMAT_SHOW_DATE or
-                                android.text.format.DateUtils.FORMAT_ABBREV_MONTH,
+                            DateUtils.FORMAT_SHOW_DATE or
+                                DateUtils.FORMAT_ABBREV_MONTH,
                         )
                     )
                 )
@@ -166,21 +168,21 @@ fun AppActionHeader(
                 add(
                     stringResource(
                         R.string.uninstall_row_updated,
-                        android.text.format.DateUtils.formatDateTime(
+                        DateUtils.formatDateTime(
                             context,
                             app.lastUpdatedAt,
-                            android.text.format.DateUtils.FORMAT_SHOW_DATE or
-                                android.text.format.DateUtils.FORMAT_ABBREV_MONTH,
+                            DateUtils.FORMAT_SHOW_DATE or
+                                DateUtils.FORMAT_ABBREV_MONTH,
                         )
                     )
                 )
             }
             if (app.lastUsedAt > 0) {
-                val rel = android.text.format.DateUtils.getRelativeTimeSpanString(
+                val rel = DateUtils.getRelativeTimeSpanString(
                     app.lastUsedAt,
                     System.currentTimeMillis(),
-                    android.text.format.DateUtils.MINUTE_IN_MILLIS,
-                    android.text.format.DateUtils.FORMAT_ABBREV_RELATIVE,
+                    DateUtils.MINUTE_IN_MILLIS,
+                    DateUtils.FORMAT_ABBREV_RELATIVE,
                 ).toString()
                 add(stringResource(R.string.uninstall_row_used, rel))
             }

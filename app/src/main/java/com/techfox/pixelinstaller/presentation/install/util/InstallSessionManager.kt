@@ -8,7 +8,6 @@ import androidx.core.graphics.createBitmap
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.domain.manager.ProfileManager
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.presentation.install.controller.BaseInstallController
@@ -41,8 +40,7 @@ object InstallSessionManager {
     fun requiresInstallPermission(
         context: Context,
     ): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
-        return true
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
     }
 
     /**
@@ -136,6 +134,10 @@ object InstallSessionManager {
                         drawable.setBounds(0, 0, 192, 192)
                         drawable.draw(canvas)
                     }
+                val cutoff = System.currentTimeMillis() - 24 * 60 * 60 * 1000L
+                context.cacheDir.listFiles { f ->
+                    f.name.startsWith("session_icon_") && f.name.endsWith(".png") && f.lastModified() < cutoff
+                }?.forEach { old -> runCatching { old.delete() } }
                 val file = File(context.cacheDir, "session_icon_${System.currentTimeMillis()}.png")
                 file.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) }
                 file.absolutePath

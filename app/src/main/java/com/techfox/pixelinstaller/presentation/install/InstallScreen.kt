@@ -3,66 +3,24 @@ package com.techfox.pixelinstaller.presentation.install
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
-import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
-import com.techfox.pixelinstaller.presentation.setting.SecurityLevel
-import com.techfox.pixelinstaller.presentation.setting.SettingActivity
-import com.techfox.pixelinstaller.core.data.local.dataStore
-import com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter
-import com.techfox.pixelinstaller.presentation.install.wear.WearApkSender
-import com.techfox.pixelinstaller.util.BiometricGate
-import com.techfox.pixelinstaller.util.SystemIntentInstaller
-import com.techfox.pixelinstaller.core.billing.BillingManager
-import com.techfox.pixelinstaller.core.ui.component.EmptyStateView
-import com.techfox.pixelinstaller.core.ui.component.PrimaryTextTabs
-import com.techfox.pixelinstaller.core.ui.theme.Spacing
-import com.techfox.pixelinstaller.presentation.install.components.DownloadSourceContent
-import com.techfox.pixelinstaller.presentation.install.components.InstallTopBarActions
-import com.techfox.pixelinstaller.presentation.pro.UpgradeProBottomSheet
-import org.koin.compose.koinInject
-import kotlinx.coroutines.flow.map
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import com.techfox.pixelinstaller.core.R as CoreR
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Tv
-import androidx.compose.material.icons.rounded.Watch
-import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -70,8 +28,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.datastore.preferences.core.edit
-import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -82,23 +38,45 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.datastore.preferences.core.edit
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.techfox.pixelinstaller.IntentHandoff
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.billing.BillingManager
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
+import com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper
+import com.techfox.pixelinstaller.core.telemetry.TelemetryEvents
+import com.techfox.pixelinstaller.core.ui.component.PrimaryTextTabs
 import com.techfox.pixelinstaller.data.local.InstallHistoryEntity
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorTarget
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorSubmitSheet
 import com.techfox.pixelinstaller.presentation.composable.SessionCard
-import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
+import com.techfox.pixelinstaller.presentation.download.DownloadHistoryActivity
+import com.techfox.pixelinstaller.presentation.install.components.DownloadSourceContent
 import com.techfox.pixelinstaller.presentation.install.components.InstallTipOverlay
+import com.techfox.pixelinstaller.presentation.install.components.InstallTopBarActions
 import com.techfox.pixelinstaller.presentation.install.components.PackageDropZone
+import com.techfox.pixelinstaller.presentation.install.dialog.detectInstallRisks
+import com.techfox.pixelinstaller.presentation.install.util.InstallApkSplitsHelper
+import com.techfox.pixelinstaller.presentation.install.util.PackageFileFilter
+import com.techfox.pixelinstaller.presentation.install.wear.WearApkSender
+import com.techfox.pixelinstaller.presentation.pro.UpgradeProBottomSheet
+import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
+import com.techfox.pixelinstaller.presentation.setting.SecurityLevel
+import com.techfox.pixelinstaller.presentation.setting.SettingActivity
+import com.techfox.pixelinstaller.presentation.sync.SendToTvActivity
+import com.techfox.pixelinstaller.presentation.sync.SyncActivity
+import com.techfox.pixelinstaller.presentation.sync.SyncState
+import com.techfox.pixelinstaller.util.SystemIntentInstaller
 import com.techfox.pixelinstaller.util.extension.getDisplayName
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import ru.solrudev.ackpine.splits.ApkSplits.validate
+import org.koin.compose.koinInject
 import ru.solrudev.ackpine.splits.SplitPackage
-import ru.solrudev.ackpine.splits.SplitPackage.Companion.toSplitPackage
-import ru.solrudev.ackpine.splits.ZippedApkSplits
 import timber.log.Timber
 
 /** The three pages of the Install home tabs. */
@@ -139,14 +117,10 @@ fun InstallScreen(
     // take the primary slot; Normal keeps VirusTotal available without pushing it.
     val strictVirusTotalCheck by remember(context) {
         context.dataStore.data.map {
-            if (it[PreferencesKeys.DISABLE_VIRUSTOTAL] ?: false) {
-                false
-            } else {
-                SecurityLevel.from(
-                    stored = it[PreferencesKeys.SECURITY_LEVEL],
-                    legacyStrict = it[PreferencesKeys.STRICT_VIRUSTOTAL_CHECK] ?: false,
-                ) == SecurityLevel.Strict
-            }
+            !(it[PreferencesKeys.DISABLE_VIRUSTOTAL] ?: false) && SecurityLevel.from(
+                stored = it[PreferencesKeys.SECURITY_LEVEL],
+                legacyStrict = it[PreferencesKeys.STRICT_VIRUSTOTAL_CHECK] ?: false,
+            ) == SecurityLevel.Strict
         }
     }.collectAsState(initial = false)
 
@@ -225,12 +199,10 @@ fun InstallScreen(
     val canMerge = uiState.pendingApkInfo?.splitEntries?.isNotEmpty() == true && pendingOriginalUri != null
     val onMerge: (() -> Unit)? = if (canMerge) {
         {
-            if (pendingOriginalUri != null) {
-                if (onMergeSplits != null) {
-                    onMergeSplits(pendingOriginalUri)
-                } else {
-                    (context as? InstallActivity)?.requestMergeExternalFile(pendingOriginalUri)
-                }
+            if (onMergeSplits != null) {
+                onMergeSplits(pendingOriginalUri)
+            } else {
+                (context as? InstallActivity)?.requestMergeExternalFile(pendingOriginalUri)
             }
         }
     } else null
@@ -260,7 +232,7 @@ fun InstallScreen(
             // rather than a surprise after fingerprint auth completes.
             val info = uiState.pendingApkInfo
             val risks = if (info != null) {
-                com.techfox.pixelinstaller.presentation.install.dialog.detectInstallRisks(
+                detectInstallRisks(
                     info,
                     strictVirusTotalCheck,
                     vtDisabled = vtDisabled,
@@ -308,7 +280,7 @@ fun InstallScreen(
         onGrantObbFolder = viewModel::onObbTreeGranted,
         obbTreeHintUri = viewModel::obbTreeHintUri,
         onOpenDownloadHistory = {
-            context.startActivity(android.content.Intent(context, com.techfox.pixelinstaller.presentation.download.DownloadHistoryActivity::class.java))
+            context.startActivity(Intent(context, DownloadHistoryActivity::class.java))
         },
         onBatchPicked = { uris -> viewModel.parseBatch(context, uris) },
         onBatchToggleEntry = viewModel::toggleBatchSelection,
@@ -318,7 +290,7 @@ fun InstallScreen(
             if (ready != null) {
                 val picked = ready.entries.filter { it.selected && it.splitUris.isNotEmpty() }
                 val risks = picked.flatMap { 
-                    com.techfox.pixelinstaller.presentation.install.dialog.detectInstallRisks(
+                    detectInstallRisks(
                         it.apkInfo,
                         strictVirusTotalCheck,
                         vtDisabled = vtDisabled,
@@ -338,10 +310,10 @@ fun InstallScreen(
         onSkipParseSingle = viewModel::skipParseAndInstallSingle,
         onToggleSplit = viewModel::toggleSplit,
         onOpenSendToTv = {
-            context.startActivity(android.content.Intent(context, com.techfox.pixelinstaller.presentation.sync.SendToTvActivity::class.java))
+            context.startActivity(Intent(context, SendToTvActivity::class.java))
         },
         onOpenSyncServer = {
-            context.startActivity(android.content.Intent(context, com.techfox.pixelinstaller.presentation.sync.SyncActivity::class.java))
+            context.startActivity(Intent(context, SyncActivity::class.java))
         },
         onSetMergeSplits = viewModel::setMergeSplits,
         onOpenBatchDetail = viewModel::openBatchDetail,
@@ -456,32 +428,42 @@ private fun InstallUi(
 ) {
     val context = LocalContext.current
     val resource = LocalResources.current
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     // "strict" means validate extension strictly against known package types; "permissive" accepts anything.
     var strictPickerMode by remember { mutableStateOf(true) }
 
     val onFilesPicked: (List<Uri>) -> Unit = { uris ->
         if (uris.isNotEmpty()) {
-            if (uris.size >= 2) {
-                uris.forEach { u ->
+            val takePersistable = { target: Uri ->
+                val both = runCatching {
+                    context.contentResolver.takePersistableUriPermission(
+                        target,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                            Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                    )
+                }.isSuccess
+                if (!both) {
                     runCatching {
                         context.contentResolver.takePersistableUriPermission(
-                            u,
-                            Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                                Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                            target,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                        )
+                    }
+                    runCatching {
+                        context.contentResolver.takePersistableUriPermission(
+                            target,
+                            Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
                         )
                     }
                 }
+            }
+            if (uris.size >= 2) {
+                uris.forEach(takePersistable)
                 onBatchPicked(uris)
             } else {
                 val uri = uris.first()
-                try {
-                    context.contentResolver.takePersistableUriPermission(
-                        uri,
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    )
-                } catch (_: Exception) { /* some providers don't support persistable permissions */ }
+                takePersistable(uri)
                 val mimeType = context.contentResolver.getType(uri)?.lowercase()
                 val displayName = context.contentResolver.getDisplayName(uri)
                 val extension = displayName.substringAfterLast('.', "").lowercase()
@@ -494,12 +476,12 @@ private fun InstallUi(
                     ).show()
                 } else {
                     Timber.d("Selected file: $uri, MIME type: $mimeType, strict: $strictPickerMode")
-                    val apks = com.techfox.pixelinstaller.presentation.install.util.InstallApkSplitsHelper.buildSplitProvider(
+                    val apks = InstallApkSplitsHelper.buildSplitProvider(
                         context,
                         uri,
                         extension
                     )
-                    com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logFilePicked(extension, 1, com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.SOURCE_SYSTEM_FILE_PICKER)
+                    AnalyticsHelper.logFilePicked(extension, 1, TelemetryEvents.SOURCE_SYSTEM_FILE_PICKER)
                     onFilePicked(uri, apks, displayName)
                 }
             }
@@ -524,7 +506,7 @@ private fun InstallUi(
             if (!fallbackLaunched) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.error_no_file_picker),
+                    resource.getString(R.string.error_no_file_picker),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -553,7 +535,7 @@ private fun InstallUi(
             if (!fallbackLaunched) {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.error_no_file_picker),
+                    resource.getString(R.string.error_no_file_picker),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -612,12 +594,12 @@ private fun InstallUi(
                 return@LaunchedEffect
             }
             val effectiveExt = if (extension in validExtensions) extension else "apk"
-            val apks = com.techfox.pixelinstaller.presentation.install.util.InstallApkSplitsHelper.buildSplitProvider(
+            val apks = InstallApkSplitsHelper.buildSplitProvider(
                 context,
                 uri,
                 effectiveExt
             )
-            com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logFilePicked(extension, 1, com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.SOURCE_EXTERNAL_INTENT)
+            AnalyticsHelper.logFilePicked(extension, 1, TelemetryEvents.SOURCE_EXTERNAL_INTENT)
             onFilePicked(uri, apks, displayName)
         } catch (e: Exception) {
             Timber.e(e, "Failed to process intent URI: $uri")
@@ -682,7 +664,7 @@ private fun InstallUi(
                 }.onFailure {
                     Toast.makeText(
                         context,
-                        context.getString(R.string.error_cannot_open_app),
+                        resource.getString(R.string.error_cannot_open_app),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -709,7 +691,7 @@ private fun InstallUi(
             }.onFailure {
                 Toast.makeText(
                     context,
-                    context.getString(R.string.error_cannot_open_app),
+                    resource.getString(R.string.error_cannot_open_app),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -722,12 +704,11 @@ private fun InstallUi(
 
     // APK Info Preview Bottom Sheet
     if (uiState.pendingApkInfo != null) {
-        val sheetState = rememberModalBottomSheetState(
-            skipPartiallyExpanded = true,
-            confirmValueChange = { targetValue ->
-                targetValue != SheetValue.Hidden
-            },
+        val sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
         )
+
         ModalBottomSheet(
             onDismissRequest = onDismissPreview,
             sheetState = sheetState,
@@ -810,7 +791,7 @@ private fun InstallUi(
         UpgradeProBottomSheet(
             billingManager = billingManager,
             onDismissRequest = { showUpgradeProSheet = false },
-            source = com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.SOURCE_HOME_TOP_BAR,
+            source = TelemetryEvents.SOURCE_HOME_TOP_BAR,
         )
     }
 
@@ -818,7 +799,7 @@ private fun InstallUi(
     val proEntitlement by billingManager.proEntitlement.collectAsState()
     val trialWelcomeShown by produceState<Boolean?>(initialValue = null, context) {
         context.dataStore.data.collect { prefs ->
-            value = prefs[com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys.PRO_TRIAL_WELCOME_SHOWN] ?: false
+            value = prefs[SharedPrefsKeys.PRO_TRIAL_WELCOME_SHOWN] ?: false
         }
     }
     val activeTrial = proEntitlement as? com.techfox.pixelinstaller.core.billing.ProEntitlement.Trial
@@ -828,52 +809,26 @@ private fun InstallUi(
             onDismiss = {
                 trialWelcomeScope.launch {
                     context.dataStore.edit { prefs ->
-                        prefs[com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys.PRO_TRIAL_WELCOME_SHOWN] = true
+                        prefs[SharedPrefsKeys.PRO_TRIAL_WELCOME_SHOWN] = true
                     }
                 }
             },
         )
     }
 
-    val isSyncRunning = uiState.syncState == com.techfox.pixelinstaller.presentation.sync.SyncState.RUNNING
+    val isSyncRunning = uiState.syncState == SyncState.RUNNING
 
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
-                expandedHeight = 140.dp,
+            TopAppBar(
                 title = {
-                    val isExpanded = LocalTextStyle.current.fontSize >= 25.sp
-                    if (isExpanded) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(end = 16.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(
-                                    text = stringResource(R.string.fab_install),
-                                    style = MaterialTheme.typography.headlineMedium,
-                                )
-                                Spacer(modifier = Modifier.height(12.dp))
-                            }
-                            Image(
-                                painter = painterResource(CoreR.drawable.mascot_home_hero),
-                                contentDescription = null,
-                                modifier = Modifier.size(76.dp),
-                                contentScale = ContentScale.Fit,
-                            )
-                        }
-                    } else {
-                        Text(
-                            text = stringResource(R.string.fab_install),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+                    Text(
+                        text = stringResource(R.string.fab_install),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 },
                 actions = {
                     InstallTopBarActions(
@@ -894,7 +849,7 @@ private fun InstallUi(
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
                 ),
             )
         },
@@ -910,13 +865,13 @@ private fun InstallUi(
                 modifier = Modifier.fillMaxSize(),
             ) {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxSize(),
             ) {
+                val hasTopBanners = uiState.obbCopyState !is ObbCopyState.Idle || uiState.sessions.isNotEmpty()
                 Column(
-                    modifier = Modifier.padding(horizontal = 16.dp),
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .then(if (hasTopBanners) Modifier.padding(top = 8.dp, bottom = 8.dp) else Modifier),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                 com.techfox.pixelinstaller.presentation.pro.components.TrialExpiredBanner()
@@ -932,7 +887,7 @@ private fun InstallUi(
                             }.onFailure {
                                 Toast.makeText(
                                     context,
-                                    context.getString(R.string.error_no_file_picker),
+                                    resource.getString(R.string.error_no_file_picker),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
@@ -965,12 +920,12 @@ private fun InstallUi(
                                 {
                                     val intent = SystemIntentInstaller.createInstallIntent(context, apkUri)
                                     val launched = runCatching { context.startActivity(intent) }
-                                        .onFailure { timber.log.Timber.e(it, "Failed to launch system installer fallback") }
+                                        .onFailure { Timber.e(it, "Failed to launch system installer fallback") }
                                         .isSuccess
                                     if (!launched) {
                                         Toast.makeText(
                                             context,
-                                            context.getString(R.string.dialog_fallback_install_unavailable),
+                                            resource.getString(R.string.dialog_fallback_install_unavailable),
                                             Toast.LENGTH_SHORT,
                                         ).show()
                                     }
@@ -1025,70 +980,24 @@ private fun InstallUi(
                         }
                     }
                     SourceTab.History -> {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 120.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            if (history.isEmpty()) {
-                                item {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .padding(Spacing.XXL),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        EmptyStateView(
-                                            icon = Icons.Rounded.History,
-                                            title = stringResource(R.string.install_history_empty_title),
-                                            subtitle = stringResource(R.string.install_history_empty_subtitle),
-                                        )
-                                    }
-                                }
-                            } else {
-                                item {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(top = 4.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.install_history_header),
-                                            style = MaterialTheme.typography.labelLarge,
-                                            color = MaterialTheme.colorScheme.primary,
-                                        )
-                                        TextButton(onClick = onClearHistory) {
-                                            Text(stringResource(R.string.install_history_clear), style = MaterialTheme.typography.labelMedium)
-                                        }
-                                    }
-                                }
-                                items(
-                                    items = history,
-                                    key = { "history_${it.id}" }
-                                ) { entry ->
-                                    HistoryCard(
-                                        entry = entry,
-                                        modifier = Modifier.animateItem(),
-                                        onReinstall = { file ->
-                                            val fileUri = Uri.fromFile(file)
-                                            val provider = com.techfox.pixelinstaller.presentation.install.util.InstallApkSplitsHelper.buildSplitProvider(
-                                                context,
-                                                fileUri,
-                                                file.extension.lowercase()
-                                            )
-                                            com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logFilePicked(
-                                                file.extension,
-                                                1,
-                                                com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.SOURCE_LOCAL_DOWNLOADS
-                                            )
-                                            onFilePicked(fileUri, provider, file.name)
-                                        },
-                                    )
-                                }
-                            }
-                        }
+                        com.techfox.pixelinstaller.presentation.install.components.InstallationTimeline(
+                            history = history,
+                            onClearHistory = onClearHistory,
+                            onReinstall = { file ->
+                                val fileUri = Uri.fromFile(file)
+                                val provider = InstallApkSplitsHelper.buildSplitProvider(
+                                    context,
+                                    fileUri,
+                                    file.extension.lowercase()
+                                )
+                                AnalyticsHelper.logFilePicked(
+                                    file.extension,
+                                    1,
+                                    TelemetryEvents.SOURCE_LOCAL_DOWNLOADS
+                                )
+                                onFilePicked(fileUri, provider, file.name)
+                            },
+                        )
                     }
                     else -> {
                         LazyColumn(
@@ -1106,6 +1015,7 @@ private fun InstallUi(
                                         onPick = onPickFromScan,
                                         onRequirePro = { showUpgradeProSheet = true },
                                         onSeeAll = onStartDeviceScan,
+                                        refreshKey = history.size,
                                     )
                                 }
                             }

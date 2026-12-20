@@ -12,10 +12,11 @@ import com.techfox.pixelinstaller.presentation.install.AttachedObb
 import com.techfox.pixelinstaller.presentation.install.ObbCopyState
 import com.techfox.pixelinstaller.presentation.install.ObbCopyWorker
 import com.techfox.pixelinstaller.presentation.install.ObbEntry
-import com.techfox.pixelinstaller.presentation.install.SafObbWriter
 import com.techfox.pixelinstaller.presentation.install.ShizukuObbWriter
 import com.techfox.pixelinstaller.util.extension.getDisplayName
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 
@@ -50,8 +51,7 @@ object InstallObbHelper {
         val totalBytes = entries.sumOf { it.sizeBytes.coerceAtLeast(0L) } + attached.sumOf { it.sizeBytes.coerceAtLeast(0L) }
         onStateChanged(ObbCopyState.Running(appName, packageName, 0L, totalBytes))
 
-        val strategy = resolveObbStrategy(context, packageName)
-        when (strategy) {
+        when (val strategy = resolveObbStrategy(context, packageName)) {
             is ObbStrategy.NeedSafGrant -> {
                 onJobCreated(ObbCopyJob(sourceUri, entries, attached, packageName, appName))
                 onStateChanged(ObbCopyState.NeedSafGrant(appName, packageName))
@@ -118,7 +118,9 @@ object InstallObbHelper {
         val canDirectWrite = try {
             destDir.mkdirs()
             val probe = File(destDir, ".probe_${System.currentTimeMillis()}")
-            val ok = probe.createNewFile()
+            val ok = withContext(Dispatchers.IO) {
+                probe.createNewFile()
+            }
             if (ok) probe.delete()
             ok
         } catch (_: Exception) {

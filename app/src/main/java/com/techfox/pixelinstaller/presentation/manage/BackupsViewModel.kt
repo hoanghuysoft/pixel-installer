@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.techfox.pixelinstaller.presentation.manage
 
 import android.app.Application
@@ -21,6 +20,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import androidx.core.net.toUri
 
 data class BackupFile(
     val file: File,
@@ -177,7 +177,7 @@ class BackupsViewModel(
             if (path.startsWith("content://")) {
                 runCatching {
                     application.contentResolver.takePersistableUriPermission(
-                        android.net.Uri.parse(path),
+                        path.toUri(),
                         android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or
                             android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
                     )

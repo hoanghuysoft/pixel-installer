@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -53,6 +54,7 @@ import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.manage.BackupsUiState
 import com.techfox.pixelinstaller.presentation.manage.DirectoryPickerDialog
+import androidx.core.net.toUri
 
 fun formatExtractorOutputPath(context: Context, raw: String): String {
     if (raw.isBlank()) return context.getString(R.string.backup_output_path_default)
@@ -62,7 +64,7 @@ fun formatExtractorOutputPath(context: Context, raw: String): String {
             "${context.getString(R.string.backup_output_path_internal_storage)}${raw.removePrefix(root)}"
         } else raw
     }
-    val uri = android.net.Uri.parse(raw)
+    val uri = raw.toUri()
     val docId = android.provider.DocumentsContract.getTreeDocumentId(uri)
     return when {
         docId == null -> context.getString(R.string.backup_output_path_selected_folder)
@@ -76,7 +78,6 @@ fun formatExtractorOutputPath(context: Context, raw: String): String {
 @Composable
 fun BackupsSettingsSheet(
     uiState: BackupsUiState,
-    sheetState: SheetState,
     onDismiss: () -> Unit,
     onSetOutputPath: (String) -> Unit,
     onSetFilenameTemplate: (String) -> Unit,
@@ -85,6 +86,7 @@ fun BackupsSettingsSheet(
     onSetMaxVersionsPerPkg: (Int) -> Unit = {},
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var showDirPicker by remember { mutableStateOf(false) }
 
     if (showDirPicker) {
@@ -99,7 +101,6 @@ fun BackupsSettingsSheet(
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier
@@ -131,7 +132,7 @@ fun BackupsSettingsSheet(
                     if (!launched) {
                         android.widget.Toast.makeText(
                             context,
-                            context.getString(R.string.error_no_file_picker),
+                            resources.getString(R.string.error_no_file_picker),
                             android.widget.Toast.LENGTH_SHORT
                         ).show()
                     }

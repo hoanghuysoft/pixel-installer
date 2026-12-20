@@ -50,10 +50,10 @@ class ObbCopyWorker(
         val packageName = inputData.getString(KEY_PACKAGE_NAME) ?: return failWith("Missing package")
         val appName = inputData.getString(KEY_APP_NAME).orEmpty()
         val sourceUri = inputData.getString(KEY_SOURCE_URI)?.toUri()
-        val entryPaths = inputData.getStringArray(KEY_ENTRY_PATHS) ?: emptyArray()
+        val entryPaths = inputData.getNullableStringArray(KEY_ENTRY_PATHS)?.filterNotNull().orEmpty()
         val entrySizes = inputData.getLongArray(KEY_ENTRY_SIZES) ?: LongArray(0)
-        val attachedUris = inputData.getStringArray(KEY_ATTACHED_URIS) ?: emptyArray()
-        val attachedNames = inputData.getStringArray(KEY_ATTACHED_NAMES) ?: emptyArray()
+        val attachedUris = inputData.getNullableStringArray(KEY_ATTACHED_URIS)?.filterNotNull().orEmpty()
+        val attachedNames = inputData.getNullableStringArray(KEY_ATTACHED_NAMES) ?: emptyArray()
         val attachedSizes = inputData.getLongArray(KEY_ATTACHED_SIZES) ?: LongArray(0)
         val treeUri = inputData.getString(KEY_TREE_URI)?.toUri()
 
@@ -158,18 +158,18 @@ class ObbCopyWorker(
             }
 
             // --- Attached standalone OBBs ---
-            for (obb in attached) {
+            for ((uri, fileName, sizeBytes) in attached) {
                 val beforeBytes = bytesSoFar
-                val input = applicationContext.contentResolver.openInputStream(obb.uri)
-                    ?: return reportFailure(appName, IOException("Cannot open ${obb.fileName}"))
+                val input = applicationContext.contentResolver.openInputStream(uri)
+                    ?: return reportFailure(appName, IOException("Cannot open $fileName"))
                 val result = input.use {
-                    writeOne(strategy, packageName, treeUri, obb.fileName, it) { fileBytes ->
+                    writeOne(strategy, packageName, treeUri, fileName, it) { fileBytes ->
                         onBytes(beforeBytes + fileBytes)
                     }
                 }
                 if (result.isFailure) return reportFailure(appName, result.exceptionOrNull())
                 totalCopied++
-                bytesSoFar = beforeBytes + obb.sizeBytes.coerceAtLeast(0L)
+                bytesSoFar = beforeBytes + sizeBytes.coerceAtLeast(0L)
             }
 
             showDoneNotification(appName, totalCopied)

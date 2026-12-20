@@ -130,18 +130,18 @@ fun ConfettiCelebrationOverlay(
         if (w <= 0f || h <= 0f) return@Canvas
         val densityScale = density / 2.75f
 
-        for (p in pieces) {
-            val t = elapsedSec - p.delaySec
+        for ((originXFraction, originYFraction, vx, vy, gravity, swayAmp, swayFreq, phase, baseRotation, rotationSpeed, flipSpeed, widthDp, heightDp, color, shape, delaySec) in pieces) {
+            val t = elapsedSec - delaySec
             if (t <= 0f) continue
 
             // Damped horizontal velocity + gentle air sway
             val dampedT = (1f - kotlin.math.exp(-1.6f * t)) / 1.6f
-            val x = p.originXFraction * w +
-                (p.vx * dampedT * densityScale) +
-                sin(t * p.swayFreq + p.phase) * p.swayAmp * densityScale
+            val x = originXFraction * w +
+                (vx * dampedT * densityScale) +
+                sin(t * swayFreq + phase) * swayAmp * densityScale
 
-            val y = p.originYFraction * h +
-                (p.vy * t + 0.5f * p.gravity * t * t) * densityScale
+            val y = originYFraction * h +
+                (vy * t + 0.5f * gravity * t * t) * densityScale
 
             if (y > h + 40f || x < -60f || x > w + 60f) continue
 
@@ -154,14 +154,14 @@ fun ConfettiCelebrationOverlay(
             if (alpha <= 0.02f) continue
 
             // 3D tumbling illusion by oscillating the ribbon height
-            val flipFactor = cos(t * p.flipSpeed + p.phase)
-            val pw = p.widthDp * density
-            val ph = (p.heightDp * density * kotlin.math.abs(flipFactor)).coerceAtLeast(2.5f)
-            val angle = p.baseRotation + p.rotationSpeed * t
+            val flipFactor = cos(t * flipSpeed + phase)
+            val pw = widthDp * density
+            val ph = (heightDp * density * kotlin.math.abs(flipFactor)).coerceAtLeast(2.5f)
+            val angle = baseRotation + rotationSpeed * t
 
             rotate(degrees = angle, pivot = Offset(x, y)) {
-                val drawColor = p.color.copy(alpha = alpha)
-                when (p.shape) {
+                val drawColor = color.copy(alpha = alpha)
+                when (shape) {
                     ConfettiShape.Ribbon -> {
                         drawRoundRect(
                             color = drawColor,

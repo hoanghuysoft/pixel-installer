@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,16 +38,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.domain.model.CommunityTrust
 import com.techfox.pixelinstaller.core.domain.model.CommunityTrustProDetails
 import com.techfox.pixelinstaller.core.domain.model.SignatureIntel
 import com.techfox.pixelinstaller.core.domain.model.SignatureStatus
-import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.presentation.pro.UpgradeProBottomSheet
 import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
@@ -57,6 +57,7 @@ import java.text.NumberFormat
 
 @Composable
 fun SignatureTrustPanel(
+    modifier: Modifier = Modifier,
     sha256: String,
     packageName: String,
     appLabel: String,
@@ -65,11 +66,11 @@ fun SignatureTrustPanel(
     shareUrl: String? = null,
     showSignatureBadge: Boolean = true,
     onUpgradeProClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
     billingManager: BillingManager = koinInject(),
 ) {
     val context = LocalContext.current
-    val proFlow = remember(context) { TrustDoctorServiceProvider.observeHasProOrTrialAccess(context) }
+    val proFlow =
+        remember(context) { TrustDoctorServiceProvider.observeHasProOrTrialAccess(context) }
     val hasLocalPro by proFlow.collectAsState(initial = false)
     val billingPro by billingManager.isProUser.collectAsState()
     val isBillingAvailable by billingManager.isBillingAvailable.collectAsState()
@@ -83,16 +84,17 @@ fun SignatureTrustPanel(
     }
 
     val hasValidSignature = showSignatureBadge &&
-        signatureIntel != null &&
-        signatureIntel.status != SignatureStatus.UNKNOWN
-    val hasTrustOrActions = communityTrust != null || sha256.isNotBlank() || !shareUrl.isNullOrBlank()
+            signatureIntel != null &&
+            signatureIntel.status != SignatureStatus.UNKNOWN
+    val hasTrustOrActions =
+        communityTrust != null || sha256.isNotBlank() || !shareUrl.isNullOrBlank()
     if (!hasValidSignature && !hasTrustOrActions) return
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (hasValidSignature && signatureIntel != null) {
+        if (hasValidSignature) {
             SignatureIntelBadge(signatureIntel = signatureIntel)
         }
         if (hasTrustOrActions) {
@@ -179,14 +181,14 @@ fun SignatureIntelBadge(
 
 @Composable
 private fun SignatureBannerSurface(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    modifier: Modifier = Modifier,
+    icon: ImageVector,
     title: String,
     subtitle: String,
     accentColor: Color,
     containerColor: Color,
     borderColor: Color,
     borderWidthDp: Float = 1f,
-    modifier: Modifier = Modifier,
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
@@ -225,9 +227,9 @@ private fun SignatureBannerSurface(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CommunityTrustSection(
+    modifier: Modifier = Modifier,
     communityTrust: CommunityTrust?,
     sha256: String,
     packageName: String,
@@ -235,7 +237,6 @@ fun CommunityTrustSection(
     shareUrl: String? = null,
     isProOrTrial: Boolean = false,
     onUpgradeProClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     val extendedColors = LocalExtendedColors.current
     var breakdownExpanded by rememberSaveable { mutableStateOf(false) }
@@ -281,7 +282,10 @@ fun CommunityTrustSection(
                     ) {
                         Text(
                             text = communityTrust.verdictBadge.ifBlank {
-                                stringResource(R.string.trust_community_score_badge, communityTrust.trustScore)
+                                stringResource(
+                                    R.string.trust_community_score_badge,
+                                    communityTrust.trustScore
+                                )
                             },
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
@@ -333,7 +337,10 @@ fun CommunityTrustSection(
                                 )
                                 Spacer(Modifier.width(4.dp))
                                 Text(
-                                    text = stringResource(R.string.trust_flags_warning_count, communityTrust.totalFlagsCount),
+                                    text = stringResource(
+                                        R.string.trust_flags_warning_count,
+                                        communityTrust.totalFlagsCount
+                                    ),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.error,
