@@ -15,7 +15,7 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetDefaults
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.SecureFlagPolicy
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,8 +46,14 @@ fun GlobalBottomSheet(
         containerColor = containerColor,
         scrimColor = scrimColor,
         dragHandle = dragHandle,
-        properties = ModalBottomSheetDefaults.properties(
+        // The ModalBottomSheetDefaults.properties(...) function overload is deprecated
+        // (its isFocusable param is no longer used); construct the properties directly.
+        // Defaults match ModalBottomSheetDefaults.properties: securePolicy Inherit,
+        // shouldDismissOnClickOutside true.
+        properties = ModalBottomSheetProperties(
+            securePolicy = SecureFlagPolicy.Inherit,
             shouldDismissOnBackPress = dismissOnBackPress,
+            shouldDismissOnClickOutside = true,
         ),
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         modifier = modifier.statusBarsPadding(),

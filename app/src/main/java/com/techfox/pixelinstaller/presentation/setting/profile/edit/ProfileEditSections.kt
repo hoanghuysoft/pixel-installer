@@ -143,17 +143,6 @@ internal fun ProfileFlagItem(
     subtitle: String? = null,
 ) {
     ListItem(
-        headlineContent = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (checked == null) {
-                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
-            )
-        },
         supportingContent = if (subtitle != null) {
             {
                 Text(
@@ -182,6 +171,16 @@ internal fun ProfileFlagItem(
                 },
             )
         },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-    )
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (checked == null) {
+                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+        )
+    }
 }

@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Key
@@ -15,7 +17,7 @@ import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,8 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
@@ -41,9 +41,9 @@ fun SourceTokensDialog(
     onDismiss: () -> Unit,
     onSave: (githubToken: String, gitlabToken: String, codebergToken: String) -> Unit,
 ) {
-    var githubToken by remember { mutableStateOf(initialGithubToken) }
-    var gitlabToken by remember { mutableStateOf(initialGitlabToken) }
-    var codebergToken by remember { mutableStateOf(initialCodebergToken) }
+    val githubTokenState = rememberTextFieldState(initialGithubToken)
+    val gitlabTokenState = rememberTextFieldState(initialGitlabToken)
+    val codebergTokenState = rememberTextFieldState(initialCodebergToken)
 
     var showGithubSecret by remember { mutableStateOf(false) }
     var showGitlabSecret by remember { mutableStateOf(false) }
@@ -80,13 +80,11 @@ fun SourceTokensDialog(
                 Spacer(modifier = Modifier.height(Spacing.L))
 
                 // GitHub Token
-                OutlinedTextField(
-                    value = githubToken,
-                    onValueChange = { githubToken = it },
+                OutlinedSecureTextField(
+                    state = githubTokenState,
                     label = { Text("GitHub Token (PAT)") },
                     placeholder = { Text("ghp_xxxxxxxxxxxx") },
-                    singleLine = true,
-                    visualTransformation = if (showGithubSecret) VisualTransformation.None else PasswordVisualTransformation(),
+                    textObfuscationMode = if (showGithubSecret) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
                         ExpressiveIconButton(
@@ -103,13 +101,11 @@ fun SourceTokensDialog(
                 Spacer(modifier = Modifier.height(Spacing.M))
 
                 // GitLab Token
-                OutlinedTextField(
-                    value = gitlabToken,
-                    onValueChange = { gitlabToken = it },
+                OutlinedSecureTextField(
+                    state = gitlabTokenState,
                     label = { Text("GitLab Token") },
                     placeholder = { Text("glpat-xxxxxxxxxxxx") },
-                    singleLine = true,
-                    visualTransformation = if (showGitlabSecret) VisualTransformation.None else PasswordVisualTransformation(),
+                    textObfuscationMode = if (showGitlabSecret) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
                         ExpressiveIconButton(
@@ -126,13 +122,11 @@ fun SourceTokensDialog(
                 Spacer(modifier = Modifier.height(Spacing.M))
 
                 // Codeberg Token
-                OutlinedTextField(
-                    value = codebergToken,
-                    onValueChange = { codebergToken = it },
+                OutlinedSecureTextField(
+                    state = codebergTokenState,
                     label = { Text("Codeberg / Gitea Token") },
                     placeholder = { Text("Token for Codeberg") },
-                    singleLine = true,
-                    visualTransformation = if (showCodebergSecret) VisualTransformation.None else PasswordVisualTransformation(),
+                    textObfuscationMode = if (showCodebergSecret) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     trailingIcon = {
                         ExpressiveIconButton(
@@ -150,7 +144,11 @@ fun SourceTokensDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    onSave(githubToken.trim(), gitlabToken.trim(), codebergToken.trim())
+                    onSave(
+                        githubTokenState.text.toString().trim(),
+                        gitlabTokenState.text.toString().trim(),
+                        codebergTokenState.text.toString().trim(),
+                    )
                 },
             ) {
                 Text("Save")

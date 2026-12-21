@@ -37,7 +37,6 @@ internal fun LazyListScope.SecuritySection(
                 "security lock pin biometric password fingerprint blacklist parental control",
             ) {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.setting_security_screen_title)) },
                     supportingContent = { Text(stringResource(R.string.setting_security_entry_subtitle)) },
                     leadingContent = {
                         Icon(Icons.Rounded.Security, null, tint = MaterialTheme.colorScheme.primary)
@@ -48,8 +47,10 @@ internal fun LazyListScope.SecuritySection(
                     modifier = Modifier.clickable {
                         context.startActivity(Intent(context, SecurityActivity::class.java))
                     },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                ) {
+                    Text(stringResource(R.string.setting_security_screen_title))
+                }
             }
         }
     }

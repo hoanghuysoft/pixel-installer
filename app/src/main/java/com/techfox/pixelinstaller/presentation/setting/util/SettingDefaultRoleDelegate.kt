@@ -69,13 +69,13 @@ class SettingDefaultRoleDelegate(
 
     private fun resolveIsDefaultUninstaller(): Boolean {
         val uri = "package:com.techfox.pixelinstaller.test".toUri()
+        // ACTION_UNINSTALL_PACKAGE is deprecated; it resolves to the same system
+        // uninstall handler as ACTION_DELETE, so this single probe covers both.
         val pDelete = Intent(Intent.ACTION_DELETE).apply { addCategory(Intent.CATEGORY_DEFAULT); data = uri }
-        val pUninstall = Intent(Intent.ACTION_UNINSTALL_PACKAGE).apply { addCategory(Intent.CATEGORY_DEFAULT); data = uri }
         val pm = application.packageManager
         val rDelete = runCatching { pm.resolveActivity(pDelete, PackageManager.MATCH_DEFAULT_ONLY) }.getOrNull()
-        val rUninstall = runCatching { pm.resolveActivity(pUninstall, PackageManager.MATCH_DEFAULT_ONLY) }.getOrNull()
         val pkg = application.packageName
-        return rDelete?.activityInfo?.packageName == pkg || rUninstall?.activityInfo?.packageName == pkg
+        return rDelete?.activityInfo?.packageName == pkg
     }
 
     fun updateDefaultUninstallerStatus() {

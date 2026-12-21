@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.sync.quickdrop
 
+import android.content.ClipData
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.text.format.Formatter
@@ -9,6 +10,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.core.graphics.drawable.toBitmap
@@ -65,11 +67,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -78,6 +80,7 @@ import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.sync.SyncRadarStageBackdrop
+import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 /**
@@ -97,7 +100,8 @@ fun QuickDropRadarStage(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val billingManager: BillingManager = koinInject()
     val isBillingAvailable by billingManager.isBillingAvailable.collectAsState()
 
@@ -149,8 +153,12 @@ fun QuickDropRadarStage(
                             activeDrop = activeDrop,
                             isCancelling = uiState.isCancellingDrop,
                             onCopyPin = {
-                                clipboard.setText(AnnotatedString(activeDrop.pinCode))
-                                onPinCopied()
+                                scope.launch {
+                                    clipboard.setClipEntry(
+                                        ClipEntry(ClipData.newPlainText("PIN", activeDrop.pinCode)),
+                                    )
+                                    onPinCopied()
+                                }
                             },
                             onSharePin = {
                                 val shareIntent = Intent(Intent.ACTION_SEND).apply {

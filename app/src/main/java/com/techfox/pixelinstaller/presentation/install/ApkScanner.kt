@@ -372,7 +372,7 @@ object ApkScanner {
             }
         }
 
-        val externalDirs = ContextCompat.getExternalFilesDirs(context, null)
+        val externalDirs = context.getExternalFilesDirs(null)
         for (dir in externalDirs) {
             if (dir != null) {
                 val rootPath = dir.absolutePath.substringBefore("/Android/data/")

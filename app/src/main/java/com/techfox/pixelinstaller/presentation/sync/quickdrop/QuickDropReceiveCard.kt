@@ -40,10 +40,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.util.openUriSafely
+import kotlinx.coroutines.launch
 
 @Composable
 fun QuickDropReceiveCard(
@@ -66,7 +68,8 @@ fun QuickDropReceiveCard(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -140,7 +143,10 @@ fun QuickDropReceiveCard(
                         if (uiState.pinInput.isEmpty()) {
                             IconButton(
                                 onClick = {
-                                    clipboard.getText()?.text?.let { raw ->
+                                    scope.launch {
+                                        val raw = clipboard.getClipEntry()?.clipData
+                                            ?.takeIf { it.itemCount > 0 }
+                                            ?.getItemAt(0)?.text?.toString().orEmpty()
                                         val digits = raw.filter { it.isDigit() }.take(6)
                                         if (digits.isNotEmpty()) onPinInputChanged(digits)
                                     }

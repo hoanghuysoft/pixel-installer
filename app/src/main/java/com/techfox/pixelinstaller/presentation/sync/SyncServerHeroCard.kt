@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.sync
 
+import android.content.ClipData
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -20,21 +21,23 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.setting.SyncOptions
+import kotlinx.coroutines.launch
 
 /**
  * Modern Hero Card showing Wi-Fi Server status, IP URL, QR button, and Settings trigger.
@@ -52,7 +55,8 @@ fun SyncServerHeroCard(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val isRunning = state == SyncState.RUNNING
 
     val statusDotColor by animateColorAsState(
@@ -175,12 +179,16 @@ fun SyncServerHeroCard(
                                 ExpressiveIconButton(
                                     onClick = {
                                         serverUrl?.let { url ->
-                                            clipboardManager.setText(AnnotatedString(url))
-                                            Toast.makeText(
-                                                context,
-                                                resources.getString(R.string.sync_server_url_copied),
-                                                Toast.LENGTH_SHORT
-                                            ).show()
+                                            scope.launch {
+                                                clipboard.setClipEntry(
+                                                    ClipEntry(ClipData.newPlainText("URL", url)),
+                                                )
+                                                Toast.makeText(
+                                                    context,
+                                                    resources.getString(R.string.sync_server_url_copied),
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                            }
                                         }
                                     },
                                     icon = Icons.Rounded.ContentCopy,

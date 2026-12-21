@@ -268,17 +268,20 @@ fun CloudScanHistorySheet(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         items(items, key = { it.sha256 }) { entry ->
-                            val dismissState = rememberSwipeToDismissBoxState(
-                                confirmValueChange = { value ->
-                                    if (value == SwipeToDismissBoxValue.EndToStart) {
-                                        deleteEntry(entry.sha256)
-                                    }
-                                    false
-                                },
-                            )
+                            val dismissState = rememberSwipeToDismissBoxState()
                             SwipeToDismissBox(
                                 state = dismissState,
                                 enableDismissFromStartToEnd = false,
+                                // confirmValueChange is deprecated without replacement:
+                                // the veto is reimplemented by deleting on dismiss and
+                                // snapping the row back, so the row only leaves the list
+                                // once the server confirms the delete (as before).
+                                onDismiss = { value ->
+                                    if (value == SwipeToDismissBoxValue.EndToStart) {
+                                        deleteEntry(entry.sha256)
+                                    }
+                                    scope.launch { dismissState.reset() }
+                                },
                                 backgroundContent = {
                                     Box(
                                         modifier = Modifier

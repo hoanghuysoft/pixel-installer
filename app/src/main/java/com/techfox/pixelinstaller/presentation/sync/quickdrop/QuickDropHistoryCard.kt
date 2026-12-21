@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.sync.quickdrop
 
+import android.content.ClipData
 import android.text.format.Formatter
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -25,19 +26,21 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
+import kotlinx.coroutines.launch
 
 @Composable
 fun QuickDropHistoryCard(
@@ -50,7 +53,8 @@ fun QuickDropHistoryCard(
 ) {
     if (items.isEmpty()) return
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val hasExpired = items.any { it.isExpired }
 
     Card(
@@ -196,8 +200,12 @@ fun QuickDropHistoryCard(
                         if (!item.isExpired) {
                             ExpressiveIconButton(
                                 onClick = {
-                                    clipboard.setText(AnnotatedString(item.pinCode))
-                                    onCopyPin(item.pinCode)
+                                    scope.launch {
+                                        clipboard.setClipEntry(
+                                            ClipEntry(ClipData.newPlainText("PIN", item.pinCode)),
+                                        )
+                                        onCopyPin(item.pinCode)
+                                    }
                                 },
                                 icon = Icons.Rounded.ContentCopy,
                                 contentDescription = stringResource(R.string.quick_drop_copy_pin),

@@ -3,7 +3,11 @@ package com.techfox.pixelinstaller.presentation.sync
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
+import java.net.Inet4Address
+import java.util.concurrent.Executor
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -42,45 +46,103 @@ object TvDiscovery {
 
         var isResolving = false
 
+        fun handleResolved(si: NsdServiceInfo, host: String?) {
+            if (host != null) {
+                val token = runCatching {
+                    si.attributes?.get("token")?.let { String(it, Charsets.UTF_8) }
+                }.getOrNull().orEmpty()
+
+                val ipCode = runCatching {
+                    si.attributes?.get("ipcode")?.let { String(it, Charsets.UTF_8) }
+                }.getOrNull().orEmpty()
+
+                val tv = DiscoveredTv(
+                    name = si.serviceName
+                        .removePrefix("UIns-")
+                        .replace("_", " "),
+                    host = host,
+                    port = si.port,
+                    token = token,
+                    ipCode = ipCode,
+                )
+                found[si.serviceName] = tv
+                trySend(found.values.toList())
+            }
+        }
+
+        // API 34+: resolveService / NsdServiceInfo.host are deprecated in favor of
+        // registerServiceInfoCallback + hostAddresses; kept as the below-34 fallback.
+        @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+        fun resolveServiceModern(serviceInfo: NsdServiceInfo, onDone: () -> Unit) {
+            val callback = object : NsdManager.ServiceInfoCallback {
+                private var finished = false
+
+                private fun finish() {
+                    if (finished) return
+                    finished = true
+                    runCatching { nsdManager.unregisterServiceInfoCallback(this) }
+                    onDone()
+                }
+
+                override fun onServiceUpdated(si: NsdServiceInfo) {
+                    // Prefer IPv4: DiscoveredTv.host is later used as "host:port",
+                    // which cannot represent a bare IPv6 literal.
+                    val host = si.hostAddresses
+                        .firstOrNull { it is Inet4Address }
+                        ?: si.hostAddresses.firstOrNull()
+                    handleResolved(si, host?.hostAddress)
+                    finish()
+                }
+
+                override fun onServiceLost() {
+                    Log.w(TAG, "NSD resolve lost for ${serviceInfo.serviceName}")
+                    finish()
+                }
+
+                override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {
+                    Log.w(TAG, "NSD resolve failed for ${serviceInfo.serviceName}: $errorCode")
+                    finish()
+                }
+
+                override fun onServiceInfoCallbackUnregistered() = Unit
+            }
+            nsdManager.registerServiceInfoCallback(
+                serviceInfo,
+                Executor { it.run() },
+                callback,
+            )
+        }
+
+        @Suppress("DEPRECATION") // resolveService / NsdServiceInfo.host: below-API-34 fallback.
+        fun resolveServiceLegacy(serviceInfo: NsdServiceInfo, onDone: () -> Unit) {
+            nsdManager.resolveService(serviceInfo, object : NsdManager.ResolveListener {
+                override fun onResolveFailed(si: NsdServiceInfo, errorCode: Int) {
+                    Log.w(TAG, "NSD resolve failed for ${si.serviceName}: $errorCode")
+                    onDone()
+                }
+
+                override fun onServiceResolved(si: NsdServiceInfo) {
+                    handleResolved(si, si.host?.hostAddress)
+                    onDone()
+                }
+            })
+        }
+
         fun processNextResolve() {
             if (isResolving) return
             val next = resolveQueue.tryReceive().getOrNull() ?: return
             isResolving = true
 
-            nsdManager.resolveService(next, object : NsdManager.ResolveListener {
-                override fun onResolveFailed(si: NsdServiceInfo, errorCode: Int) {
-                    Log.w(TAG, "NSD resolve failed for ${si.serviceName}: $errorCode")
-                    isResolving = false
-                    processNextResolve()
-                }
+            fun onResolveDone() {
+                isResolving = false
+                processNextResolve()
+            }
 
-                override fun onServiceResolved(si: NsdServiceInfo) {
-                    val host = si.host?.hostAddress
-                    if (host != null) {
-                        val token = runCatching {
-                            si.attributes?.get("token")?.let { String(it, Charsets.UTF_8) }
-                        }.getOrNull().orEmpty()
-
-                        val ipCode = runCatching {
-                            si.attributes?.get("ipcode")?.let { String(it, Charsets.UTF_8) }
-                        }.getOrNull().orEmpty()
-
-                        val tv = DiscoveredTv(
-                            name = si.serviceName
-                                .removePrefix("UIns-")
-                                .replace("_", " "),
-                            host = host,
-                            port = si.port,
-                            token = token,
-                            ipCode = ipCode,
-                        )
-                        found[si.serviceName] = tv
-                        trySend(found.values.toList())
-                    }
-                    isResolving = false
-                    processNextResolve()
-                }
-            })
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                resolveServiceModern(next, ::onResolveDone)
+            } else {
+                resolveServiceLegacy(next, ::onResolveDone)
+            }
         }
 
         val discoveryListener = object : NsdManager.DiscoveryListener {

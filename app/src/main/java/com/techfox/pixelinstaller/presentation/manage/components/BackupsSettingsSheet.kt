@@ -228,7 +228,6 @@ fun BackupsSettingsSheet(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.backup_include_obb_title)) },
                     supportingContent = { Text(stringResource(R.string.backup_include_obb_desc)) },
                     trailingContent = {
                         Switch(
@@ -236,8 +235,10 @@ fun BackupsSettingsSheet(
                             onCheckedChange = onSetIncludeObb,
                         )
                     },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                ) {
+                    Text(stringResource(R.string.backup_include_obb_title))
+                }
 
                 Text(
                     text = stringResource(R.string.backup_retention_label),

@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.Environment
 import android.os.storage.StorageManager
 import android.provider.MediaStore
-import androidx.core.content.ContextCompat
 import com.techfox.pixelinstaller.core.domain.ApkFile
 import com.techfox.pixelinstaller.core.install.BUNDLE_EXTS
 import java.io.File
@@ -61,9 +60,9 @@ object DownloadsApkScanner {
             }
         }
 
-        // Approach B: ContextCompat.getExternalFilesDirs / ContextCompat.getExternalCacheDirs (Android 4.4+)
+        // Approach B: Context.getExternalFilesDirs / Context.getExternalCacheDirs (Android 4.4+)
         runCatching {
-            val appDirs = ContextCompat.getExternalFilesDirs(context, null)
+            val appDirs = context.getExternalFilesDirs(null)
             appDirs.filterNotNull().forEach { file ->
                 // Example: /storage/ABCD-1234/Android/data/... -> root is /storage/ABCD-1234
                 val path = file.absolutePath

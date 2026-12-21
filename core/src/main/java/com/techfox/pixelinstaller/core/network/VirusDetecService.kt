@@ -18,7 +18,7 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsChannel
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
-import io.ktor.utils.io.readUTF8Line
+import io.ktor.utils.io.readLine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -216,7 +216,9 @@ open class VirusDetecService(
 
         val channel = response.bodyAsChannel()
         while (!channel.isClosedForRead) {
-            val line = channel.readUTF8Line() ?: break
+            // readLine() is safe here: the KTOR-9679 multi-byte split corruption
+            // was fixed in Ktor 3.5.2 and this project uses 3.6.2.
+            val line = channel.readLine() ?: break
             val update = parseSseLine(line)
             if (update != null) {
                 emit(update)

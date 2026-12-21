@@ -34,12 +34,6 @@ internal fun LazyListScope.BackupSection(
             icon = Icons.Rounded.CloudSync,
         ) {
             ListItem(
-                headlineContent = {
-                    Text(
-                        text = stringResource(R.string.cloud_vault_setting_title),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                },
                 supportingContent = {
                     Text(
                         text = stringResource(R.string.cloud_vault_setting_subtitle),
@@ -63,16 +57,15 @@ internal fun LazyListScope.BackupSection(
                     )
                 },
                 modifier = Modifier.clickable(onClick = onCloudSyncClick),
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            ) {
+                Text(
+                    text = stringResource(R.string.cloud_vault_setting_title),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
 
             ListItem(
-                headlineContent = {
-                    Text(
-                        text = stringResource(R.string.setting_backup_export_title),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                },
                 supportingContent = {
                     Text(
                         text = stringResource(R.string.setting_backup_export_subtitle),
@@ -96,16 +89,15 @@ internal fun LazyListScope.BackupSection(
                     )
                 },
                 modifier = Modifier.clickable(onClick = onExportClick),
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            ) {
+                Text(
+                    text = stringResource(R.string.setting_backup_export_title),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
 
             ListItem(
-                headlineContent = {
-                    Text(
-                        text = stringResource(R.string.setting_backup_restore_title),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                },
                 supportingContent = {
                     Text(
                         text = stringResource(R.string.setting_backup_restore_subtitle),
@@ -129,8 +121,13 @@ internal fun LazyListScope.BackupSection(
                     )
                 },
                 modifier = Modifier.clickable(onClick = onRestoreClick),
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            ) {
+                Text(
+                    text = stringResource(R.string.setting_backup_restore_title),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
         }
     }
 }

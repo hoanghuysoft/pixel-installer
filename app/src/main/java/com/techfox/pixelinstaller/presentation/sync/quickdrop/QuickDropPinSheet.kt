@@ -19,10 +19,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
@@ -42,11 +46,16 @@ fun QuickDropPinSheet(
     onClearResolved: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val clipboard = LocalClipboardManager.current
-    val clipboardPin = remember {
-        val text = clipboard.getText()?.text?.trim().orEmpty()
+    val clipboard = LocalClipboard.current
+    // Clipboard reads are suspending now, so the PIN chip is detected once,
+    // asynchronously, instead of synchronously during composition.
+    var clipboardPin by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(clipboard) {
+        val text = clipboard.getClipEntry()?.clipData
+            ?.takeIf { it.itemCount > 0 }
+            ?.getItemAt(0)?.text?.toString()?.trim().orEmpty()
         val digits = text.filter { it.isDigit() }
-        if (digits.length == 6 && text.length <= 10) digits else null
+        clipboardPin = if (digits.length == 6 && text.length <= 10) digits else null
     }
 
     GlobalBottomSheet(
@@ -61,7 +70,9 @@ fun QuickDropPinSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (clipboardPin != null && uiState.pinInput != clipboardPin && uiState.resolvedDrop == null) {
+            // Local copy: smart cast does not work on the delegated clipboardPin property.
+            val pin = clipboardPin
+            if (pin != null && uiState.pinInput != pin && uiState.resolvedDrop == null) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center,
@@ -69,7 +80,7 @@ fun QuickDropPinSheet(
                 ) {
                     FilledTonalButton(
                         onClick = {
-                            onPinInputChanged(clipboardPin)
+                            onPinInputChanged(pin)
                             onResolvePin()
                         },
                         shape = CircleShape,
@@ -83,7 +94,7 @@ fun QuickDropPinSheet(
                         Text(
                             text = stringResource(
                                 R.string.quick_drop_paste_clipboard_pin,
-                                formatPinDisplay(clipboardPin),
+                                formatPinDisplay(pin),
                             ),
                         )
                     }

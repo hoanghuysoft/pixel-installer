@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -37,7 +39,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -51,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -61,8 +64,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.techfox.pixelinstaller.R
@@ -316,16 +317,18 @@ fun CloudSyncScreen(
                             )
                         }
                         if (state.useCustomPassphrase) {
-                            OutlinedTextField(
-                                value = state.passphrase,
-                                onValueChange = cloudViewModel::setPassphrase,
+                            val passphraseState = rememberTextFieldState(state.passphrase)
+                            LaunchedEffect(passphraseState) {
+                                snapshotFlow { passphraseState.text.toString() }.collect { cloudViewModel.setPassphrase(it) }
+                            }
+                            OutlinedSecureTextField(
+                                state = passphraseState,
                                 label = { Text(stringResource(R.string.cloud_vault_passphrase_label)) },
                                 supportingText = {
                                     Text(state.passphraseError ?: stringResource(R.string.cloud_vault_passphrase_hint))
                                 },
                                 isError = state.passphraseError != null,
-                                singleLine = true,
-                                visualTransformation = if (showPassphrase) VisualTransformation.None else PasswordVisualTransformation(),
+                                textObfuscationMode = if (showPassphrase) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                                 leadingIcon = { Icon(Icons.Rounded.Lock, contentDescription = null) },
                                 trailingIcon = {

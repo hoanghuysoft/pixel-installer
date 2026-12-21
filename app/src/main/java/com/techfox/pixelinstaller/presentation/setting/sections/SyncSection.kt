@@ -37,12 +37,6 @@ internal fun LazyListScope.SyncSection(
             icon = Icons.Rounded.WifiTethering,
         ) {
             ListItem(
-                headlineContent = {
-                    Text(
-                        stringResource(R.string.setting_sync_control_panel),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                },
                 supportingContent = {
                     Text(
                         stringResource(R.string.sync_hero_subtitle),
@@ -68,16 +62,15 @@ internal fun LazyListScope.SyncSection(
                 modifier = Modifier.clickable {
                     context.startActivity(Intent(context, SyncActivity::class.java))
                 },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            ) {
+                Text(
+                    stringResource(R.string.setting_sync_control_panel),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
 
             ListItem(
-                headlineContent = {
-                    Text(
-                        stringResource(R.string.sync_server_settings),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                },
                 supportingContent = {
                     Text(
                         text = "${stringResource(R.string.sync_port)}: ${syncOptions.serverPort} • " +
@@ -103,8 +96,13 @@ internal fun LazyListScope.SyncSection(
                     )
                 },
                 modifier = Modifier.clickable(onClick = onOpenSyncOptions),
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            ) {
+                Text(
+                    stringResource(R.string.sync_server_settings),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
         }
     }
 }

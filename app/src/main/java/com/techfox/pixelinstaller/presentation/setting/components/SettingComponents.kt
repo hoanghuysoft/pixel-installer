@@ -70,7 +70,6 @@ internal fun OptionSwitch(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     ListItem(
-        headlineContent = { Text(title, style = MaterialTheme.typography.bodyMedium) },
         supportingContent = {
             Text(
                 text = subtitle,
@@ -80,8 +79,10 @@ internal fun OptionSwitch(
         },
         trailingContent = { Switch(checked = checked, onCheckedChange = onCheckedChange) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clickable { onCheckedChange(!checked) },
-    )
+        modifier = Modifier.clickable { onCheckedChange(!checked) }
+    ) {
+        Text(title, style = MaterialTheme.typography.bodyMedium)
+    }
 }
 
 @Composable
@@ -93,13 +94,6 @@ internal fun SwitchPreference(
     enabled: Boolean = true,
 ) {
     ListItem(
-        headlineContent = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (enabled) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-            )
-        },
         supportingContent = subtitle?.let {
             {
                 Text(
@@ -118,7 +112,13 @@ internal fun SwitchPreference(
         },
         modifier = Modifier.clickable(enabled = enabled) { onCheckedChange(!checked) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-    )
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (enabled) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+        )
+    }
 }
 
 @Composable
@@ -140,7 +140,6 @@ internal fun InstallSourceItem(
         if (enabled) {
             var showDialog by remember { mutableStateOf(false) }
             ListItem(
-                headlineContent = { Text(stringResource(R.string.setting_shizuku_installer_label), style = MaterialTheme.typography.bodyMedium) },
                 supportingContent = {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(installerPackageName, style = MaterialTheme.typography.bodySmall)
@@ -155,8 +154,10 @@ internal fun InstallSourceItem(
                 },
                 leadingContent = { Spacer(Modifier.width(32.dp)) },
                 modifier = Modifier.clickable { showDialog = true },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            ) {
+                Text(stringResource(R.string.setting_shizuku_installer_label), style = MaterialTheme.typography.bodyMedium)
+            }
 
             if (showDialog) {
                 PackageNamePickerDialog(

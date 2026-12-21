@@ -30,9 +30,6 @@ internal fun LazyListScope.ProfilesSection(
             icon = Icons.Rounded.Badge
         ) {
             ListItem(
-                headlineContent = {
-                    Text(stringResource(R.string.setting_profiles_title), style = MaterialTheme.typography.bodyLarge)
-                },
                 supportingContent = {
                     Text(
                         text = stringResource(R.string.setting_profiles_subtitle),
@@ -56,8 +53,10 @@ internal fun LazyListScope.ProfilesSection(
                     )
                 },
                 modifier = Modifier.clickable(onClick = onProfilesClick),
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            ) {
+                Text(stringResource(R.string.setting_profiles_title), style = MaterialTheme.typography.bodyLarge)
+            }
         }
     }
 }

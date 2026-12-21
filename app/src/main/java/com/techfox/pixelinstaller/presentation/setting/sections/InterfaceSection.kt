@@ -33,22 +33,20 @@ internal fun LazyListScope.InterfaceSection(
         SettingsSection(title = stringResource(R.string.setting_section_interface), icon = Icons.Rounded.Palette) {
             SearchableItem(q, stringResource(R.string.theme_screen_title), "interface theme") {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.theme_screen_title)) },
                     leadingContent = { Icon(Icons.Rounded.Palette, null, tint = MaterialTheme.colorScheme.primary) },
                     modifier = Modifier.clickable {
                         context.startActivity(android.content.Intent(context, com.techfox.pixelinstaller.presentation.setting.theme.ThemeActivity::class.java))
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                )
+                ) {
+                    Text(stringResource(R.string.theme_screen_title))
+                }
             }
             if (q.isBlank()) {
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp), thickness = 0.5.dp)
             }
             SearchableItem(q, stringResource(R.string.setting_language_title), stringResource(R.string.setting_language_subtitle)) {
                 ListItem(
-                    headlineContent = {
-                        Text(stringResource(R.string.setting_language_title), style = MaterialTheme.typography.bodyLarge)
-                    },
                     supportingContent = {
                         Text(
                             text = stringResource(R.string.setting_language_subtitle),
@@ -65,8 +63,10 @@ internal fun LazyListScope.InterfaceSection(
                         )
                     },
                     modifier = Modifier.clickable(onClick = onLanguageClick),
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                ) {
+                    Text(stringResource(R.string.setting_language_title), style = MaterialTheme.typography.bodyLarge)
+                }
             }
         }
     }

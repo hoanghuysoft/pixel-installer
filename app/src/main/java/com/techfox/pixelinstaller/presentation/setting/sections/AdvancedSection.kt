@@ -48,12 +48,6 @@ internal fun LazyListScope.AdvancedSection(
                 "appshield virusdetec virustotal scan malware security bao mat ma doc nguy hiem api key fallback",
             ) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.setting_advanced_security_title),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    },
                     supportingContent = {
                         Text(
                             text = if (securityScanDisabled) {
@@ -90,8 +84,13 @@ internal fun LazyListScope.AdvancedSection(
                     modifier = Modifier.clickable {
                         context.startActivity(Intent(context, VirusTotalSettingActivity::class.java))
                     },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                ) {
+                    Text(
+                        text = stringResource(R.string.setting_advanced_security_title),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
             }
         }
     }

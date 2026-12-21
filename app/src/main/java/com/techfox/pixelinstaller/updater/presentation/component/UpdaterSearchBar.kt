@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 
+// Keep the deprecated SearchBar: the state-based InputField expands on focus in touch mode, but this bar is an inline filter field that must never expand (results live in the caller).
+@Suppress("DEPRECATION")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UpdaterSearchBar(

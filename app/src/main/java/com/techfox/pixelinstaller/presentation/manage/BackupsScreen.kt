@@ -321,9 +321,6 @@ private fun BackupRow(
 ) {
     val context = LocalContext.current
     ListItem(
-        headlineContent = {
-            Text(backup.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        },
         supportingContent = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
@@ -381,8 +378,10 @@ private fun BackupRow(
                 )
             }
         },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-    )
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+    ) {
+        Text(backup.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
 }
 
 /** Route the backup file back through our own install pipeline (MainActivity intent filter). */

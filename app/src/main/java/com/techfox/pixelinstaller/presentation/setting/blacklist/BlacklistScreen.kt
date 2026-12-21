@@ -127,7 +127,6 @@ private fun BlockedRow(pkg: String, onRemove: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         ListItem(
-            headlineContent = { Text(label ?: pkg) },
             supportingContent = if (label != null) {
                 { Text(pkg, style = MaterialTheme.typography.bodySmall) }
             } else null,
@@ -145,7 +144,9 @@ private fun BlockedRow(pkg: String, onRemove: () -> Unit) {
                     Text(stringResource(R.string.setting_blacklist_remove))
                 }
             },
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        )
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+        ) {
+            Text(label ?: pkg)
+        }
     }
 }

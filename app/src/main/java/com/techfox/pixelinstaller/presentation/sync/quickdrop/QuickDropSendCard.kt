@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.sync.quickdrop
 
+import android.content.ClipData
 import android.text.format.Formatter
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
@@ -38,12 +39,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -53,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.network.drop.DropQuota
 import com.techfox.pixelinstaller.R
+import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 @Composable
@@ -65,7 +68,8 @@ fun QuickDropSendCard(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val billingManager: BillingManager = koinInject()
     val isBillingAvailable by billingManager.isBillingAvailable.collectAsState()
 
@@ -188,8 +192,12 @@ fun QuickDropSendCard(
                         isCancelling = uiState.isCancellingDrop,
                         formattedSize = Formatter.formatFileSize(context, activeDrop.fileSize),
                         onCopyPin = {
-                            clipboard.setText(AnnotatedString(activeDrop.pinCode))
-                            onPinCopied()
+                            scope.launch {
+                                clipboard.setClipEntry(
+                                    ClipEntry(ClipData.newPlainText("PIN", activeDrop.pinCode)),
+                                )
+                                onPinCopied()
+                            }
                         },
                         onCancelDrop = onCancelDrop,
                         onSendAnother = onPickPackage,

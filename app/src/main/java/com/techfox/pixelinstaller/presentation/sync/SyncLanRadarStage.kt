@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.sync
 
+import android.content.ClipData
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
@@ -42,16 +43,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -60,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.util.TransferFormatter
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.composable.QrCode
+import kotlinx.coroutines.launch
 
 /**
  * Spatial Radar Stage for Local Wi-Fi (LAN) transfer.
@@ -81,7 +84,8 @@ fun SyncLanRadarStage(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val isRunning = uiState.state == SyncState.RUNNING
     val isStarting = uiState.state == SyncState.STARTING
     val activeTransfer = uiState.activeTransfers.values.firstOrNull()
@@ -245,12 +249,16 @@ fun SyncLanRadarStage(
                                     if (url.isNotBlank()) {
                                         Surface(
                                             onClick = {
-                                                clipboard.setText(AnnotatedString(url))
-                                                Toast.makeText(
-                                                    context,
-                                                    resources.getString(R.string.sync_server_url_copied),
-                                                    Toast.LENGTH_SHORT,
-                                                ).show()
+                                                scope.launch {
+                                                    clipboard.setClipEntry(
+                                                        ClipEntry(ClipData.newPlainText("URL", url)),
+                                                    )
+                                                    Toast.makeText(
+                                                        context,
+                                                        resources.getString(R.string.sync_server_url_copied),
+                                                        Toast.LENGTH_SHORT,
+                                                    ).show()
+                                                }
                                             },
                                             shape = RoundedCornerShape(12.dp),
                                             color = MaterialTheme.colorScheme.surfaceContainer,

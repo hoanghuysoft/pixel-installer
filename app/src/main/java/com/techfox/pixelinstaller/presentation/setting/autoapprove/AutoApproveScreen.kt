@@ -326,14 +326,6 @@ private fun AppApprovalRow(
             .clickable(onClick = onToggle),
     ) {
         ListItem(
-            headlineContent = {
-                Text(
-                    text = app.appName,
-                    maxLines = 1,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (isApproved) FontWeight.Medium else FontWeight.Normal,
-                )
-            },
             supportingContent = {
                 Text(
                     text = app.packageName,
@@ -359,8 +351,15 @@ private fun AppApprovalRow(
                     onCheckedChange = { onToggle() },
                 )
             },
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        )
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+        ) {
+            Text(
+                text = app.appName,
+                maxLines = 1,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = if (isApproved) FontWeight.Medium else FontWeight.Normal,
+            )
+        }
     }
 }
 

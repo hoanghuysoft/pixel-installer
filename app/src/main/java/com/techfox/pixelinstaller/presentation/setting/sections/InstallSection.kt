@@ -66,7 +66,6 @@ internal fun LazyListScope.InstallSection(
                 "dialog notification bottom sheet position card download tab appearance",
             ) {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.install_ui_screen_title)) },
                     supportingContent = { Text(stringResource(R.string.install_ui_entry_subtitle)) },
                     leadingContent = {
                         Icon(Icons.Rounded.Wallpaper, null, tint = MaterialTheme.colorScheme.primary)
@@ -79,8 +78,10 @@ internal fun LazyListScope.InstallSection(
                             )
                         )
                     },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                ) {
+                    Text(stringResource(R.string.install_ui_screen_title))
+                }
             }
             SearchableItem(q, stringResource(R.string.setting_default_installer_title), stringResource(R.string.setting_default_installer_subtitle)) {
                 SwitchPreference(

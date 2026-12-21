@@ -1,6 +1,8 @@
 package com.techfox.pixelinstaller.presentation.sync
 
+import android.net.InetAddresses
 import android.net.Uri
+import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -72,6 +74,18 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
+// InetAddresses.isNumericAddress is API 29+; Patterns.IP_ADDRESS (IPv4-only) is
+// the fallback below that. host never contains ':' here (it is split off as the
+// port above), so the IPv6 support of isNumericAddress adds no new matches.
+private fun isNumericAddress(host: String): Boolean {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        InetAddresses.isNumericAddress(host)
+    } else {
+        @Suppress("DEPRECATION")
+        android.util.Patterns.IP_ADDRESS.matcher(host).matches()
+    }
+}
+
 @Composable
 internal fun SendToTvScreen(
     initialPackageUri: Uri? = null,
@@ -120,7 +134,7 @@ internal fun SendToTvScreen(
             port = 8787
         }
 
-        val isValidHost = android.util.Patterns.IP_ADDRESS.matcher(host).matches() ||
+        val isValidHost = isNumericAddress(host) ||
             host == "localhost" ||
             host.endsWith(".local")
 

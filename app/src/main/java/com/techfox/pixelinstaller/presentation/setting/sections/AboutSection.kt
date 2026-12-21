@@ -37,50 +37,54 @@ internal fun LazyListScope.AboutSection(
     if (matchesQuery(q, aboutLabels)) item {
         SettingsSection(title = stringResource(R.string.setting_section_about), icon = Icons.Rounded.Info) {
             ListItem(
-                headlineContent = { Text(stringResource(R.string.help_title)) },
                 leadingContent = { Icon(Icons.AutoMirrored.Rounded.HelpOutline, null, tint = MaterialTheme.colorScheme.primary) },
                 modifier = Modifier.clickable {
                     context.startActivity(Intent(context, HelpActivity::class.java))
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            )
+            ) {
+                Text(stringResource(R.string.help_title))
+            }
             ListItem(
-                headlineContent = { Text(stringResource(R.string.help_replay_tutorial)) },
                 supportingContent = { Text(stringResource(R.string.help_replay_tutorial_sub)) },
                 leadingContent = { Icon(Icons.Rounded.Replay, null, tint = MaterialTheme.colorScheme.primary) },
                 modifier = Modifier.clickable { onReplayTutorial() },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            )
+            ) {
+                Text(stringResource(R.string.help_replay_tutorial))
+            }
             ListItem(
-                headlineContent = { Text(stringResource(R.string.setting_section_about)) },
                 supportingContent = { Text("v$appVersion") },
                 leadingContent = { Icon(Icons.Rounded.Info, null, tint = MaterialTheme.colorScheme.primary) },
                 modifier = Modifier.clickable {
                     context.startActivity(Intent(context, AboutActivity::class.java))
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            )
+            ) {
+                Text(stringResource(R.string.setting_section_about))
+            }
             ListItem(
-                headlineContent = { Text(stringResource(R.string.setting_more_apps_title)) },
                 supportingContent = { Text(stringResource(R.string.setting_more_apps_subtitle)) },
                 leadingContent = { Icon(Icons.Rounded.Apps, null, tint = MaterialTheme.colorScheme.primary) },
                 modifier = Modifier.clickable {
                     context.startActivity(Intent(context, AboutActivity::class.java))
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            )
+            ) {
+                Text(stringResource(R.string.setting_more_apps_title))
+            }
             ListItem(
-                headlineContent = { Text(stringResource(R.string.setting_diagnostics_title)) },
                 leadingContent = { Icon(Icons.Rounded.BugReport, null, tint = MaterialTheme.colorScheme.primary) },
                 modifier = Modifier.clickable {
                     context.startActivity(Intent(context, DiagnosticsActivity::class.java))
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            )
+            ) {
+                Text(stringResource(R.string.setting_diagnostics_title))
+            }
             val isAaInstalled = AndroidAutoCompat.isAndroidAutoInstalled(context)
             if (isAaInstalled) {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.aa_open_settings)) },
                     supportingContent = { Text(stringResource(R.string.aa_open_settings_sub)) },
                     leadingContent = { Icon(Icons.Rounded.DirectionsCar, null, tint = MaterialTheme.colorScheme.primary) },
                     modifier = Modifier.clickable {
@@ -90,7 +94,9 @@ internal fun LazyListScope.AboutSection(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                )
+                ) {
+                    Text(stringResource(R.string.aa_open_settings))
+                }
             }
         }
     }

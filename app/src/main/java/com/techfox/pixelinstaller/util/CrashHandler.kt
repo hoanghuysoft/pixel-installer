@@ -84,7 +84,7 @@ class CrashHandler private constructor(
     override fun uncaughtException(thread: Thread, throwable: Throwable) {
         try {
             Timber.tag(TAG).e("=== UNCAUGHT EXCEPTION ===")
-            Timber.tag(TAG).e("Thread: ${thread.name} (id=${thread.id})")
+            Timber.tag(TAG).e("Thread: ${thread.name} (id=${threadId(thread)})")
             Timber.tag(TAG).e("Exception: ${throwable.javaClass.simpleName}: ${throwable.message}")
             Timber.tag(TAG).e(getStackTraceString(throwable))
             saveCrashToFile(thread, throwable)
@@ -111,7 +111,7 @@ class CrashHandler private constructor(
                 appendLine()
                 appendLine("Device Info:")
                 appendLine(deviceInfo)
-                appendLine("Thread: ${thread.name} (id=${thread.id})")
+                appendLine("Thread: ${thread.name} (id=${threadId(thread)})")
                 appendLine("Exception: ${throwable.javaClass.name}")
                 appendLine("Message: ${throwable.message}")
                 appendLine()
@@ -124,6 +124,11 @@ class CrashHandler private constructor(
             Timber.tag(TAG).e(e, "Failed to save crash to file")
         }
     }
+
+    // Thread.threadId() (Java 19) is not part of the Android SDK — it is absent
+    // from the compileSdk 37 stubs — so getId() remains the only way to read it.
+    @Suppress("DEPRECATION")
+    private fun threadId(thread: Thread): Long = thread.id
 
     private fun getStackTraceString(throwable: Throwable): String {
         val sw = StringWriter()
