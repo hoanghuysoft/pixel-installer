@@ -14,7 +14,6 @@ import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material.icons.rounded.Stop
@@ -56,7 +55,6 @@ internal fun ManageHeader(
     onDisableSelected: () -> Unit,
     onRequestBatchClearData: () -> Unit,
     onToggleSearch: () -> Unit,
-    onRefresh: () -> Unit,
     onOpenBackups: () -> Unit,
     onOpenLogs: () -> Unit,
     onOpenExport: () -> Unit,
@@ -177,13 +175,6 @@ internal fun ManageHeader(
                         if (searchActive) R.string.uninstall_search_close_cd
                         else R.string.uninstall_search_open_cd,
                     ),
-                    containerColor = Color.Transparent,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                ExpressiveIconButton(
-                    onClick = onRefresh,
-                    icon = Icons.Rounded.Refresh,
-                    contentDescription = "Refresh",
                     containerColor = Color.Transparent,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

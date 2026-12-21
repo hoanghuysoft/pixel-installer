@@ -14,7 +14,6 @@ import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Badge
@@ -55,7 +54,6 @@ fun UpdatesTopAppBar(
     onBackClick: (() -> Unit)?,
     onUpdateAll: () -> Unit,
     onSortOptionChanged: (AppSortOption) -> Unit,
-    onCheckAllUpdates: () -> Unit,
     onTokensClick: () -> Unit = {},
     onImportClick: () -> Unit,
     onExportClick: () -> Unit,
@@ -175,23 +173,6 @@ fun UpdatesTopAppBar(
                             showSortMenu = false
                             onSortOptionChanged(AppSortOption.LAST_CHECKED)
                         },
-                    )
-                }
-            }
-
-            IconButton(
-                onClick = onCheckAllUpdates,
-                enabled = !uiState.isChecking,
-            ) {
-                if (uiState.isChecking) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = stringResource(R.string.updates_check_all),
                     )
                 }
             }

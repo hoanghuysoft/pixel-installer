@@ -387,7 +387,6 @@ internal fun UninstallUi(
                             searchActive = true
                         }
                     },
-                    onRefresh = onRefresh,
                     onOpenBackups = onOpenBackups,
                     onOpenLogs = onOpenLogs,
                     onOpenExport = { showExportSheet = true },

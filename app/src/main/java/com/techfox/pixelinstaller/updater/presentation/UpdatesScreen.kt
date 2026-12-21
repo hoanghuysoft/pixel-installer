@@ -182,7 +182,6 @@ fun UpdatesScreen(
                     onBackClick = onBackClick,
                     onUpdateAll = { viewModel.updateAll(context) },
                     onSortOptionChanged = viewModel::onSortOptionChanged,
-                    onCheckAllUpdates = { viewModel.checkAllUpdates() },
                     onTokensClick = { viewModel.showSourceTokensDialog(true) },
                     onImportClick = { importLauncher.launch("*/*") },
                     onExportClick = {
