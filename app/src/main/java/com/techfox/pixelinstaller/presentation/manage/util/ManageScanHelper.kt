@@ -49,16 +49,19 @@ object ManageScanHelper {
                 return@withContext
             }
 
-            val digest = MessageDigest.getInstance("SHA-256")
+            val shaDigest = MessageDigest.getInstance("SHA-256")
+            val md5Digest = MessageDigest.getInstance("MD5")
             val buffer = ByteArray(8192)
             baseApkFile.inputStream().use { input ->
                 var bytes = input.read(buffer)
                 while (bytes >= 0) {
-                    digest.update(buffer, 0, bytes)
+                    shaDigest.update(buffer, 0, bytes)
+                    md5Digest.update(buffer, 0, bytes)
                     bytes = input.read(buffer)
                 }
             }
-            val sha256 = digest.digest().joinToString("") { "%02x".format(it) }
+            val sha256 = shaDigest.digest().joinToString("") { "%02x".format(it) }
+            val md5 = md5Digest.digest().joinToString("") { "%02x".format(it) }
             onUpdateSha256(sha256)
 
             val pkgInfo = runCatching {
@@ -75,6 +78,7 @@ object ManageScanHelper {
 
             val metadata = ScanApkMetadata(
                 sha256 = sha256,
+                md5 = md5,
                 packageName = app.packageName,
                 appName = app.appName,
                 versionName = app.versionName,
