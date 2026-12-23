@@ -46,6 +46,7 @@ import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorContributeCard
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
+import com.techfox.pixelinstaller.presentation.install.components.MinSdkIncompatibleBanner
 import com.techfox.pixelinstaller.presentation.install.components.ApkCertificateDetailCard
 import com.techfox.pixelinstaller.presentation.install.components.AbisCard
 import com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection
@@ -334,6 +335,13 @@ internal fun ApkInfoContent(
             AbiIncompatibleBanner(
                 apkAbis = apkInfo.supportedAbis,
                 onClick = { showAbiWarningDialog = true },
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp),
+            )
+        }
+
+        if (apkInfo.isMinSdkIncompatible) {
+            MinSdkIncompatibleBanner(
+                minSdkVersion = apkInfo.minSdkVersion,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp),
             )
         }

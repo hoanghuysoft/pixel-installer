@@ -7,6 +7,8 @@ import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.techfox.pixelinstaller.core.domain.PackageMetadata
+import com.techfox.pixelinstaller.core.install.ApkManifestFallbackParser
+import com.techfox.pixelinstaller.core.install.BundleArchiveFallbackReader
 import com.techfox.pixelinstaller.core.install.ZipPackageInspector
 import com.techfox.pixelinstaller.core.install.ZipPackageType
 import kotlinx.coroutines.Dispatchers
@@ -54,7 +56,7 @@ class ApkMetadataReader(private val context: Context) {
         }.getOrNull()
 
         if (baseApkUri != null) {
-            return readSingleApkMetadata(baseApkUri, isBundle = true)
+            return readSingleApkMetadata(baseApkUri, isBundle = true, sourceBundleUri = uri)
         }
 
         // Fallback for generic ZIPs containing any standalone .apk
@@ -78,7 +80,7 @@ class ApkMetadataReader(private val context: Context) {
                 }
             }
             if (!tempFile.exists() || tempFile.length() == 0L) return null
-            return readSingleApkMetadata(Uri.fromFile(tempFile), isBundle = true)
+            return readSingleApkMetadata(Uri.fromFile(tempFile), isBundle = true, sourceBundleUri = uri)
         } catch (_: Exception) {
             return null
         } finally {
@@ -86,7 +88,11 @@ class ApkMetadataReader(private val context: Context) {
         }
     }
 
-    private fun readSingleApkMetadata(uri: Uri, isBundle: Boolean = false): PackageMetadata? {
+    private fun readSingleApkMetadata(
+        uri: Uri,
+        isBundle: Boolean = false,
+        sourceBundleUri: Uri? = null,
+    ): PackageMetadata? {
         val directFile = if (uri.scheme == "file" && !uri.path.isNullOrBlank()) File(uri.path!!) else null
         val targetFile = if (directFile != null && directFile.exists() && directFile.canRead()) {
             directFile
@@ -112,7 +118,24 @@ class ApkMetadataReader(private val context: Context) {
             } else {
                 @Suppress("DEPRECATION")
                 pm.getPackageArchiveInfo(targetFile.absolutePath, flags)
-            } ?: return null
+            }
+            if (pi == null) {
+                val bundleMeta = sourceBundleUri?.let { BundleArchiveFallbackReader.readBundleMetadata(context, it) }
+                val manifest = ApkManifestFallbackParser.parseFromApk(targetFile)
+                val pkg = manifest?.packageName ?: bundleMeta?.packageName ?: return null
+                val fallbackIcon = sourceBundleUri?.let { BundleArchiveFallbackReader.decodeBundleIcon(context, it, 192) }
+                return PackageMetadata(
+                    packageName = pkg,
+                    appName = bundleMeta?.appName ?: manifest?.appLabel ?: pkg,
+                    versionName = manifest?.versionName ?: bundleMeta?.versionName.orEmpty(),
+                    versionCode = manifest?.versionCode?.takeIf { it > 0L } ?: bundleMeta?.versionCode ?: 0L,
+                    icon = fallbackIcon,
+                    isBundle = isBundle,
+                    minSdk = manifest?.minSdk?.takeIf { it > 0 } ?: bundleMeta?.minSdk ?: 0,
+                    targetSdk = manifest?.targetSdk?.takeIf { it > 0 } ?: bundleMeta?.targetSdk ?: 0,
+                    permissions = manifest?.permissions.orEmpty(),
+                )
+            }
             val appInfo = pi.applicationInfo ?: return null
             
             // Important: set source paths so loadIcon/loadLabel work correctly

@@ -57,7 +57,7 @@ import com.techfox.pixelinstaller.core.R as CoreR
 import com.techfox.pixelinstaller.core.domain.model.VtResult
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.install.components.SecurityFindingsSection
-import com.techfox.pixelinstaller.presentation.install.components.SecurityQuotaUnlockSheet
+import com.techfox.pixelinstaller.presentation.install.components.VirusTotalQuickKeyDialog
 import com.techfox.pixelinstaller.presentation.pro.UpgradeProBottomSheet
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
@@ -97,7 +97,7 @@ fun ManageSecurityScanSheet(
     val prefs by context.dataStore.data.collectAsState(initial = null)
     val savedVtKey = prefs?.get(SharedPrefsKeys.VIRUSTOTAL_API_KEY).orEmpty()
     val primaryScanner = prefs?.get(SharedPrefsKeys.SECURITY_PRIMARY_SCANNER) ?: "virusdetec"
-    var showQuotaUnlockSheet by remember { mutableStateOf(false) }
+    var showVtKeyDialog by remember { mutableStateOf(false) }
     var showUpgradeProSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -317,7 +317,7 @@ fun ManageSecurityScanSheet(
                                     onRescan()
                                 }
                             },
-                            onAddKey = { showQuotaUnlockSheet = true },
+                            onAddKey = { showVtKeyDialog = true },
                             onGetKey = { uriHandler.openUri("https://www.virustotal.com/gui/my-apikey") },
                             onUpgradeProClick = if (isBillingAvailable) {
                                 { showUpgradeProSheet = true }
@@ -454,16 +454,13 @@ fun ManageSecurityScanSheet(
         }
     }
 
-    if (showQuotaUnlockSheet) {
-        SecurityQuotaUnlockSheet(
-            onDismiss = { showQuotaUnlockSheet = false },
-            onKeySaved = {
-                showQuotaUnlockSheet = false
+    if (showVtKeyDialog) {
+        VirusTotalQuickKeyDialog(
+            onDismiss = { showVtKeyDialog = false },
+            onSaved = {
+                showVtKeyDialog = false
                 onRescan()
             },
-            onUpgradeProClick = if (isBillingAvailable) {
-                { showUpgradeProSheet = true }
-            } else null,
         )
     }
     if (showUpgradeProSheet) {
