@@ -101,6 +101,7 @@ internal fun ApkInfoContent(
     resignState: ResignSelectionState? = null,
     onMergeSplits: (() -> Unit)? = null,
     onSubmitToApkMirror: (() -> Unit)? = null,
+    onInspectApk: (() -> Unit)? = null,
     installError: String? = null,
     onUpgradeProClick: (() -> Unit)? = null,
 ) {
@@ -233,6 +234,15 @@ internal fun ApkInfoContent(
                         if (apkInfo.supportedAbis.isNotEmpty()) {
                             Spacer(Modifier.height(12.dp))
                             AbisCard(abis = apkInfo.supportedAbis)
+                        }
+                        if (onInspectApk != null) {
+                            Spacer(Modifier.height(12.dp))
+                            androidx.compose.material3.OutlinedButton(
+                                onClick = onInspectApk,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(androidx.compose.ui.res.stringResource(com.techfox.pixelinstaller.R.string.manage_action_inspector))
+                            }
                         }
                         if (onSubmitToApkMirror != null && apkInfo.vtResult?.status != VtStatus.MALICIOUS) {
                             Spacer(Modifier.height(12.dp))

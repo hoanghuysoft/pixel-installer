@@ -3,27 +3,27 @@ package com.techfox.pixelinstaller.presentation.install.util
 import android.content.Context
 import android.net.Uri
 import com.techfox.pixelinstaller.R
-import com.techfox.pixelinstaller.core.domain.model.VtScanPhase
-import com.techfox.pixelinstaller.core.domain.scanner.DefaultSecurityPreferencesDataSource
-import com.techfox.pixelinstaller.core.domain.scanner.ScanApkMetadata
-import com.techfox.pixelinstaller.core.domain.scanner.ScanOptions
 import com.techfox.pixelinstaller.core.domain.scanner.ScanStep
 import com.techfox.pixelinstaller.core.domain.scanner.ScannerProviderId
 import com.techfox.pixelinstaller.core.domain.scanner.SecurityScannerOrchestrator
 import com.techfox.pixelinstaller.core.domain.scanner.impl.VirusDetecScanner
 import com.techfox.pixelinstaller.core.domain.scanner.impl.VirusTotalScanner
-import com.techfox.pixelinstaller.core.domain.scanner.toVtResult
 import com.techfox.pixelinstaller.core.network.VirusDetecService
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtResult
-import com.techfox.pixelinstaller.domain.model.VtStatus
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import com.techfox.pixelinstaller.core.domain.scanner.DefaultSecurityPreferencesDataSource
+import com.techfox.pixelinstaller.core.domain.scanner.ScanApkMetadata
+import com.techfox.pixelinstaller.core.domain.scanner.ScanOptions
+import com.techfox.pixelinstaller.core.domain.scanner.toVtResult
+import com.techfox.pixelinstaller.domain.model.VtStatus
+import com.techfox.pixelinstaller.core.domain.model.VtScanPhase
 
 object InstallVirusTotalHelper {
 

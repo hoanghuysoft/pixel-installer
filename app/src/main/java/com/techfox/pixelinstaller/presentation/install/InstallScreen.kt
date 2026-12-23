@@ -5,9 +5,13 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -39,7 +43,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.techfox.pixelinstaller.IntentHandoff
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.billing.BillingManager
@@ -78,6 +81,8 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import ru.solrudev.ackpine.splits.SplitPackage
 import timber.log.Timber
+import androidx.compose.material.icons.rounded.Watch
+import ru.solrudev.ackpine.splits.ApkSplits.validate
 
 /** The three pages of the Install home tabs. */
 enum class SourceTab { Actions, Download, History }
@@ -278,6 +283,17 @@ fun InstallScreen(
         onClearHistory = viewModel::clearHistory,
         onMergeSplits = onMerge,
         onSubmitToApkMirror = onSubmitToApkMirror,
+        onInspectApk = pendingOriginalUri?.let { uri ->
+            {
+                context.startActivity(
+                    com.techfox.pixelinstaller.presentation.manage.inspector.AppInspectorActivity.createFileIntent(
+                        context,
+                        uri,
+                        source = com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.INSPECTOR_SOURCE_INSTALL_PREVIEW,
+                    )
+                )
+            }
+        },
         onCheckVirusTotal = { viewModel.scanVirusTotal(context) },
         onStartDeviceScan = { viewModel.startDeviceScan(context) },
         onDismissDeviceScan = viewModel::dismissDeviceScan,
@@ -380,6 +396,7 @@ private fun InstallUi(
     showDownloadTab: Boolean = true,
     onMergeSplits: (() -> Unit)? = null,
     onSubmitToApkMirror: (() -> Unit)? = null,
+    onInspectApk: (() -> Unit)? = null,
     onFilePicked: (uri: Uri, splitPackage: SplitPackage.Provider, fileName: String) -> Unit = { _, _, _ -> },
     onDownloadFromUrl: (String) -> Unit = {},
     onPauseDownload: (String) -> Unit = {},
@@ -751,6 +768,7 @@ private fun InstallUi(
                 strictSecurity = strictSecurity,
                 onMergeSplits = onMergeSplits,
                 onSubmitToApkMirror = onSubmitToApkMirror,
+                onInspectApk = onInspectApk,
                 installError = installError,
                 onUpgradeProClick = if (isBillingAvailable) {
                     { showUpgradeProSheet = true }

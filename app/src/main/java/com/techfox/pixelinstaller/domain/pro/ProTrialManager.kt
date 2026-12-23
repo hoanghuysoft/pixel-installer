@@ -3,10 +3,7 @@ package com.techfox.pixelinstaller.domain.pro
 import android.content.Context
 import android.os.SystemClock
 import androidx.datastore.preferences.core.edit
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.network.DeviceIdProvider
-import com.techfox.pixelinstaller.core.network.TrialStatusResponse
 import com.techfox.pixelinstaller.core.network.VirusDetecService
 import com.techfox.pixelinstaller.core.network.VirusTotalKeyManager
 import com.techfox.pixelinstaller.core.network.VirusTotalQuotaStore
@@ -17,6 +14,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.network.TrialStatusResponse
 
 object ProTrialManager {
 
@@ -55,11 +55,6 @@ object ProTrialManager {
         val isActive = status.isTrialActive && status.trialExpiresAt > now
         context.dataStore.edit { prefs ->
             prefs[SharedPrefsKeys.NEW_USER_TRIAL_CLAIMED] = status.newUserTrialClaimed
-            if (status.claimedMilestones.isNotEmpty()) {
-                prefs[SharedPrefsKeys.PRO_TRIAL_CLAIMED_MILESTONES] = status.claimedMilestones
-            } else {
-                prefs.remove(SharedPrefsKeys.PRO_TRIAL_CLAIMED_MILESTONES)
-            }
             if (isActive) {
                 prefs[SharedPrefsKeys.PRO_TRIAL_EXPIRATION_TIMESTAMP] = status.trialExpiresAt
             } else {
@@ -130,5 +125,4 @@ object ProTrialManager {
             Timber.w(err, "ProTrialManager: Backend new_user trial claim failed (skipping offline grant to prevent Clear Data abuse)")
         }
     }
-
 }

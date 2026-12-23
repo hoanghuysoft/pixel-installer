@@ -38,7 +38,7 @@ fun EmptyStateView(
     modifier: Modifier = Modifier,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
-    @DrawableRes illustrationRes: Int? = R.drawable.mascot_not_found,
+    @DrawableRes illustrationRes: Int? = R.drawable.ic_empty_not_found,
 ) {
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { visible = true }
@@ -65,7 +65,7 @@ fun EmptyStateView(
                 Image(
                     painter = painterResource(illustrationRes),
                     contentDescription = null,
-                    modifier = Modifier.size(132.dp),
+                    modifier = Modifier.size(104.dp),
                 )
             } else {
                 Icon(

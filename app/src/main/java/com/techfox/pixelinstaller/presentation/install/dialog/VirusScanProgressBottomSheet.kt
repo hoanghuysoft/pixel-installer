@@ -140,18 +140,18 @@ fun VirusScanProgressBottomSheet(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 if (!useVirusTotal) {
-                    val mascotRes = when {
-                        inProgress -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_scanning
-                        isClean -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_safe
-                        vt?.status == VtStatus.MALICIOUS -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_danger
-                        vt?.status == VtStatus.SUSPICIOUS || isError -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_warning
-                        vt?.status == VtStatus.NOT_FOUND -> com.techfox.pixelinstaller.core.R.drawable.mascot_not_found
-                        else -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_ready
+                    val iconRes = when {
+                        inProgress -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_scanning
+                        isClean -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_safe
+                        vt?.status == VtStatus.MALICIOUS -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_danger
+                        vt?.status == VtStatus.SUSPICIOUS || isError -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_warning
+                        vt?.status == VtStatus.NOT_FOUND -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_unknown
+                        else -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_ready
                     }
                     Image(
-                        painter = painterResource(mascotRes),
+                        painter = painterResource(iconRes),
                         contentDescription = brandName,
-                        modifier = Modifier.size(52.dp),
+                        modifier = Modifier.size(44.dp),
                     )
                 } else if (!isClean && !isFlagged && !isError) {
                     Image(

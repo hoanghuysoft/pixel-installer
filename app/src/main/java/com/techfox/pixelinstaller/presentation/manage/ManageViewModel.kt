@@ -12,7 +12,6 @@ import com.techfox.pixelinstaller.domain.model.InstalledApp
 import android.content.Context
 import android.os.Environment
 import com.techfox.pixelinstaller.core.domain.model.VtResult
-import com.techfox.pixelinstaller.core.domain.model.VtStatus
 import com.techfox.pixelinstaller.core.domain.scanner.SecurityScannerOrchestrator
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
 import com.techfox.pixelinstaller.presentation.manage.export.DebloatApplyAction
@@ -41,6 +40,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.solrudev.ackpine.uninstaller.PackageUninstaller
 import java.io.File
+import com.techfox.pixelinstaller.domain.model.VtStatus
 
 class ManageViewModel(
     private val application: Application,
@@ -349,11 +349,10 @@ class ManageViewModel(
 
     fun toggleAppFilter(filter: AppFilter) {
         val current = _appFilter.value
-        val isAdding = filter !in current
-        val next = if (isAdding) current + filter else current - filter
-        if (next.isEmpty()) return
+        val next = ManageFilterHelper.toggleAppFilter(current, filter)
+        if (next == current) return
         _appFilter.value = next
-        AnalyticsHelper.logManageFilterChanged(filter.name.lowercase(), isAdding)
+        AnalyticsHelper.logManageFilterChanged(filter.name.lowercase(), filter in next)
         persistFilterSheetState()
     }
 

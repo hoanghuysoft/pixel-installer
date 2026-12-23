@@ -2,7 +2,6 @@ package com.techfox.pixelinstaller.presentation.install.controller
 
 import android.content.Context
 import android.content.Intent
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.data.local.InstallHistoryDao
 import com.techfox.pixelinstaller.data.local.InstallHistoryEntity
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
@@ -15,8 +14,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.Locale
+import com.techfox.pixelinstaller.core.data.local.dataStore
 
 internal object InstallHistoryRecorder {
+
+    private fun isSplitFileName(fileName: String): Boolean {
+        val lower = fileName.lowercase(Locale.ROOT)
+        return lower.endsWith(".xapk") ||
+            lower.endsWith(".apks") ||
+            lower.endsWith(".apkm") ||
+            lower.endsWith(".zip")
+    }
 
     data class ClassifiedException(
         val errorCode: String,
@@ -85,7 +94,8 @@ internal object InstallHistoryRecorder {
                 )
             )
             if (rowId != -1L) {
-                val isSplitBundle = sessionData.uris.size > 1
+                val isSplitBundle = sessionData.uris.size > 1 ||
+                    isSplitFileName(sessionData.name)
                 if (success) ReviewGate.recordSuccessfulInstall(context, isComplexInstall = isSplitBundle)
                 if (sessionData.sha256.isNotBlank() && sessionData.packageName.isNotBlank()) {
                     TrustDoctorServiceProvider.reportInstallOutcomeAsync(

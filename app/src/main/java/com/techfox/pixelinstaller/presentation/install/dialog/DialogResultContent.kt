@@ -21,6 +21,9 @@ import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.rounded.Error
+import androidx.compose.material3.Icon
 
 /**
  * Stage 5: Result — success or failure with action buttons.
@@ -40,15 +43,15 @@ fun DialogResultContent(
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // ── Mascot ──
+        // ── Status Icon ──
         androidx.compose.foundation.Image(
             painter = androidx.compose.ui.res.painterResource(
-                if (isSuccess) com.techfox.pixelinstaller.core.R.drawable.mascot_success
-                else com.techfox.pixelinstaller.core.R.drawable.mascot_install_failed
+                if (isSuccess) com.techfox.pixelinstaller.core.R.drawable.ic_status_install_success
+                else com.techfox.pixelinstaller.core.R.drawable.ic_status_install_failed
             ),
             contentDescription = null,
             contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-            modifier = Modifier.size(96.dp),
+            modifier = Modifier.size(84.dp),
         )
 
         Spacer(modifier = Modifier.height(16.dp))

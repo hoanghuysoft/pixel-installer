@@ -3,12 +3,8 @@ package com.techfox.pixelinstaller.presentation.manage.util
 import android.content.Context
 import android.net.Uri
 import com.techfox.pixelinstaller.core.domain.model.VtResult
-import com.techfox.pixelinstaller.core.domain.model.VtStatus
-import com.techfox.pixelinstaller.core.domain.scanner.ScanApkMetadata
-import com.techfox.pixelinstaller.core.domain.scanner.ScanOptions
 import com.techfox.pixelinstaller.core.domain.scanner.ScanStep
 import com.techfox.pixelinstaller.core.domain.scanner.SecurityScannerOrchestrator
-import com.techfox.pixelinstaller.core.domain.scanner.toVtResult
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
 import com.techfox.pixelinstaller.domain.model.InstalledApp
@@ -19,6 +15,10 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
 import java.security.MessageDigest
+import com.techfox.pixelinstaller.core.domain.scanner.ScanApkMetadata
+import com.techfox.pixelinstaller.core.domain.scanner.ScanOptions
+import com.techfox.pixelinstaller.core.domain.scanner.toVtResult
+import com.techfox.pixelinstaller.core.domain.model.VtStatus
 
 object ManageScanHelper {
 
@@ -148,6 +148,113 @@ object ManageScanHelper {
             if (!scanFinished) {
                 runCatching { notifier.cancel(scanNotifId) }
             }
+        }
+    }
+
+    suspend fun scanApkOverview(
+        context: Context,
+        baseApkPath: String,
+        packageName: String,
+        appName: String,
+        versionName: String,
+        versionCode: Long,
+        minSdk: Int,
+        targetSdk: Int,
+        precomputedSha256: String,
+        certSha256: String,
+        installerPackage: String?,
+        scannerOrchestrator: SecurityScannerOrchestrator,
+        notifier: VirusTotalNotifier,
+        onUpdateSha256: (String) -> Unit = {},
+        onProgress: (VtResult) -> Unit,
+    ) = withContext(Dispatchers.IO) {
+        if (InstallVirusTotalHelper.isDisabled(context, scannerOrchestrator)) {
+            onProgress(VtResult(status = VtStatus.NO_API_KEY, errorMessage = "Scanning disabled"))
+            return@withContext
+        }
+
+        val scanNotifId: Int = runCatching { notifier.notifyHashing(appName) }.getOrDefault(0)
+        var scanFinished = false
+        try {
+            onProgress(VtResult(status = VtStatus.SCANNING))
+            val baseApkFile = File(baseApkPath)
+            if (!baseApkFile.exists()) {
+                scanFinished = true
+                onProgress(VtResult(status = VtStatus.ERROR, errorMessage = "APK file not found"))
+                return@withContext
+            }
+
+            val sha256 = precomputedSha256.takeIf { it.length == 64 } ?: run {
+                val digest = MessageDigest.getInstance("SHA-256")
+                val buffer = ByteArray(8192)
+                baseApkFile.inputStream().use { input ->
+                    var bytes = input.read(buffer)
+                    while (bytes >= 0) {
+                        digest.update(buffer, 0, bytes)
+                        bytes = input.read(buffer)
+                    }
+                }
+                digest.digest().joinToString("") { "%02x".format(it) }
+            }
+            onUpdateSha256(sha256)
+
+            val metadata = ScanApkMetadata(
+                sha256 = sha256,
+                packageName = packageName,
+                appName = appName,
+                versionName = versionName,
+                versionCode = versionCode,
+                minSdk = minSdk,
+                targetSdk = targetSdk,
+                certSha256 = certSha256,
+                fileSizeBytes = baseApkFile.length(),
+                installerPackage = installerPackage.orEmpty(),
+            )
+
+            val preferredLanguage = try {
+                context.resources.configuration.locales[0]?.language ?: "vi"
+            } catch (_: Exception) {
+                "vi"
+            }
+
+            val options = ScanOptions(
+                forceRecheck = false,
+                allowUpload = true,
+                preferredLanguage = preferredLanguage,
+                enableFallback = true,
+                runOfflineChecks = false,
+            )
+
+            scannerOrchestrator.scan(context, Uri.fromFile(baseApkFile), "$appName.apk", metadata, options).collect { step ->
+                val vtResult = step.toVtResult(sha256)
+                when (step) {
+                    is ScanStep.Hashing, is ScanStep.LookupCache -> onProgress(vtResult)
+                    is ScanStep.Uploading -> {
+                        onProgress(vtResult)
+                        runCatching { notifier.notifyUploading(scanNotifId, appName, step.progressPercent) }
+                    }
+                    is ScanStep.Queued -> {
+                        onProgress(vtResult)
+                        runCatching { notifier.notifyQueued(scanNotifId, appName) }
+                    }
+                    is ScanStep.Analyzing, is ScanStep.FallbackTriggered -> {
+                        onProgress(vtResult)
+                        runCatching { notifier.notifyAnalyzing(scanNotifId, appName) }
+                    }
+                    is ScanStep.Completed, is ScanStep.Failed -> {
+                        scanFinished = true
+                        val (title, text) = runCatching { InstallVirusTotalHelper.resultNotifCopy(context, vtResult) }.getOrDefault("" to "")
+                        runCatching { notifier.notifyResult(scanNotifId, appName, title, text, sha256) }
+                        onProgress(vtResult)
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            Timber.e(e, "Security scan error for $packageName")
+            scanFinished = true
+            onProgress(VtResult(status = VtStatus.ERROR, errorMessage = e.message.orEmpty()))
+        } finally {
+            if (!scanFinished) runCatching { notifier.cancel(scanNotifId) }
         }
     }
 }

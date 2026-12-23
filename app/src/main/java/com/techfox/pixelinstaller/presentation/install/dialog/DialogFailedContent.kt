@@ -99,14 +99,14 @@ fun DialogFailedContent(
             .padding(horizontal = 20.dp, vertical = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Top Header: Centered Error Mascot + Top-Right Icon Actions (Change Engine & Advanced Settings)
+        // Top Header: Centered Error Icon + Top-Right Icon Actions (Change Engine & Advanced Settings)
         Box(modifier = Modifier.fillMaxWidth()) {
             Image(
-                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_install_failed),
+                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.ic_status_install_failed),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
-                    .size(96.dp)
+                    .size(84.dp)
                     .align(Alignment.Center),
             )
 

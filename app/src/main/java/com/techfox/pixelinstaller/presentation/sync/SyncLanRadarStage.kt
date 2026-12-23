@@ -360,12 +360,13 @@ fun SyncLanRadarStage(
                             ) {
                                 Image(
                                     painter = painterResource(
-                                        if (state == SyncState.ERROR) com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_warning
-                                        else com.techfox.pixelinstaller.core.R.drawable.mascot_wifi_lan,
+                                        if (state == SyncState.ERROR) com.techfox.pixelinstaller.core.R.drawable.ic_shield_warning
+                                        else com.techfox.pixelinstaller.core.R.drawable.ic_feature_wifi_lan,
                                     ),
                                     contentDescription = stringResource(R.string.sync_radar_start),
                                     modifier = Modifier
-                                        .size(152.dp)
+                                        .size(116.dp)
+                                        .clip(CircleShape)
                                         .clickable { onToggleServer(true) },
                                 )
 

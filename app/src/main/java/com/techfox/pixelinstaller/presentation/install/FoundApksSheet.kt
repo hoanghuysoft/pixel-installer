@@ -81,6 +81,7 @@ import com.techfox.pixelinstaller.presentation.install.components.ScanningBody
 import com.techfox.pixelinstaller.presentation.install.components.SheetHeader
 import com.techfox.pixelinstaller.presentation.install.components.filterFoundFiles
 import kotlin.time.Duration.Companion.milliseconds
+import androidx.compose.material3.ModalBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -167,9 +168,9 @@ private fun ResultsBody(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Image(
-                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_not_found),
+                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.ic_empty_not_found),
                 contentDescription = null,
-                modifier = Modifier.size(116.dp),
+                modifier = Modifier.size(96.dp),
             )
             Text(
                 text = stringResource(R.string.find_auto_empty),
@@ -326,9 +327,9 @@ private fun ResultsBody(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Image(
-                    painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_not_found),
+                    painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.ic_empty_not_found),
                     contentDescription = null,
-                    modifier = Modifier.size(112.dp),
+                    modifier = Modifier.size(96.dp),
                 )
                 Text(
                     text = if (searchQuery.isNotBlank()) stringResource(R.string.find_auto_no_match, searchQuery)

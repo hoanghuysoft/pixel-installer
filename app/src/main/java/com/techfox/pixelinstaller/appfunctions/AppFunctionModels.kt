@@ -92,7 +92,6 @@ data class DownloadHistoryRecord(
     val downloadedAtEpochMillis: Long,
 )
 
-
 /** Details of an installable package file discovered on device storage. */
 @AppFunctionSerializable(isDescribedByKDoc = true)
 data class DiscoveredPackageFileRecord(

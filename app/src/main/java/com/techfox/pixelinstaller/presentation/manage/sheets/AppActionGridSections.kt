@@ -31,8 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
-import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.telemetry.TelemetryEvents
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -49,6 +48,8 @@ import com.techfox.pixelinstaller.presentation.manage.inspector.InspectorTab
 import com.techfox.pixelinstaller.presentation.manage.permissions.AppPermissionsActivity
 import com.techfox.pixelinstaller.presentation.manage.resolveInstallerInfo
 import com.techfox.pixelinstaller.util.AndroidAutoCompat
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.core.data.local.dataStore
 
 @Composable
 internal fun AppUtilityActionsSection(
@@ -164,7 +165,8 @@ internal fun AppUtilityActionsSection(
                     val intent = AppInspectorActivity.createIntent(
                         context,
                         app.packageName,
-                        InspectorTab.Overview
+                        InspectorTab.Overview,
+                        source = TelemetryEvents.INSPECTOR_SOURCE_MANAGE_APP,
                     )
                     runCatching { context.startActivity(intent) }
                     onDismiss()
@@ -181,7 +183,8 @@ internal fun AppUtilityActionsSection(
                     val intent = AppInspectorActivity.createIntent(
                         context,
                         app.packageName,
-                        InspectorTab.Components
+                        InspectorTab.Components,
+                        source = TelemetryEvents.INSPECTOR_SOURCE_MANAGE_COMPONENTS,
                     )
                     runCatching { context.startActivity(intent) }
                     onDismiss()

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -159,9 +160,9 @@ fun CloudSyncScreen(
                     contentAlignment = Alignment.Center,
                 ) {
                     Image(
-                        painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_cloud_sync),
+                        painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.ic_feature_cloud_sync),
                         contentDescription = null,
-                        modifier = Modifier.size(120.dp),
+                        modifier = Modifier.size(96.dp),
                     )
                 }
                 CloudSyncEmailAuthSection(
@@ -273,6 +274,7 @@ fun CloudSyncScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
                         .clickable { showMoreOptions = !showMoreOptions }
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,

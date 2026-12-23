@@ -112,15 +112,15 @@ fun SecurityScoreHeader(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                val mascotRes = when (report.verdict) {
-                    Verdict.SAFE -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_safe
-                    Verdict.RISKWARE, Verdict.SUSPICIOUS -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_warning
-                    Verdict.MALICIOUS -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_danger
+                val iconRes = when (report.verdict) {
+                    Verdict.SAFE -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_safe
+                    Verdict.RISKWARE, Verdict.SUSPICIOUS -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_warning
+                    Verdict.MALICIOUS -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_danger
                 }
                 Image(
-                    painter = painterResource(mascotRes),
+                    painter = painterResource(iconRes),
                     contentDescription = verdictLabel,
-                    modifier = Modifier.size(56.dp),
+                    modifier = Modifier.size(48.dp),
                 )
 
                 Column(modifier = Modifier.weight(1f)) {

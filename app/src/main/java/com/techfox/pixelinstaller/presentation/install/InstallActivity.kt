@@ -22,7 +22,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.base.BaseActivity
 import com.techfox.pixelinstaller.bridge.AntiSplitBridge
-import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.presentation.composable.AdaptiveNavScaffold
@@ -38,7 +37,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.solrudev.ackpine.splits.SplitPackage.Companion.toSplitPackage
 import kotlin.time.Duration.Companion.milliseconds
@@ -103,7 +101,6 @@ class InstallActivity : BaseActivity() {
 
     private val viewModel: InstallViewModel by viewModel()
     private val settingViewModel: SettingViewModel by viewModel()
-    private val billingManager: BillingManager by inject()
 
     // Prompt Priority Arbiter state: max 1 prompt per install session (#1 Review > #2 Default Installer)
     private var promptClaimedInSession by mutableStateOf(false)

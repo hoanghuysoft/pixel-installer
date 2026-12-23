@@ -103,12 +103,23 @@ fun AppShieldDailyQuotaBadge(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = contentColor,
-                    modifier = Modifier.size(16.dp),
-                )
+                if (quota.isProUser) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = contentColor,
+                        modifier = Modifier.size(16.dp),
+                    )
+                } else {
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(
+                            if (quota.hasPersonalKey) com.techfox.pixelinstaller.core.R.drawable.ic_virustotal_logo
+                            else com.techfox.pixelinstaller.core.R.drawable.ic_virusdetec_logo,
+                        ),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelMedium,
@@ -184,13 +195,12 @@ fun SecurityQuotaExhaustedSection(
                     verticalAlignment = Alignment.Top,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Key,
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(com.techfox.pixelinstaller.core.R.drawable.ic_virustotal_logo),
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .padding(top = 2.dp)
-                            .size(18.dp),
+                            .size(20.dp),
                     )
                     Column(
                         modifier = Modifier.weight(1f),

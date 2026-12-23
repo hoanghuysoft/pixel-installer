@@ -168,9 +168,9 @@ fun HelpScreen(modifier: Modifier = Modifier) {
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Image(
-                            painter = painterResource(CoreR.drawable.mascot_not_found),
+                            painter = painterResource(CoreR.drawable.ic_empty_not_found),
                             contentDescription = null,
-                            modifier = Modifier.size(104.dp),
+                            modifier = Modifier.size(96.dp),
                             contentScale = ContentScale.Fit,
                         )
                         Text(
@@ -254,9 +254,9 @@ private fun HelpHeroCard() {
                 )
             }
             Image(
-                painter = painterResource(CoreR.drawable.mascot_doctor),
+                painter = painterResource(CoreR.drawable.ic_feature_help_center),
                 contentDescription = null,
-                modifier = Modifier.size(84.dp),
+                modifier = Modifier.size(64.dp),
                 contentScale = ContentScale.Fit,
             )
         }
@@ -275,6 +275,7 @@ private fun TopicCard(
     val colors = MaterialTheme.colorScheme
 
     Surface(
+        onClick = { expanded = !expanded },
         shape = RoundedCornerShape(18.dp),
         color = colors.surfaceContainerLow,
         border = BorderStroke(
@@ -283,7 +284,6 @@ private fun TopicCard(
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { expanded = !expanded }
             .animateContentSize(),
     ) {
         Column(modifier = Modifier.padding(14.dp)) {

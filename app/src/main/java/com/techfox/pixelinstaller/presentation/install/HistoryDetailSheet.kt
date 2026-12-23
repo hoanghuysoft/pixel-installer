@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -232,6 +233,7 @@ fun HistoryDetailSheet(
                                 contentDescription = "Copy Error",
                                 modifier = Modifier
                                     .size(16.dp)
+                                    .clip(CircleShape)
                                     .clickable {
                                         clipboardManager?.setPrimaryClip(ClipData.newPlainText("Error", entry.errorMessage))
                                         Toast.makeText(context, R.string.history_detail_copied, Toast.LENGTH_SHORT).show()

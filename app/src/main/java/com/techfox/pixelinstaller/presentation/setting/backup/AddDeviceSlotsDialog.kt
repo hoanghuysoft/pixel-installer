@@ -37,6 +37,7 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.billing.BillingPurchaseResult
 import com.techfox.pixelinstaller.core.billing.DeviceSlotProduct
+import androidx.compose.foundation.layout.width
 
 @Composable
 internal fun AddDeviceSlotsDialog(
@@ -82,6 +83,27 @@ internal fun AddDeviceSlotsDialog(
                     val isRecommended = product == DeviceSlotProduct.SLOT_3
 
                     Surface(
+                        onClick = {
+                            val act = activity ?: return@Surface
+                            purchasingProduct = product
+                            billingManager.launchDeviceSlotBillingFlow(act, product) { result ->
+                                purchasingProduct = null
+                                when (result) {
+                                    is BillingPurchaseResult.Success -> {
+                                        onSlotsPurchased()
+                                        onDismiss()
+                                    }
+                                    is BillingPurchaseResult.UserCanceled -> Unit
+                                    is BillingPurchaseResult.Error -> onError(result.message)
+                                    is BillingPurchaseResult.Pending -> onDismiss()
+                                    is BillingPurchaseResult.AlreadyOwned -> {
+                                        onSlotsPurchased()
+                                        onDismiss()
+                                    }
+                                }
+                            }
+                        },
+                        enabled = purchasingProduct == null && activity != null,
                         shape = RoundedCornerShape(14.dp),
                         color = if (isRecommended) {
                             MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
@@ -96,28 +118,7 @@ internal fun AddDeviceSlotsDialog(
                                 MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
                             },
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = purchasingProduct == null && activity != null) {
-                                val act = activity ?: return@clickable
-                                purchasingProduct = product
-                                billingManager.launchDeviceSlotBillingFlow(act, product) { result ->
-                                    purchasingProduct = null
-                                    when (result) {
-                                        is BillingPurchaseResult.Success -> {
-                                            onSlotsPurchased()
-                                            onDismiss()
-                                        }
-                                        is BillingPurchaseResult.UserCanceled -> Unit
-                                        is BillingPurchaseResult.Error -> onError(result.message)
-                                        is BillingPurchaseResult.Pending -> onDismiss()
-                                        is BillingPurchaseResult.AlreadyOwned -> {
-                                            onSlotsPurchased()
-                                            onDismiss()
-                                        }
-                                    }
-                                }
-                            },
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Row(
                             modifier = Modifier

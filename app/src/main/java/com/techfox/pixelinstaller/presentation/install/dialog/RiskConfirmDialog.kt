@@ -60,6 +60,7 @@ import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.install.components.SignatureMismatchDetailsBox
 import com.techfox.pixelinstaller.util.SignatureCertInfo
 import com.techfox.pixelinstaller.util.SignatureCheck
+import kotlinx.coroutines.launch
 
 /**
  * A risk the user must explicitly confirm before installing. We surface only items
@@ -190,11 +191,11 @@ fun RiskConfirmDialog(
             ) {
                 Image(
                     painter = painterResource(
-                        if (severe) com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_danger
-                        else com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_warning,
+                        if (severe) com.techfox.pixelinstaller.core.R.drawable.ic_shield_danger
+                        else com.techfox.pixelinstaller.core.R.drawable.ic_shield_warning,
                     ),
                     contentDescription = null,
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier.size(44.dp),
                 )
                 Text(
                     text = stringResource(titleRes),

@@ -69,6 +69,7 @@ import com.techfox.pixelinstaller.presentation.manage.components.BackupsSettings
 import org.koin.androidx.compose.koinViewModel
 import java.io.File
 import com.techfox.pixelinstaller.core.R as CoreR
+import androidx.compose.foundation.layout.Row
 
 @Composable
 fun BackupsScreen(
@@ -188,9 +189,9 @@ fun BackupsScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Image(
-                            painter = painterResource(CoreR.drawable.mascot_not_found),
+                            painter = painterResource(CoreR.drawable.ic_empty_not_found),
                             contentDescription = null,
-                            modifier = Modifier.size(128.dp),
+                            modifier = Modifier.size(104.dp),
                             contentScale = ContentScale.Fit,
                         )
                         Text(

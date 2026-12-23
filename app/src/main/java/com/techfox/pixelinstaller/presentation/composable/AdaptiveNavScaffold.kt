@@ -32,11 +32,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository
+import org.koin.java.KoinJavaComponent
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.presentation.adaptive.LocalAdaptiveLayoutInfo
-import com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository
 import com.techfox.pixelinstaller.util.extension.disableSceneTransition
-import org.koin.java.KoinJavaComponent
 
 /**
  * Top-level navigation chrome that adapts between:

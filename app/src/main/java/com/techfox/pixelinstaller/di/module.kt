@@ -3,8 +3,6 @@ package com.techfox.pixelinstaller.di
 import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
 import com.techfox.pixelinstaller.BuildConfig
-import com.techfox.pixelinstaller.data.local.AppDatabase
-import com.techfox.pixelinstaller.core.domain.scanner.DefaultSecurityPreferencesDataSource
 import com.techfox.pixelinstaller.core.domain.scanner.ScannerProviderId
 import com.techfox.pixelinstaller.core.domain.scanner.SecurityPreferencesDataSource
 import com.techfox.pixelinstaller.core.domain.scanner.SecurityScannerOrchestrator
@@ -14,29 +12,29 @@ import com.techfox.pixelinstaller.core.domain.scanner.impl.VirusDetecScanner
 import com.techfox.pixelinstaller.core.domain.scanner.impl.VirusTotalScanner
 import com.techfox.pixelinstaller.core.network.DeviceIdProvider
 import com.techfox.pixelinstaller.core.network.VirusTotalService
-import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingViewModel
+import com.techfox.pixelinstaller.data.local.AppDatabase
 import com.techfox.pixelinstaller.data.remote.PackageDownloadService
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
-import com.techfox.pixelinstaller.data.remote.VirusDetectService
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorService
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorUploadManager
 import com.techfox.pixelinstaller.data.remote.apkmirror.ApkMirrorUploadNotifier
 import com.techfox.pixelinstaller.data.repository.SessionDataRepositoryImpl
+import com.techfox.pixelinstaller.domain.keystore.KeystoreRepository
 import com.techfox.pixelinstaller.domain.repository.SessionDataRepository
 import com.techfox.pixelinstaller.presentation.download.DownloadHistoryViewModel
-import com.techfox.pixelinstaller.presentation.manage.BackupsViewModel
-import com.techfox.pixelinstaller.presentation.manage.inspector.AppInspectorViewModel
-import com.techfox.pixelinstaller.presentation.manage.permissions.AppPermissionsViewModel
 import com.techfox.pixelinstaller.presentation.install.InstallProgressNotifier
 import com.techfox.pixelinstaller.presentation.install.InstallViewModel
-import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
-import com.techfox.pixelinstaller.presentation.sync.SyncViewModel
+import com.techfox.pixelinstaller.presentation.manage.BackupsViewModel
 import com.techfox.pixelinstaller.presentation.manage.ManageViewModel
+import com.techfox.pixelinstaller.presentation.manage.inspector.AppInspectorViewModel
 import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsViewModel
+import com.techfox.pixelinstaller.presentation.manage.permissions.AppPermissionsViewModel
+import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel
-import com.techfox.pixelinstaller.domain.keystore.KeystoreRepository
 import com.techfox.pixelinstaller.presentation.setting.keystore.KeystoreLibraryViewModel
 import com.techfox.pixelinstaller.presentation.setting.security.SecurityViewModel
+import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingViewModel
+import com.techfox.pixelinstaller.presentation.sync.SyncViewModel
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -55,6 +53,8 @@ import org.koin.dsl.module
 import ru.solrudev.ackpine.installer.PackageInstaller
 import ru.solrudev.ackpine.uninstaller.PackageUninstaller
 import timber.log.Timber
+import com.techfox.pixelinstaller.core.domain.scanner.DefaultSecurityPreferencesDataSource
+import com.techfox.pixelinstaller.data.remote.VirusDetectService
 
 val appModule = module {
     // Process-scoped coroutine scope for work that must outlive any single activity/VM —

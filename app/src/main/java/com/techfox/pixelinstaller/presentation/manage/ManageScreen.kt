@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -13,10 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.core.telemetry.TelemetryEvents
+import com.techfox.pixelinstaller.presentation.manage.inspector.AppInspectorActivity
 import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsActivity
 import com.techfox.pixelinstaller.presentation.manage.sheets.ManageSecurityScanSheet
 import com.techfox.pixelinstaller.presentation.manage.sheets.UninstallUi
 import org.koin.androidx.compose.koinViewModel
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -31,6 +36,19 @@ fun ManageScreen(
     val securityScanSha256 by viewModel.securityScanSha256.collectAsState()
 
     val context = LocalContext.current
+    val inspectFileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            context.startActivity(
+                AppInspectorActivity.createFileIntent(
+                    context,
+                    uri,
+                    source = TelemetryEvents.INSPECTOR_SOURCE_MANAGE_FILE,
+                )
+            )
+        }
+    }
     UninstallUi(
         modifier = modifier,
         uiState = uiState,
@@ -71,6 +89,9 @@ fun ManageScreen(
         },
         onOpenBackups = {
             context.startActivity(Intent(context, BackupsActivity::class.java))
+        },
+        onInspectApkFile = {
+            inspectFileLauncher.launch(arrayOf("application/vnd.android.package-archive", "application/zip", "application/octet-stream", "*/*"))
         },
         onApplyDebloatPreset = viewModel::applyDebloatPreset,
         onRefresh = viewModel::refreshApps,

@@ -137,7 +137,7 @@ fun VirusTotalInstallPrompt(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Image(
-                                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_scanning),
+                                painter = painterResource(com.techfox.pixelinstaller.core.R.drawable.ic_shield_scanning),
                                 contentDescription = null,
                                 modifier = Modifier.size(28.dp),
                             )
@@ -282,7 +282,7 @@ fun VirusTotalInstallPrompt(
             currentStatus == VtStatus.NOT_FOUND -> {
                 SecurityStatusCard(
                     icon = Icons.Rounded.Security,
-                    mascotOverride = com.techfox.pixelinstaller.core.R.drawable.mascot_not_found,
+                    iconOverride = com.techfox.pixelinstaller.core.R.drawable.ic_shield_unknown,
                     title = stringResource(R.string.apk_info_vt_btn_upload_and_scan),
                     subtitle = stringResource(R.string.apk_info_vt_desc_not_found),
                     accentColor = MaterialTheme.colorScheme.primary,
@@ -447,7 +447,7 @@ private fun SecurityStatusCard(
     containerColor: Color,
     @Suppress("UNUSED_PARAMETER") borderColor: Color,
     trailingActionIcon: ImageVector? = null,
-    mascotOverride: Int? = null,
+    iconOverride: Int? = null,
     onClick: () -> Unit,
 ) {
     Surface(
@@ -462,19 +462,19 @@ private fun SecurityStatusCard(
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val mascotRes = mascotOverride ?: when (icon) {
-                Icons.Rounded.GppGood -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_safe
+            val iconRes = iconOverride ?: when (icon) {
+                Icons.Rounded.GppGood -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_safe
                 Icons.Rounded.Warning -> if (accentColor == MaterialTheme.colorScheme.error) {
-                    com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_danger
+                    com.techfox.pixelinstaller.core.R.drawable.ic_shield_danger
                 } else {
-                    com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_warning
+                    com.techfox.pixelinstaller.core.R.drawable.ic_shield_warning
                 }
-                else -> com.techfox.pixelinstaller.core.R.drawable.mascot_appshield_ready
+                else -> com.techfox.pixelinstaller.core.R.drawable.ic_shield_ready
             }
             Image(
-                painter = painterResource(mascotRes),
+                painter = painterResource(iconRes),
                 contentDescription = null,
-                modifier = Modifier.size(34.dp),
+                modifier = Modifier.size(32.dp),
             )
             Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
