@@ -1,0 +1,4 @@
+• New Inspector with Security and Manifest tabs, tech-stack detection, tracker list, and APK certificate details
+• Added install stall watchdog and scan progress with time estimate
+• Improved APK and bundle parsing for newer Android SDKs, faster Recent APK preview, and .apk.1 open-with support
+• Upgraded backup extraction (MediaStore/SAF), auto cache cleanup, and updater variant memory; Warm Ivory light theme
