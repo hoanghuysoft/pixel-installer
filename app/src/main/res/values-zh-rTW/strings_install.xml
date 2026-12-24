@@ -404,6 +404,8 @@
     <string name="dialog_chip_abi_incompatible">CPU 不相容</string>
     <string name="install_abi_incompatible_banner_title">CPU 架構不相容</string>
     <string name="install_abi_incompatible_banner_desc">此 APK 需要 %1$s，但你的裝置僅支援 %2$s。預期安裝會失敗。</string>
+    <string name="install_min_sdk_incompatible_banner_title">需要較新的 Android 版本</string>
+    <string name="install_min_sdk_incompatible_banner_desc">此 APK 需要 %1$s，但你的裝置執行的是 %2$s。預期安裝將會失敗。</string>
     <string name="install_abi_incompatible_dialog_title">架構不相容</string>
     <string name="install_abi_incompatible_dialog_message">此 APK 需要 %1$s 架構，但你的裝置僅支援 %2$s。\n\nAndroid 會以 INSTALL_FAILED_NO_MATCHING_ABIS 拒絕安裝。\n\n提示：請尋找此 APK 的 %3$s 版或通用版。</string>
     <string name="install_abi_incompatible_dialog_install_anyway">仍要安裝</string>

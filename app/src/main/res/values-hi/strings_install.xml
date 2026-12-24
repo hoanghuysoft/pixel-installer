@@ -363,6 +363,8 @@
     <string name="dialog_chip_abi_incompatible">असंगत सीपीयू</string>
     <string name="install_abi_incompatible_banner_title">असंगत सीपीयू आर्किटेक्चर</string>
     <string name="install_abi_incompatible_banner_desc">इस एपीके के लिए %1$s की आवश्यकता है, लेकिन आपका डिवाइस केवल %2$s का समर्थन करता है। इंस्टॉलेशन विफल होने की संभावना है।</string>
+    <string name="install_min_sdk_incompatible_banner_title">नया Android वर्ज़न आवश्यक है</string>
+    <string name="install_min_sdk_incompatible_banner_desc">इस APK के लिए %1$s आवश्यक है, लेकिन आपके डिवाइस पर %2$s चल रहा है। इंस्टॉलेशन विफल होने की संभावना है।</string>
     <string name="install_abi_incompatible_dialog_title">असंगत आर्किटेक्चर</string>
     <string name="install_abi_incompatible_dialog_message">इस एपीके के लिए %1$s आर्किटेक्चर की आवश्यकता है, लेकिन डिवाइस केवल %2$s का समर्थन करता है।\n\nएंड्रॉइड INSTALL_FAILED_NO_MATCHING_ABIS के साथ अस्वीकार कर देगा।\n\nसुझाव: इस एपीके का %3$s या यूनिवर्सल संस्करण खोजें।</string>
     <string name="install_abi_incompatible_dialog_install_anyway">फिर भी इंस्टॉल करें</string>

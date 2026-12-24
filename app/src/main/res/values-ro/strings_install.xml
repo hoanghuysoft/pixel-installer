@@ -364,6 +364,8 @@
     <string name="dialog_chip_abi_incompatible">CPU incompatibil</string>
     <string name="install_abi_incompatible_banner_title">Arhitectură CPU incompatibilă</string>
     <string name="install_abi_incompatible_banner_desc">Acest APK necesită %1$s, dar dispozitivul acceptă doar %2$s. Instalarea va eșua probabil.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Necesită o versiune Android mai nouă</string>
+    <string name="install_min_sdk_incompatible_banner_desc">Acest APK necesită %1$s, dar dispozitivul tău rulează %2$s. Instalarea va eșua probabil.</string>
     <string name="install_abi_incompatible_dialog_title">Arhitectură incompatibilă</string>
     <string name="install_abi_incompatible_dialog_message">Acest APK necesită arhitectura %1$s, dar dispozitivul acceptă doar %2$s.\n\nAndroid va respinge instalarea cu INSTALL_FAILED_NO_MATCHING_ABIS.\n\nSfat: Căutați o versiune %3$s sau Universală a acestui APK.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Instalează oricum</string>

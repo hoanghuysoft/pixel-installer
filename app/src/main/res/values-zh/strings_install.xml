@@ -362,6 +362,8 @@
     <string name="dialog_chip_abi_incompatible">CPU 架构不兼容</string>
     <string name="install_abi_incompatible_banner_title">不兼容的 CPU 架构</string>
     <string name="install_abi_incompatible_banner_desc">此 APK 需要 %1$s，但您的设备仅支持 %2$s。安装预计会失败。</string>
+    <string name="install_min_sdk_incompatible_banner_title">需要更新的 Android 版本</string>
+    <string name="install_min_sdk_incompatible_banner_desc">此 APK 需要 %1$s，但您的设备运行的是 %2$s。安装预计将会失败。</string>
     <string name="install_abi_incompatible_dialog_title">架构不兼容</string>
     <string name="install_abi_incompatible_dialog_message">此 APK 需要 %1$s 架构，但您的设备仅支持 %2$s。\n\nAndroid 将拒绝安装，错误代码为 INSTALL_FAILED_NO_MATCHING_ABIS。\n\n提示：请寻找此 APK 的 %3$s 或 Universal 版本。</string>
     <string name="install_abi_incompatible_dialog_install_anyway">仍然安装</string>

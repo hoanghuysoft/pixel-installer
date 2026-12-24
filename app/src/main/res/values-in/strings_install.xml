@@ -362,6 +362,8 @@
     <string name="dialog_chip_abi_incompatible">CPU tidak kompatibel</string>
     <string name="install_abi_incompatible_banner_title">Arsitektur CPU tidak kompatibel</string>
     <string name="install_abi_incompatible_banner_desc">APK ini memerlukan %1$s, tetapi perangkat Anda hanya mendukung %2$s. Pemasangan diperkirakan akan gagal.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Memerlukan versi Android yang lebih baru</string>
+    <string name="install_min_sdk_incompatible_banner_desc">APK ini memerlukan %1$s, tetapi perangkat Anda menjalankan %2$s. Instalasi diperkirakan akan gagal.</string>
     <string name="install_abi_incompatible_dialog_title">Arsitektur Tidak Kompatibel</string>
     <string name="install_abi_incompatible_dialog_message">APK ini memerlukan arsitektur %1$s, tetapi perangkat Anda hanya mendukung %2$s.\n\nAndroid akan menolak pemasangan dengan INSTALL_FAILED_NO_MATCHING_ABIS.\n\nTips: Cari versi %3$s atau Universal dari APK ini.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Tetap pasang</string>

@@ -367,6 +367,8 @@
     <string name="dialog_chip_abi_incompatible">معالج غير متوافق</string>
     <string name="install_abi_incompatible_banner_title">بنية معالج غير متوافقة</string>
     <string name="install_abi_incompatible_banner_desc">يتطلب ملف APK هذا %1$s، لكن جهازك يدعم %2$s فقط. من المتوقع أن يفشل التثبيت.</string>
+    <string name="install_min_sdk_incompatible_banner_title">يتطلب إصدار Android أحدث</string>
+    <string name="install_min_sdk_incompatible_banner_desc">يتطلب ملف APK هذا %1$s، لكن جهازك يعمل بنظام %2$s. من المتوقع فشل التثبيت.</string>
     <string name="install_abi_incompatible_dialog_title">بنية غير متوافقة</string>
     <string name="install_abi_incompatible_dialog_message">يتطلب ملف APK هذا بنية %1$s، لكن جهازك يدعم %2$s فقط.\n\nسيرفض Android التثبيت مع الخطأ INSTALL_FAILED_NO_MATCHING_ABIS.\n\nنصيحة: ابحث عن إصدار %3$s أو Universal لهذا الملف.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">تثبيت على أي حال</string>

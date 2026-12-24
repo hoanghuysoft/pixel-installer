@@ -404,6 +404,8 @@
     <string name="dialog_chip_abi_incompatible">Nem kompatibilis CPU</string>
     <string name="install_abi_incompatible_banner_title">Nem kompatibilis CPU-architektúra</string>
     <string name="install_abi_incompatible_banner_desc">Ez az APK ezt igényli: %1$s, de az eszközöd csak ezt támogatja: %2$s. A telepítés várhatóan sikertelen lesz.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Újabb Android-verzió szükséges</string>
+    <string name="install_min_sdk_incompatible_banner_desc">Ez az APK %1$s rendszert igényel, de az eszközödön %2$s fut. A telepítés várhatóan sikertelen lesz.</string>
     <string name="install_abi_incompatible_dialog_title">Nem kompatibilis architektúra</string>
     <string name="install_abi_incompatible_dialog_message">Ez az APK %1$s architektúrát igényel, de az eszközöd csak ezt támogatja: %2$s.\n\nAz Android INSTALL_FAILED_NO_MATCHING_ABIS hibával el fogja utasítani a telepítést.\n\nTipp: keresd ennek az APK-nak a(z) %3$s vagy univerzális verzióját.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Telepítés mégis</string>

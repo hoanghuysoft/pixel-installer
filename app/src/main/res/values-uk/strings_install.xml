@@ -365,6 +365,8 @@
     <string name="dialog_chip_abi_incompatible">Несумісний процесор</string>
     <string name="install_abi_incompatible_banner_title">Несумісна архітектура процесора</string>
     <string name="install_abi_incompatible_banner_desc">Цей APK потребує %1$s, але ваш пристрій підтримує лише %2$s. Очікується збій встановлення.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Потрібна новіша версія Android</string>
+    <string name="install_min_sdk_incompatible_banner_desc">Цей APK потребує %1$s, але на вашому пристрої встановлено %2$s. Очікується, що встановлення не вдасться.</string>
     <string name="install_abi_incompatible_dialog_title">Несумісна архітектура</string>
     <string name="install_abi_incompatible_dialog_message">Цей APK потребує архітектури %1$s, але ваш пристрій підтримує лише %2$s.\n\nAndroid відхилить встановлення з помилкою INSTALL_FAILED_NO_MATCHING_ABIS.\n\nПорада: знайдіть версію %3$s або Universal для цього APK.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Все одно встановити</string>

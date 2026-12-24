@@ -359,6 +359,8 @@
     <string name="dialog_chip_abi_incompatible">Niekompatybilny procesor</string>
     <string name="install_abi_incompatible_banner_title">Niekompatybilna architektura procesora</string>
     <string name="install_abi_incompatible_banner_desc">Ten plik APK wymaga %1$s, ale Twoje urządzenie obsługuje tylko %2$s. Instalacja prawdopodobnie się nie powiedzie.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Wymaga nowszej wersji Androida</string>
+    <string name="install_min_sdk_incompatible_banner_desc">Ten plik APK wymaga %1$s, ale Twoje urządzenie działa na %2$s. Instalacja prawdopodobnie się nie powiedzie.</string>
     <string name="install_abi_incompatible_dialog_title">Niekompatybilna architektura</string>
     <string name="install_abi_incompatible_dialog_message">Ten plik APK wymaga architektury %1$s, ale Twoje urządzenie obsługuje tylko %2$s.\n\nAndroid odrzuci instalację z błędem INSTALL_FAILED_NO_MATCHING_ABIS.\n\nWskazówka: Poszukaj wersji %3$s lub Universal tego pliku APK.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Zainstaluj mimo to</string>

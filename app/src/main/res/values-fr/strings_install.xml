@@ -364,6 +364,8 @@
     <string name="dialog_chip_abi_incompatible">CPU incompatible</string>
     <string name="install_abi_incompatible_banner_title">Architecture CPU incompatible</string>
     <string name="install_abi_incompatible_banner_desc">Cet APK requiert %1$s, mais votre appareil ne supporte que %2$s. L\'installation devrait échouer.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Nécessite une version Android plus récente</string>
+    <string name="install_min_sdk_incompatible_banner_desc">Cet APK nécessite %1$s, mais votre appareil exécute %2$s. L\'installation risque d\'échouer.</string>
     <string name="install_abi_incompatible_dialog_title">Architecture incompatible</string>
     <string name="install_abi_incompatible_dialog_message">Cet APK requiert l\'architecture %1$s, mais votre appareil ne supporte que %2$s.\n\nAndroid rejettera l\'installation avec INSTALL_FAILED_NO_MATCHING_ABIS.\n\nConseil : Recherchez une version %3$s ou Universelle de cet APK.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Installer quand même</string>

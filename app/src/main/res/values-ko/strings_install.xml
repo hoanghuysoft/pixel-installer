@@ -362,6 +362,8 @@
     <string name="dialog_chip_abi_incompatible">호환되지 않는 CPU</string>
     <string name="install_abi_incompatible_banner_title">호환되지 않는 CPU 아키텍처</string>
     <string name="install_abi_incompatible_banner_desc">이 APK는 %1$s가 필요하지만 기기는 %2$s만 지원합니다. 설치가 실패할 것으로 예상됩니다.</string>
+    <string name="install_min_sdk_incompatible_banner_title">더 최신 Android 버전 필요</string>
+    <string name="install_min_sdk_incompatible_banner_desc">이 APK는 %1$s이(가) 필요하지만, 이 기기는 %2$s을(를) 실행 중입니다. 설치가 실패할 것으로 예상됩니다.</string>
     <string name="install_abi_incompatible_dialog_title">호환되지 않는 아키텍처</string>
     <string name="install_abi_incompatible_dialog_message">이 APK는 %1$s 아키텍처가 필요하지만 기기는 %2$s만 지원합니다.\n\nAndroid에서 INSTALL_FAILED_NO_MATCHING_ABIS 오류로 설치를 거부합니다.\n\n팁: 이 APK의 %3$s 또는 Universal 버전을 찾아보세요.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">그래도 설치</string>

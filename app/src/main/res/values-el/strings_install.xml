@@ -363,6 +363,8 @@
     <string name="dialog_chip_abi_incompatible">Μη συμβατή CPU</string>
     <string name="install_abi_incompatible_banner_title">Μη συμβατή αρχιτεκτονική CPU</string>
     <string name="install_abi_incompatible_banner_desc">Αυτό το APK απαιτεί %1$s, αλλά η συσκευή σας υποστηρίζει μόνο %2$s. Η εγκατάσταση αναμένεται να αποτύχει.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Απαιτείται νεότερη έκδοση Android</string>
+    <string name="install_min_sdk_incompatible_banner_desc">Αυτό το APK απαιτεί %1$s, αλλά η συσκευή σας εκτελεί %2$s. Η εγκατάσταση αναμένεται να αποτύχει.</string>
     <string name="install_abi_incompatible_dialog_title">Μη συμβατή αρχιτεκτονική</string>
     <string name="install_abi_incompatible_dialog_message">Αυτό το APK απαιτεί αρχιτεκτονική %1$s, αλλά η συσκευή υποστηρίζει μόνο %2$s.\n\nΤο Android θα απορρίψει την εγκατάσταση με σφάλμα INSTALL_FAILED_NO_MATCHING_ABIS.\n\nΣυμβουλή: Αναζητήστε μια έκδοση %3$s ή Universal.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Εγκατάσταση ούτως ή άλλως</string>

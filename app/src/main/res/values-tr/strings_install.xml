@@ -363,6 +363,8 @@
     <string name="dialog_chip_abi_incompatible">Uyumsuz CPU</string>
     <string name="install_abi_incompatible_banner_title">Uyumsuz CPU mimarisi</string>
     <string name="install_abi_incompatible_banner_desc">Bu APK %1$s gerektiriyor, ancak cihazınız yalnızca %2$s mimarisini destekliyor. Yüklemenin başarısız olması bekleniyor.</string>
+    <string name="install_min_sdk_incompatible_banner_title">Daha yeni Android sürümü gerekiyor</string>
+    <string name="install_min_sdk_incompatible_banner_desc">Bu APK %1$s gerektiriyor, ancak cihazınızda %2$s çalışıyor. Yüklemenin başarısız olması bekleniyor.</string>
     <string name="install_abi_incompatible_dialog_title">Uyumsuz Mimari</string>
     <string name="install_abi_incompatible_dialog_message">Bu APK %1$s mimarisi gerektiriyor, ancak cihazınız yalnızca %2$s destekliyor.\n\nAndroid yüklemeyi INSTALL_FAILED_NO_MATCHING_ABIS ile reddedecektir.\n\nİpucu: Bu APK\'nın %3$s veya Universal sürümünü arayın.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">Yine de yükle</string>

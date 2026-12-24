@@ -391,6 +391,8 @@
     <string name="dialog_chip_abi_incompatible">پردازنده ناسازگار</string>
     <string name="install_abi_incompatible_banner_title">معماری پردازنده ناسازگار</string>
     <string name="install_abi_incompatible_banner_desc">این APK به %1$s نیاز دارد، اما دستگاه شما فقط از %2$s پشتیبانی می‌کند. انتظار می‌رود نصب با شکست مواجه شود.</string>
+    <string name="install_min_sdk_incompatible_banner_title">نیازمند نسخه جدیدتر Android است</string>
+    <string name="install_min_sdk_incompatible_banner_desc">این APK به %1$s نیاز دارد، اما دستگاه شما روی %2$s اجرا می‌شود. انتظار می‌رود نصب ناموفق باشد.</string>
     <string name="install_abi_incompatible_dialog_title">معماری ناسازگار</string>
     <string name="install_abi_incompatible_dialog_message">این APK به معماری %1$s نیاز دارد، اما دستگاه شما فقط از %2$s پشتیبانی می‌کند.\n\nاندروید نصب را با خطای INSTALL_FAILED_NO_MATCHING_ABIS رد خواهد کرد.\n\nنکته: نسخه %3$s یا Universal این APK را جستجو کنید.</string>
     <string name="install_abi_incompatible_dialog_install_anyway">نصب در هر صورت</string>

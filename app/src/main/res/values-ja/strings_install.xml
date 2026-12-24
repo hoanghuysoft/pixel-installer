@@ -362,6 +362,8 @@
     <string name="dialog_chip_abi_incompatible">非対応CPU</string>
     <string name="install_abi_incompatible_banner_title">非対応のCPUアーキテクチャ</string>
     <string name="install_abi_incompatible_banner_desc">このAPKには %1$s が必要ですが、デバイスは %2$s のみサポートしています。インストールは失敗する可能性があります。</string>
+    <string name="install_min_sdk_incompatible_banner_title">新しい Android バージョンが必要です</string>
+    <string name="install_min_sdk_incompatible_banner_desc">この APK には %1$s が必要ですが、この端末では %2$s が動作しています。インストールは失敗する可能性があります。</string>
     <string name="install_abi_incompatible_dialog_title">アーキテクチャ非対応</string>
     <string name="install_abi_incompatible_dialog_message">このAPKには %1$s アーキテクチャが必要ですが、お使いのデバイスは %2$s のみサポートしています。\n\nAndroidは INSTALL_FAILED_NO_MATCHING_ABIS でインストールを拒否します。\n\nヒント: %3$s または Universal バージョンをお探しください。</string>
     <string name="install_abi_incompatible_dialog_install_anyway">インストールを続行</string>
