@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.presentation.manage.util.BackupRetentionHelper
+import com.techfox.pixelinstaller.presentation.manage.util.BackupsScannerHelper
 import com.techfox.pixelinstaller.presentation.manage.util.BackupVersionStatus
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ import androidx.core.net.toUri
 
 data class BackupFile(
     val file: File,
+    val contentUri: android.net.Uri? = null,
     val name: String,
     val sizeBytes: Long,
     val lastModified: Long,
@@ -121,21 +123,16 @@ class BackupsViewModel(
         viewModelScope.launch {
             _isLoading.value = true
             val initialFiles = withContext(Dispatchers.IO) {
-                val dir = resolveScanDir()
-                if (!dir.exists()) return@withContext emptyList()
-                dir.listFiles()
-                    ?.filter { it.isFile && it.extension.lowercase() in apkExtensions }
-                    ?.sortedByDescending { it.lastModified() }
-                    ?.map {
-                        BackupFile(
-                            file = it,
-                            name = it.name,
-                            sizeBytes = it.length(),
-                            lastModified = it.lastModified(),
-                            isSplitBundle = it.extension.lowercase() in splitExtensions,
-                        )
-                    }
-                    ?: emptyList()
+                val customPath = runCatching {
+                    dataStore.data.first()[PreferencesKeys.APK_EXTRACTOR_OUTPUT_PATH]
+                }.getOrNull().orEmpty()
+                BackupsScannerHelper.scanBackups(
+                    context = application,
+                    customPath = customPath,
+                    defaultDir = backupsDir,
+                    apkExtensions = apkExtensions,
+                    splitExtensions = splitExtensions,
+                )
             }
             _filesState.value = initialFiles
             _isLoading.value = false
@@ -144,11 +141,16 @@ class BackupsViewModel(
                 val enriched = withContext(Dispatchers.IO) {
                     val installedCache = mutableMapOf<String, Long?>()
                     initialFiles.map { item ->
-                        val meta = BackupRetentionHelper.readMetadataCached(
-                            context = application,
-                            file = item.file,
-                            isSplitBundle = item.isSplitBundle,
-                        )
+                        if (!item.file.exists() || !item.file.canRead()) {
+                            return@map item
+                        }
+                        val meta = runCatching {
+                            BackupRetentionHelper.readMetadataCached(
+                                context = application,
+                                file = item.file,
+                                isSplitBundle = item.isSplitBundle,
+                            )
+                        }.getOrNull()
                         if (meta == null) {
                             item
                         } else {
@@ -218,7 +220,7 @@ class BackupsViewModel(
             val toDelete = BackupRetentionHelper.findOldBackupsToDelete(_filesState.value, keep)
             if (toDelete.isEmpty()) return@launch
             withContext(Dispatchers.IO) {
-                toDelete.forEach { runCatching { it.file.delete() } }
+                toDelete.forEach { BackupsScannerHelper.deleteBackup(application, it) }
             }
             refresh()
         }
@@ -226,7 +228,7 @@ class BackupsViewModel(
 
     fun delete(backup: BackupFile) {
         viewModelScope.launch {
-            withContext(Dispatchers.IO) { runCatching { backup.file.delete() } }
+            withContext(Dispatchers.IO) { BackupsScannerHelper.deleteBackup(application, backup) }
             refresh()
         }
     }
@@ -234,7 +236,7 @@ class BackupsViewModel(
     fun deleteAll() {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                _filesState.value.forEach { runCatching { it.file.delete() } }
+                _filesState.value.forEach { BackupsScannerHelper.deleteBackup(application, it) }
             }
             refresh()
         }
