@@ -9,9 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.CallMerge
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Splitscreen
 import androidx.compose.material.icons.rounded.Store
@@ -34,8 +32,6 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.presentation.install.AttachedObb
 import com.techfox.pixelinstaller.presentation.install.InstallTargetPicker
-import com.techfox.pixelinstaller.presentation.install.dialog.components.AbiOverridePicker
-import com.techfox.pixelinstaller.presentation.install.dialog.components.AdvancedToggle
 import com.techfox.pixelinstaller.presentation.install.dialog.components.InstallerSourcePicker
 import com.techfox.pixelinstaller.presentation.install.dialog.components.MenuCard
 import com.techfox.pixelinstaller.presentation.install.dialog.components.SplitChipPicker
@@ -55,33 +51,12 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.advancedTab(
     spoofSource: Boolean,
     installerPkg: String,
     rememberForThisApp: Boolean,
-    replaceExisting: Boolean,
-    allowTest: Boolean,
-    requestDowngrade: Boolean,
-    grantAllPermissions: Boolean,
-    bypassLowTargetSdk: Boolean,
-    allowRestrictedPermissions: Boolean = false,
-    dontKillApp: Boolean = false,
-    disableVerification: Boolean = false,
-    enableRollback: Boolean = false,
-    requestUpdateOwnership: Boolean = false,
-    showAdvancedFlags: Boolean,
     onToggleAllUsers: (Boolean) -> Unit,
     onSelectUserId: (Int?) -> Unit,
     onSelectAbiOverride: (String?) -> Unit = {},
     onToggleSpoofSource: (Boolean) -> Unit,
     onChangeInstallerPkg: (String) -> Unit,
     onSetRemember: (Boolean) -> Unit,
-    onToggleReplaceExisting: (Boolean) -> Unit,
-    onToggleAllowTest: (Boolean) -> Unit,
-    onToggleRequestDowngrade: (Boolean) -> Unit,
-    onToggleGrantAllPermissions: (Boolean) -> Unit,
-    onToggleBypassLowTargetSdk: (Boolean) -> Unit,
-    onToggleAllowRestrictedPermissions: (Boolean) -> Unit = {},
-    onToggleDontKillApp: (Boolean) -> Unit = {},
-    onToggleDisableVerification: (Boolean) -> Unit = {},
-    onToggleEnableRollback: (Boolean) -> Unit = {},
-    onToggleRequestUpdateOwnership: (Boolean) -> Unit = {},
 ) {
     // 1. OBB Files
     if (apkInfo.obbFileNames.isNotEmpty() || attachedObbFiles.isNotEmpty()) {
@@ -267,121 +242,5 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.advancedTab(
                 )
             }
         )
-    }
-
-    // 4. ABI Override (--abi) & Advanced Install Flags
-    if (showAdvancedFlags) {
-        item(key = "abi_override") {
-            var expanded by remember { mutableStateOf(abiOverride != null) }
-            val description = if (abiOverride != null) {
-                stringResource(R.string.dialog_menu_abi_override_forced, abiOverride)
-            } else {
-                stringResource(R.string.dialog_menu_abi_override_auto)
-            }
-            MenuCard(
-                title = stringResource(R.string.dialog_menu_abi_override),
-                description = description,
-                icon = {
-                    Icon(
-                        imageVector = Icons.Rounded.Memory,
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                },
-                expanded = expanded,
-                onClick = { expanded = !expanded },
-                badge = abiOverride,
-            ) {
-                AbiOverridePicker(
-                    apkAbis = apkInfo.supportedAbis,
-                    selectedAbi = abiOverride,
-                    onSelectAbi = onSelectAbiOverride,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                )
-            }
-        }
-
-        item(key = "advanced_flags") {
-            var expanded by remember { mutableStateOf(false) }
-            MenuCard(
-                title = stringResource(R.string.manage_section_advanced),
-                description = stringResource(R.string.setting_shizuku_options_install_group),
-                icon = {
-                    Icon(
-                        imageVector = Icons.Rounded.AdminPanelSettings,
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                },
-                expanded = expanded,
-                onClick = { expanded = !expanded },
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_replace_existing),
-                        description = stringResource(R.string.dialog_menu_replace_existing_desc),
-                        checked = replaceExisting,
-                        onCheckedChange = onToggleReplaceExisting
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_allow_test),
-                        description = stringResource(R.string.dialog_menu_allow_test_desc),
-                        checked = allowTest,
-                        onCheckedChange = onToggleAllowTest
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_bypass_sdk),
-                        description = stringResource(R.string.dialog_menu_bypass_sdk_desc),
-                        checked = bypassLowTargetSdk,
-                        onCheckedChange = onToggleBypassLowTargetSdk
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_request_downgrade),
-                        description = stringResource(R.string.dialog_menu_request_downgrade_desc),
-                        checked = requestDowngrade,
-                        onCheckedChange = onToggleRequestDowngrade
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_grant_permissions),
-                        description = stringResource(R.string.dialog_menu_grant_permissions_desc),
-                        checked = grantAllPermissions,
-                        onCheckedChange = onToggleGrantAllPermissions
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_allow_restricted_permissions),
-                        description = stringResource(R.string.dialog_menu_allow_restricted_permissions_desc),
-                        checked = allowRestrictedPermissions,
-                        onCheckedChange = onToggleAllowRestrictedPermissions
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_dont_kill_app),
-                        description = stringResource(R.string.dialog_menu_dont_kill_app_desc),
-                        checked = dontKillApp,
-                        onCheckedChange = onToggleDontKillApp
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_disable_verification),
-                        description = stringResource(R.string.dialog_menu_disable_verification_desc),
-                        checked = disableVerification,
-                        onCheckedChange = onToggleDisableVerification
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_enable_rollback),
-                        description = stringResource(R.string.dialog_menu_enable_rollback_desc),
-                        checked = enableRollback,
-                        onCheckedChange = onToggleEnableRollback
-                    )
-                    AdvancedToggle(
-                        title = stringResource(R.string.dialog_menu_request_update_ownership),
-                        description = stringResource(R.string.dialog_menu_request_update_ownership_desc),
-                        checked = requestUpdateOwnership,
-                        onCheckedChange = onToggleRequestUpdateOwnership
-                    )
-                }
-            }
-        }
     }
 }

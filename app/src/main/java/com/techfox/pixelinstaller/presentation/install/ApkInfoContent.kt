@@ -46,6 +46,7 @@ import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import com.techfox.pixelinstaller.presentation.apkmirror.ApkMirrorContributeCard
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
+import com.techfox.pixelinstaller.presentation.install.components.ApkCertificateDetailCard
 import com.techfox.pixelinstaller.presentation.install.components.AbisCard
 import com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection
 import com.techfox.pixelinstaller.presentation.install.components.ApkInfoChipsRow
@@ -55,7 +56,7 @@ import com.techfox.pixelinstaller.presentation.install.components.ApkInfoHeader
 import com.techfox.pixelinstaller.presentation.install.components.ApkInfoModals
 import com.techfox.pixelinstaller.presentation.install.components.DetailsCard
 import com.techfox.pixelinstaller.presentation.install.components.InstallBlockedBanner
-import com.techfox.pixelinstaller.presentation.install.components.InstallTargetCard
+import com.techfox.pixelinstaller.presentation.install.components.LegacyTargetSdkHintBanner
 import com.techfox.pixelinstaller.presentation.install.components.ObbAttachCard
 import com.techfox.pixelinstaller.presentation.install.components.PermissionsCard
 import com.techfox.pixelinstaller.presentation.install.components.ProfilePickerCard
@@ -88,10 +89,12 @@ internal fun ApkInfoContent(
     appProfileMapping: Map<String, String> = emptyMap(),
     allUsers: Boolean = false,
     selectedUserId: Int? = null,
+    abiOverride: String? = null,
     onProfileSelected: (InstallerProfile?) -> Unit = {},
     onMappingChanged: (String, String?) -> Unit = { _, _ -> },
     onToggleAllUsers: (Boolean) -> Unit = {},
     onSelectUserId: (Int?) -> Unit = {},
+    onSelectAbiOverride: (String?) -> Unit = {},
     startCompact: Boolean = true,
     onUnblock: (String) -> Unit = {},
     strictSecurity: Boolean = false,
@@ -223,6 +226,7 @@ internal fun ApkInfoContent(
                     onShowTrackers = { showTrackersDialog = true },
                     modifier = Modifier.padding(top = 8.dp),
                 )
+                LegacyTargetSdkHintBanner(apkInfo.targetSdkVersion, Modifier.padding(top = 8.dp))
             } else {
                 when (selectedSection) {
                     ApkDetailSection.INFO -> {
@@ -281,6 +285,10 @@ internal fun ApkInfoContent(
                         )
                     }
 
+                    ApkDetailSection.CERTIFICATE -> {
+                        ApkCertificateDetailCard(apkInfo = apkInfo)
+                    }
+
                     ApkDetailSection.SPLITS_OBB -> {
                         if (apkInfo.splitEntries.size > 1) {
                             SplitsCard(
@@ -307,13 +315,6 @@ internal fun ApkInfoContent(
                     }
 
                     ApkDetailSection.OPTIONS -> {
-                        InstallTargetCard(
-                            allUsers = allUsers,
-                            selectedUserId = selectedUserId,
-                            onToggleAllUsers = onToggleAllUsers,
-                            onSelectUserId = onSelectUserId,
-                        )
-                        Spacer(Modifier.height(12.dp))
                         ProfilePickerCard(
                             profiles = profiles,
                             currentMappingProfileId = currentMappingProfileId,

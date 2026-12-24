@@ -427,7 +427,7 @@ fun DialogInstallContent(
                             onSubmitToApkMirror = onSubmitToApkMirror,
                             uiStyle = uiStyle,
                             onOpenSecurity = { viewModel.dialogShowMenu(initialTab = 1) },
-                            onOpenAdvanced = { viewModel.dialogShowMenu(initialTab = 2) },
+                            onOpenAdvanced = { viewModel.dialogShowMenu(initialTab = 3) },
                             onOpenDetails = { viewModel.dialogShowMenu(initialTab = 0) },
                         )
 

@@ -51,7 +51,9 @@ import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
+import com.techfox.pixelinstaller.presentation.install.components.LegacyTargetSdkHintBanner
 import com.techfox.pixelinstaller.presentation.install.components.UpdateDiffDialogPill
+import com.techfox.pixelinstaller.presentation.install.dialog.AbiIncompatibleDialog
 import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
 
 @Composable
@@ -317,6 +319,11 @@ fun DialogPrepareContent(
         TrackerScanCard(
             apkInfo = apkInfo,
             onShowTrackers = { showTrackersDialog = true },
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
+
+        LegacyTargetSdkHintBanner(
+            targetSdkVersion = apkInfo.targetSdkVersion,
             modifier = Modifier.padding(bottom = 12.dp),
         )
 

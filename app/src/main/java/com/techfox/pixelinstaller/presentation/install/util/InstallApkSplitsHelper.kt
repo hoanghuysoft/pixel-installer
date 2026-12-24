@@ -295,6 +295,12 @@ object InstallApkSplitsHelper {
                 null
             }
 
+            val signingSchemes = if (parseFile.exists()) {
+                InstallApkFallbackHelper.detectSigningSchemes(parseFile)
+            } else {
+                emptyList()
+            }
+
             if (packageInfo != null) {
                 packageInfo.applicationInfo?.sourceDir = parseFile.absolutePath
                 packageInfo.applicationInfo?.publicSourceDir = parseFile.absolutePath
@@ -306,7 +312,7 @@ object InstallApkSplitsHelper {
                 targetSdk = packageInfo.applicationInfo?.targetSdkVersion ?: 0
                 signatureMismatch = SignatureCheck.isMismatch(context, packageInfo.packageName, packageInfo)
                 certSha256 = SignatureCheck.extractCertSha256(packageInfo)
-                apkSignatureInfo = SignatureCheck.extractCertInfo(packageInfo)
+                apkSignatureInfo = SignatureCheck.extractCertInfo(packageInfo, signingSchemes)
                 if (signatureMismatch == true) {
                     installedSignatureInfo = SignatureCheck.extractInstalledCertInfo(context, packageInfo.packageName)
                 }

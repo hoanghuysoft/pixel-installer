@@ -18,6 +18,8 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VerifiedUser
+import com.techfox.pixelinstaller.presentation.install.components.ApkCertificateDetailCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -89,13 +91,14 @@ fun DialogMenuContent(
     val vtDisabled = prefs?.get(PreferencesKeys.DISABLE_VIRUSTOTAL) ?: false
     val isPro = true
     val hasCustomKey = !prefs?.get(PreferencesKeys.VIRUSTOTAL_API_KEY).isNullOrBlank()
+    
     val spoofSource = prefs?.get(PreferencesKeys.SHIZUKU_SET_INSTALL_SOURCE) ?: false
     val installerPkg = prefs?.get(PreferencesKeys.SHIZUKU_INSTALLER_PACKAGE_NAME) ?: DEFAULT_INSTALLER_PACKAGE_NAME
     val overridesSerialized = prefs?.get(PreferencesKeys.INSTALLER_OVERRIDES)
     val packageOverride = remember(overridesSerialized, apkInfo.packageName) {
         InstallerOverrides.get(overridesSerialized, apkInfo.packageName)
     }
-    
+
     val onToggleSpoofSource: (Boolean) -> Unit = { enabled ->
         scope.launch {
             context.dataStore.edit {
@@ -104,102 +107,12 @@ fun DialogMenuContent(
             }
         }
     }
-    
+
     val onChangeInstallerPkg: (String) -> Unit = { pkg ->
         scope.launch {
             context.dataStore.edit {
                 it[PreferencesKeys.SHIZUKU_INSTALLER_PACKAGE_NAME] = pkg
                 it[PreferencesKeys.ROOT_INSTALLER_PACKAGE_NAME] = pkg
-            }
-        }
-    }
-
-    val onToggleReplaceExisting: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_REPLACE_EXISTING] = enabled
-                it[PreferencesKeys.ROOT_REPLACE_EXISTING] = enabled
-            }
-        }
-    }
-
-    val onToggleAllowTest: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_ALLOW_TEST] = enabled
-                it[PreferencesKeys.ROOT_ALLOW_TEST] = enabled
-            }
-        }
-    }
-
-    val onToggleRequestDowngrade: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_REQUEST_DOWNGRADE] = enabled
-                it[PreferencesKeys.ROOT_REQUEST_DOWNGRADE] = enabled
-            }
-        }
-    }
-
-    val onToggleGrantAllPermissions: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_GRANT_ALL_PERMISSIONS] = enabled
-                it[PreferencesKeys.ROOT_GRANT_ALL_PERMISSIONS] = enabled
-            }
-        }
-    }
-
-    val onToggleBypassLowTargetSdk: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_BYPASS_LOW_TARGET_SDK] = enabled
-                it[PreferencesKeys.ROOT_BYPASS_LOW_TARGET_SDK] = enabled
-            }
-        }
-    }
-
-    val onToggleAllowRestrictedPermissions: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_ALLOW_RESTRICTED_PERMISSIONS] = enabled
-                it[PreferencesKeys.ROOT_ALLOW_RESTRICTED_PERMISSIONS] = enabled
-            }
-        }
-    }
-
-    val onToggleDontKillApp: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_DONT_KILL_APP] = enabled
-                it[PreferencesKeys.ROOT_DONT_KILL_APP] = enabled
-            }
-        }
-    }
-
-    val onToggleDisableVerification: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_DISABLE_VERIFICATION] = enabled
-                it[PreferencesKeys.ROOT_DISABLE_VERIFICATION] = enabled
-            }
-        }
-    }
-
-    val onToggleEnableRollback: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_ENABLE_ROLLBACK] = enabled
-                it[PreferencesKeys.ROOT_ENABLE_ROLLBACK] = enabled
-            }
-        }
-    }
-
-    val onToggleRequestUpdateOwnership: (Boolean) -> Unit = { enabled ->
-        scope.launch {
-            context.dataStore.edit {
-                it[PreferencesKeys.SHIZUKU_REQUEST_UPDATE_OWNERSHIP] = enabled
-                it[PreferencesKeys.ROOT_REQUEST_UPDATE_OWNERSHIP] = enabled
             }
         }
     }
@@ -247,6 +160,7 @@ fun DialogMenuContent(
     val tabs = listOf(
         DialogTabItem(stringResource(R.string.dialog_tab_info), Icons.Rounded.Info),
         DialogTabItem(stringResource(R.string.dialog_tab_security), Icons.Rounded.Security),
+        DialogTabItem(stringResource(R.string.apk_detail_section_certificate), Icons.Rounded.VerifiedUser),
         DialogTabItem(stringResource(R.string.dialog_tab_advanced), Icons.Rounded.Tune),
     )
     val clampedInitialPage = initialTab.coerceIn(0, tabs.size - 1)
@@ -300,7 +214,10 @@ fun DialogMenuContent(
                         onOpenScanProgress = { showScanProgressSheet = true },
                         onOpenQuotaSheet = { showQuotaSheet = true },
                     )
-                    2 -> advancedTab(
+                    2 -> item(key = "certificate_detail") {
+                        ApkCertificateDetailCard(apkInfo = apkInfo)
+                    }
+                    3 -> advancedTab(
                         apkInfo = apkInfo,
                         attachedObbFiles = attachedObbFiles,
                         onRemoveObb = onRemoveObb,
@@ -313,35 +230,12 @@ fun DialogMenuContent(
                         spoofSource = spoofSource,
                         installerPkg = installerPkg,
                         rememberForThisApp = packageOverride != null,
-                        replaceExisting = prefs?.get(PreferencesKeys.SHIZUKU_REPLACE_EXISTING) ?: true,
-                        allowTest = prefs?.get(PreferencesKeys.SHIZUKU_ALLOW_TEST) ?: false,
-                        requestDowngrade = prefs?.get(PreferencesKeys.SHIZUKU_REQUEST_DOWNGRADE) ?: false,
-                        grantAllPermissions = prefs?.get(PreferencesKeys.SHIZUKU_GRANT_ALL_PERMISSIONS) ?: false,
-                        bypassLowTargetSdk = prefs?.get(PreferencesKeys.SHIZUKU_BYPASS_LOW_TARGET_SDK) ?: false,
-                        allowRestrictedPermissions = prefs?.get(PreferencesKeys.SHIZUKU_ALLOW_RESTRICTED_PERMISSIONS) ?: false,
-                        dontKillApp = prefs?.get(PreferencesKeys.SHIZUKU_DONT_KILL_APP) ?: false,
-                        disableVerification = prefs?.get(PreferencesKeys.SHIZUKU_DISABLE_VERIFICATION) ?: false,
-                        enableRollback = prefs?.get(PreferencesKeys.SHIZUKU_ENABLE_ROLLBACK) ?: false,
-                        requestUpdateOwnership = prefs?.get(PreferencesKeys.SHIZUKU_REQUEST_UPDATE_OWNERSHIP) ?: false,
-                        showAdvancedFlags = (prefs?.get(PreferencesKeys.USE_SHIZUKU) == true) ||
-                            (prefs?.get(PreferencesKeys.USE_ROOT) == true) ||
-                            (prefs?.get(PreferencesKeys.USE_CUSTOM_AUTHORIZER) == true),
                         onToggleAllUsers = onToggleAllUsers,
                         onSelectUserId = onSelectUserId,
                         onSelectAbiOverride = onSelectAbiOverride,
                         onToggleSpoofSource = onToggleSpoofSource,
                         onChangeInstallerPkg = onChangeInstallerPkg,
                         onSetRemember = onSetRemember,
-                        onToggleReplaceExisting = onToggleReplaceExisting,
-                        onToggleAllowTest = onToggleAllowTest,
-                        onToggleRequestDowngrade = onToggleRequestDowngrade,
-                        onToggleGrantAllPermissions = onToggleGrantAllPermissions,
-                        onToggleBypassLowTargetSdk = onToggleBypassLowTargetSdk,
-                        onToggleAllowRestrictedPermissions = onToggleAllowRestrictedPermissions,
-                        onToggleDontKillApp = onToggleDontKillApp,
-                        onToggleDisableVerification = onToggleDisableVerification,
-                        onToggleEnableRollback = onToggleEnableRollback,
-                        onToggleRequestUpdateOwnership = onToggleRequestUpdateOwnership,
                     )
                 }
                 
