@@ -1,6 +1,7 @@
 package com.techfox.pixelinstaller.updater.domain.seed
 
 import android.content.Context
+import android.content.pm.PackageManager
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import com.techfox.pixelinstaller.core.data.local.dataStore
@@ -16,9 +17,26 @@ object DefaultAppSeeder {
 
     private val SEEDED_KEY = booleanPreferencesKey("default_apps_seeded")
 
-    private const val DEFAULT_SOURCE_URL = "https://github.com/pass-with-high-score/universal-installer"
-    private const val DEFAULT_PACKAGE_NAME = "com.techfox.pixelinstaller"
+    // Fork: self-update tracks our own repo, not upstream's.
+    private const val DEFAULT_SOURCE_URL = "https://github.com/hoanghuysoft/pixel-installer"
+    const val SELF_PACKAGE_NAME = "com.techfox.pixelinstaller"
     private const val DEFAULT_APP_NAME = "Pixel Installer"
+
+    fun isSelfRepo(url: String): Boolean =
+        url.contains("hoanghuysoft/pixel-installer", ignoreCase = true)
+
+    /**
+     * Returns the release asset regex matching the current form factor so TV/Wear builds
+     * ignore releases that only ship phone APKs (issue #253).
+     */
+    fun defaultAssetRegex(context: Context): String {
+        val pm = context.packageManager
+        return when {
+            pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK) -> "^tv-.*\\.apk$"
+            pm.hasSystemFeature(PackageManager.FEATURE_WATCH) -> "^wearos-.*\\.apk$"
+            else -> "^app-.*\\.apk$"
+        }
+    }
 
     /**
      * Returns true if seeding has already been performed.
@@ -38,14 +56,15 @@ object DefaultAppSeeder {
     /**
      * Returns the default seed app entry for Pixel Installer.
      */
-    fun defaultSeedApp(): TrackedApp {
+    fun defaultSeedApp(context: Context? = null): TrackedApp {
         return TrackedApp(
-            packageName = DEFAULT_PACKAGE_NAME,
+            packageName = SELF_PACKAGE_NAME,
             appName = DEFAULT_APP_NAME,
             sourceType = UpdateSourceType.GITHUB,
             sourceUrl = DEFAULT_SOURCE_URL,
             currentVersionName = "Not Installed",
             currentVersionCode = 0L,
+            customRegexFilter = context?.let { defaultAssetRegex(it) },
         )
     }
 }

@@ -11,6 +11,7 @@ import com.techfox.pixelinstaller.updater.domain.matcher.VersionParser
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
 import com.techfox.pixelinstaller.updater.domain.provider.GitHubReleaseProvider
 import com.techfox.pixelinstaller.updater.domain.provider.UpdateSourceProvider
+import com.techfox.pixelinstaller.updater.domain.seed.DefaultAppSeeder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -166,11 +167,24 @@ class AppUpdateRepositoryImpl(
                 IllegalArgumentException("No provider available for URL: ${currentApp.sourceUrl}")
             )
 
+        // Auto-migrate existing self-tracked rows (issue #253) so TV/Wear builds stop reporting
+        // releases that do not contain a matching form-factor APK and bypass stale ETags.
+        if (currentApp.packageName == DefaultAppSeeder.SELF_PACKAGE_NAME &&
+            DefaultAppSeeder.isSelfRepo(currentApp.sourceUrl) &&
+            currentApp.customRegexFilter.isNullOrBlank()
+        ) {
+            currentApp = currentApp.copy(
+                customRegexFilter = DefaultAppSeeder.defaultAssetRegex(context),
+                eTag = null,
+            )
+        }
+
         val releaseResult = provider.fetchLatestRelease(
             url = currentApp.sourceUrl,
             includePrereleases = currentApp.includePrereleases,
             eTag = currentApp.eTag,
             apiToken = apiToken,
+            assetFilterRegex = currentApp.customRegexFilter,
         )
 
         val now = System.currentTimeMillis()
