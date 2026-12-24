@@ -67,6 +67,7 @@ fun DialogPrepareContent(
     showKeepApkOption: Boolean = false,
     keepApk: Boolean = false,
     onKeepApkChanged: (Boolean) -> Unit = {},
+    resignState: ResignSelectionState? = null,
 ) {
     val context = LocalContext.current
     var showTrackersDialog by remember { mutableStateOf(false) }
@@ -341,6 +342,18 @@ fun DialogPrepareContent(
                     }
                 }
             }
+        }
+
+        if (resignState != null && resignState.keystores.isNotEmpty()) {
+            DialogResignApkOption(
+                keystores = resignState.keystores,
+                selectedKeystore = resignState.selectedKeystore,
+                proposal = resignState.proposal,
+                checked = resignState.enabled,
+                onCheckedChange = resignState.onEnabledChanged,
+                onSelectKeystore = resignState.onSelectKeystore,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
         }
 
         if (showKeepApkOption) {

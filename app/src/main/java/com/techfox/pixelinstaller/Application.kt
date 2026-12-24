@@ -115,6 +115,7 @@ class App : Application(), SingletonImageLoader.Factory {
             // anyone who has had the app for less than a few days.
             ReviewGate.rememberFirstLaunch(this@App)
             com.techfox.pixelinstaller.domain.scanner.DexTrackerScanner.getOrLoadRules(this@App)
+            com.techfox.pixelinstaller.domain.keystore.ApkResigner.pruneStaleResignedCache(this@App)
             com.techfox.pixelinstaller.domain.pro.ProTrialManager.checkAndGrantNewUserTrial(this@App)
             com.techfox.pixelinstaller.core.network.sync.CloudSyncSessionRefresher.refreshIfSignedIn(this@App)
         }

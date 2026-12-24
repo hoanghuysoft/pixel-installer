@@ -64,6 +64,8 @@ import com.techfox.pixelinstaller.presentation.install.components.SplitsCard
 import com.techfox.pixelinstaller.presentation.install.components.UpdateDiffCard
 import com.techfox.pixelinstaller.presentation.install.components.VirusTotalCard
 import com.techfox.pixelinstaller.presentation.install.dialog.DialogKeepApkOption
+import com.techfox.pixelinstaller.presentation.install.dialog.DialogResignApkOption
+import com.techfox.pixelinstaller.presentation.install.dialog.ResignSelectionState
 import com.techfox.pixelinstaller.presentation.install.dialog.TrackerScanCard
 import com.techfox.pixelinstaller.presentation.install.dialog.VirusTotalInstallPrompt
 import com.techfox.pixelinstaller.presentation.install.dialog.isScanInProgress
@@ -96,6 +98,7 @@ internal fun ApkInfoContent(
     showKeepApkOption: Boolean = false,
     keepApk: Boolean = false,
     onKeepApkChanged: (Boolean) -> Unit = {},
+    resignState: ResignSelectionState? = null,
     onMergeSplits: (() -> Unit)? = null,
     onSubmitToApkMirror: (() -> Unit)? = null,
     installError: String? = null,
@@ -377,6 +380,19 @@ internal fun ApkInfoContent(
                     }
                 }
             }
+        }
+
+        if (resignState != null && resignState.keystores.isNotEmpty()) {
+            DialogResignApkOption(
+                keystores = resignState.keystores,
+                selectedKeystore = resignState.selectedKeystore,
+                proposal = resignState.proposal,
+                checked = resignState.enabled,
+                onCheckedChange = resignState.onEnabledChanged,
+                onSelectKeystore = resignState.onSelectKeystore,
+                modifier = Modifier.padding(horizontal = 24.dp),
+            )
+            Spacer(modifier = Modifier.height(8.dp))
         }
 
         if (showKeepApkOption) {

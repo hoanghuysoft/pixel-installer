@@ -274,6 +274,8 @@ class DialogInstallActivity : FragmentActivity() {
             ) == SecurityLevel.Strict
 
             val isRetry by viewModel.isRetry.collectAsState()
+            val keystores by viewModel.keystores.collectAsState()
+            val resignState = com.techfox.pixelinstaller.presentation.install.dialog.rememberResignSelection(uiState.pendingApkInfo, keystores, viewModel::findKeystoreProposal)
             var sessionEverSeen by remember(dialogTarget?.sessionId) { mutableStateOf(false) }
 
             LaunchedEffect(dialogTarget, uiState.sessions, uiState.dialogStage) {
@@ -308,7 +310,7 @@ class DialogInstallActivity : FragmentActivity() {
                     } else {
                         securityGate.authenticate {
                             viewModel.dialogStartInstalling()
-                            viewModel.confirmInstall(trackDialogTarget = true, keepApk = keepApk)
+                            viewModel.confirmInstall(trackDialogTarget = true, keepApk = keepApk, resignKeystoreId = resignState.activeKeystoreId)
                         }
                     }
                 }
@@ -342,10 +344,8 @@ class DialogInstallActivity : FragmentActivity() {
                 // when re-enabled. The list stays empty until a block actually happened.
                 if (autoBlockedRisks.isNotEmpty() && apkInfo != null) {
                     autoBlockedRisks = detectInstallRisks(
-                        apkInfo,
-                        strictVirusTotalCheck,
-                        blockOnTrackers,
-                        vtDisabledForAutoInstall,
+                        apkInfo, strictVirusTotalCheck, blockOnTrackers, vtDisabledForAutoInstall,
+                        resigningWithMatchingKey = resignState.isResigningWithInstalledMatch,
                     )
                 }
                 // With VirusTotal disabled a stale SCANNING/verdict from an earlier session
@@ -355,10 +355,8 @@ class DialogInstallActivity : FragmentActivity() {
                 if (isScanning) return@LaunchedEffect
 
                 val risks = if (apkInfo != null) detectInstallRisks(
-                    apkInfo,
-                    strictVirusTotalCheck,
-                    blockOnTrackers,
-                    vtDisabledForAutoInstall,
+                    apkInfo, strictVirusTotalCheck, blockOnTrackers, vtDisabledForAutoInstall,
+                    resigningWithMatchingKey = resignState.isResigningWithInstalledMatch,
                 ) else emptyList()
                 val hasVtFlags = !vtDisabledForAutoInstall && apkInfo?.vtResult?.let { it.malicious > 0 || it.suspicious > 0 } == true
                 val hasSecurityFlags = risks.isNotEmpty() || hasVtFlags
@@ -431,6 +429,7 @@ class DialogInstallActivity : FragmentActivity() {
                 showKeepApkOption = deleteApkAfterInstall,
                 keepApk = keepApk,
                 onKeepApkChanged = { keepApk = it },
+                resignState = resignState,
                 strictVirusTotalCheck = strictVirusTotalCheck,
                 vtDisabled = prefs?.get(PreferencesKeys.DISABLE_VIRUSTOTAL) ?: false,
                 blockOnTrackers = blockOnTrackers,
@@ -460,7 +459,7 @@ class DialogInstallActivity : FragmentActivity() {
                         pendingFallbackBackend = null
                         securityGate.authenticate {
                             viewModel.dialogStartInstalling()
-                            viewModel.confirmInstall(trackDialogTarget = true, keepApk = keepApk)
+                            viewModel.confirmInstall(trackDialogTarget = true, keepApk = keepApk, resignKeystoreId = resignState.activeKeystoreId)
                         }
                     },
                     onOpenApp = null,

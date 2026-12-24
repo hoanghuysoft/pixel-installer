@@ -7,6 +7,7 @@ import android.widget.Toast
 import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.core.util.StorageUtil
 import com.techfox.pixelinstaller.R
+import com.techfox.pixelinstaller.domain.keystore.KeystoreRepository
 import com.techfox.pixelinstaller.domain.repository.SessionDataRepository
 import com.techfox.pixelinstaller.presentation.install.DialogTarget
 import com.techfox.pixelinstaller.presentation.install.FoundPackageFile
@@ -137,6 +138,8 @@ internal object InstallViewModelHelper {
         blacklist: Set<String>,
         selectedProfileId: String?,
         abiOverride: String?,
+        resignKeystoreId: String? = null,
+        keystoreRepository: KeystoreRepository? = null,
         onStorageWarning: (Long) -> Unit,
         onDismissPending: () -> Unit,
         onError: (String?) -> Unit,
@@ -192,6 +195,8 @@ internal object InstallViewModelHelper {
                 attachedObbs = attachedObbs,
                 currentProfileId = selectedProfileId,
                 abiOverride = abiOverride,
+                resignKeystoreId = resignKeystoreId,
+                keystoreRepository = keystoreRepository,
                 resolveActiveController = { controllers.activeController(it) },
                 onDialogTargetCreated = { dialogDelegate.setTarget(it) },
                 onCopyObbs = { src, obbs, attached, pkg, name ->

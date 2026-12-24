@@ -209,6 +209,12 @@ fun InstallScreen(
 
     val installError by viewModel.installError.collectAsState()
     val activeDownloads by viewModel.activeDownloads.collectAsState()
+    val keystores by viewModel.keystores.collectAsState()
+    val resignState = com.techfox.pixelinstaller.presentation.install.dialog.rememberResignSelection(
+        apkInfo = uiState.pendingApkInfo,
+        keystores = keystores,
+        findProposal = viewModel::findKeystoreProposal,
+    )
 
     InstallUi(
         modifier = modifier,
@@ -236,20 +242,23 @@ fun InstallScreen(
                     info,
                     strictVirusTotalCheck,
                     vtDisabled = vtDisabled,
+                    resigningWithMatchingKey = resignState.isResigningWithInstalledMatch,
                 )
             } else emptyList()
             if (risks.isNotEmpty()) {
                 pendingRisks = risks
                 pendingAction = {
                     val keep = keepApk
+                    val resignId = resignState.activeKeystoreId
                     keepApk = false
-                    viewModel.confirmInstall(keepApk = keep)
+                    viewModel.confirmInstall(keepApk = keep, resignKeystoreId = resignId)
                 }
             } else {
                 securityGate.authenticate {
                     val keep = keepApk
+                    val resignId = resignState.activeKeystoreId
                     keepApk = false
-                    viewModel.confirmInstall(keepApk = keep)
+                    viewModel.confirmInstall(keepApk = keep, resignKeystoreId = resignId)
                 }
             }
         },
@@ -263,6 +272,7 @@ fun InstallScreen(
         showKeepApkOption = deleteApkAfterInstall,
         keepApk = keepApk,
         onKeepApkChanged = { keepApk = it },
+        resignState = resignState,
         onUnblock = viewModel::unblockPackage,
         strictSecurity = strictVirusTotalCheck,
         onClearHistory = viewModel::clearHistory,
@@ -385,6 +395,7 @@ private fun InstallUi(
     showKeepApkOption: Boolean = false,
     keepApk: Boolean = false,
     onKeepApkChanged: (Boolean) -> Unit = {},
+    resignState: com.techfox.pixelinstaller.presentation.install.dialog.ResignSelectionState? = null,
     onUnblock: (String) -> Unit = {},
     strictSecurity: Boolean = false,
     onClearHistory: () -> Unit = {},
@@ -722,6 +733,7 @@ private fun InstallUi(
                 showKeepApkOption = showKeepApkOption,
                 keepApk = keepApk,
                 onKeepApkChanged = onKeepApkChanged,
+                resignState = resignState,
                 attachedObbFiles = uiState.attachedObbFiles,
                 onAttachObb = safeLaunchObbPicker,
                 onRemoveObb = onRemoveObb,

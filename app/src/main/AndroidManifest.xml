@@ -370,6 +370,11 @@
             android:exported="false"
             android:theme="@style/Theme.PixelInstaller" />
         <activity
+            android:name=".presentation.setting.keystore.KeystoreLibraryActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
+            android:exported="false"
+            android:theme="@style/Theme.PixelInstaller" />
+        <activity
             android:name=".presentation.setting.about.AboutActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"

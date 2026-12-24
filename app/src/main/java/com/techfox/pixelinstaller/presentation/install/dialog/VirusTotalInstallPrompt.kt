@@ -104,11 +104,11 @@ fun VirusTotalInstallPrompt(
 
     AnimatedContent(
         targetState = status,
-        transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(140)) },
+        transitionSpec = { fadeIn(DialogMotion.FadeTween) togetherWith fadeOut(DialogMotion.FadeTween) },
         label = "VirusTotalCardAnimation",
         modifier = modifier
             .fillMaxWidth()
-            .animateContentSize(),
+            .animateContentSize(animationSpec = DialogMotion.ContentSpring),
     ) { currentStatus ->
         when {
             inProgress && vt != null -> {

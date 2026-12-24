@@ -1,27 +1,34 @@
 package com.techfox.pixelinstaller.presentation.install.dialog
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 
 /**
- * Shared motion specifications for the installation dialog,
- * matching the "Expressive" feel of InstallerX-Revived.
+ * Shared motion specifications for the installation dialog/sheet.
+ * Uses linear tween transitions with zero bounce for crisp, predictable motion.
  */
 object DialogMotion {
-    /**
-     * The "Expressive" spring used for layout changes in InstallerX.
-     * Low stiffness and medium bouncy provide the characteristic "living" feel.
-     */
-    val ContentSpring = spring<androidx.compose.ui.unit.IntSize>(
-        dampingRatio = Spring.DampingRatioMediumBouncy,
-        stiffness = Spring.StiffnessLow,
+    private const val DURATION_MS = 180
+
+    val ContentSpring = tween<IntSize>(
+        durationMillis = DURATION_MS,
+        easing = LinearEasing,
     )
 
-    /**
-     * Bouncy spring for generic transitions.
-     */
-    val GenericSpring = spring<Float>(
-        dampingRatio = Spring.DampingRatioMediumBouncy,
-        stiffness = Spring.StiffnessLow,
+    val GenericSpring = tween<Float>(
+        durationMillis = DURATION_MS,
+        easing = LinearEasing,
+    )
+
+    val SlideTween = tween<IntOffset>(
+        durationMillis = DURATION_MS,
+        easing = LinearEasing,
+    )
+
+    val FadeTween = tween<Float>(
+        durationMillis = DURATION_MS,
+        easing = LinearEasing,
     )
 }

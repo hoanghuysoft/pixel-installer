@@ -34,6 +34,8 @@ import com.techfox.pixelinstaller.presentation.sync.SyncViewModel
 import com.techfox.pixelinstaller.presentation.manage.ManageViewModel
 import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsViewModel
 import com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel
+import com.techfox.pixelinstaller.domain.keystore.KeystoreRepository
+import com.techfox.pixelinstaller.presentation.setting.keystore.KeystoreLibraryViewModel
 import com.techfox.pixelinstaller.presentation.setting.security.SecurityViewModel
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -155,6 +157,7 @@ val appModule = module {
     single { com.techfox.pixelinstaller.presentation.install.InstallPromptNotifier(get()) }
 
     single { com.techfox.pixelinstaller.domain.backup.BackupRestoreManager(get(), get(), get()) }
+    single { KeystoreRepository(androidContext()) }
 
     viewModel {
         InstallViewModel(
@@ -163,6 +166,7 @@ val appModule = module {
             get(), get(), get(), get(), get(),
             get(qualifier = org.koin.core.qualifier.named("appScope")),
             get(),
+            get<KeystoreRepository>(),
         )
     }
     viewModelOf(::VirusTotalSettingViewModel)
@@ -176,6 +180,7 @@ val appModule = module {
     viewModelOf(::SyncViewModel)
     viewModelOf(::BackupViewModel)
     viewModelOf(::SecurityViewModel)
+    viewModelOf(::KeystoreLibraryViewModel)
 }
 
 

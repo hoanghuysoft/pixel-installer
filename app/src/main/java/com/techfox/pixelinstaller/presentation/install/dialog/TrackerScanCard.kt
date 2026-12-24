@@ -51,17 +51,17 @@ fun TrackerScanCard(
     val visible = apkInfo.isScanningTrackers || apkInfo.trackers.isNotEmpty()
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(200)) + expandVertically(),
-        exit = fadeOut(tween(150)) + shrinkVertically(),
+        enter = fadeIn(DialogMotion.FadeTween) + expandVertically(animationSpec = DialogMotion.ContentSpring),
+        exit = fadeOut(DialogMotion.FadeTween) + shrinkVertically(animationSpec = DialogMotion.ContentSpring),
         modifier = modifier.fillMaxWidth(),
     ) {
         AnimatedContent(
             targetState = apkInfo.isScanningTrackers,
-            transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(140)) },
+            transitionSpec = { fadeIn(DialogMotion.FadeTween) togetherWith fadeOut(DialogMotion.FadeTween) },
             label = "TrackerScanCardAnimation",
             modifier = Modifier
                 .fillMaxWidth()
-                .animateContentSize(),
+                .animateContentSize(animationSpec = DialogMotion.ContentSpring),
         ) { isScanning ->
             if (isScanning) {
                 Surface(

@@ -232,6 +232,8 @@ private fun SettingUi(
                 stringResource(R.string.setting_default_uninstaller_title), "uninstaller",
                 stringResource(R.string.setting_auto_approve_title),
                 "auto approve", "whitelist", "trusted",
+                stringResource(R.string.setting_keystore_library_title),
+                "keystore", "sign", "resign", "signing", "jks", "pkcs12", "p12", "bks",
             )
             val profileLabels = listOf(
                 stringResource(R.string.setting_profiles_title),

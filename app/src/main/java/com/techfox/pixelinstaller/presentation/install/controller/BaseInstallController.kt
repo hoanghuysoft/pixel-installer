@@ -3,7 +3,9 @@ package com.techfox.pixelinstaller.presentation.install.controller
 import android.content.Context
 import android.net.Uri
 import com.techfox.pixelinstaller.data.local.InstallHistoryDao
+import com.techfox.pixelinstaller.domain.keystore.ApkResigner
 import com.techfox.pixelinstaller.domain.model.SessionData
+import java.io.File
 import com.techfox.pixelinstaller.domain.repository.SessionDataRepository
 import com.techfox.pixelinstaller.presentation.install.InstallErrorHelper
 import com.techfox.pixelinstaller.telemetry.Telemetry
@@ -114,6 +116,7 @@ abstract class BaseInstallController(
     private val originalFileUris = ConcurrentHashMap<UUID, Uri>()
     private val deleteFlags = ConcurrentHashMap<UUID, Boolean>()
     private val successHooks = ConcurrentHashMap<UUID, suspend () -> Unit>()
+    private val resignedCacheDirs = ConcurrentHashMap<UUID, File>()
 
     /**
      * @param allowDowngrade one-shot consent from the "downgrade detected" dialog. ORed with the
@@ -136,15 +139,22 @@ abstract class BaseInstallController(
         originalUri: Uri? = null,
         deleteAfterInstall: Boolean = false,
         allowDowngrade: Boolean = false,
+        resignedCacheDir: File? = null,
         onSuccess: (suspend () -> Unit)? = null,
         onSessionCreated: ((UUID) -> Unit)? = null,
     ) {
         scope.launch {
-            val session = createSession(uris, sessionData.name, sessionData.packageName, allowDowngrade, sessionData.targetUserId)
+            val session = try {
+                createSession(uris, sessionData.name, sessionData.packageName, allowDowngrade, sessionData.targetUserId)
+            } catch (t: Throwable) {
+                ApkResigner.deleteResignedCache(context ?: this@BaseInstallController.context, resignedCacheDir)
+                throw t
+            }
             activeSessions[session.id] = session
             sessionUris[session.id] = uris
             if (originalUri != null) originalFileUris[session.id] = originalUri
             deleteFlags[session.id] = deleteAfterInstall
+            if (resignedCacheDir != null) resignedCacheDirs[session.id] = resignedCacheDir
             if (onSuccess != null) successHooks[session.id] = onSuccess
             val data = sessionData.copy(
                 id = session.id,
@@ -175,6 +185,7 @@ abstract class BaseInstallController(
             } catch (e: Exception) {
                 Timber.e(e, "Error cancelling session")
             } finally {
+                cleanupResignedCache(id, context)
                 activeSessions.remove(id)
                 sessionUris.remove(id)
                 originalFileUris.remove(id)
@@ -193,6 +204,7 @@ abstract class BaseInstallController(
      * cleared from the list — it previously had Retry and no way out at all (issue #93).
      */
     fun dismiss(id: UUID) {
+        cleanupResignedCache(id, context)
         activeSessions.remove(id)
         sessionUris.remove(id)
         originalFileUris.remove(id)
@@ -292,6 +304,7 @@ abstract class BaseInstallController(
                             }
                         }
                         deleteSourceFileIfNeeded(session.id, sessionData, context)
+                        cleanupResignedCache(session.id, context)
                         (originalFileUris[session.id] ?: sessionData?.originalUri)?.let {
                             com.techfox.pixelinstaller.presentation.install.util.AppCacheManager.deleteStagedCopyOnly(
                                 context ?: this@BaseInstallController.context,
@@ -318,6 +331,7 @@ abstract class BaseInstallController(
                             errorReason = errorCode,
                             id = session.id,
                         )
+                        cleanupResignedCache(session.id, context)
                         if (context == null) return@launch
                         val errorInfo = InstallErrorHelper.getErrorInfo(context, result.failure)
                         saveHistory(
@@ -343,6 +357,7 @@ abstract class BaseInstallController(
                 }
             } catch (e: CancellationException) {
                 reportInstallResult(TelemetryEvents.RESULT_CANCELLED, id = session.id)
+                cleanupResignedCache(session.id, context)
                 sessionDataRepository.removeSessionData(session.id)
                 activeSessions.remove(session.id)
                 sessionUris.remove(session.id)
@@ -351,6 +366,7 @@ abstract class BaseInstallController(
                 successHooks.remove(session.id)
                 throw e
             } catch (e: Exception) {
+                cleanupResignedCache(session.id, context)
                 val classified = InstallHistoryRecorder.classifyException(e)
                 reportInstallResult(
                     TelemetryEvents.RESULT_FAILURE,
@@ -421,6 +437,11 @@ abstract class BaseInstallController(
         val effectiveContext = context ?: this.context
         Timber.d("Deleting source APK for session %s: %s", sessionId, uri)
         deleteSourceFileAndWarn(effectiveContext, uri)
+    }
+
+    private fun cleanupResignedCache(sessionId: UUID, context: Context?) {
+        val dir = resignedCacheDirs.remove(sessionId) ?: return
+        ApkResigner.deleteResignedCache(context ?: this.context, dir)
     }
 
     private fun handleError(message: String?, sessionId: UUID) {

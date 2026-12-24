@@ -61,6 +61,7 @@ fun generateDialogParams(
     showKeepApkOption: Boolean = false,
     keepApk: Boolean = false,
     onKeepApkChanged: (Boolean) -> Unit = {},
+    resignState: ResignSelectionState? = null,
     onInstall: () -> Unit,
     onCancel: () -> Unit,
     onMenu: () -> Unit,
@@ -207,6 +208,7 @@ fun generateDialogParams(
                             showKeepApkOption = showKeepApkOption,
                             keepApk = keepApk,
                             onKeepApkChanged = onKeepApkChanged,
+                            resignState = resignState,
                         )
                     }
                 )

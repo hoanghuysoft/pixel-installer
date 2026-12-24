@@ -179,6 +179,7 @@ dependencies {
     implementation(libs.jeziellago.compose.markdown)
 
     implementation(libs.nanohttpd)
+    implementation(libs.apksig)
     implementation(libs.zxing.core)
     // Open-source QR scanner (Apache-2.0) for "Send to TV" on F-Droid builds.
     "opensourceImplementation"(libs.zxing.android.embedded)

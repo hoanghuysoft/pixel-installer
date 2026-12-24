@@ -13,6 +13,7 @@ import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PrivacyTip
@@ -44,6 +45,7 @@ import com.techfox.pixelinstaller.presentation.setting.diagnostics.DiagnosticsAc
 import com.techfox.pixelinstaller.presentation.setting.help.HelpActivity
 import com.techfox.pixelinstaller.presentation.setting.installer.InstallerSettingsActivity
 import com.techfox.pixelinstaller.presentation.setting.installui.InstallUiActivity
+import com.techfox.pixelinstaller.presentation.setting.keystore.KeystoreLibraryActivity
 import com.techfox.pixelinstaller.presentation.setting.security.SecurityActivity
 import com.techfox.pixelinstaller.presentation.setting.theme.ThemeActivity
 import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingActivity
@@ -133,6 +135,15 @@ internal fun LazyListScope.SettingsHubSections(
         val installerSub = stringResource(R.string.setting_installer_settings_subtitle)
         val profilesTitle = stringResource(R.string.setting_profiles_title)
         val profilesSub = stringResource(R.string.setting_profiles_subtitle)
+        val keystoreTitle = stringResource(R.string.setting_keystore_library_title)
+        val keystoreSub = stringResource(R.string.setting_keystore_library_subtitle)
+        val keystoreRepo: com.techfox.pixelinstaller.domain.keystore.KeystoreRepository = org.koin.compose.koinInject()
+        val keystoreList by keystoreRepo.keystores.collectAsState()
+        val keystoreDisplaySub = if (keystoreList.isEmpty()) {
+            keystoreSub
+        } else {
+            stringResource(R.string.setting_keystore_library_count, keystoreList.size)
+        }
 
         val installerKeywords = listOf(
             installerTitle, installerSub,
@@ -164,6 +175,16 @@ internal fun LazyListScope.SettingsHubSections(
                         subtitle = profilesSub,
                         icon = Icons.Rounded.Badge,
                         onClick = onProfilesClick,
+                    )
+                }
+            }
+            if (matchesQuery(q, listOf(keystoreTitle, keystoreSub, "keystore sign resign signing jks p12 pkcs12 bks cert"))) {
+                add {
+                    SettingsNavRow(
+                        title = keystoreTitle,
+                        subtitle = keystoreDisplaySub,
+                        icon = Icons.Rounded.Key,
+                        onClick = { context.startActivity(Intent(context, KeystoreLibraryActivity::class.java)) },
                     )
                 }
             }

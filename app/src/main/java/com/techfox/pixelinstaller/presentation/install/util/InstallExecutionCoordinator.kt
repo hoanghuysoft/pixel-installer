@@ -5,6 +5,9 @@ import android.net.Uri
 import android.widget.Toast
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.domain.keystore.ApkResigner
+import com.techfox.pixelinstaller.domain.keystore.KeystoreRepository
+import com.techfox.pixelinstaller.domain.keystore.ResignedApkResult
 import com.techfox.pixelinstaller.domain.manager.ProfileManager
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.SessionData
@@ -40,6 +43,8 @@ object InstallExecutionCoordinator {
         attachedObbs: List<AttachedObb>,
         currentProfileId: String?,
         abiOverride: String? = null,
+        resignKeystoreId: String? = null,
+        keystoreRepository: KeystoreRepository? = null,
         resolveActiveController: suspend (String?) -> BaseInstallController,
         onDialogTargetCreated: (DialogTarget) -> Unit,
         onCopyObbs: suspend (Uri?, List<ObbEntry>, List<AttachedObb>, String, String) -> Unit,
@@ -131,16 +136,61 @@ object InstallExecutionCoordinator {
             }
             return
         } else {
+            var resignedResult: ResignedApkResult? = null
+            if (!resignKeystoreId.isNullOrBlank() && keystoreRepository != null) {
+                val entry = keystoreRepository.getById(resignKeystoreId)
+                if (entry == null) {
+                    val msg = application.getString(R.string.dialog_resign_failed_prefix, "Keystore not found")
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(application, msg, Toast.LENGTH_LONG).show()
+                    }
+                    if (onFailed != null) onFailed(msg) else onAbort?.invoke()
+                    return
+                }
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(
+                        application,
+                        application.getString(R.string.dialog_resign_signing_toast, entry.name),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+                resignedResult = try {
+                    ApkResigner.resignUris(
+                        context = application,
+                        inputUris = uris,
+                        keystoreRepository = keystoreRepository,
+                        entry = entry,
+                        minSdkVersion = apkInfo?.minSdkVersion ?: 24,
+                    )
+                } catch (t: Throwable) {
+                    val msg = application.getString(
+                        R.string.dialog_resign_failed_prefix,
+                        t.message ?: t.javaClass.simpleName,
+                    )
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(application, msg, Toast.LENGTH_LONG).show()
+                    }
+                    if (onFailed != null) onFailed(msg) else onAbort?.invoke()
+                    return
+                }
+            }
+            val effectiveUris = resignedResult?.signedUris ?: uris
+            val effectiveSessionData = if (resignedResult != null) {
+                sessionData.copy(uris = effectiveUris)
+            } else {
+                sessionData
+            }
             InstallSessionManager.writeProfileFlags(application, profile)
             onStarted?.invoke()
             controller.install(
-                uris = uris,
-                sessionData = sessionData,
+                uris = effectiveUris,
+                sessionData = effectiveSessionData,
                 scope = appScope,
                 context = application,
                 originalUri = originalUri,
                 deleteAfterInstall = deleteAfterInstall,
                 allowDowngrade = apkInfo?.let { isDowngrade(it) } ?: false,
+                resignedCacheDir = resignedResult?.cacheDir,
                 onSuccess = onSuccess,
                 onSessionCreated = { realId ->
                     if (trackDialogTarget) {

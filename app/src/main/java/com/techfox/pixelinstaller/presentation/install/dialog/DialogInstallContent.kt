@@ -96,8 +96,8 @@ fun SheetEntryAnimation(enabled: Boolean, content: @Composable () -> Unit) {
     LaunchedEffect(Unit) { visible = true }
     AnimatedVisibility(
         visible = visible,
-        enter = slideInVertically { it } + fadeIn(),
-        exit = slideOutVertically { it } + fadeOut(),
+        enter = slideInVertically(animationSpec = DialogMotion.SlideTween) { it } + fadeIn(animationSpec = DialogMotion.FadeTween),
+        exit = slideOutVertically(animationSpec = DialogMotion.SlideTween) { it } + fadeOut(animationSpec = DialogMotion.FadeTween),
     ) {
         content()
     }
@@ -117,6 +117,7 @@ fun DialogInstallContent(
     showKeepApkOption: Boolean = false,
     keepApk: Boolean = false,
     onKeepApkChanged: (Boolean) -> Unit = {},
+    resignState: ResignSelectionState? = null,
     strictVirusTotalCheck: Boolean,
     vtDisabled: Boolean = false,
     blockOnTrackers: Boolean = false,
@@ -155,7 +156,10 @@ fun DialogInstallContent(
     LaunchedEffect(vtDisabled) {
         if (pendingRisks.isNotEmpty()) {
             uiState.pendingApkInfo?.let { info ->
-                pendingRisks = detectInstallRisks(info, strictVirusTotalCheck, blockOnTrackers, vtDisabled)
+                pendingRisks = detectInstallRisks(
+                    info, strictVirusTotalCheck, blockOnTrackers, vtDisabled,
+                    resigningWithMatchingKey = resignState?.isResigningWithInstalledMatch == true,
+                )
             }
         }
     }
@@ -163,7 +167,10 @@ fun DialogInstallContent(
     val handleInstallTap = {
         val info = uiState.pendingApkInfo
         val risks = if (info != null) {
-            detectInstallRisks(info, strictVirusTotalCheck, blockOnTrackers, vtDisabled)
+            detectInstallRisks(
+                info, strictVirusTotalCheck, blockOnTrackers, vtDisabled,
+                resigningWithMatchingKey = resignState?.isResigningWithInstalledMatch == true,
+            )
         } else {
             emptyList()
         }
@@ -361,6 +368,7 @@ fun DialogInstallContent(
                             showKeepApkOption = showKeepApkOption,
                             keepApk = keepApk,
                             onKeepApkChanged = onKeepApkChanged,
+                            resignState = resignState,
                             onInstall = handleInstallTap,
                             onCancel = onCancelAndFinish,
                             onMenu = viewModel::dialogShowMenu,

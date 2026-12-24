@@ -18,6 +18,9 @@ import com.techfox.pixelinstaller.data.local.InstallHistoryDao
 import com.techfox.pixelinstaller.data.remote.PackageDownloadService
 import com.techfox.pixelinstaller.data.remote.TrustDoctorServiceProvider
 import com.techfox.pixelinstaller.data.remote.VirusTotalNotifier
+import com.techfox.pixelinstaller.domain.keystore.KeystoreEntry
+import com.techfox.pixelinstaller.domain.keystore.KeystoreProposal
+import com.techfox.pixelinstaller.domain.keystore.KeystoreRepository
 import com.techfox.pixelinstaller.domain.manager.InstallBlacklist
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.domain.repository.SessionDataRepository
@@ -64,6 +67,7 @@ class InstallViewModel(
     packageUninstaller: PackageUninstaller,
     private val appScope: CoroutineScope,
     private val installNotifier: InstallProgressNotifier,
+    val keystoreRepository: KeystoreRepository = KeystoreRepository(application),
 ) : ViewModel() {
 
     constructor(
@@ -307,7 +311,21 @@ class InstallViewModel(
     fun restorePendingInstall(entry: PendingInstallStore.Entry) = parseDelegate.restorePendingInstall(entry)
     fun scanVirusTotal(context: Context) = parseDelegate.scanVirusTotal(context)
 
-    fun confirmInstall(trackDialogTarget: Boolean = false, keepApk: Boolean = false) {
+    val keystores: StateFlow<List<KeystoreEntry>> = keystoreRepository.keystores
+
+    fun findKeystoreProposal(apkInfo: com.techfox.pixelinstaller.domain.model.ApkInfo?): KeystoreProposal? {
+        if (apkInfo == null) return null
+        return keystoreRepository.findMatchingProposal(
+            apkCertSha256 = apkInfo.apkSignatureInfo?.sha256 ?: apkInfo.certSha256,
+            installedCertSha256 = apkInfo.installedSignatureInfo?.sha256,
+        )
+    }
+
+    fun confirmInstall(
+        trackDialogTarget: Boolean = false,
+        keepApk: Boolean = false,
+        resignKeystoreId: String? = null,
+    ) {
         val now = SystemClock.elapsedRealtime()
         if (now - lastInstallTriggerTime < INSTALL_TRIGGER_DEBOUNCE_MS) {
             Timber.w("confirmInstall debounced (too rapid)")
@@ -328,6 +346,8 @@ class InstallViewModel(
             blacklist = blacklist.value,
             selectedProfileId = _selectedProfileId.value,
             abiOverride = _abiOverride.value,
+            resignKeystoreId = resignKeystoreId,
+            keystoreRepository = keystoreRepository,
             onStorageWarning = { showStorageWarning(it) },
             onDismissPending = { dismissPendingInstall() },
             onError = { _installError.value = it },

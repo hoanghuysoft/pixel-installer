@@ -37,10 +37,12 @@ appcompat = "1.8.0"
 material = "1.14.0"
 navigationCompose = "2.10.2"
 appfunctions = "1.0.0"
+apksig = "8.7.3"
 window = "1.5.1"
 
 [libraries]
 androidx-appfunctions = { module = "androidx.appfunctions:appfunctions", version.ref = "appfunctions" }
+apksig = { module = "com.android.tools.build:apksig", version.ref = "apksig" }
 androidx-appfunctions-compiler = { module = "androidx.appfunctions:appfunctions-compiler", version.ref = "appfunctions" }
 androidx-browser = { group = "androidx.browser", name = "browser", version.ref = "browser" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

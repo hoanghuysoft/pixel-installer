@@ -112,6 +112,7 @@ fun detectInstallRisks(
     strictVirusTotal: Boolean = false,
     blockOnTrackers: Boolean = false,
     vtDisabled: Boolean = false,
+    resigningWithMatchingKey: Boolean = false,
 ): List<InstallRisk> {
     val risks = mutableListOf<InstallRisk>()
     if (isDowngrade(apkInfo)) {
@@ -121,7 +122,8 @@ fun detectInstallRisks(
         )
     }
     // Only `true` counts. `null` means the check couldn't run and must not raise an alarm.
-    if (apkInfo.signatureMismatch == true) {
+    // Suppress when the user is re-signing with a keystore matching the installed app's cert.
+    if (apkInfo.signatureMismatch == true && !resigningWithMatchingKey) {
         risks += InstallRisk.SignatureMismatch(
             packageName = apkInfo.packageName,
             installedCert = apkInfo.installedSignatureInfo,
