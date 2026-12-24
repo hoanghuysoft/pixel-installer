@@ -163,10 +163,14 @@ object InstallExecutionCoordinator {
                         minSdkVersion = apkInfo?.minSdkVersion ?: 24,
                     )
                 } catch (t: Throwable) {
-                    val msg = application.getString(
-                        R.string.dialog_resign_failed_prefix,
-                        t.message ?: t.javaClass.simpleName,
-                    )
+                    val causeMsg = generateSequence(t.cause) { it.cause }
+                        .mapNotNull { it.message?.takeIf(String::isNotBlank) }
+                        .lastOrNull()
+                    val detail = listOfNotNull(
+                        t.message?.takeIf(String::isNotBlank) ?: t.javaClass.simpleName,
+                        causeMsg?.takeIf { it != t.message },
+                    ).joinToString(" — ")
+                    val msg = application.getString(R.string.dialog_resign_failed_prefix, detail)
                     withContext(Dispatchers.Main) {
                         Toast.makeText(application, msg, Toast.LENGTH_LONG).show()
                     }

@@ -41,3 +41,11 @@
 # annotation; the version that actually resolves — 18.9.0, pulled up by Firebase — no longer
 # ships it. It is a CLASS-retained annotation, so R8 only needs permission to stop caring.
 -dontwarn com.google.android.gms.common.annotation.NoNullnessRewrite
+
+# com.android.tools.build:apksig is a pure JVM JAR with no consumer ProGuard rules.
+# V1SchemeSigner / Asn1DerEncoder / Asn1BerParser inspect @Asn1Class and @Asn1Field
+# fields and annotations via reflection; without these rules R8 strips/renames them
+# and signing fails with: Failed to sign using signer "...".
+-keepattributes Signature,RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault
+-keep class com.android.apksig.** { *; }
+-dontwarn com.android.apksig.**

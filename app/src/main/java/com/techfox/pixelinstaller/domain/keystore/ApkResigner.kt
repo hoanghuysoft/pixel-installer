@@ -75,6 +75,15 @@ object ApkResigner {
             Timber.d("Resigned %d APK(s) with keystore '%s' into %s", signedUris.size, entry.name, sessionCacheDir.name)
             ResignedApkResult(signedUris = signedUris, cacheDir = sessionCacheDir)
         } catch (t: Throwable) {
+            Timber.e(
+                t,
+                "APK resign failed (keystore=%s, type=%s, keyAlg=%s, certAlg=%s, minSdk=%d)",
+                entry.name,
+                entry.storeType.jcaType,
+                privateKey.algorithm,
+                entry.certAlgorithm,
+                minSdkVersion,
+            )
             deleteResignedCache(context, sessionCacheDir)
             throw t
         }
