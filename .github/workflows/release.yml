@@ -5,6 +5,16 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v2.2.6)"
+        required: true
+        type: string
+      changelog:
+        description: "Changelog / release notes (Markdown). Leave empty to auto-generate from commits."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -27,6 +37,36 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+
+      - name: Resolve release inputs
+        id: resolve
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_CHANGELOG: ${{ inputs.changelog }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+            case "$TAG" in
+              v*) ;;
+              *) echo "Tag must start with v (e.g. v2.2.6)"; exit 1 ;;
+            esac
+            BODY="$INPUT_CHANGELOG"
+          else
+            TAG="${{ github.ref_name }}"
+            BODY=""
+          fi
+          if [ -n "$BODY" ]; then
+            NOTES="false"
+          else
+            NOTES="true"
+          fi
+          {
+            echo "tag=$TAG"
+            echo "generate_notes=$NOTES"
+            echo "body<<EOF"
+            echo "$BODY"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Restore release keystore
         run: |
@@ -60,12 +100,8 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.resolve.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: app/build/outputs/apk/opensource/release/*.apk
-          generate_release_notes: true
-          body: |
-            First release of Pixel Installer — a fork of Universal Installer, rebuilt for phones and tablets only.
-
-            - Standard system installer engine only (no Shizuku, no root, no silent installs)
-            - Keystore library: import your own keystore and re-sign APKs during installation
-            - Material 3 Expressive UI, app update tracking, VirusTotal scan, OBB support
-            - Open-source flavor only, no Firebase, no telemetry
+          generate_release_notes: ${{ steps.resolve.outputs.generate_notes }}
+          body: ${{ steps.resolve.outputs.body }}
