@@ -63,6 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.net.toUri
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
@@ -495,7 +496,10 @@ internal fun SendToTvScreen(
             uploadSpeed = 0L
             uploadEta = null
         }
-        Dialog(onDismissRequest = dismissSuccess) {
+        Dialog(
+            onDismissRequest = dismissSuccess,
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
             TvUploadSuccessCard(
                 fileName = currentFileName ?: "application.apk",
                 onSendAnother = {
