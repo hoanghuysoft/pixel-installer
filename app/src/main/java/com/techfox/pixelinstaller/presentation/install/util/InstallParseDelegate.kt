@@ -236,10 +236,10 @@ class InstallParseDelegate(
     }
 
     fun restorePendingInstall(entry: PendingInstallStore.Entry, resumeBackgroundScans: Boolean = true) {
-        // Fork note: our ApkInfo has no sourceUri field (upstream backfills it here);
-        // the restore flow already uses entry.originalUri directly below.
         val cleanedInfo = entry.apkInfo?.let { info ->
-            PendingInstallStager.sanitizeApkInfoForStash(info)
+            PendingInstallStager.sanitizeApkInfoForStash(info).copy(
+                sourceUri = info.sourceUri ?: entry.originalUri,
+            )
         }
         _pendingApkInfo.value = cleanedInfo
         pendingApkUris = entry.apkUris
@@ -302,7 +302,12 @@ class InstallParseDelegate(
                 scannerOrchestrator = securityScannerOrchestrator,
                 virusTotalNotifier = virusTotalNotifier,
                 onUpdateSha256 = { sha256 ->
-                    _pendingApkInfo.value = _pendingApkInfo.value?.copy(sha256 = sha256)
+                    _pendingApkInfo.value = _pendingApkInfo.value?.copy(
+                        sha256 = sha256,
+                        md5 = InstallVirusTotalHelper.cachedMd5(sha256).ifBlank {
+                            _pendingApkInfo.value?.md5.orEmpty()
+                        },
+                    )
                 },
                 onProgress = { vtResult ->
                     _pendingApkInfo.value = _pendingApkInfo.value?.copy(vtResult = vtResult)
@@ -328,11 +333,11 @@ class InstallParseDelegate(
             if (startDelayMs > 0L) delay(startDelayMs)
             val readableUri = resolveReadableUri(context, originalUri, fallbackUri) ?: return@launch
             if (InstallVirusTotalHelper.isDisabled(context, securityScannerOrchestrator)) {
-                // VirusTotal is off: still populate the SHA-256 (it is shown with a copy action
+                // VirusTotal is off: still populate the SHA-256/MD5 (shown with a copy action
                 // in the APK info) but skip every VirusTotal lookup.
                 val (sha256, md5) = InstallVirusTotalHelper.computeHashes(context, readableUri)
                 if (sha256.isNotBlank() && isStillCurrent()) {
-                    _pendingApkInfo.value = _pendingApkInfo.value?.copy(sha256 = sha256)
+                    _pendingApkInfo.value = _pendingApkInfo.value?.copy(sha256 = sha256, md5 = md5)
                 }
                 return@launch
             }
@@ -365,6 +370,9 @@ class InstallParseDelegate(
             if (!isStillCurrent()) return@launch
             _pendingApkInfo.value = _pendingApkInfo.value?.copy(
                 sha256 = result.first,
+                md5 = InstallVirusTotalHelper.cachedMd5(result.first).ifBlank {
+                    _pendingApkInfo.value?.md5.orEmpty()
+                },
                 vtResult = result.second,
             )
         }

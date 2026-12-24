@@ -10,9 +10,12 @@ import com.techfox.pixelinstaller.core.domain.model.UploadTicketResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.HttpTimeoutConfig
+import io.ktor.client.plugins.timeout
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
+import io.ktor.client.request.prepareGet
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsChannel
@@ -236,20 +239,29 @@ open class VirusDetecService(
         language: String = Locale.getDefault().language.ifBlank { "vi" },
     ): Flow<ScanStepUpdate> = flow {
         val streamUrl = "$baseUrl/api/v1/scan/jobs/$jobId/stream?lang=$language"
-        val response: HttpResponse = client.get(streamUrl) {
+        client.prepareGet(streamUrl) {
             httpHelper.attachCommonHeaders(this, language, includeJsonContentType = false)
-        }
-
-        val channel = response.bodyAsChannel()
-        while (!channel.isClosedForRead) {
-            // readLine() is safe here: the KTOR-9679 multi-byte split corruption
-            // was fixed in Ktor 3.5.2 and this project uses 3.6.2.
-            val line = channel.readLine() ?: break
-            val update = parseSseLine(line)
-            if (update != null) {
-                emit(update)
-                if (update.status == "COMPLETED" || update.status == "FAILED") {
-                    return@flow
+            header("Accept", "text/event-stream")
+            header("Cache-Control", "no-cache")
+            timeout {
+                requestTimeoutMillis = HttpTimeoutConfig.INFINITE_TIMEOUT_MS
+                socketTimeoutMillis = 120_000L
+            }
+        }.execute { response ->
+            if (!response.status.isSuccess()) {
+                httpHelper.handleApiError(response)
+            }
+            val channel = response.bodyAsChannel()
+            while (!channel.isClosedForRead) {
+                // readLine() is safe here: the KTOR-9679 multi-byte split corruption
+                // was fixed in Ktor 3.5.2 and this project uses 3.6.2.
+                val line = channel.readLine() ?: break
+                val update = parseSseLine(line)
+                if (update != null) {
+                    emit(update)
+                    if (update.status == "COMPLETED" || update.status == "FAILED") {
+                        break
+                    }
                 }
             }
         }

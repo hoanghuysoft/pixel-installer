@@ -41,6 +41,7 @@ internal fun ManageSecurityScanFooter(
     app: InstalledApp,
     sha256: String,
     vtResult: VtResult?,
+    sourceApkPath: String? = null,
     onRescan: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -106,6 +107,7 @@ internal fun ManageSecurityScanFooter(
             sha256 = sha256,
             packageName = app.packageName,
             appName = app.appName,
+            certSha256 = vtResult.report?.certSha256.orEmpty(),
             isCleanVerdict = isCleanVerdict,
             verdictLabel = vtResult.report?.verdict?.name ?: vtResult.status.name,
             riskScore = vtResult.report?.riskScore,
