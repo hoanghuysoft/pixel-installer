@@ -20,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap
 object AppCacheManager {
 
     private const val EXTERNAL_APKS_DIR = "external_apks"
-    private const val STAGED_MAX_AGE_MS = 24 * 60 * 60 * 1000L // 24 hours
+    private const val STAGED_MAX_AGE_MS = 2 * 60 * 60 * 1000L // 2 hours
 
     data class StagedSource(val originalUri: Uri, val resolvedPath: String?)
 
@@ -44,14 +44,22 @@ object AppCacheManager {
 
     /**
      * Deletes a staged copy inside [EXTERNAL_APKS_DIR] only (never touches the user's source file).
+     * Strictly guards canonical path so user files outside [EXTERNAL_APKS_DIR] are never deleted.
      */
     fun deleteStagedCopyOnly(context: Context, uri: Uri) {
         if (uri.scheme != ContentResolver.SCHEME_FILE) return
-        val path = uri.path ?: return
-        val stagedDir = File(context.cacheDir, EXTERNAL_APKS_DIR).absolutePath
-        if (!path.startsWith(stagedDir)) return
-        stagedToSource.remove(path)
-        runCatching { File(path).delete() }
+        val rawPath = uri.path?.takeIf { it.isNotBlank() } ?: return
+        runCatching {
+            val stagedRoot = File(context.cacheDir, EXTERNAL_APKS_DIR).canonicalPath + File.separator
+            val target = File(rawPath)
+            if (target.canonicalPath.startsWith(stagedRoot)) {
+                target.delete()
+                stagedToSource.remove(target.absolutePath)
+                stagedToSource.remove(rawPath)
+            }
+        }.onFailure {
+            Timber.w(it, "Failed to delete staged cache copy: $rawPath")
+        }
     }
 
     /**
@@ -73,7 +81,14 @@ object AppCacheManager {
 
             // Resolve real external file path while we still hold transient read permission on `uri`,
             // while keeping the original content:// URI so DocumentsContract/MediaStore deletion still works.
+            // If it's already directly readable on disk, avoid duplicating it into cacheDir (issue #244).
             val resolvedPath = com.techfox.pixelinstaller.core.util.SourceFileDeleter.resolveFilePathFromUri(context, uri)
+            if (resolvedPath != null) {
+                val direct = File(resolvedPath)
+                if (direct.exists() && direct.isFile && direct.canRead()) {
+                    return@withContext Uri.fromFile(direct)
+                }
+            }
 
             context.contentResolver.openInputStream(uri)?.use { input ->
                 dst.outputStream().use { output -> input.copyTo(output, bufferSize = 128 * 1024) }

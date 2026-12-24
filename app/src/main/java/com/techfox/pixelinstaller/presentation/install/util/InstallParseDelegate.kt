@@ -193,11 +193,13 @@ class InstallParseDelegate(
         hashJob?.cancel()
         virusTotalNotifier.cancelAll()
         trackerScanJob?.cancel()
+        val stagedUri = pendingOriginalUri
         _pendingApkInfo.value = null
         pendingApkUris = null
         pendingFileName = null
         pendingOriginalUri = null
         obbDelegate.clear()
+        stagedUri?.let { AppCacheManager.deleteStagedCopyOnly(application, it) }
     }
 
     suspend fun stashPendingInstall(): PendingInstallStore.Entry? {
