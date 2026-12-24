@@ -1,48 +1,31 @@
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" height="128" alt="Pixel Installer Icon">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" height="128" alt="Pixel Installer Icon">
   <h1>Pixel Installer</h1>
   <p>A modern, powerful Android package manager and sideloading tool for Phones and Tablets.</p>
 
   <p>
-    <a href="https://github.com/pass-with-high-score/universal-installer/releases">
-      <img src="https://img.shields.io/github/v/release/pass-with-high-score/universal-installer" alt="Latest Release">
+    <a href="https://github.com/hoanghuysoft/pixel-installer/releases">
+      <img src="https://img.shields.io/github/v/release/hoanghuysoft/pixel-installer" alt="Latest Release">
     </a>
-    <a href="https://github.com/pass-with-high-score/universal-installer/releases">
-      <img src="https://img.shields.io/github/downloads/pass-with-high-score/universal-installer/total" alt="Downloads">
+    <a href="https://github.com/hoanghuysoft/pixel-installer/releases">
+      <img src="https://img.shields.io/github/downloads/hoanghuysoft/pixel-installer/total" alt="Downloads">
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-GPL--3.0--only-blue.svg" alt="License">
-    </a>
-    <a href="https://t.me/blockads_android">
-      <img src="https://img.shields.io/badge/Telegram-Channel-26A5E4?logo=telegram&logoColor=white" alt="Telegram Channel">
-    </a>
-    <a href="https://t.me/blockads_android_chat">
-      <img src="https://img.shields.io/badge/Telegram-Community-26A5E4?logo=telegram&logoColor=white" alt="Telegram Community">
     </a>
   </p>
 
   <h4>Download</h4>
   <p>
-    <a href="https://play.google.com/store/apps/details?id=com.techfox.pixelinstaller">
-      <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="55" alt="Google Play">
-    </a>
-    <a href="https://f-droid.org/packages/com.techfox.pixelinstaller">
-      <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="55" alt="F-Droid">
-    </a>
-    <a href="https://apt.izzysoft.de/fdroid/index/apk/com.techfox.pixelinstaller">
-      <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png" height="55" alt="IzzyOnDroid">
-    </a>
-    <a href="https://github.com/pass-with-high-score/universal-installer/releases">
+    <a href="https://github.com/hoanghuysoft/pixel-installer/releases">
       <img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" height="55" alt="GitHub Release">
     </a>
   </p>
-
-  <a href="https://universal-installer.pwhs.app/">Website</a> ·
-  <a href="https://t.me/blockads_android">Telegram Channel</a> ·
-  <a href="https://t.me/blockads_android_chat">Telegram Community</a> ·
-  <a href="https://universal-installer.pwhs.app/privacy">Privacy</a> ·
-  <a href="https://universal-installer.pwhs.app/terms">Terms</a>
 </div>
+
+---
+
+Pixel Installer is a fork of [Universal Installer](https://github.com/pass-with-high-score/universal-installer), rebuilt for phones and tablets only: the standard system installer engine, the `opensource` flavor, and no Play services, Firebase, telemetry, or privileged install backends.
 
 ---
 
@@ -65,15 +48,16 @@
 
 ## Key Features
 
-- **⚡ Flexible Installation Backends**:
-  - Standard system installer, **Shizuku**, and **Root (libsu)**. On phones and tablets, **Porter** can serve the Shizuku engine too.
-  - Silent install and uninstall without prompts.
-  - Privileged controls: allow downgrade, bypass minimum SDK restrictions, grant permissions, install for all users, and spoof installer package names (Google Play, F-Droid, Aurora Store, Amazon, etc.).
+- **⚡ Standard System Installer**:
+  - Installs through the Android system installer ([Ackpine](https://ackpine.solrudev.ru/) core) — no Shizuku, no root, no silent or privileged installs.
+
+- **🔑 Keystore Library**:
+  - Import your own `.jks` / `.p12` keystores in Settings and re-sign an APK with them during installation.
 
 - **📦 Seamless OBB Support**:
   - Auto-extracts `.obb` files from XAPK/APKM archives directly to `Android/obb/<package>/`.
   - Attach standalone OBB files to APK installs.
-  - Multi-tier write strategy: Direct I/O, Shizuku, or Storage Access Framework (SAF).
+  - Multi-tier write strategy: Direct I/O or Storage Access Framework (SAF).
 
 - **🛡️ VirusTotal Security**:
   - Automatic SHA-256 hash lookup before install.
@@ -84,6 +68,9 @@
   - Built-in HTTP server and web dashboard for transferring APKs from PC or mobile browser.
   - Push packages directly to Android TV via QR code scanning.
   - Optional PIN security for local network access.
+
+- **🔄 App Updates**:
+  - Track installed apps and check for new releases from GitHub, APKMirror, and other sources, with Markdown changelogs.
 
 - **🗂️ App Manager**:
   - Inspect installed user & system apps with rich details (SDK targets, size, permissions, signatures).
@@ -99,7 +86,7 @@
 ## Tech Stack
 
 - **UI**: [Jetpack Compose](https://developer.android.com/jetpack/compose), Material 3
-- **Installer Engine**: [Ackpine](https://ackpine.solrudev.ru/) & [Shizuku](https://shizuku.rikka.app/) (or [Porter](https://porter.darken.eu/) through its Shizuku-API bridge)
+- **Installer Engine**: [Ackpine](https://ackpine.solrudev.ru/) (core)
 - **Networking**: [Ktor](https://ktor.io/)
 - **Storage & Async**: [Room](https://developer.android.com/training/data-storage/room), [DataStore](https://developer.android.com/topic/libraries/architecture/datastore), [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager)
 - **Dependency Injection**: [Koin](https://insert-koin.io/)
@@ -109,9 +96,8 @@
 ## Project Structure
 
 ```text
-├── app/        # Android Phone & Tablet application
-├── core/       # Shared engine (package parsing, installers, storage, networking)
-└── updater/    # In-app update checking logic
+├── app/        # Android Phone & Tablet application (includes in-app update checking)
+└── core/       # Shared engine (package parsing, installers, storage, networking)
 ```
 
 ---
@@ -120,17 +106,16 @@
 
 ### Prerequisites
 - Android Studio Ladybug or newer
-- JDK 17+
-- Android SDK 36
+- JDK 21
+- Android SDK 37
 
 ### Build Commands
 ```bash
-# Build Phone app (open-source flavor)
+# Build Phone app (open-source flavor, release)
+./gradlew :app:assembleOpensourceRelease
+
+# Build Phone app (open-source flavor, debug)
 ./gradlew :app:assembleOpensourceDebug
-
-
-# Build all debug variants
-./gradlew assembleDebug
 ```
 
 > **Note:** Pixel Installer ships only the `opensource` flavor — there is no Play build
@@ -140,6 +125,6 @@
 
 ## Contributing & License
 
-- **Issues & Requests**: [GitHub Issues](https://github.com/pass-with-high-score/universal-installer/issues)
+- **Issues & Requests**: [GitHub Issues](https://github.com/hoanghuysoft/pixel-installer/issues)
 - **License**: [GNU General Public License v3.0 (GPL-3.0)](LICENSE)
-- **Maintainer**: [Nguyen Quang Minh](https://github.com/nqmgaming)
+- **Maintainer**: [hoanghuysoft](https://github.com/hoanghuysoft)
