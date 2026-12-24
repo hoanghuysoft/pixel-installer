@@ -8,13 +8,18 @@ on:
     inputs:
       tag:
         description: "Release tag (e.g. v2.2.6)"
-        required: true
+        required: false
         type: string
       changelog:
         description: "Changelog / release notes (Markdown). Leave empty to auto-generate from commits."
         required: false
         type: string
         default: ""
+      publish_release:
+        description: "Create the GitHub Release and tag (off = build only, APK uploaded as artifact)"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -45,12 +50,17 @@ jobs:
           INPUT_CHANGELOG: ${{ inputs.changelog }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="$INPUT_TAG"
-            case "$TAG" in
-              v*) ;;
-              *) echo "Tag must start with v (e.g. v2.2.6)"; exit 1 ;;
-            esac
-            BODY="$INPUT_CHANGELOG"
+            if [ "${{ inputs.publish_release }}" = "true" ]; then
+              TAG="$INPUT_TAG"
+              case "$TAG" in
+                v*) ;;
+                *) echo "Tag must start with v (e.g. v2.2.6)"; exit 1 ;;
+              esac
+              BODY="$INPUT_CHANGELOG"
+            else
+              TAG=""
+              BODY=""
+            fi
           else
             TAG="${{ github.ref_name }}"
             BODY=""
@@ -98,6 +108,7 @@ jobs:
           retention-days: 30
 
       - name: Create GitHub Release
+        if: ${{ github.event_name == 'push' || inputs.publish_release }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.resolve.outputs.tag }}
