@@ -2,6 +2,7 @@ package com.techfox.pixelinstaller.presentation.install.util
 
 import android.content.Context
 import android.net.Uri
+import android.os.Environment
 import androidx.core.content.FileProvider
 import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.presentation.install.ApkScanCache
@@ -66,6 +67,41 @@ object InstallScanHelper {
         return runCatching {
             FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.fileprovider", file)
         }.getOrElse { Uri.fromFile(file) }
+    }
+
+    /**
+     * Resolves a local `file://` URI or one of this app's own FileProvider URIs directly back
+     * to a readable [File] so callers can avoid copying large APKs (100-500 MB) into `cacheDir`.
+     */
+    // getExternalStorageDirectory() is deprecated, but there is no replacement that returns
+    // the shared-storage root FileProvider `external-path` maps to.
+    @Suppress("DEPRECATION")
+    fun resolveDirectFile(context: Context, uri: Uri): File? {
+        if (uri.scheme == "file") {
+            return uri.path?.let(::File)?.takeIf { it.exists() && it.isFile && it.canRead() }
+        }
+        if (uri.scheme != "content" || uri.authority != "${BuildConfig.APPLICATION_ID}.fileprovider") {
+            return null
+        }
+        val segments = uri.pathSegments.takeIf { it.isNotEmpty() } ?: return null
+        val baseDir = when (segments.first()) {
+            "external_files" -> Environment.getExternalStorageDirectory()
+            "root" -> File("/")
+            "cache" -> context.cacheDir
+            "downloads" -> File(context.cacheDir, "downloads")
+            "share" -> File(context.cacheDir, "share")
+            "apk_parse_fallback" -> File(context.cacheDir, "apk_parse_fallback")
+            "external_cache" -> context.externalCacheDir
+            else -> return null
+        } ?: return null
+        val relativeSegments = segments.drop(1)
+        if (relativeSegments.any { it == ".." }) return null
+        val target = if (relativeSegments.isEmpty()) {
+            baseDir
+        } else {
+            File(baseDir, relativeSegments.joinToString(File.separator))
+        }
+        return target.takeIf { it.exists() && it.isFile && it.canRead() }
     }
 
     fun collectUrisFromScan(context: Context, found: List<FoundPackageFile>): List<Uri> {
