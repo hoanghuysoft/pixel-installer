@@ -308,7 +308,8 @@ class InstallViewModel(
     }
 
     suspend fun stashPendingInstall() = parseDelegate.stashPendingInstall()
-    fun restorePendingInstall(entry: PendingInstallStore.Entry) = parseDelegate.restorePendingInstall(entry)
+    fun restorePendingInstall(entry: PendingInstallStore.Entry, resumeBackgroundScans: Boolean = true) =
+        parseDelegate.restorePendingInstall(entry, resumeBackgroundScans)
     fun scanVirusTotal(context: Context) = parseDelegate.scanVirusTotal(context)
 
     val keystores: StateFlow<List<KeystoreEntry>> = keystoreRepository.keystores
