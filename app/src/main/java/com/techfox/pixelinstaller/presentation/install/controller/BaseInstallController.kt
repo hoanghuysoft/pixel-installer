@@ -184,9 +184,19 @@ abstract class BaseInstallController(
         scope.launch {
             val session = try {
                 createSession(uris, sessionData.name, sessionData.packageName, allowDowngrade, sessionData.targetUserId)
-            } catch (t: Throwable) {
+            } catch (ce: CancellationException) {
                 ApkResigner.deleteResignedCache(context ?: this@BaseInstallController.context, resignedCacheDir)
-                throw t
+                throw ce
+            } catch (e: Exception) {
+                ApkResigner.deleteResignedCache(context ?: this@BaseInstallController.context, resignedCacheDir)
+                val targetCtx = context ?: this@BaseInstallController.context
+                val failedData = InstallHistoryRecorder.handleCreateSessionFailure(
+                    targetCtx, historyDao, sessionData, uris, originalUri,
+                    deleteAfterInstall, allowDowngrade, e, telemetryMethod,
+                ) { c -> reportInstallResult(TelemetryEvents.RESULT_FAILURE, errorCode = c.errorCode, errorType = c.errorType, errorReason = c.errorReason, id = sessionData.id) }
+                sessionDataRepository.addSessionData(failedData)
+                onSessionCreated?.invoke(failedData.id)
+                return@launch
             }
             activeSessions[session.id] = session
             sessionUris[session.id] = uris
@@ -375,7 +385,15 @@ abstract class BaseInstallController(
                             id = session.id,
                         )
                         cleanupResignedCache(session.id, context)
-                        if (context == null) return@launch
+                        if (context == null) {
+                            handleError(errorCode.ifBlank { "Installation failed" }, session.id)
+                            activeSessions.remove(session.id)
+                            sessionUris.remove(session.id)
+                            originalFileUris.remove(session.id)
+                            deleteFlags.remove(session.id)
+                            successHooks.remove(session.id)
+                            return@launch
+                        }
                         val errorInfo = InstallErrorHelper.getErrorInfo(context, result.failure)
                         saveHistory(
                             sessionData,
