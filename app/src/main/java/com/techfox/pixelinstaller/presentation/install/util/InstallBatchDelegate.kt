@@ -81,7 +81,7 @@ class InstallBatchDelegate(
         _batchState.value = BatchInstallState.Idle
         if (picked.isEmpty()) return
 
-        if (!StorageUtil.hasSufficientStorage()) {
+        if (!StorageUtil.hasSufficientStorage(context = application)) {
             onStorageInsufficient(0L)
             return
         }
@@ -105,7 +105,7 @@ class InstallBatchDelegate(
         batchParseJob = null
         _batchState.value = BatchInstallState.Idle
 
-        if (!StorageUtil.hasSufficientStorage()) {
+        if (!StorageUtil.hasSufficientStorage(context = application)) {
             onStorageInsufficient(0L)
             return
         }

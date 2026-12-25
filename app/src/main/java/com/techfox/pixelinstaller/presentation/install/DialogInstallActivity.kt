@@ -295,7 +295,7 @@ class DialogInstallActivity : FragmentActivity() {
 
             val proceedInstall = {
                 val apkSize = uiState.pendingApkInfo?.fileSizeBytes ?: 0L
-                if (!StorageUtil.hasSufficientStorage(apkSize)) {
+                if (!StorageUtil.hasSufficientStorage(apkSize, context)) {
                     viewModel.showStorageWarning(apkSize)
                 } else {
                     val (configuredBackend, isBackendReady) = DialogInstallActivityHelper.resolveBackendAndReadiness(

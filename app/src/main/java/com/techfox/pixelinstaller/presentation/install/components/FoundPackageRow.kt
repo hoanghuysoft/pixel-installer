@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -171,6 +173,7 @@ internal fun formatSourceDirectory(path: String, context: Context): String {
     return parent.name.ifBlank { parentPath }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FoundFileChips(file: FoundPackageFile) {
     val isArchive = file.extension in setOf("xapk", "apks", "apkm")
@@ -179,10 +182,10 @@ private fun FoundFileChips(file: FoundPackageFile) {
 
     if (!isArchive && !showStateChip && !showAaChip) return
 
-    Row(
+    FlowRow(
         modifier = Modifier.padding(top = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         if (showAaChip) {
             StatusChip(
@@ -220,7 +223,7 @@ private fun FoundFileChips(file: FoundPackageFile) {
                     MaterialTheme.colorScheme.errorContainer,
                     MaterialTheme.colorScheme.onErrorContainer,
                 )
-                InstallState.Unknown -> return@Row
+                InstallState.Unknown -> return@FlowRow
             }
             StatusChip(
                 label = stringResource(labelRes),
