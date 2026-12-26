@@ -411,4 +411,38 @@
     <string name="setting_group_downloads">Downloads</string>
     <string name="setting_download_threads_title">Download connections</string>
     <string name="setting_download_threads_subtitle">Max parallel connections per URL download. Higher values speed up large files (default: 4x).</string>
+
+    <!-- AI Provider (OpenAI-compatible) -->
+    <string name="setting_section_ai">AI</string>
+    <string name="setting_ai_entry_title">AI Provider</string>
+    <string name="setting_ai_entry_subtitle_disabled">Off — configure an OpenAI-compatible endpoint</string>
+    <string name="setting_ai_entry_subtitle_configured">%1$s</string>
+    <string name="setting_ai_entry_subtitle_incomplete">Enabled — tap to finish setup</string>
+    <string name="setting_ai_screen_title">AI Provider</string>
+    <string name="setting_ai_enable_title">Enable AI features</string>
+    <string name="setting_ai_enable_on">Use your custom OpenAI-compatible endpoint for changelog translation and summaries</string>
+    <string name="setting_ai_enable_off">Turn on to use translate and summary in release notes</string>
+    <string name="setting_ai_presets_header">Quick presets</string>
+    <string name="setting_ai_endpoint_header">OpenAI-compatible endpoint</string>
+    <string name="setting_ai_base_url_label">Base URL</string>
+    <string name="setting_ai_base_url_placeholder">https://api.openai.com/v1</string>
+    <string name="setting_ai_base_url_hint">Requests go to /chat/completions and /models under this URL</string>
+    <string name="setting_ai_base_url_invalid">URL must start with http:// or https://</string>
+    <string name="setting_ai_api_key_label">API Key (optional for local servers)</string>
+    <string name="setting_ai_api_key_placeholder">sk-…</string>
+    <string name="setting_ai_model_label">Model</string>
+    <string name="setting_ai_model_placeholder">gpt-4o-mini</string>
+    <string name="setting_ai_fetch_models">Fetch models</string>
+    <string name="setting_ai_fetching_models">Fetching…</string>
+    <string name="setting_ai_models_dialog_title">Select a model</string>
+    <string name="setting_ai_models_search_hint">Filter models</string>
+    <string name="setting_ai_models_loaded">%1$d model(s) loaded</string>
+    <string name="setting_ai_test_connection">Test connection</string>
+    <string name="setting_ai_testing">Testing…</string>
+    <string name="setting_ai_test_success">Connected in %1$d ms</string>
+    <string name="setting_ai_test_success_with_reply">Connected in %1$d ms · %2$s</string>
+    <string name="setting_ai_test_failed">Connection failed: %1$s</string>
+    <string name="setting_ai_privacy_note">Requests are sent directly from your device to the endpoint you configure. Your API key is stored locally on this device.</string>
+    <string name="setting_ai_show_key">Show API key</string>
+    <string name="setting_ai_hide_key">Hide API key</string>
 </resources>

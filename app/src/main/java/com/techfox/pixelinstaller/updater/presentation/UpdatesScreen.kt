@@ -145,6 +145,14 @@ fun UpdatesScreen(
                 is UpdatesUiEvent.ShowToast -> {
                     Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
                 }
+                UpdatesUiEvent.OpenAiSettings -> {
+                    context.startActivity(
+                        Intent(
+                            context,
+                            com.techfox.pixelinstaller.presentation.setting.ai.AiSettingActivity::class.java,
+                        ),
+                    )
+                }
             }
         }
     }
@@ -383,6 +391,10 @@ fun UpdatesScreen(
                                         viewModel.downloadAndInstall(context, appToInstall)
                                     }
                                 },
+                                changelogAiEntry = uiState.changelogAiEntryFor(selectedApp),
+                                onShowOriginalChangelog = { viewModel.showOriginalChangelog(selectedApp) },
+                                onTranslateChangelog = { viewModel.translateChangelog(selectedApp) },
+                                onSummarizeChangelog = { viewModel.summarizeChangelog(selectedApp) },
                                 modifier = Modifier.padding(top = Spacing.L),
                             )
                         } else {
@@ -422,8 +434,9 @@ fun UpdatesScreen(
     }
 
     if (!useTwoPane && uiState.selectedAppForDetail != null) {
+        val detailApp = uiState.selectedAppForDetail!!
         TrackedAppDetailBottomSheet(
-            app = uiState.selectedAppForDetail!!,
+            app = detailApp,
             onDismiss = { viewModel.selectAppForDetail(null) },
             onUpdateApp = { updatedApp ->
                 viewModel.updateTrackedApp(updatedApp)
@@ -442,6 +455,10 @@ fun UpdatesScreen(
                     viewModel.downloadAndInstall(context, appToInstall)
                 }
             },
+            changelogAiEntry = uiState.changelogAiEntryFor(detailApp),
+            onShowOriginalChangelog = { viewModel.showOriginalChangelog(detailApp) },
+            onTranslateChangelog = { viewModel.translateChangelog(detailApp) },
+            onSummarizeChangelog = { viewModel.summarizeChangelog(detailApp) },
         )
     }
 
@@ -590,6 +607,10 @@ private fun UpdatesAppList(
                     onCheckClick = { viewModel.checkSingleUpdate(app.packageName) },
                     onDeleteClick = { viewModel.removeTrackedApp(app.packageName) },
                     onEditCategoryClick = { onEditCategoryClick(app) },
+                    changelogAiEntry = uiState.changelogAiEntryFor(app),
+                    onShowOriginalChangelog = { viewModel.showOriginalChangelog(app) },
+                    onTranslateChangelog = { viewModel.translateChangelog(app) },
+                    onSummarizeChangelog = { viewModel.summarizeChangelog(app) },
                 )
             }
         }

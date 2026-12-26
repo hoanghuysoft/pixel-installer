@@ -61,6 +61,7 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
 import com.techfox.pixelinstaller.updater.domain.seed.DefaultAppSeeder
+import com.techfox.pixelinstaller.updater.presentation.ChangelogAiEntry
 
 @Composable
 fun TrackedAppCard(
@@ -74,6 +75,10 @@ fun TrackedAppCard(
     isChecking: Boolean = false,
     onEditCategoryClick: (() -> Unit)? = null,
     isSelected: Boolean = false,
+    changelogAiEntry: ChangelogAiEntry = ChangelogAiEntry(),
+    onShowOriginalChangelog: () -> Unit = {},
+    onTranslateChangelog: () -> Unit = {},
+    onSummarizeChangelog: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val isDownloading = downloadInfo != null
@@ -368,18 +373,45 @@ fun TrackedAppCard(
         // Changelog, expanded below the row.
         if (!app.releaseNotes.isNullOrBlank()) {
             AnimatedVisibility(visible = expandedNotes) {
+                val originalNotes = app.releaseNotes.orEmpty()
                 val cardNotesScroll = rememberScrollState()
                 Column(
                     modifier = Modifier
                         .padding(top = Spacing.S)
-                        .fillMaxWidth()
-                        .heightIn(max = 200.dp)
-                        .verticalScroll(cardNotesScroll)
-                        .verticalScrollbar(cardNotesScroll),
+                        .fillMaxWidth(),
                 ) {
-                    ReleaseNotesMarkdown(
-                        markdown = app.releaseNotes.orEmpty(),
+                    ChangelogAiActionBar(
+                        entry = changelogAiEntry,
+                        onShowOriginal = onShowOriginalChangelog,
+                        onTranslateClick = onTranslateChangelog,
+                        onSummarizeClick = onSummarizeChangelog,
                     )
+                    Spacer(modifier = Modifier.height(Spacing.XS))
+                    ChangelogAiStatusNotice(
+                        entry = changelogAiEntry,
+                        onRetry = {
+                            if (changelogAiEntry.lastFailedAction == com.techfox.pixelinstaller.updater.presentation.ChangelogViewMode.SUMMARY) {
+                                onSummarizeChangelog()
+                            } else {
+                                onTranslateChangelog()
+                            }
+                        },
+                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 200.dp)
+                            .verticalScroll(cardNotesScroll)
+                            .verticalScrollbar(cardNotesScroll),
+                    ) {
+                        if (changelogAiEntry.isTranslating || changelogAiEntry.isSummarizing) {
+                            ChangelogAiLoadingPlaceholder()
+                        } else {
+                            ReleaseNotesMarkdown(
+                                markdown = changelogAiEntry.displayMarkdown(originalNotes),
+                            )
+                        }
+                    }
                 }
             }
         }

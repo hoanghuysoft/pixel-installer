@@ -517,6 +517,11 @@
             android:exported="false"
             android:launchMode="singleTop" />
         <activity
+            android:name=".presentation.setting.ai.AiSettingActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <activity
             android:name=".updater.presentation.UpdatesActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="true"

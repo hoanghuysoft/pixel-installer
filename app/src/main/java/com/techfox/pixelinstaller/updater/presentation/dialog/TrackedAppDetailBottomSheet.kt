@@ -58,7 +58,12 @@ import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
 import com.techfox.pixelinstaller.updater.domain.seed.DefaultAppSeeder
+import com.techfox.pixelinstaller.updater.presentation.ChangelogAiEntry
+import com.techfox.pixelinstaller.updater.presentation.ChangelogViewMode
 import com.techfox.pixelinstaller.updater.presentation.component.AppIconView
+import com.techfox.pixelinstaller.updater.presentation.component.ChangelogAiActionBar
+import com.techfox.pixelinstaller.updater.presentation.component.ChangelogAiLoadingPlaceholder
+import com.techfox.pixelinstaller.updater.presentation.component.ChangelogAiStatusNotice
 import com.techfox.pixelinstaller.updater.presentation.component.ReleaseNotesMarkdown
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -70,6 +75,10 @@ fun TrackedAppDetailBottomSheet(
     onDeleteApp: (TrackedApp) -> Unit,
     onCheckUpdate: (TrackedApp) -> Unit,
     onDownloadAndInstall: (TrackedApp) -> Unit,
+    changelogAiEntry: ChangelogAiEntry = ChangelogAiEntry(),
+    onShowOriginalChangelog: () -> Unit = {},
+    onTranslateChangelog: () -> Unit = {},
+    onSummarizeChangelog: () -> Unit = {},
 ) {
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
@@ -81,6 +90,10 @@ fun TrackedAppDetailBottomSheet(
             onDeleteApp = onDeleteApp,
             onCheckUpdate = onCheckUpdate,
             onDownloadAndInstall = onDownloadAndInstall,
+            changelogAiEntry = changelogAiEntry,
+            onShowOriginalChangelog = onShowOriginalChangelog,
+            onTranslateChangelog = onTranslateChangelog,
+            onSummarizeChangelog = onSummarizeChangelog,
         )
     }
 }
@@ -93,6 +106,10 @@ fun TrackedAppDetailContent(
     onDeleteApp: (TrackedApp) -> Unit,
     onCheckUpdate: (TrackedApp) -> Unit,
     onDownloadAndInstall: (TrackedApp) -> Unit,
+    changelogAiEntry: ChangelogAiEntry = ChangelogAiEntry(),
+    onShowOriginalChangelog: () -> Unit = {},
+    onTranslateChangelog: () -> Unit = {},
+    onSummarizeChangelog: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -286,6 +303,26 @@ fun TrackedAppDetailContent(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
+                if (!app.releaseNotes.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(Spacing.S))
+                    ChangelogAiActionBar(
+                        entry = changelogAiEntry,
+                        onShowOriginal = onShowOriginalChangelog,
+                        onTranslateClick = onTranslateChangelog,
+                        onSummarizeClick = onSummarizeChangelog,
+                    )
+                    Spacer(modifier = Modifier.height(Spacing.XS))
+                    ChangelogAiStatusNotice(
+                        entry = changelogAiEntry,
+                        onRetry = {
+                            if (changelogAiEntry.lastFailedAction == ChangelogViewMode.SUMMARY) {
+                                onSummarizeChangelog()
+                            } else {
+                                onTranslateChangelog()
+                            }
+                        },
+                    )
+                }
                 Spacer(modifier = Modifier.height(Spacing.S))
                 val changelogScrollState = rememberScrollState()
                 Surface(
@@ -303,7 +340,13 @@ fun TrackedAppDetailContent(
                             .padding(Spacing.M),
                     ) {
                         if (!app.releaseNotes.isNullOrBlank()) {
-                            ReleaseNotesMarkdown(markdown = app.releaseNotes)
+                            if (changelogAiEntry.isTranslating || changelogAiEntry.isSummarizing) {
+                                ChangelogAiLoadingPlaceholder()
+                            } else {
+                                ReleaseNotesMarkdown(
+                                    markdown = changelogAiEntry.displayMarkdown(app.releaseNotes),
+                                )
+                            }
                         } else {
                             Text(
                                 text = "No release notes provided for this version.",

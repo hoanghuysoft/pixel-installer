@@ -58,6 +58,7 @@ val updaterModule = module {
                 get<DirectApkProvider>(),
             ),
             radarUseCase = get(),
+            changelogAiService = get(),
         )
     }
 }

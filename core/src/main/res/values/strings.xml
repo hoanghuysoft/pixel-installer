@@ -202,4 +202,18 @@
     <string name="apkmirror_status_pending">Awaiting moderation</string>
     <string name="apkmirror_status_likely_received">Likely received</string>
     <string name="apkmirror_status_rejected">Not accepted</string>
+
+    <!-- Changelog AI -->
+    <string name="updates_changelog_ai_original">Original</string>
+    <string name="updates_changelog_ai_translate">Translate</string>
+    <string name="updates_changelog_ai_summary">Summary</string>
+    <string name="updates_changelog_ai_translating">Translating…</string>
+    <string name="updates_changelog_ai_summarizing">Summarizing…</string>
+    <string name="updates_changelog_ai_same_language">Already in %1$s — skipped to save tokens</string>
+    <string name="updates_changelog_ai_translated_badge">Translated to %1$s</string>
+    <string name="updates_changelog_ai_summary_badge">Summary (%1$s)</string>
+    <string name="updates_changelog_ai_not_configured">Configure an AI provider in Settings to use this feature</string>
+    <string name="updates_changelog_ai_configure">Open Settings</string>
+    <string name="updates_changelog_ai_error">AI request failed: %1$s</string>
+    <string name="updates_changelog_ai_retry">Retry</string>
 </resources>

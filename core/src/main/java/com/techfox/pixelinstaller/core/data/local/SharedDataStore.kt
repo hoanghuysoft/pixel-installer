@@ -194,6 +194,12 @@ object SharedPrefsKeys {
     val APKMIRROR_FULLNAME = stringPreferencesKey("apkmirror_fullname")
     val APKMIRROR_EMAIL = stringPreferencesKey("apkmirror_email")
 
+    // --- OpenAI-compatible AI Provider Preferences ---
+    val AI_PROVIDER_ENABLED = booleanPreferencesKey("ai_provider_enabled")
+    val AI_BASE_URL = stringPreferencesKey("ai_base_url")
+    val AI_API_KEY = stringPreferencesKey("ai_api_key")
+    val AI_MODEL = stringPreferencesKey("ai_model")
+
     // --- Backward Compatibility Helpers ---
 
     /**

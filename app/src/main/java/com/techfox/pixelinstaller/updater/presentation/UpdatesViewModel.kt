@@ -7,6 +7,9 @@ import androidx.lifecycle.viewModelScope
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.network.ai.AiProviderConfig
+import com.techfox.pixelinstaller.core.network.ai.ChangelogAiService
+import com.techfox.pixelinstaller.core.network.ai.OpenAiCompatibleClient
 import com.techfox.pixelinstaller.updater.data.local.UpdaterDatabase
 import com.techfox.pixelinstaller.updater.data.remote.AppDownloader
 import com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository
@@ -40,6 +43,7 @@ class UpdatesViewModel(
         context = context,
         trackedAppDao = UpdaterDatabase.getInstance(context).trackedAppDao(),
     ),
+    changelogAiService: ChangelogAiService = ChangelogAiService(OpenAiCompatibleClient()),
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(UpdatesUiState())
@@ -55,6 +59,14 @@ class UpdatesViewModel(
         downloader = downloader,
         uiState = _uiState,
         tokenResolver = ::getTokenForUrl,
+    )
+    private val changelogAiDelegate = UpdatesChangelogAiDelegate(
+        scope = viewModelScope,
+        context = context,
+        uiState = _uiState,
+        changelogAiService = changelogAiService,
+        onShowMessage = { msg -> viewModelScope.launch { _events.send(UpdatesUiEvent.ShowToast(msg)) } },
+        onOpenAiSettings = { viewModelScope.launch { _events.send(UpdatesUiEvent.OpenAiSettings) } },
     )
 
     private var radarScanJob: Job? = null
@@ -161,6 +173,7 @@ class UpdatesViewModel(
                 val gh = prefs[SharedPrefsKeys.GITHUB_PAT_TOKEN].orEmpty()
                 val gl = prefs[SharedPrefsKeys.GITLAB_PAT_TOKEN].orEmpty()
                 val cb = prefs[SharedPrefsKeys.CODEBERG_PAT_TOKEN].orEmpty()
+                val aiConfig = AiProviderConfig.fromPreferences(prefs)
                 val hasPro = CommunityUpdateRadarUseCase.hasProOrTrialAccess(prefs)
                 val tierMax = CommunityUpdateRadarUseCase.resolveTierMaxApps(hasPro)
                 _uiState.update {
@@ -170,6 +183,7 @@ class UpdatesViewModel(
                         codebergToken = cb,
                         hasRadarProAccess = hasPro,
                         radarTierMaxApps = tierMax,
+                        aiConfig = aiConfig,
                     )
                 }
                 if (hasPro && !hasTriggeredInitialProRadarScan && _uiState.value.totalSideloadedCount > 0) {
@@ -412,4 +426,10 @@ class UpdatesViewModel(
     ) = downloadDelegate.downloadAndInstall(context, app, apiToken, onComplete)
 
     fun updateAll(context: Context, apiToken: String? = null) = downloadDelegate.updateAll(context, apiToken)
+
+    fun showOriginalChangelog(app: TrackedApp) = changelogAiDelegate.showOriginal(app)
+
+    fun translateChangelog(app: TrackedApp) = changelogAiDelegate.translate(app)
+
+    fun summarizeChangelog(app: TrackedApp) = changelogAiDelegate.summarize(app)
 }

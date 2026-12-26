@@ -33,6 +33,7 @@ import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel
 import com.techfox.pixelinstaller.presentation.setting.keystore.KeystoreLibraryViewModel
 import com.techfox.pixelinstaller.presentation.setting.security.SecurityViewModel
+import com.techfox.pixelinstaller.presentation.setting.ai.AiSettingViewModel
 import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingViewModel
 import com.techfox.pixelinstaller.presentation.sync.SyncViewModel
 import io.ktor.client.HttpClient
@@ -120,6 +121,8 @@ val appModule = module {
         )
     }
     single { VirusTotalService(get()) }
+    single { com.techfox.pixelinstaller.core.network.ai.OpenAiCompatibleClient(get()) }
+    single { com.techfox.pixelinstaller.core.network.ai.ChangelogAiService(get()) }
     single { VirusDetecScanner(get<VirusDetectService>()) }
     single { VirusTotalScanner(get<VirusTotalService>()) }
     single { OfflineStaticScanner() }
@@ -170,6 +173,7 @@ val appModule = module {
         )
     }
     viewModelOf(::VirusTotalSettingViewModel)
+    viewModelOf(::AiSettingViewModel)
     viewModelOf(::ManageViewModel)
     viewModelOf(::BackupsViewModel)
     viewModelOf(::AppInspectorViewModel)

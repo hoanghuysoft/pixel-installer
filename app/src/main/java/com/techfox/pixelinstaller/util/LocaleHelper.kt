@@ -59,4 +59,40 @@ object LocaleHelper {
         config.setLayoutDirection(locale)
         return base.createConfigurationContext(config)
     }
+
+    /**
+     * Resolves the app's active [Locale], checking the API 33+ [LocaleManager] first,
+     * then the persisted preference, then configuration/system default.
+     */
+    fun getEffectiveLocale(context: Context): Locale {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val appLocales = context.getSystemService(LocaleManager::class.java)?.applicationLocales
+            if (appLocales != null && !appLocales.isEmpty) {
+                return appLocales[0]
+            }
+        }
+        val storedTag = getStoredLanguage(context).trim().replace("-r", "-")
+        if (storedTag.isNotEmpty()) {
+            return Locale.forLanguageTag(storedTag)
+        }
+        val configLocales = context.resources.configuration.locales
+        return if (!configLocales.isEmpty) configLocales[0] else Locale.getDefault()
+    }
+
+    fun getEffectiveTargetLanguage(context: Context): com.techfox.pixelinstaller.core.network.ai.TargetLanguage {
+        val locale = getEffectiveLocale(context)
+        val rawTag = locale.toLanguageTag().replace("-r", "-").ifBlank { "en" }
+        val base = rawTag.substringBefore("-").lowercase()
+        val displayName = when {
+            base == "zh" && (rawTag.contains("TW", ignoreCase = true) || rawTag.contains("HK", ignoreCase = true) || rawTag.contains("Hant", ignoreCase = true)) ->
+                "Traditional Chinese"
+            base == "zh" -> "Simplified Chinese"
+            base == "in" || base == "id" -> "Indonesian"
+            else -> locale.getDisplayName(Locale.ENGLISH).ifBlank { rawTag }
+        }
+        return com.techfox.pixelinstaller.core.network.ai.TargetLanguage(
+            tag = if (base == "in") rawTag.replaceFirst("in", "id") else rawTag,
+            displayName = displayName,
+        )
+    }
 }

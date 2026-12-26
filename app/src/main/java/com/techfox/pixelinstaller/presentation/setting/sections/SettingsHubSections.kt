@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CloudSync
@@ -31,12 +32,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import com.techfox.pixelinstaller.core.network.ai.AiProviderConfig
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.setting.SettingUiState
 import com.techfox.pixelinstaller.presentation.setting.about.AboutActivity
+import com.techfox.pixelinstaller.presentation.setting.ai.AiSettingActivity
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsCardGroup
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsNavRow
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsSwitchRow
@@ -239,6 +242,36 @@ internal fun LazyListScope.SettingsHubSections(
         }
         SettingsCardGroup(
             title = stringResource(R.string.setting_section_security),
+            items = rows,
+        )
+    }
+
+    // ── 3a. AI Provider ──────────────────────────────────────────
+    item(key = "hub_ai") {
+        val aiTitle = stringResource(R.string.setting_ai_entry_title)
+        val aiConfig by remember(context) {
+            context.dataStore.data.map { AiProviderConfig.fromPreferences(it) }
+        }.collectAsState(initial = AiProviderConfig())
+        val aiSub = when {
+            !aiConfig.enabled -> stringResource(R.string.setting_ai_entry_subtitle_disabled)
+            aiConfig.isConfigured -> stringResource(R.string.setting_ai_entry_subtitle_configured, aiConfig.model.trim())
+            else -> stringResource(R.string.setting_ai_entry_subtitle_incomplete)
+        }
+
+        val rows = buildList<@Composable () -> Unit> {
+            if (matchesQuery(q, listOf(aiTitle, aiSub, "ai openai compatible endpoint llm api key model translate summary changelog ollama openrouter groq gemini"))) {
+                add {
+                    SettingsNavRow(
+                        title = aiTitle,
+                        subtitle = aiSub,
+                        icon = Icons.Rounded.AutoAwesome,
+                        onClick = { context.startActivity(Intent(context, AiSettingActivity::class.java)) },
+                    )
+                }
+            }
+        }
+        SettingsCardGroup(
+            title = stringResource(R.string.setting_section_ai),
             items = rows,
         )
     }

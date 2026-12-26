@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.updater.presentation
 
+import com.techfox.pixelinstaller.core.network.ai.AiProviderConfig
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
 import com.techfox.pixelinstaller.updater.domain.radar.CommunityRadarAppUpdate
 import com.techfox.pixelinstaller.updater.domain.radar.CommunityRadarLimits
@@ -66,7 +67,12 @@ data class UpdatesUiState(
     val checkedSideloadedCount: Int = 0,
     val hasRadarProAccess: Boolean = false,
     val radarTierMaxApps: Int = CommunityRadarLimits.FREE_MAX_APPS,
+    val aiConfig: AiProviderConfig = AiProviderConfig(),
+    val changelogAiStates: Map<String, ChangelogAiEntry> = emptyMap(),
 ) {
+    fun changelogAiEntryFor(app: TrackedApp): ChangelogAiEntry =
+        changelogAiStates[changelogCacheKey(app)] ?: ChangelogAiEntry()
+
     val downloadingPackage: String?
         get() = downloadProgressMap.keys.firstOrNull()
 
