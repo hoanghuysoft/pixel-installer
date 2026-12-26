@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun SourceTokensDialog(
@@ -51,6 +52,8 @@ fun SourceTokensDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         icon = {
             Icon(
                 imageVector = Icons.Rounded.Key,

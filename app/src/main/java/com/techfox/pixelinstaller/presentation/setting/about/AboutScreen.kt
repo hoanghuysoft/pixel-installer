@@ -62,6 +62,7 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.presentation.promo.promotedAppsSection
 import kotlinx.coroutines.launch
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun AboutScreen(modifier: Modifier = Modifier) {
@@ -374,6 +375,8 @@ private fun DeviceInfoDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         title = { Text(stringResource(R.string.about_device_info_title)) },
         text = {
             Box(Modifier.heightIn(max = 400.dp)) {

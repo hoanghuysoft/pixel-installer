@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.MoveToInbox
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +63,7 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.util.PermissionMonitor
 import com.techfox.pixelinstaller.core.util.PermissionSettingsHelper
 import kotlinx.coroutines.launch
+import androidx.compose.material.icons.rounded.Policy
 
 /**
  * Shared onboarding screen for both Mobile and TV.
@@ -117,7 +119,7 @@ fun OnboardingScreen(
         // Must stay last: PageContent keys the permission UI off `page == pages.lastIndex`.
         add(
             OnboardingPage(
-                icon = Icons.Rounded.Security,
+                icon = Icons.Rounded.Policy,
                 title = stringResource(R.string.onboarding_page3_title),
                 description = stringResource(R.string.onboarding_page3_desc),
                 badgeType = OnboardingBadgeType.PERMISSION,

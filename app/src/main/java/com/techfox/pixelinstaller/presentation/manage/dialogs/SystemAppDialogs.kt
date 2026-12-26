@@ -10,12 +10,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -39,6 +39,8 @@ import com.techfox.pixelinstaller.util.AppIconData
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.techfox.pixelinstaller.presentation.manage.SystemAppPrompt
+import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.ui.window.DialogProperties
 
 
 /**
@@ -92,11 +94,15 @@ internal fun SystemAppConfirmDialog(
     singleAppName: String? = null,
     systemAppsPreview: List<Pair<String, String>> = emptyList(),
 ) {
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 16.dp),
+                .padding(horizontal = 24.dp, vertical = 16.dp)
+                .widthIn(max = 420.dp),
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             tonalElevation = 6.dp,
@@ -253,20 +259,14 @@ internal fun SystemAppPrivilegedRequiredDialog(
         prompt.systemApps.size == 1 && !hasRegular ->
             stringResource(R.string.uninstall_system_privileged_required_body_single, prompt.systemApps.first().second)
         hasRegular ->
-            stringResource(
-                R.string.uninstall_system_privileged_required_body_batch,
-                prompt.systemApps.size,
-                prompt.userAppsAvailable.size,
-            )
+            stringResource(R.string.uninstall_system_privileged_required_body_batch, prompt.systemApps.size, prompt.userAppsAvailable.size)
         else ->
             stringResource(R.string.uninstall_system_privileged_required_body_batch_only_system, prompt.systemApps.size)
     }
 
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp).widthIn(max = 420.dp),
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             tonalElevation = 6.dp,
@@ -287,7 +287,7 @@ internal fun SystemAppPrivilegedRequiredDialog(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Security,
+                        imageVector = Icons.Rounded.AdminPanelSettings,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(28.dp),

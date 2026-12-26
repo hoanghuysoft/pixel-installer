@@ -6,11 +6,12 @@ import timber.log.Timber
 
 /**
  * Resolves the Android system package installer and reports whether it is
- * disabled. Freezing/unfreezing the system installer and revoking other
- * apps' install permission used to run through Shizuku or Root; Pixel
+ * disabled. Freezing/unfreezing/restoring the system installer and revoking
+ * other apps' install permission used to run through Shizuku or Root; Pixel
  * Installer ships no privileged backend anymore, so those operations can
  * no longer succeed and now report failure / zero. The functions are kept
- * (same signatures) for their existing call sites.
+ * for their existing call sites. Freezing is intentionally unsupported:
+ * upstream removed the freeze switch because it can bootloop OEM firmware.
  */
 object SystemInstallerManager {
 
@@ -19,6 +20,20 @@ object SystemInstallerManager {
         "com.android.packageinstaller",
         "com.samsung.android.packageinstaller",
     )
+
+    val SYSTEM_INSTALLER_PACKAGES: Set<String> = setOf(
+        "com.google.android.packageinstaller",
+        "com.android.packageinstaller",
+        "com.samsung.android.packageinstaller",
+        "com.miui.packageinstaller",
+        "com.oplus.appdetail",
+        "com.coloros.appdetail",
+        "com.vivo.appinstaller",
+        "com.huawei.appmarket.packageinstaller",
+    )
+
+    fun isProtectedSystemInstaller(packageName: String): Boolean =
+        packageName in SYSTEM_INSTALLER_PACKAGES
 
     /**
      * Resolves the primary system package installer on this device.
@@ -38,31 +53,37 @@ object SystemInstallerManager {
     }
 
     /**
-     * Checks if the system package installer is currently disabled.
+     * Checks if any known system package installer on this device is currently disabled.
      */
     fun isSystemPackageInstallerDisabled(context: Context): Boolean {
-        val pkg = findSystemPackageInstaller(context) ?: return false
-        return try {
-            val state = context.packageManager.getApplicationEnabledSetting(pkg)
-            state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER ||
-                state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-        } catch (_: Throwable) {
-            false
+        val pm = context.packageManager
+        for (pkg in CANDIDATE_INSTALLERS) {
+            val installed = try {
+                pm.getPackageInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+                true
+            } catch (_: PackageManager.NameNotFoundException) {
+                false
+            }
+            if (!installed) continue
+            val disabled = try {
+                val state = pm.getApplicationEnabledSetting(pkg)
+                state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER ||
+                    state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+            } catch (_: Throwable) {
+                false
+            }
+            if (disabled) return true
         }
+        return false
     }
 
     /**
-     * Enables or disables (freezes) the system package installer.
-     * Previously done via Shizuku or Root; no privileged backend remains,
+     * Re-enables any frozen system package installer on this device.
+     * Upstream does this via Shizuku or Root; no privileged backend remains,
      * so this always returns false.
      */
-    suspend fun setSystemInstallerEnabled(
-        context: Context,
-        enabled: Boolean,
-        isRoot: Boolean,
-        isShizuku: Boolean,
-    ): Boolean {
-        Timber.i("Cannot change system installer state: no privileged backend available")
+    suspend fun restoreSystemInstaller(context: Context): Boolean {
+        Timber.i("Cannot restore system installer: no privileged backend available")
         return false
     }
 

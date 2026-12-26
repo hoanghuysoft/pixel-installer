@@ -17,7 +17,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.runBlocking
 
 data class SecurityUiState(
@@ -43,6 +45,7 @@ class SecurityViewModel(
     private val dataStore = application.dataStore
 
     private val isSettingsUnlockedState = MutableStateFlow(false)
+    private val installerStateRefresh = MutableStateFlow(0)
 
     // Current cached hash and salt for synchronous verification
     @Volatile
@@ -53,7 +56,8 @@ class SecurityViewModel(
     val uiState: StateFlow<SecurityUiState> = combine(
         dataStore.data,
         isSettingsUnlockedState,
-    ) { prefs, isUnlocked ->
+        installerStateRefresh,
+    ) { prefs, isUnlocked, _ ->
         val hash = prefs[PreferencesKeys.PIN_LOCK_HASH].orEmpty()
         val salt = prefs[PreferencesKeys.PIN_LOCK_SALT].orEmpty()
         cachedHash = hash
@@ -256,12 +260,24 @@ class SecurityViewModel(
     }
 
     /**
-     * Freezing / unfreezing the system package installer required a privileged
+     * Restoring a frozen system package installer required a privileged
      * backend (Shizuku / Root), which Pixel Installer no longer ships — so
-     * this can no longer succeed. Kept for the SecurityScreen call site.
+     * this can no longer succeed. Kept for the SecurityScreen call site
+     * (recovery-only Restore row, shown only when already frozen).
      */
-    fun toggleSystemInstaller(disable: Boolean, onResult: (Boolean) -> Unit) {
-        onResult(false)
+    fun restoreSystemInstaller(onResult: (Boolean) -> Unit) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val success = SystemInstallerManager.restoreSystemInstaller(application)
+            if (success) {
+                dataStore.edit { prefs ->
+                    prefs[PreferencesKeys.PIN_LOCK_DISABLE_SYSTEM_INSTALLER] = false
+                }
+                installerStateRefresh.value += 1
+            }
+            withContext(Dispatchers.Main) {
+                onResult(success)
+            }
+        }
     }
 
     /**

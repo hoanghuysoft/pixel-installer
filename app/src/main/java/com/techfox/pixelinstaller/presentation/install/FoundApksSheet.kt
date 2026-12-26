@@ -82,6 +82,12 @@ import com.techfox.pixelinstaller.presentation.install.components.SheetHeader
 import com.techfox.pixelinstaller.presentation.install.components.filterFoundFiles
 import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.ui.window.DialogProperties
+import coil3.compose.SubcomposeAsyncImage
+import coil3.compose.SubcomposeAsyncImageContent
+import com.techfox.pixelinstaller.core.ui.ApkFileIconData
+import java.text.DateFormat
+import java.util.Date
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -442,6 +448,8 @@ private fun ResultsBody(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = {
                 Text(stringResource(R.string.find_auto_delete_title, selectedFiles.size))
             },

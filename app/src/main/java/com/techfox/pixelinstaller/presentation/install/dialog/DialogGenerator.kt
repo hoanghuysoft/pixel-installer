@@ -52,6 +52,8 @@ import com.techfox.pixelinstaller.telemetry.TelemetryEvents
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
+import androidx.compose.material.icons.rounded.Policy
+import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
 
 @Composable
 fun generateDialogParams(
@@ -455,7 +457,7 @@ fun generateDialogParams(
         DialogStage.PermissionRequired -> DialogParams(
             content = DialogInnerParams("permission_required") {
                 DialogProblemContent(
-                    icon = Icons.Rounded.Security,
+                    icon = Icons.Rounded.Policy,
                     title = stringResource(R.string.dialog_permission_title),
                     explanation = stringResource(R.string.dialog_permission_text),
                     actionLabel = stringResource(R.string.dialog_permission_grant),

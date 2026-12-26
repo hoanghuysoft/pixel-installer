@@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.PhoneAndroid
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -52,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import androidx.compose.material.icons.rounded.Policy
 
 internal data class OnboardingPage(
     val icon: ImageVector,
@@ -181,7 +181,7 @@ internal fun PageContent(
                         onClick = onRequestPermission,
                         text = stringResource(R.string.onboarding_grant_permission),
                         mode = ButtonMode.Outline,
-                        icon = Icons.Rounded.Security,
+                        icon = Icons.Rounded.Policy,
                     )
                 }
             }

@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.install
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +35,10 @@ import com.techfox.pixelinstaller.presentation.install.components.WatchApkPicker
 import com.techfox.pixelinstaller.presentation.install.components.WatchPendingApkRow
 import com.techfox.pixelinstaller.presentation.install.components.WatchStatusRow
 import com.techfox.pixelinstaller.ui.theme.PixelInstallerTheme
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.techfox.pixelinstaller.core.util.PermissionMonitor
+import com.techfox.pixelinstaller.presentation.install.components.WatchTransferProgressCard
 
 /**
  * Single entry point for sending a package to the watch: what it would go to, what can be sent,
@@ -53,8 +58,19 @@ fun WatchSendSheet(
     onSendFound: (FoundPackageFile) -> Unit,
     onPickFile: () -> Unit,
     onDismiss: () -> Unit,
+    watchSendState: WatchSendState = WatchSendState.Idle,
+    onCancelSend: () -> Unit = {},
+    onOpenTransferDialog: () -> Unit = {},
 ) {
     var wearOnly by rememberSaveable { mutableStateOf(false) }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val context = LocalContext.current
+    val activity = context as? Activity
+
+    LifecycleResumeEffect(Unit) {
+        PermissionMonitor.stop()
+        onPauseOrDispose {}
+    }
 
     GlobalBottomSheet(
         onDismissRequest = onDismiss,
@@ -76,6 +92,14 @@ fun WatchSendSheet(
                 isLooking = isLookingUpWatch,
                 onRetry = onRefreshWatch,
             )
+
+            if (watchSendState is WatchSendState.Sending || watchSendState is WatchSendState.CheckingWatch) {
+                WatchTransferProgressCard(
+                    sendState = watchSendState,
+                    onCancel = onCancelSend,
+                    onExpand = onOpenTransferDialog,
+                )
+            }
 
             if (pendingApk != null) {
                 SectionLabel(stringResource(R.string.watch_sheet_current))
@@ -103,7 +127,14 @@ fun WatchSendSheet(
             WatchApkPickerBody(
                 scanState = scanState,
                 wearOnly = wearOnly,
-                onGrantPermission = onGrantPermission,
+                onGrantPermission = {
+                    if (activity != null) {
+                        PermissionMonitor.start(activity) {
+                            ApkScanner.hasAllFilesAccess(context)
+                        }
+                    }
+                    onGrantPermission()
+                },
                 onSendFound = onSendFound,
                 modifier = Modifier.weight(1f, fill = false),
             )

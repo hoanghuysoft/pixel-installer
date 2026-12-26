@@ -62,6 +62,7 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.domain.model.InstallerProfile
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun ProfileScreen(
@@ -92,6 +93,8 @@ fun ProfileScreen(
     if (showDeleteConfirm != null) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = null },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = { Text(stringResource(R.string.profile_delete_confirm_title)) },
             text = { Text(stringResource(R.string.profile_delete_confirm_msg)) },
             confirmButton = {

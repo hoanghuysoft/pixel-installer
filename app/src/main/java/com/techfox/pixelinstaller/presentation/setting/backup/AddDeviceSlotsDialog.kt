@@ -38,6 +38,7 @@ import com.techfox.pixelinstaller.core.billing.BillingManager
 import com.techfox.pixelinstaller.core.billing.BillingPurchaseResult
 import com.techfox.pixelinstaller.core.billing.DeviceSlotProduct
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 internal fun AddDeviceSlotsDialog(
@@ -55,6 +56,8 @@ internal fun AddDeviceSlotsDialog(
 
     AlertDialog(
         onDismissRequest = { if (purchasingProduct == null) onDismiss() },
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         icon = { Icon(Icons.Rounded.DevicesOther, contentDescription = null) },
         title = { Text(stringResource(R.string.cloud_sync_add_slots_title)) },
         text = {

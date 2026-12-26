@@ -32,6 +32,8 @@ import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun AddTrackedAppDialog(
@@ -49,6 +51,8 @@ fun AddTrackedAppDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         icon = {
             Icon(
                 imageVector = Icons.Rounded.AddLink,

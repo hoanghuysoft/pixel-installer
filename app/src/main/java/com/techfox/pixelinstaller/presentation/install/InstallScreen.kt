@@ -176,6 +176,14 @@ fun InstallScreen(
     val watchName by viewModel.watchName.collectAsState()
     val isLookingUpWatch by viewModel.isLookingUpWatch.collectAsState()
     val watchApkScanState by viewModel.watchApkScanState.collectAsState()
+    var isWatchDialogMinimized by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(uiState.watchSendState) {
+        if (uiState.watchSendState is WatchSendState.Idle ||
+            uiState.watchSendState is WatchSendState.ConfirmNotWatchApp
+        ) {
+            isWatchDialogMinimized = false
+        }
+    }
     // Re-checked on every resume so putting the watch on after opening the app still registers.
     if (WearApkSender.isAvailable) {
         LifecycleResumeEffect(Unit) {
@@ -360,6 +368,8 @@ fun InstallScreen(
         watchName = watchName,
         isLookingUpWatch = isLookingUpWatch,
         watchApkScanState = watchApkScanState,
+        onCancelWatchSend = viewModel::cancelWatchSend,
+        onExpandWatchSendDialog = { isWatchDialogMinimized = false },
     )
 
     val storageWarning by viewModel.storageWarningInfo.collectAsState()
@@ -376,6 +386,8 @@ fun InstallScreen(
         onDismiss = viewModel::dismissWatchSend,
         onCancel = viewModel::cancelWatchSend,
         onConfirmSend = viewModel::confirmSendToWatch,
+        isMinimized = isWatchDialogMinimized,
+        onMinimize = { isWatchDialogMinimized = true },
     )
 
     apkMirrorTarget?.let { target ->
@@ -455,6 +467,8 @@ private fun InstallUi(
     watchName: String? = null,
     isLookingUpWatch: Boolean = false,
     watchApkScanState: ScanState = ScanState.Idle,
+    onCancelWatchSend: () -> Unit = {},
+    onExpandWatchSendDialog: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val resource = LocalResources.current
@@ -666,6 +680,12 @@ private fun InstallUi(
             onStartDeviceScan()
         }
 
+    val watchGrantPermissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            // Re-check on return for WatchSendSheet only — do NOT trigger FoundApksSheet.
+            onScanApksForWatch(true)
+        }
+
     // The launcher callback only fires when the user comes back from system Settings via the
     // Back button. PermissionMonitor's REORDER_TO_FRONT / notification paths bypass the
     // launcher entirely, so without this resume-effect the sheet would stay stuck in
@@ -680,6 +700,15 @@ private fun InstallUi(
         onPauseOrDispose {}
     }
 
+    val isAwaitingWatchStoragePermission =
+        showWatchSheet && watchApkScanState is ScanState.PermissionNeeded
+    LifecycleResumeEffect(isAwaitingWatchStoragePermission) {
+        if (isAwaitingWatchStoragePermission && ApkScanner.hasAllFilesAccess(context)) {
+            onScanApksForWatch(true)
+        }
+        onPauseOrDispose {}
+    }
+
     if (showWatchSheet) {
         WatchSendSheet(
             watchName = watchName,
@@ -690,7 +719,7 @@ private fun InstallUi(
             onRescan = { onScanApksForWatch(true) },
             onGrantPermission = {
                 runCatching {
-                    grantPermissionLauncher.launch(ApkScanner.buildGrantIntent(context))
+                    watchGrantPermissionLauncher.launch(ApkScanner.buildGrantIntent(context))
                 }.onFailure {
                     Toast.makeText(
                         context,
@@ -709,6 +738,12 @@ private fun InstallUi(
             },
             onPickFile = { watchApkPickerLauncher.launch("*/*") },
             onDismiss = { showWatchSheet = false },
+            watchSendState = uiState.watchSendState,
+            onCancelSend = onCancelWatchSend,
+            onOpenTransferDialog = {
+                showWatchSheet = false
+                onExpandWatchSendDialog()
+            },
         )
     }
 
@@ -870,6 +905,8 @@ private fun InstallUi(
                         isSyncRunning = isSyncRunning,
                         showPro = isBillingAvailable || isProUser,
                         showWatch = WearApkSender.isAvailable,
+                        isWatchSending = uiState.watchSendState is WatchSendState.Sending ||
+                            uiState.watchSendState is WatchSendState.CheckingWatch,
                         onOpenPro = { showUpgradeProSheet = true },
                         onOpenWatch = {
                             showWatchSheet = true

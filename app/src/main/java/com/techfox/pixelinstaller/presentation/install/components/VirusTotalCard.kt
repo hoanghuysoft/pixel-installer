@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -53,6 +54,7 @@ import com.techfox.pixelinstaller.presentation.install.dialog.activeScanStepLabe
 import com.techfox.pixelinstaller.presentation.install.dialog.computeScanUiProgress
 import com.techfox.pixelinstaller.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.flow.map
+import androidx.compose.material.icons.rounded.Radar
 
 @Composable
 fun VirusTotalCard(
@@ -375,7 +377,7 @@ fun VirusTotalCard(
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Security,
+                        imageVector = Icons.Rounded.Radar,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                     )

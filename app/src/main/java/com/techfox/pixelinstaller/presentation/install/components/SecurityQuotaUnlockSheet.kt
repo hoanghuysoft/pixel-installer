@@ -54,6 +54,7 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.component.GlobalBottomSheet
 import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingActivity
 import kotlinx.coroutines.launch
+import androidx.compose.ui.window.DialogProperties
 
 private const val VT_API_KEY_GUIDE_URL = "https://www.virustotal.com/gui/my-apikey"
 
@@ -267,6 +268,8 @@ fun VirusTotalQuickKeyDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         icon = {
             Icon(
                 imageVector = Icons.Rounded.Key,

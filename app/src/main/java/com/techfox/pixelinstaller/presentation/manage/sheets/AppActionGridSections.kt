@@ -18,7 +18,6 @@ import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Store
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.WifiTethering
@@ -50,6 +49,7 @@ import com.techfox.pixelinstaller.presentation.manage.resolveInstallerInfo
 import com.techfox.pixelinstaller.util.AndroidAutoCompat
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
 import com.techfox.pixelinstaller.core.data.local.dataStore
+import androidx.compose.material.icons.rounded.Policy
 
 @Composable
 internal fun AppUtilityActionsSection(
@@ -144,7 +144,7 @@ internal fun AppUtilityActionsSection(
         }
         add(
             AppActionItem(
-                icon = Icons.Rounded.Security,
+                icon = Icons.Rounded.Policy,
                 iconTint = MaterialTheme.colorScheme.primary,
                 label = stringResource(R.string.manage_action_permissions),
                 onClick = {

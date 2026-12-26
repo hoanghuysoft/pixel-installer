@@ -36,6 +36,7 @@ import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtStatus
+import androidx.compose.material.icons.rounded.Radar
 
 @Composable
 fun ApkInfoFooter(
@@ -189,7 +190,7 @@ fun ApkInfoFooter(
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.scanning_progress), style = MaterialTheme.typography.labelMedium)
                 } else {
-                    Icon(Icons.Rounded.Security, null, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Radar, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.scan_virustotal_btn), style = MaterialTheme.typography.labelMedium)
                 }

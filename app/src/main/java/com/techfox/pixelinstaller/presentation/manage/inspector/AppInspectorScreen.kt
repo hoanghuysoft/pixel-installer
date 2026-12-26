@@ -26,7 +26,6 @@ import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -76,6 +75,7 @@ import org.koin.androidx.compose.koinViewModel
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.util.copyToClipboard
 import com.techfox.pixelinstaller.util.AppIconData
+import androidx.compose.material.icons.rounded.Policy
 
 @Composable
 fun AppInspectorScreen(
@@ -250,7 +250,7 @@ fun AppInspectorScreen(
                                         )
                                         DropdownMenuItem(
                                             text = { Text(stringResource(R.string.inspector_action_permissions)) },
-                                            leadingIcon = { Icon(Icons.Rounded.Security, contentDescription = null) },
+                                            leadingIcon = { Icon(Icons.Rounded.Policy, contentDescription = null) },
                                             onClick = {
                                                 showMenu = false
                                                 AnalyticsHelper.logApkInspectorAction(TelemetryEvents.INSPECTOR_ACTION_OPEN_PERMISSIONS)

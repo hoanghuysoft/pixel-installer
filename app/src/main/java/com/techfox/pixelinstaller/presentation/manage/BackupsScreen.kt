@@ -70,6 +70,7 @@ import org.koin.androidx.compose.koinViewModel
 import java.io.File
 import com.techfox.pixelinstaller.core.R as CoreR
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun BackupsScreen(
@@ -237,6 +238,8 @@ fun BackupsScreen(
     if (pendingCleanOld) {
         AlertDialog(
             onDismissRequest = { pendingCleanOld = false },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = { Text(stringResource(R.string.backup_clean_old_title)) },
             text = {
                 Text(
@@ -266,6 +269,8 @@ fun BackupsScreen(
     if (pendingDeleteAll) {
         AlertDialog(
             onDismissRequest = { pendingDeleteAll = false },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = { Text(stringResource(R.string.backup_delete_all_title)) },
             text = {
                 Text(
@@ -294,6 +299,8 @@ fun BackupsScreen(
     pendingDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = { Text(stringResource(R.string.backup_delete_one_title)) },
             text = { Text(target.name) },
             confirmButton = {

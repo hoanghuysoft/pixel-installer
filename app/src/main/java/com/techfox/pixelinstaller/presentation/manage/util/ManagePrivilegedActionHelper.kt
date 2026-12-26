@@ -3,6 +3,7 @@ package com.techfox.pixelinstaller.presentation.manage.util
 import android.content.Context
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.presentation.manage.PrivilegedActionResult
+import com.techfox.pixelinstaller.presentation.setting.security.util.SystemInstallerManager
 
 /**
  * Privileged (Root/Shizuku) app-management actions no longer exist: Pixel
@@ -42,6 +43,9 @@ object ManagePrivilegedActionHelper {
     ): PrivilegedActionResult {
         if (packageName == context.packageName) {
             return PrivilegedActionResult.Failure(context.getString(R.string.manage_action_disable_self_blocked))
+        }
+        if (!enabled && SystemInstallerManager.isProtectedSystemInstaller(packageName)) {
+            return PrivilegedActionResult.Failure(context.getString(R.string.manage_action_disable_system_installer_blocked))
         }
         return unavailable(context)
     }

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -49,6 +50,7 @@ import com.techfox.pixelinstaller.presentation.manage.BatchExtractState
 import com.techfox.pixelinstaller.presentation.manage.ExtractState
 import com.techfox.pixelinstaller.presentation.manage.dialogs.SystemAppDialog
 import com.techfox.pixelinstaller.presentation.manage.SystemAppPrompt
+import androidx.compose.ui.window.DialogProperties
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,6 +164,8 @@ internal fun ManageDialogHost(
     if (extractState is ExtractState.Running) {
         AlertDialog(
             onDismissRequest = { /* Cannot dismiss, it's running */ },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = { Text(stringResource(R.string.extract_progress_title, extractState.appName)) },
             text = {
                 Column(
@@ -196,6 +200,8 @@ internal fun ManageDialogHost(
     (batchExtractState as? BatchExtractState.Running)?.let { batch ->
         AlertDialog(
             onDismissRequest = { /* running — not dismissable */ },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = {
                 Text(stringResource(R.string.manage_batch_extract_title, batch.completed + 1, batch.total))
             },
@@ -229,11 +235,15 @@ internal fun ManageDialogHost(
     }
 
     if (showBatchConfirm) {
-        Dialog(onDismissRequest = onDismissBatchConfirm) {
+        Dialog(
+            onDismissRequest = onDismissBatchConfirm,
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 16.dp),
+                    .padding(horizontal = 24.dp, vertical = 16.dp)
+                    .widthIn(max = 420.dp),
                 shape = RoundedCornerShape(28.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 tonalElevation = 6.dp,

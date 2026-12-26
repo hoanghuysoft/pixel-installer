@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -20,6 +19,8 @@ import com.techfox.pixelinstaller.presentation.composable.SettingsSection
 import com.techfox.pixelinstaller.presentation.setting.components.SearchableItem
 import com.techfox.pixelinstaller.presentation.setting.components.matchesQuery
 import com.techfox.pixelinstaller.presentation.setting.security.SecurityActivity
+import androidx.compose.material.icons.rounded.EnhancedEncryption
+import androidx.compose.material.icons.rounded.Shield
 
 internal fun LazyListScope.SecuritySection(
     q: String,
@@ -29,7 +30,7 @@ internal fun LazyListScope.SecuritySection(
     if (matchesQuery(q, securityLabels)) item {
         SettingsSection(
             title = stringResource(R.string.setting_section_security),
-            icon = Icons.Rounded.Security,
+            icon = Icons.Rounded.Shield,
         ) {
             SearchableItem(
                 q,
@@ -39,7 +40,7 @@ internal fun LazyListScope.SecuritySection(
                 ListItem(
                     supportingContent = { Text(stringResource(R.string.setting_security_entry_subtitle)) },
                     leadingContent = {
-                        Icon(Icons.Rounded.Security, null, tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Rounded.EnhancedEncryption, null, tint = MaterialTheme.colorScheme.primary)
                     },
                     trailingContent = {
                         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)

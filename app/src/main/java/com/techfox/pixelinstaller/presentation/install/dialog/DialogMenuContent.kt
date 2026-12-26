@@ -17,6 +17,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Splitscreen
+import androidx.compose.material.icons.rounded.Store
+import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VerifiedUser
 import com.techfox.pixelinstaller.presentation.install.components.ApkCertificateDetailCard
@@ -51,6 +59,7 @@ import com.techfox.pixelinstaller.presentation.install.dialog.tabs.securityTab
 import com.techfox.pixelinstaller.presentation.setting.DEFAULT_INSTALLER_PACKAGE_NAME
 import com.techfox.pixelinstaller.presentation.setting.PreferencesKeys
 import kotlinx.coroutines.launch
+import androidx.compose.material.icons.rounded.Shield
 
 /**
  * Stage 3: Extended Menu — full-featured option panel using a Tabbed Pager.
@@ -159,7 +168,7 @@ fun DialogMenuContent(
     
     val tabs = listOf(
         DialogTabItem(stringResource(R.string.dialog_tab_info), Icons.Rounded.Info),
-        DialogTabItem(stringResource(R.string.dialog_tab_security), Icons.Rounded.Security),
+        DialogTabItem(stringResource(R.string.dialog_tab_security), Icons.Rounded.Shield),
         DialogTabItem(stringResource(R.string.apk_detail_section_certificate), Icons.Rounded.VerifiedUser),
         DialogTabItem(stringResource(R.string.dialog_tab_advanced), Icons.Rounded.Tune),
     )

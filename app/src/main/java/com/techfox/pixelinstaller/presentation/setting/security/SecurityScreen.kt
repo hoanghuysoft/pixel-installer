@@ -17,6 +17,7 @@ import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.LockReset
+import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
@@ -113,6 +115,8 @@ fun SecurityScreen(
     if (showRevokeConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showRevokeConfirmDialog = false },
+            modifier = Modifier.padding(horizontal = 24.dp),
+            properties = DialogProperties(usePlatformDefaultWidth = false),
             title = { Text(stringResource(R.string.setting_revoke_other_installers_dialog_title)) },
             text = { Text(stringResource(R.string.setting_revoke_other_installers_dialog_desc)) },
             confirmButton = {
@@ -326,30 +330,32 @@ fun SecurityScreen(
                 item {
                     SettingsCardGroup(
                         title = stringResource(R.string.setting_security_group_privileged),
-                        items = listOf(
-                            {
-                                SettingsSwitchRow(
-                                    title = stringResource(R.string.setting_disable_system_installer_title),
-                                    subtitle = stringResource(R.string.setting_disable_system_installer_subtitle),
-                                    checked = uiState.isSystemInstallerDisabled,
-                                    onCheckedChange = { disable ->
-                                        viewModel.toggleSystemInstaller(disable) { success ->
-                                            if (success) {
-                                                val msg = if (disable) {
-                                                    resources.getString(R.string.setting_disable_system_installer_toast_disabled)
-                                                } else {
+                        items = buildList<@Composable () -> Unit> {
+                            // Freeze switch removed (upstream 2cee2943): freezing the
+                            // system installer can bootloop OEM firmware. A recovery-only
+                            // Restore row is shown when an installer is already frozen.
+                            if (uiState.isSystemInstallerDisabled) {
+                                add {
+                                    SettingsNavRow(
+                                        title = stringResource(R.string.setting_restore_system_installer_title),
+                                        subtitle = stringResource(R.string.setting_restore_system_installer_subtitle),
+                                        icon = Icons.Rounded.Restore,
+                                        iconTint = MaterialTheme.colorScheme.error,
+                                        showChevron = false,
+                                        onClick = {
+                                            viewModel.restoreSystemInstaller { success ->
+                                                val msg = if (success) {
                                                     resources.getString(R.string.setting_disable_system_installer_toast_enabled)
+                                                } else {
+                                                    resources.getString(R.string.setting_disable_system_installer_toast_failed)
                                                 }
                                                 Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-                                            } else {
-                                                Toast.makeText(context, resources.getString(R.string.setting_disable_system_installer_toast_failed), Toast.LENGTH_SHORT).show()
                                             }
-                                        }
-                                    },
-                                    enabled = uiState.isPrivilegeAvailable,
-                                )
-                            },
-                            {
+                                        },
+                                    )
+                                }
+                            }
+                            add {
                                 SettingsNavRow(
                                     title = stringResource(R.string.setting_revoke_other_installers_title),
                                     subtitle = stringResource(R.string.setting_revoke_other_installers_subtitle),
@@ -358,8 +364,8 @@ fun SecurityScreen(
                                     enabled = uiState.isPrivilegeAvailable,
                                     onClick = { showRevokeConfirmDialog = true },
                                 )
-                            },
-                        ),
+                            }
+                        },
                     )
                     if (!uiState.isPrivilegeAvailable) {
                         Text(

@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.core.R
 import com.techfox.pixelinstaller.core.billing.BillingPurchaseResult
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun ProIssueDialog(
@@ -41,6 +43,8 @@ fun ProIssueDialog(
         is BillingPurchaseResult.UserCanceled -> {
             AlertDialog(
                 onDismissRequest = onDismissRequest,
+                modifier = Modifier.padding(horizontal = 24.dp),
+                properties = DialogProperties(usePlatformDefaultWidth = false),
                 icon = {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.HelpOutline,
@@ -93,6 +97,8 @@ fun ProIssueDialog(
         is BillingPurchaseResult.Error -> {
             AlertDialog(
                 onDismissRequest = onDismissRequest,
+                modifier = Modifier.padding(horizontal = 24.dp),
+                properties = DialogProperties(usePlatformDefaultWidth = false),
                 icon = {
                     Icon(
                         imageVector = Icons.Rounded.ErrorOutline,
@@ -155,6 +161,8 @@ fun ProIssueDialog(
         is BillingPurchaseResult.Pending -> {
             AlertDialog(
                 onDismissRequest = onDismissRequest,
+                modifier = Modifier.padding(horizontal = 24.dp),
+                properties = DialogProperties(usePlatformDefaultWidth = false),
                 icon = {
                     Icon(
                         imageVector = Icons.Rounded.HourglassTop,
@@ -188,6 +196,8 @@ fun ProIssueDialog(
         is BillingPurchaseResult.AlreadyOwned -> {
             AlertDialog(
                 onDismissRequest = onDismissRequest,
+                modifier = Modifier.padding(horizontal = 24.dp),
+                properties = DialogProperties(usePlatformDefaultWidth = false),
                 icon = {
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,

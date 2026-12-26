@@ -26,6 +26,7 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.presentation.install.util.AbiCompatibilityHelper
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun AbiIncompatibleDialog(
@@ -48,6 +49,8 @@ fun AbiIncompatibleDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         icon = {
             Icon(
                 imageVector = Icons.Rounded.Memory,

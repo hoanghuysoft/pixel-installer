@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.CardDefaults
@@ -45,6 +44,12 @@ import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.network.VirusTotalKeyManager
 import com.techfox.pixelinstaller.core.network.VtQuotaStatus
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
+import androidx.compose.material.icons.rounded.Shield
+import androidx.core.content.getSystemService
+import androidx.datastore.preferences.core.edit
+import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
+import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingActivity
+import kotlinx.coroutines.launch
 
 private const val VIRUSTOTAL_API_KEY_URL = "https://www.virustotal.com/gui/my-apikey"
 
@@ -73,7 +78,7 @@ fun AppShieldDailyQuotaBadge(
     val icon = when {
         quota.isProUser -> Icons.Rounded.WorkspacePremium
         quota.hasPersonalKey -> Icons.Rounded.Verified
-        else -> Icons.Rounded.Security
+        else -> Icons.Rounded.Shield
     }
     val label = when {
         quota.isProUser -> stringResource(R.string.quota_badge_pro_unlimited)

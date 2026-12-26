@@ -16,7 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.Icon
@@ -227,7 +227,7 @@ fun VirusTotalSettingScreen(
                                     SettingsSwitchRow(
                                         title = stringResource(R.string.setting_offline_analysis_title),
                                         subtitle = stringResource(R.string.setting_offline_analysis_desc),
-                                        icon = Icons.Rounded.Security,
+                                        icon = Icons.Rounded.Radar,
                                         checked = uiState.offlineChecksEnabled,
                                         onCheckedChange = { viewModel.setOfflineChecksEnabled(it) },
                                     )

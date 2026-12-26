@@ -19,7 +19,6 @@ import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Replay
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Tune
@@ -55,6 +54,7 @@ import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSett
 import com.techfox.pixelinstaller.presentation.sync.SyncActivity
 import com.techfox.pixelinstaller.telemetry.Telemetry
 import com.techfox.pixelinstaller.util.AndroidAutoCompat
+import androidx.compose.material.icons.rounded.EnhancedEncryption
 
 internal fun LazyListScope.SettingsHubSections(
     q: String,
@@ -215,7 +215,7 @@ internal fun LazyListScope.SettingsHubSections(
                     SettingsNavRow(
                         title = securityTitle,
                         subtitle = securitySub,
-                        icon = Icons.Rounded.Security,
+                        icon = Icons.Rounded.EnhancedEncryption,
                         onClick = { context.startActivity(Intent(context, SecurityActivity::class.java)) },
                     )
                 }

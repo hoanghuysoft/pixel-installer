@@ -7,6 +7,9 @@ import android.os.Build
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import com.techfox.pixelinstaller.presentation.manage.PrivilegedActionResult
+import com.techfox.pixelinstaller.presentation.setting.security.util.SystemInstallerManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -34,9 +37,7 @@ object DebloatPresetManager {
         "com.android.settings",
         "com.android.phone",
         "com.android.providers.settings",
-        "com.android.packageinstaller",
-        "com.google.android.packageinstaller",
-    )
+    ) + SystemInstallerManager.SYSTEM_INSTALLER_PACKAGES
 
     fun exportPresetJson(
         apps: List<InstalledApp>,

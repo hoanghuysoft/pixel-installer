@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.techfox.pixelinstaller.R
+import androidx.compose.ui.window.DialogProperties
 
 @Composable
 internal fun CloudSyncEmailAuthSection(
@@ -278,6 +279,8 @@ internal fun RestorePassphraseDialog(
     val inputState = rememberTextFieldState()
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         icon = { Icon(Icons.Rounded.Lock, contentDescription = null) },
         title = { Text(stringResource(R.string.cloud_sync_restore_passphrase_title)) },
         text = {
