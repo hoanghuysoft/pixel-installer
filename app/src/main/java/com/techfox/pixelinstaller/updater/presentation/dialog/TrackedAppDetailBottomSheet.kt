@@ -57,6 +57,7 @@ import com.techfox.pixelinstaller.core.ui.component.verticalScrollbar
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.core.util.openUriSafely
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
+import com.techfox.pixelinstaller.updater.domain.seed.DefaultAppSeeder
 import com.techfox.pixelinstaller.updater.presentation.component.AppIconView
 import com.techfox.pixelinstaller.updater.presentation.component.ReleaseNotesMarkdown
 
@@ -340,15 +341,18 @@ fun TrackedAppDetailContent(
                         Spacer(modifier = Modifier.width(1.dp))
                     }
 
-                    TextButton(
-                        onClick = {
-                            onDismiss()
-                            onDeleteApp(app)
-                        },
-                    ) {
-                        Icon(Icons.Rounded.DeleteOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error)
-                        Spacer(modifier = Modifier.width(Spacing.XS))
-                        Text("Delete Tracking", color = MaterialTheme.colorScheme.error)
+                    // The built-in self-update entry cannot be deleted.
+                    if (!DefaultAppSeeder.isSelfUpdateApp(app)) {
+                        TextButton(
+                            onClick = {
+                                onDismiss()
+                                onDeleteApp(app)
+                            },
+                        ) {
+                            Icon(Icons.Rounded.DeleteOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                            Spacer(modifier = Modifier.width(Spacing.XS))
+                            Text("Delete Tracking", color = MaterialTheme.colorScheme.error)
+                        }
                     }
                 }
             } else {

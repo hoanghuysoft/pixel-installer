@@ -138,6 +138,10 @@ class AppUpdateRepositoryImpl(
     }
 
     override suspend fun removeTrackedApp(packageName: String) = withContext(Dispatchers.IO) {
+        // The built-in self-update entry cannot be deleted (defense in depth:
+        // direct repository callers such as the download delegate bypass the ViewModel).
+        val entity = dao.getByPackageName(packageName)
+        if (entity != null && DefaultAppSeeder.isSelfUpdateApp(entity.toDomain())) return@withContext
         dao.deleteByPackageName(packageName)
     }
 

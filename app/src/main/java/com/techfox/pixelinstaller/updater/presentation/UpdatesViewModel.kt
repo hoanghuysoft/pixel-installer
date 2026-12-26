@@ -133,21 +133,20 @@ class UpdatesViewModel(
     }
 
     /**
-     * On first launch, seed the default tracked app (Pixel Installer itself)
-     * so users get a self-update mechanism out of the box.
+     * Ensures the Pixel Installer self-update entry is always present.
+     * Runs on every init, not just first launch: the old one-shot seed
+     * (guarded by a "seeded" flag and an empty database) never re-added
+     * the entry if it was deleted, or if any other app was already
+     * tracked when seeding first ran — which is how the self-update card
+     * could go missing and have to be added by hand.
      */
     private fun seedDefaultApps() {
         viewModelScope.launch {
-            if (DefaultAppSeeder.isSeeded(context)) return@launch
-            val existing = repository.getAllTrackedApps().firstOrNull()
-            if (!existing.isNullOrEmpty()) {
-                DefaultAppSeeder.markSeeded(context)
-                return@launch
-            }
+            val existing = repository.getAllTrackedApps().firstOrNull().orEmpty()
+            if (existing.any { DefaultAppSeeder.isSelfUpdateApp(it) }) return@launch
             val seedApp = DefaultAppSeeder.defaultSeedApp(context)
             repository.saveTrackedApp(seedApp)
             repository.syncInstalledVersions()
-            DefaultAppSeeder.markSeeded(context)
             runCatching {
                 repository.checkForUpdate(seedApp.packageName)
             }.onFailure { e ->
@@ -396,6 +395,9 @@ class UpdatesViewModel(
 
     fun removeTrackedApp(packageName: String) {
         viewModelScope.launch {
+            // The built-in self-update entry cannot be deleted.
+            val app = _uiState.value.trackedApps.firstOrNull { it.packageName == packageName }
+            if (app != null && DefaultAppSeeder.isSelfUpdateApp(app)) return@launch
             repository.removeTrackedApp(packageName)
         }
     }

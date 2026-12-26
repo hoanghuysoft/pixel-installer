@@ -60,6 +60,7 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
+import com.techfox.pixelinstaller.updater.domain.seed.DefaultAppSeeder
 
 @Composable
 fun TrackedAppCard(
@@ -199,6 +200,11 @@ fun TrackedAppCard(
             val showPrimaryAction = isDownloading ||
                 (!app.isInstalled && !app.latestDownloadUrl.isNullOrBlank()) ||
                 (app.hasUpdate && !app.latestDownloadUrl.isNullOrBlank())
+            // True exactly when the Install or Update button below is showing.
+            // The overflow menu hides in that case (see the Box below).
+            val showInstallOrUpdateAction = !isDownloading &&
+                !app.latestDownloadUrl.isNullOrBlank() &&
+                (!app.isInstalled || app.hasUpdate)
             if (showPrimaryAction) {
                 Spacer(modifier = Modifier.width(Spacing.S))
             }
@@ -243,7 +249,7 @@ fun TrackedAppCard(
                             strokeWidth = 2.dp,
                         )
                     }
-                } else {
+                } else if (!showInstallOrUpdateAction) {
                     ExpressiveIconButton(
                         onClick = { showMoreMenu = true },
                         icon = Icons.Rounded.MoreVert,
@@ -252,10 +258,13 @@ fun TrackedAppCard(
                         size = 40.dp,
                     )
                 }
-                DropdownMenu(
-                    expanded = showMoreMenu,
-                    onDismissRequest = { showMoreMenu = false },
-                ) {
+                // The overflow menu is hidden while an Install/Update action is
+                // showing — too many buttons on one row makes the card unclean.
+                if (!showInstallOrUpdateAction) {
+                    DropdownMenu(
+                        expanded = showMoreMenu,
+                        onDismissRequest = { showMoreMenu = false },
+                    ) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.updates_card_btn_check)) },
                         leadingIcon = { Icon(Icons.Rounded.Refresh, contentDescription = null) },
@@ -274,25 +283,29 @@ fun TrackedAppCard(
                             },
                         )
                     }
-                    DropdownMenuItem(
-                        text = {
-                            Text(
-                                text = stringResource(R.string.updates_card_btn_delete),
-                                color = MaterialTheme.colorScheme.error,
-                            )
-                        },
-                        leadingIcon = {
-                            Icon(
-                                Icons.Rounded.DeleteOutline,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.error,
-                            )
-                        },
-                        onClick = {
-                            showMoreMenu = false
-                            onDeleteClick()
-                        },
-                    )
+                    // The built-in self-update entry cannot be deleted.
+                    if (!DefaultAppSeeder.isSelfUpdateApp(app)) {
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = stringResource(R.string.updates_card_btn_delete),
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    Icons.Rounded.DeleteOutline,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.error,
+                                )
+                            },
+                            onClick = {
+                                showMoreMenu = false
+                                onDeleteClick()
+                            },
+                        )
+                    }
+                }
                 }
             }
         }
