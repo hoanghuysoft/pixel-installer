@@ -1,0 +1,5 @@
+• Fixed Android 15+ crash caused by foreground service timeout during long or stalled installations
+• Fixed crash when installing while the system package installer is frozen
+• Improved low-storage detection during installation by checking Android allocatable storage and recognizing storage allocation errors
+• Fixed status tag chips wrapping mid-word in the "Packages on this device" sheet
+• Pixel Installer self-update card is now always present by default and cannot be removed; the overflow menu hides while the Install or Update button is showing
