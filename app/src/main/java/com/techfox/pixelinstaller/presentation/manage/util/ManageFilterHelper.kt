@@ -233,7 +233,8 @@ object ManageFilterHelper {
 
             if (!hasQuery) return@filter true
             app.appName.contains(query, ignoreCase = true) ||
-                app.packageName.contains(query, ignoreCase = true)
+                app.packageName.contains(query, ignoreCase = true) ||
+                (app.alternateAppName?.contains(query, ignoreCase = true) == true)
         }
         return applySort(filtered, sortBy, direction)
     }

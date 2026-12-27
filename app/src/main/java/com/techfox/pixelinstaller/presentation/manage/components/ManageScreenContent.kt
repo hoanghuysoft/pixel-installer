@@ -21,9 +21,13 @@ import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
@@ -60,6 +64,7 @@ internal fun ManageScreenContent(
     onToggleSearchActive: (Boolean) -> Unit,
     onToggleAppFilter: (AppFilter) -> Unit,
     onRefreshUsageAccess: () -> Unit,
+    onRequestUsageAccess: () -> Unit = {},
     onResetFilters: () -> Unit,
     onRefresh: () -> Unit,
     onShowActions: (InstalledApp) -> Unit,
@@ -132,6 +137,41 @@ internal fun ManageScreenContent(
                             text = stringResource(appFilterLabel(filter)),
                             maxLines = 1,
                         )
+                    }
+                }
+            }
+
+            if (!uiState.usageAccessGranted && !uiState.isLoading) {
+                Surface(
+                    onClick = onRequestUsageAccess,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Storage,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.manage_usage_full_size_banner),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = onRequestUsageAccess) {
+                            Text(stringResource(R.string.manage_usage_grant_action))
+                        }
                     }
                 }
             }

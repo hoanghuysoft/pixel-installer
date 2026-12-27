@@ -292,4 +292,24 @@ class ManageFeaturesTest {
         assertEquals(50L, clamped.cacheBytes)
         assertEquals(150L, clamped.totalBytes)
     }
+
+    @Test
+    fun search_matchesAlternateEnglishAppName() {
+        val localizedSystemApp = sampleApps[2].copy(
+            packageName = "com.wssyncmldm",
+            appName = "Cập nhật phần mềm",
+            alternateAppName = "Software update",
+            isSystemApp = true,
+            enabled = true,
+        )
+        val result = ManageFilterHelper.filterApps(
+            apps = sampleApps + localizedSystemApp,
+            query = "software",
+            appFilter = setOf(AppFilter.User, AppFilter.System),
+            blocked = emptySet(),
+            sortBy = UninstallSortBy.Name,
+            direction = SortDirection.Asc,
+        )
+        assertEquals(listOf("com.wssyncmldm"), result.map { it.packageName })
+    }
 }

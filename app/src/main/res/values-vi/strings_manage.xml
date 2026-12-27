@@ -111,6 +111,8 @@
     <string name="manage_storage_app">Ứng dụng</string>
     <string name="manage_storage_data">Dữ liệu</string>
     <string name="manage_storage_cache">Bộ nhớ đệm</string>
+    <string name="manage_usage_full_size_banner">Đang hiển thị dung lượng APK · Cấp quyền Truy cập sử dụng để xem tổng dung lượng</string>
+    <string name="manage_usage_grant_action">Cấp quyền</string>
     <string name="manage_stats_apps">%1$d ứng dụng</string>
     <string name="manage_stats_disabled">%1$d bị vô hiệu hóa</string>
     <string name="manage_action_open_in_store">Mở trong %1$s</string>

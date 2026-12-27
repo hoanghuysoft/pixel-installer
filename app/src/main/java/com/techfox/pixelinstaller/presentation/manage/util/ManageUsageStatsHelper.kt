@@ -17,15 +17,22 @@ import java.util.Calendar
 object ManageUsageStatsHelper {
 
     fun hasUsageAccess(context: Context): Boolean {
-        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager ?: return false
+        val pkg = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) context.opPackageName else context.packageName
         // checkOpNoThrow is undeprecated since API 36 and has existed since API 19,
         // so it can replace unsafeCheckOpNoThrow unconditionally (minSdk 24).
         val mode = appOps.checkOpNoThrow(
             AppOpsManager.OPSTR_GET_USAGE_STATS,
             Process.myUid(),
-            context.packageName,
+            pkg,
         )
-        return mode == AppOpsManager.MODE_ALLOWED
+        return when (mode) {
+            AppOpsManager.MODE_ALLOWED -> true
+            AppOpsManager.MODE_DEFAULT -> context.checkSelfPermission(
+                android.Manifest.permission.PACKAGE_USAGE_STATS,
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+            else -> false
+        }
     }
 
     suspend fun queryUsageBuckets(context: Context, packageName: String): List<UsageBucket> = withContext(Dispatchers.IO) {
@@ -82,41 +89,67 @@ object ManageUsageStatsHelper {
         )
     }
 
+    /**
+     * Queries total storage bytes for [packageName].
+     * Returns `-1L` specifically on [SecurityException] so batch callers can stop probing
+     * non-self packages once permission denial is confirmed.
+     */
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
-    fun queryTotalStorageBytes(
+    fun queryTotalStorageBytesOrDenied(
         ssm: StorageStatsManager,
         packageName: String,
         storageUuid: java.util.UUID?,
         userHandle: android.os.UserHandle,
     ): Long {
+        val primaryUuid = storageUuid ?: StorageManager.UUID_DEFAULT
         return try {
-            val uuid = storageUuid ?: StorageManager.UUID_DEFAULT
-            val stats = ssm.queryStatsForPackage(uuid, packageName, userHandle)
+            val stats = ssm.queryStatsForPackage(primaryUuid, packageName, userHandle)
             fromRawStorageStats(
                 appBytes = stats.appBytes,
                 rawDataBytes = stats.dataBytes,
                 cacheBytes = stats.cacheBytes,
             ).totalBytes
         } catch (_: SecurityException) {
-            0L
-        } catch (_: Exception) {
+            -1L
+        } catch (e: Exception) {
+            if (primaryUuid != StorageManager.UUID_DEFAULT) {
+                return try {
+                    val stats = ssm.queryStatsForPackage(StorageManager.UUID_DEFAULT, packageName, userHandle)
+                    fromRawStorageStats(
+                        appBytes = stats.appBytes,
+                        rawDataBytes = stats.dataBytes,
+                        cacheBytes = stats.cacheBytes,
+                    ).totalBytes
+                } catch (_: SecurityException) {
+                    -1L
+                } catch (fallbackErr: Exception) {
+                    Timber.w(fallbackErr, "queryStatsForPackage fallback failed for %s", packageName)
+                    0L
+                }
+            }
+            Timber.w(e, "queryStatsForPackage failed for %s", packageName)
             0L
         }
     }
 
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
+    fun queryTotalStorageBytes(
+        ssm: StorageStatsManager,
+        packageName: String,
+        storageUuid: java.util.UUID?,
+        userHandle: android.os.UserHandle,
+    ): Long = queryTotalStorageBytesOrDenied(ssm, packageName, storageUuid, userHandle).coerceAtLeast(0L)
+
     suspend fun queryStorageStats(context: Context, packageName: String): StorageBreakdown? = withContext(Dispatchers.IO) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return@withContext null
+        val ssm = context.getSystemService(StorageStatsManager::class.java)
+            ?: return@withContext null
+        val primaryUuid = runCatching {
+            context.packageManager.getApplicationInfo(packageName, 0).storageUuid
+        }.getOrNull() ?: StorageManager.UUID_DEFAULT
+        val userHandle = Process.myUserHandle()
         try {
-            val ssm = context.getSystemService(StorageStatsManager::class.java)
-                ?: return@withContext null
-            val uuid = runCatching {
-                context.packageManager.getApplicationInfo(packageName, 0).storageUuid
-            }.getOrNull() ?: StorageManager.UUID_DEFAULT
-            val stats = ssm.queryStatsForPackage(
-                uuid,
-                packageName,
-                Process.myUserHandle(),
-            )
+            val stats = ssm.queryStatsForPackage(primaryUuid, packageName, userHandle)
             fromRawStorageStats(
                 appBytes = stats.appBytes,
                 rawDataBytes = stats.dataBytes,
@@ -124,7 +157,18 @@ object ManageUsageStatsHelper {
             )
         } catch (_: SecurityException) {
             null
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            if (primaryUuid != StorageManager.UUID_DEFAULT) {
+                return@withContext runCatching {
+                    val stats = ssm.queryStatsForPackage(StorageManager.UUID_DEFAULT, packageName, userHandle)
+                    fromRawStorageStats(
+                        appBytes = stats.appBytes,
+                        rawDataBytes = stats.dataBytes,
+                        cacheBytes = stats.cacheBytes,
+                    )
+                }.getOrNull()
+            }
+            Timber.w(e, "queryStorageStats failed for %s", packageName)
             null
         }
     }

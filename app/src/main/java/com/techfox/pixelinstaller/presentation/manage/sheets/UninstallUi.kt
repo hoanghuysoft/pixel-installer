@@ -405,6 +405,7 @@ internal fun UninstallUi(
                 onToggleSearchActive = { searchActive = it },
                 onToggleAppFilter = onToggleAppFilter,
                 onRefreshUsageAccess = onRefreshUsageAccess,
+                onRequestUsageAccess = onRequestUsageAccess,
                 onResetFilters = onResetFilters,
                 onRefresh = onRefresh,
                 onShowActions = { actionTarget = it },

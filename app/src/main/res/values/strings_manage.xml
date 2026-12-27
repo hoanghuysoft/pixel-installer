@@ -110,6 +110,8 @@
     <string name="uninstall_sort_last_updated">Last updated</string>
     <string name="uninstall_sort_last_used">Last used</string>
     <string name="uninstall_sort_usage_toast">Grant Usage access to sort by last used</string>
+    <string name="manage_usage_full_size_banner">Showing APK size only · Grant Usage access for full app size</string>
+    <string name="manage_usage_grant_action">Grant</string>
     <string name="uninstall_row_installed">Installed %s</string>
     <string name="uninstall_row_updated">Updated %s</string>
     <string name="uninstall_row_used">Used %s</string>

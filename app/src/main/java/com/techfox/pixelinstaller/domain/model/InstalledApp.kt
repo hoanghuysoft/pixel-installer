@@ -3,6 +3,8 @@ package com.techfox.pixelinstaller.domain.model
 data class InstalledApp(
     val packageName: String,
     val appName: String,
+    /** Alternate label (e.g. English) used for cross-locale search when app UI uses another language. */
+    val alternateAppName: String? = null,
     val versionName: String,
     val versionCode: Long = 0L,
     val isSystemApp: Boolean,

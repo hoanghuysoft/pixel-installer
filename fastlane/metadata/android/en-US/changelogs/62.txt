@@ -1,3 +1,4 @@
-• Fix missing system apps in Manage by including disabled and disabled-until-used packages and showing them with a Disabled badge when the Disabled filter is off
-• Show whole app storage size (app + user data + cache via StorageStatsManager, matching Android Settings without double-counting cache) in Manage when Usage Access is granted, falling back to APK size otherwise
-• Add a "Not installed" tab in Updates and open the "Installed" tab by default
+• Fix missing system apps in Manage (include disabled, disabled-until-used, archived on Android 15+, updated system apps, keep disabled apps visible when Disabled filter is off, and match English app names during cross-locale search)
+• Fix whole app size in Manage (app + user data + cache via StorageStatsManager without double-counting cache, hardened Usage Access check with probing and UUID_DEFAULT fallback, and added a 1-tap Grant Usage access banner when sizes are APK-only)
+• Add a "Not installed" top tab in Updates (localized across 22 locales) and open the "Installed" tab by default
+• Include batch install security scan, full-width dialog fixes, Watch background transfer progress UI, system installer freeze safety guard, and GitHub/updater HTTP improvements
