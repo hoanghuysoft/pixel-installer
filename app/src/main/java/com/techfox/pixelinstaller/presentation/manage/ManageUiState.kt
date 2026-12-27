@@ -19,6 +19,12 @@ enum class GroupBy { None, Installer }
 enum class UnusedFilter(val days: Int) { Off(0), Days30(30), Days60(60), Days90(90) }
 enum class TechFilter { SplitApk, Sideloaded, OldTargetSdk, Bit32Only }
 
+/**
+ * Storage breakdown matching Android Settings.
+ *
+ * In AOSP `StorageStats`, `dataBytes` already includes `cacheBytes`; [dataBytes] here stores
+ * user data excluding cache so [totalBytes] never double-counts cache.
+ */
 data class StorageBreakdown(
     val appBytes: Long,
     val dataBytes: Long,

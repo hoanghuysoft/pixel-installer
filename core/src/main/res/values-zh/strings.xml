@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">剩余约 %1$d 小时 %2$d 分</string>
     <string name="updates_filter_all">全部</string>
     <string name="updates_filter_installed">已安装</string>
+    <string name="updates_filter_not_installed">未安装</string>
     <string name="updates_filter_updates">更新</string>
     <string name="updates_config_saved">配置已保存</string>
     <string name="updates_checking_progress">正在检查更新 (%1$d/%2$d)…</string>

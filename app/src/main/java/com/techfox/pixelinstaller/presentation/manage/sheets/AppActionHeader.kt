@@ -42,6 +42,7 @@ fun AppActionHeader(
     app: InstalledApp,
     context: Context,
     isBlocked: Boolean = false,
+    totalStorageBytes: Long? = null,
 ) {
     Column(
         modifier = modifier
@@ -120,10 +121,11 @@ fun AppActionHeader(
                         append("(${app.versionCode})")
                     }
                 }
+                val shownSizeBytes = totalStorageBytes?.takeIf { it > 0L } ?: app.displaySizeBytes
                 val versionSizeLine = buildList {
                     if (versionCopyValue.isNotBlank()) add(versionCopyValue)
-                    if (app.sizeBytes > 0) {
-                        add(Formatter.formatShortFileSize(context, app.sizeBytes))
+                    if (shownSizeBytes > 0) {
+                        add(Formatter.formatShortFileSize(context, shownSizeBytes))
                     }
                 }.joinToString(" · ")
                 if (versionSizeLine.isNotBlank()) {

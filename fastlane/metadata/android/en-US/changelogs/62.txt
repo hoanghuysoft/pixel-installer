@@ -1,0 +1,3 @@
+• Fix missing system apps in Manage by including disabled and disabled-until-used packages and showing them with a Disabled badge when the Disabled filter is off
+• Show whole app storage size (app + user data + cache via StorageStatsManager, matching Android Settings without double-counting cache) in Manage when Usage Access is granted, falling back to APK size otherwise
+• Add a "Not installed" tab in Updates and open the "Installed" tab by default

@@ -66,20 +66,60 @@ object ManageUsageStatsHelper {
         }
     }
 
+    internal fun fromRawStorageStats(
+        appBytes: Long,
+        rawDataBytes: Long,
+        cacheBytes: Long,
+    ): StorageBreakdown {
+        val safeApp = appBytes.coerceAtLeast(0L)
+        val safeCache = cacheBytes.coerceAtLeast(0L)
+        val safeRawData = rawDataBytes.coerceAtLeast(0L)
+        val userData = (safeRawData - safeCache).coerceAtLeast(0L)
+        return StorageBreakdown(
+            appBytes = safeApp,
+            dataBytes = userData,
+            cacheBytes = safeCache,
+        )
+    }
+
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
+    fun queryTotalStorageBytes(
+        ssm: StorageStatsManager,
+        packageName: String,
+        storageUuid: java.util.UUID?,
+        userHandle: android.os.UserHandle,
+    ): Long {
+        return try {
+            val uuid = storageUuid ?: StorageManager.UUID_DEFAULT
+            val stats = ssm.queryStatsForPackage(uuid, packageName, userHandle)
+            fromRawStorageStats(
+                appBytes = stats.appBytes,
+                rawDataBytes = stats.dataBytes,
+                cacheBytes = stats.cacheBytes,
+            ).totalBytes
+        } catch (_: SecurityException) {
+            0L
+        } catch (_: Exception) {
+            0L
+        }
+    }
+
     suspend fun queryStorageStats(context: Context, packageName: String): StorageBreakdown? = withContext(Dispatchers.IO) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return@withContext null
         try {
             val ssm = context.getSystemService(StorageStatsManager::class.java)
                 ?: return@withContext null
-            val uuid = StorageManager.UUID_DEFAULT
+            val uuid = runCatching {
+                context.packageManager.getApplicationInfo(packageName, 0).storageUuid
+            }.getOrNull() ?: StorageManager.UUID_DEFAULT
             val stats = ssm.queryStatsForPackage(
                 uuid,
                 packageName,
                 Process.myUserHandle(),
             )
-            StorageBreakdown(
+            fromRawStorageStats(
                 appBytes = stats.appBytes,
-                dataBytes = stats.dataBytes,
+                rawDataBytes = stats.dataBytes,
                 cacheBytes = stats.cacheBytes,
             )
         } catch (_: SecurityException) {

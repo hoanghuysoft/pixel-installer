@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">~%1$d h %2$d min restante(s)</string>
     <string name="updates_filter_all">Tout</string>
     <string name="updates_filter_installed">Installées</string>
+    <string name="updates_filter_not_installed">Non installées</string>
     <string name="updates_filter_updates">Mises à jour</string>
     <string name="updates_config_saved">Configuration enregistrée</string>
     <string name="updates_checking_progress">Recherche de mises à jour (%1$d/%2$d)…</string>

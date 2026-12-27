@@ -80,7 +80,7 @@ internal fun StatsBanner(
     onOpenFilter: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    val totalBytes = remember(apps) { apps.sumOf { it.sizeBytes } }
+    val totalBytes = remember(apps) { apps.sumOf { it.displaySizeBytes } }
     val disabled = remember(apps) { apps.count { !it.enabled } }
     val filterTint = if (hasActiveFilters) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
     Row(

@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">yaklaşık %1$d sa %2$d dk kaldı</string>
     <string name="updates_filter_all">Tümü</string>
     <string name="updates_filter_installed">Yüklü</string>
+    <string name="updates_filter_not_installed">Yüklü değil</string>
     <string name="updates_filter_updates">Güncellemeler</string>
     <string name="updates_config_saved">Yapılandırma kaydedildi</string>
     <string name="updates_checking_progress">Güncellemeler denetleniyor (%1$d/%2$d)…</string>

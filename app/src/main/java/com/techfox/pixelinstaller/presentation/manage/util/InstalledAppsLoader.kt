@@ -1,11 +1,13 @@
 package com.techfox.pixelinstaller.presentation.manage.util
 
+import android.app.usage.StorageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Process
 import com.techfox.pixelinstaller.domain.model.InstalledApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -33,8 +35,10 @@ object InstalledAppsLoader {
     suspend fun loadInstalledApps(context: Context): List<InstalledApp> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
 
+        val baseMatchFlags = PackageManager.MATCH_DISABLED_COMPONENTS or
+            PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS
         val packages: List<PackageInfo> = runCatching {
-            val flags = PackageManager.GET_META_DATA
+            val flags = PackageManager.GET_META_DATA or baseMatchFlags
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(flags.toLong()))
             } else {
@@ -44,15 +48,22 @@ object InstalledAppsLoader {
         }.getOrElse {
             // Fallback without GET_META_DATA in case a device hits TransactionTooLargeException.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(0L))
+                pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(baseMatchFlags.toLong()))
             } else {
                 @Suppress("DEPRECATION")
-                pm.getInstalledPackages(0)
+                pm.getInstalledPackages(baseMatchFlags)
             }
         }
 
         // Last-used lookup: single batch query over the past year
-        val lastUsedMap = ManageUsageStatsHelper.queryLastUsedMap(context)
+        val hasUsageAccess = ManageUsageStatsHelper.hasUsageAccess(context)
+        val lastUsedMap = if (hasUsageAccess) ManageUsageStatsHelper.queryLastUsedMap(context) else emptyMap()
+        val storageStatsManager = if (hasUsageAccess && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.getSystemService(StorageStatsManager::class.java)
+        } else {
+            null
+        }
+        val myUserHandle = Process.myUserHandle()
 
         // Batch query for Android Auto services — single batch query for all apps
         val autoServicePackages: Set<String> = runCatching {
@@ -121,13 +132,28 @@ object InstalledAppsLoader {
                             enabledSetting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER ||
                             (!appInfo.enabled && enabledSetting != PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED)
 
+                    val totalStorageBytes = if (storageStatsManager != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        ManageUsageStatsHelper.queryTotalStorageBytes(
+                            ssm = storageStatsManager,
+                            packageName = pkgName,
+                            storageUuid = appInfo.storageUuid,
+                            userHandle = myUserHandle,
+                        )
+                    } else {
+                        0L
+                    }
+                    val appLabel = runCatching { appInfo.loadLabel(pm).toString() }
+                        .getOrDefault(pkgName)
+                        .ifBlank { pkgName }
+
                     InstalledApp(
                         packageName = pkgName,
-                        appName = appInfo.loadLabel(pm).toString(),
+                        appName = appLabel,
                         versionName = pkgInfo.versionName ?: "",
                         versionCode = versionCode,
                         isSystemApp = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
                         sizeBytes = baseSize + splitsSize,
+                        totalStorageBytes = totalStorageBytes,
                         minSdk = appInfo.minSdkVersion,
                         targetSdk = appInfo.targetSdkVersion,
                         is32BitOnly = is32BitOnly,

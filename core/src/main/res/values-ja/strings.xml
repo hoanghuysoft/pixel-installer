@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">残り約 %1$d 時間 %2$d 分</string>
     <string name="updates_filter_all">すべて</string>
     <string name="updates_filter_installed">インストール済み</string>
+    <string name="updates_filter_not_installed">未インストール</string>
     <string name="updates_filter_updates">更新あり</string>
     <string name="updates_config_saved">設定を保存しました</string>
     <string name="updates_checking_progress">アップデートを確認中 (%1$d/%2$d)…</string>

@@ -46,7 +46,7 @@ data class UpdatesUiState(
     val isUpdatingAll: Boolean = false,
     val downloadProgressMap: Map<String, AppDownloadProgress> = emptyMap(),
     val searchQuery: String = "",
-    val selectedCategory: String? = null,
+    val selectedCategory: String? = CATEGORY_INSTALLED,
     val sortOption: AppSortOption = AppSortOption.UPDATES_FIRST,
     val selectedAppForDetail: TrackedApp? = null,
     val error: String? = null,
@@ -88,6 +88,9 @@ data class UpdatesUiState(
     val installedCount: Int
         get() = trackedApps.count { it.isInstalled }
 
+    val notInstalledCount: Int
+        get() = trackedApps.count { !it.isInstalled }
+
     val categories: List<String>
         get() = trackedApps.mapNotNull { it.category?.trim() }
             .filter { it.isNotBlank() }
@@ -104,6 +107,7 @@ data class UpdatesUiState(
             val matchesCategory = when (category) {
                 null -> true
                 CATEGORY_INSTALLED -> app.isInstalled
+                CATEGORY_NOT_INSTALLED -> !app.isInstalled
                 CATEGORY_UPDATES -> app.hasUpdate
                 else -> app.category?.equals(category, ignoreCase = true) == true
             }
@@ -127,6 +131,7 @@ data class UpdatesUiState(
 
     companion object {
         const val CATEGORY_INSTALLED = "__INSTALLED_ONLY__"
+        const val CATEGORY_NOT_INSTALLED = "__NOT_INSTALLED_ONLY__"
         const val CATEGORY_UPDATES = "__UPDATES_ONLY__"
     }
 }

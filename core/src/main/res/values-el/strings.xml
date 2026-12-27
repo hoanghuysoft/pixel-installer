@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">απομένουν ~%1$d ώρες %2$d λεπ.</string>
     <string name="updates_filter_all">Όλα</string>
     <string name="updates_filter_installed">Εγκατεστημένα</string>
+    <string name="updates_filter_not_installed">Μη εγκατεστημένα</string>
     <string name="updates_filter_updates">Ενημερώσεις</string>
     <string name="updates_config_saved">Οι ρυθμίσεις αποθηκεύτηκαν</string>
     <string name="updates_checking_progress">Έλεγχος για ενημερώσεις (%1$d/%2$d)…</string>

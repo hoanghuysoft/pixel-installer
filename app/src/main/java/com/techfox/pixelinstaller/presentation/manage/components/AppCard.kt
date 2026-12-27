@@ -248,9 +248,10 @@ internal fun AppCard(
                 }
             }
 
-            if (app.sizeBytes > 0) {
-                val sizeLabel = remember(app.sizeBytes) {
-                    Formatter.formatShortFileSize(context, app.sizeBytes)
+            val shownSizeBytes = app.displaySizeBytes
+            if (shownSizeBytes > 0) {
+                val sizeLabel = remember(shownSizeBytes) {
+                    Formatter.formatShortFileSize(context, shownSizeBytes)
                 }
                 Text(
                     text = sizeLabel,

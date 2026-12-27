@@ -71,6 +71,7 @@
     <string name="updates_detail_choose_asset_btn">選擇要下載的檔案（%1$d）</string>
     <string name="updates_filter_all">全部</string>
     <string name="updates_filter_installed">已安裝</string>
+    <string name="updates_filter_not_installed">未安裝</string>
     <string name="updates_filter_updates">更新</string>
     <string name="updates_config_saved">已儲存設定</string>
     <string name="updates_checking_progress">正在檢查更新（%1$d/%2$d）…</string>

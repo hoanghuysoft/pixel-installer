@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">متبقي ~%1$d س %2$d د</string>
     <string name="updates_filter_all">الكل</string>
     <string name="updates_filter_installed">المثبتة</string>
+    <string name="updates_filter_not_installed">غير مثبتة</string>
     <string name="updates_filter_updates">التحديثات</string>
     <string name="updates_config_saved">تم حفظ الإعدادات</string>
     <string name="updates_checking_progress">جارٍ التحقق من التحديثات (%1$d/%2$d)…</string>

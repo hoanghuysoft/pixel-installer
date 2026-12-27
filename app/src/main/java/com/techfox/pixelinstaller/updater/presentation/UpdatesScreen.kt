@@ -252,11 +252,22 @@ fun UpdatesScreen(
 
                         val allLabel = stringResource(R.string.updates_filter_all)
                         val installedLabel = stringResource(R.string.updates_filter_installed)
+                        val notInstalledLabel = stringResource(R.string.updates_filter_not_installed)
                         val updatesLabel = stringResource(R.string.updates_filter_updates)
-                        val tabTitles = remember(allLabel, installedLabel, updatesLabel, uiState.installedCount, uiState.updateCount, uiState.categories) {
+                        val tabTitles = remember(
+                            allLabel,
+                            installedLabel,
+                            notInstalledLabel,
+                            updatesLabel,
+                            uiState.installedCount,
+                            uiState.notInstalledCount,
+                            uiState.updateCount,
+                            uiState.categories,
+                        ) {
                             buildList {
                                 add(allLabel)
                                 add(if (uiState.installedCount > 0) "$installedLabel (${uiState.installedCount})" else installedLabel)
+                                add(if (uiState.notInstalledCount > 0) "$notInstalledLabel (${uiState.notInstalledCount})" else notInstalledLabel)
                                 add(if (uiState.updateCount > 0) "$updatesLabel (${uiState.updateCount})" else updatesLabel)
                                 addAll(uiState.categories)
                             }
@@ -265,11 +276,12 @@ fun UpdatesScreen(
                             buildList {
                                 add(null)
                                 add(UpdatesUiState.CATEGORY_INSTALLED)
+                                add(UpdatesUiState.CATEGORY_NOT_INSTALLED)
                                 add(UpdatesUiState.CATEGORY_UPDATES)
                                 addAll(uiState.categories)
                             }
                         }
-                        val selectedTabIndex = tabValues.indexOf(uiState.selectedCategory).takeIf { it >= 0 } ?: 0
+                        val selectedTabIndex = tabValues.indexOf(uiState.selectedCategory).takeIf { it >= 0 } ?: 1
 
                         if (uiState.isLoading) {
                             UpdatesSkeleton()
@@ -500,7 +512,7 @@ fun UpdatesScreen(
 
 private fun showRadarFor(uiState: UpdatesUiState, category: String?): Boolean =
     uiState.searchQuery.isBlank() &&
-        (category == null || category == UpdatesUiState.CATEGORY_UPDATES) &&
+        (category == null || category == UpdatesUiState.CATEGORY_INSTALLED || category == UpdatesUiState.CATEGORY_UPDATES) &&
         (uiState.totalSideloadedCount > 0 || uiState.radarUpdates.isNotEmpty() || uiState.isScanningRadar)
 
 @Composable

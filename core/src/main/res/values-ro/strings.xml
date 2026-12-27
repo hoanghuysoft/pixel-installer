@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">rămase ~%1$d h %2$d m</string>
     <string name="updates_filter_all">Toate</string>
     <string name="updates_filter_installed">Instalate</string>
+    <string name="updates_filter_not_installed">Neinstalate</string>
     <string name="updates_filter_updates">Actualizări</string>
     <string name="updates_config_saved">Configurație salvată</string>
     <string name="updates_checking_progress">Se verifică actualizările (%1$d/%2$d)…</string>

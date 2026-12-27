@@ -211,7 +211,7 @@ object ManageFilterHelper {
 
         val filtered = apps.filter { app ->
             val matchesType = !hasTypeFilter || (wantUser && !app.isSystemApp) || (wantSystem && app.isSystemApp)
-            val matchesState = if (wantDisabled) !app.enabled else app.enabled
+            val matchesState = if (wantDisabled) !app.enabled else true
             if (wantBlocked && app.packageName !in blocked) return@filter false
             if (!matchesType || !matchesState) return@filter false
 
@@ -245,7 +245,7 @@ object ManageFilterHelper {
     ): List<InstalledApp> {
         val comparator: Comparator<InstalledApp> = when (sortBy) {
             UninstallSortBy.Name -> compareBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
-            UninstallSortBy.Size -> compareBy<InstalledApp> { it.sizeBytes }
+            UninstallSortBy.Size -> compareBy<InstalledApp> { it.displaySizeBytes }
                 .thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }
             UninstallSortBy.InstalledAt -> compareBy<InstalledApp> { it.installedAt }
                 .thenBy(String.CASE_INSENSITIVE_ORDER) { it.appName }

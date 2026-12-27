@@ -180,7 +180,12 @@ private fun AppActionSheetBody(
 ) {
     val viewingArea: @Composable () -> Unit = {
         Column(modifier = Modifier.fillMaxWidth()) {
-            AppActionHeader(app = app, context = context, isBlocked = isBlocked)
+            AppActionHeader(
+                app = app,
+                context = context,
+                isBlocked = isBlocked,
+                totalStorageBytes = storage?.totalBytes,
+            )
 
             val totalUsageMs = remember(usage) { usage.sumOf { it.foregroundMillis } }
             if (totalUsageMs > 0L) {

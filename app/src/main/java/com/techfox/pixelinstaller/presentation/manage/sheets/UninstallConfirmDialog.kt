@@ -129,8 +129,9 @@ fun UninstallConfirmSheet(
                 overflow = TextOverflow.Ellipsis,
             )
 
-            val sizeText = if (app.sizeBytes > 0) {
-                android.text.format.Formatter.formatShortFileSize(context, app.sizeBytes)
+            val shownSizeBytes = app.displaySizeBytes
+            val sizeText = if (shownSizeBytes > 0) {
+                android.text.format.Formatter.formatShortFileSize(context, shownSizeBytes)
             } else null
             val versionText = app.versionName.takeIf { it.isNotBlank() }?.let { "v$it" }
             val infoDetails = listOfNotNull(versionText, sizeText).joinToString(" • ")

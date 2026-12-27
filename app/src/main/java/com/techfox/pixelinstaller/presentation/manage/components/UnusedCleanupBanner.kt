@@ -37,7 +37,7 @@ internal fun UnusedCleanupBanner(
 ) {
     if (unusedFilter == UnusedFilter.Off || apps.isEmpty()) return
     val context = LocalContext.current
-    val totalBytes = remember(apps) { apps.sumOf { it.sizeBytes } }
+    val totalBytes = remember(apps) { apps.sumOf { it.displaySizeBytes } }
 
     Surface(
         color = MaterialTheme.colorScheme.tertiaryContainer,

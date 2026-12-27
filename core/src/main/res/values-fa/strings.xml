@@ -65,6 +65,7 @@
     <string name="updates_detail_choose_asset_btn">انتخاب فایل برای بارگیری (%1$d)</string>
     <string name="updates_filter_all">همه</string>
     <string name="updates_filter_installed">نصب‌شده</string>
+    <string name="updates_filter_not_installed">نصب‌نشده</string>
     <string name="updates_filter_updates">به‌روزرسانی‌ها</string>
     <string name="updates_config_saved">پیکربندی ذخیره شد</string>
     <string name="updates_checking_progress">در حال بررسی به‌روزرسانی‌ها (%1$d/%2$d)…</string>

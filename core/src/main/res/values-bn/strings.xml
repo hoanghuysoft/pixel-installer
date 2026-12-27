@@ -70,6 +70,7 @@
     <string name="updates_detail_choose_asset_btn">ডাউনলোডের জন্য ফাইল বেছে নিন (%1$d)</string>
     <string name="updates_filter_all">সমস্ত</string>
     <string name="updates_filter_installed">ইনস্টল করা</string>
+    <string name="updates_filter_not_installed">ইনস্টল করা নেই</string>
     <string name="updates_filter_updates">আপডেট</string>
     <string name="updates_config_saved">কনফিগারেশন সংরক্ষিত হয়েছে</string>
     <string name="updates_checking_progress">আপডেট পরীক্ষা করা হচ্ছে (%1$d/%2$d)…</string>

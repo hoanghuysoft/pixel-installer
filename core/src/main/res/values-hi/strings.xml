@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">~%1$d घं. %2$d मि. शेष</string>
     <string name="updates_filter_all">सभी</string>
     <string name="updates_filter_installed">इंस्टॉल किए गए</string>
+    <string name="updates_filter_not_installed">इंस्टॉल नहीं है</string>
     <string name="updates_filter_updates">अपडेट</string>
     <string name="updates_config_saved">कॉन्फ़िगरेशन सहेजा गया</string>
     <string name="updates_checking_progress">अपडेट की जांच हो रही है (%1$d/%2$d)…</string>

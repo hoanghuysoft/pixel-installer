@@ -8,6 +8,8 @@ data class InstalledApp(
     val isSystemApp: Boolean,
     /** Total APK size on disk (base + splits), bytes. 0 if unknown. */
     val sizeBytes: Long = 0L,
+    /** Total storage used by the app (app + user data + cache via StorageStatsManager), bytes. 0 if unavailable. */
+    val totalStorageBytes: Long = 0L,
     val minSdk: Int = 0,
     val targetSdk: Int = 0,
     val is32BitOnly: Boolean = false,
@@ -33,4 +35,8 @@ data class InstalledApp(
     val originatingPackage: String? = null,
     /** Whether the app declares Android Auto compatibility (MediaBrowserService, CarAppService, etc.). */
     val isAndroidAutoSupported: Boolean = false,
-)
+) {
+    /** Whole app storage size when available from StorageStatsManager, otherwise APK size on disk. */
+    val displaySizeBytes: Long
+        get() = if (totalStorageBytes > 0L) totalStorageBytes else sizeBytes
+}

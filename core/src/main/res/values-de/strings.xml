@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">noch ~%1$d Std. %2$d Min.</string>
     <string name="updates_filter_all">Alle</string>
     <string name="updates_filter_installed">Installiert</string>
+    <string name="updates_filter_not_installed">Nicht installiert</string>
     <string name="updates_filter_updates">Updates</string>
     <string name="updates_config_saved">Konfiguration gespeichert</string>
     <string name="updates_checking_progress">Suche nach Updates (%1$d/%2$d)…</string>

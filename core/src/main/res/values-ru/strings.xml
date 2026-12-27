@@ -70,6 +70,7 @@
     <string name="transfer_eta_hours_minutes">осталось ~%1$d ч %2$d мин</string>
     <string name="updates_filter_all">Все</string>
     <string name="updates_filter_installed">Установленные</string>
+    <string name="updates_filter_not_installed">Не установленные</string>
     <string name="updates_filter_updates">Обновления</string>
     <string name="updates_config_saved">Конфигурация сохранена</string>
     <string name="updates_checking_progress">Проверка обновлений (%1$d/%2$d)…</string>

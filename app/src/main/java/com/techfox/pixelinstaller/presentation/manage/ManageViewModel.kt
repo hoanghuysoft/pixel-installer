@@ -310,7 +310,10 @@ class ManageViewModel(
     }
 
     fun refreshUsageAccess() {
-        _usageAccess.value = ManageUsageStatsHelper.hasUsageAccess(application)
+        val granted = ManageUsageStatsHelper.hasUsageAccess(application)
+        val newlyGranted = granted && !_usageAccess.value
+        _usageAccess.value = granted
+        if (newlyGranted && _apps.value.isNotEmpty()) loadInstalledApps(isRefresh = true)
     }
 
     private fun persistFilterSheetState() {

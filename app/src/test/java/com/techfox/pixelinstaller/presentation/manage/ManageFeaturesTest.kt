@@ -216,4 +216,80 @@ class ManageFeaturesTest {
         assertTrue(json.contains("com.example.disabled"))
         assertTrue(json.contains("com.vendor.bloat"))
     }
+
+    @Test
+    fun userAndSystemFilter_includesDisabledSystemAppsWhenDisabledChipOff() {
+        val result = ManageFilterHelper.filterApps(
+            apps = sampleApps,
+            query = "",
+            appFilter = setOf(AppFilter.User, AppFilter.System),
+            blocked = emptySet(),
+            sortBy = UninstallSortBy.Name,
+            direction = SortDirection.Asc,
+        )
+        assertTrue(result.any { it.packageName == "com.example.disabled" })
+        assertEquals(3, result.size)
+
+        val systemOnly = ManageFilterHelper.filterApps(
+            apps = sampleApps,
+            query = "bloat",
+            appFilter = setOf(AppFilter.System),
+            blocked = emptySet(),
+            sortBy = UninstallSortBy.Name,
+            direction = SortDirection.Asc,
+        )
+        assertEquals(listOf("com.example.disabled"), systemOnly.map { it.packageName })
+    }
+
+    @Test
+    fun sizeSort_usesTotalStorageBytesAndFallsBackToApkSize() {
+        val bigDataApp = sampleApps[0].copy(
+            packageName = "com.example.wechat",
+            appName = "WeChat",
+            sizeBytes = 297_000_000L,
+            totalStorageBytes = 3_240_000_000L,
+        )
+        val apkOnlyApp = sampleApps[1].copy(
+            packageName = "com.example.apkonly",
+            appName = "ApkOnly",
+            sizeBytes = 500_000_000L,
+            totalStorageBytes = 0L,
+        )
+        assertEquals(3_240_000_000L, bigDataApp.displaySizeBytes)
+        assertEquals(500_000_000L, apkOnlyApp.displaySizeBytes)
+
+        val sorted = ManageFilterHelper.filterApps(
+            apps = listOf(apkOnlyApp, bigDataApp),
+            query = "",
+            appFilter = setOf(AppFilter.User),
+            blocked = emptySet(),
+            sortBy = UninstallSortBy.Size,
+            direction = SortDirection.Desc,
+        )
+        assertEquals(listOf("com.example.wechat", "com.example.apkonly"), sorted.map { it.packageName })
+    }
+
+    @Test
+    fun fromRawStorageStats_doesNotDoubleCountCache() {
+        val breakdown = com.techfox.pixelinstaller.presentation.manage.util.ManageUsageStatsHelper
+            .fromRawStorageStats(
+                appBytes = 400_000_000L,
+                rawDataBytes = 2_840_000_000L, // includes 500 MB cache
+                cacheBytes = 500_000_000L,
+            )
+        assertEquals(400_000_000L, breakdown.appBytes)
+        assertEquals(2_340_000_000L, breakdown.dataBytes)
+        assertEquals(500_000_000L, breakdown.cacheBytes)
+        assertEquals(3_240_000_000L, breakdown.totalBytes)
+
+        val clamped = com.techfox.pixelinstaller.presentation.manage.util.ManageUsageStatsHelper
+            .fromRawStorageStats(
+                appBytes = 100L,
+                rawDataBytes = 20L,
+                cacheBytes = 50L,
+            )
+        assertEquals(0L, clamped.dataBytes)
+        assertEquals(50L, clamped.cacheBytes)
+        assertEquals(150L, clamped.totalBytes)
+    }
 }
