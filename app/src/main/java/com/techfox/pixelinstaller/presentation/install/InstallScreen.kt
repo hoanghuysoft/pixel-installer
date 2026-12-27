@@ -228,6 +228,7 @@ fun InstallScreen(
         keystores = keystores,
         findProposal = viewModel::findKeystoreProposal,
     )
+    val batchDetailInitialSection by viewModel.batchDetailInitialSection.collectAsState()
 
     InstallUi(
         modifier = modifier,
@@ -236,6 +237,8 @@ fun InstallScreen(
         history = history,
         installError = installError,
         showDownloadTab = showDownloadTab,
+        vtDisabled = vtDisabled,
+        batchDetailInitialSection = batchDetailInitialSection,
         onFilePicked = { uri, splitPackage, fileName ->
             viewModel.parseApkInfo(context, uri, splitPackage, fileName)
         },
@@ -350,7 +353,19 @@ fun InstallScreen(
             context.startActivity(Intent(context, SyncActivity::class.java))
         },
         onSetMergeSplits = viewModel::setMergeSplits,
-        onOpenBatchDetail = viewModel::openBatchDetail,
+        onOpenBatchDetail = { uri ->
+            viewModel.openBatchDetail(
+                uri,
+                com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection.INFO,
+            )
+        },
+        onOpenBatchSecurityDetail = { uri ->
+            viewModel.openBatchDetail(
+                uri,
+                com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection.SECURITY,
+            )
+        },
+        onScanBatchEntry = { uri -> viewModel.scanBatchEntry(context, uri) },
         onCloseBatchDetail = viewModel::closeBatchDetail,
         onSaveBatchDetail = viewModel::saveBatchDetail,
         onProfileSelected = { profile ->
@@ -458,6 +473,11 @@ private fun InstallUi(
     onSelectUserId: (Int?) -> Unit = {},
     onSelectAbiOverride: (String?) -> Unit = {},
     onOpenBatchDetail: (Uri) -> Unit = {},
+    onOpenBatchSecurityDetail: (Uri) -> Unit = onOpenBatchDetail,
+    onScanBatchEntry: (Uri) -> Unit = {},
+    vtDisabled: Boolean = false,
+    batchDetailInitialSection: com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection =
+        com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection.INFO,
     onCloseBatchDetail: () -> Unit = {},
     onSaveBatchDetail: (Uri, List<Uri>) -> Unit = { _, _ -> },
     onSendToWatch: (Uri?, String?) -> Unit = { _, _ -> },
@@ -823,6 +843,7 @@ private fun InstallUi(
         mergeSplits = uiState.mergeSplits,
         profiles = uiState.installerProfiles,
         selectedProfileId = uiState.selectedProfileId,
+        vtDisabled = vtDisabled,
         onProfileSelected = onProfileSelected,
         onDismiss = onBatchDismiss,
         onToggleEntry = onBatchToggleEntry,
@@ -831,6 +852,8 @@ private fun InstallUi(
         onConfirm = onBatchConfirm,
         onSkipParse = onSkipBatchParse,
         onDetail = onOpenBatchDetail,
+        onScanEntry = onScanBatchEntry,
+        onOpenSecurityDetail = onOpenBatchSecurityDetail,
     )
     
     if (uiState.batchDetailUri != null && uiState.batchState is BatchInstallState.Ready) {
@@ -839,6 +862,13 @@ private fun InstallUi(
             detailUri = uiState.batchDetailUri,
             onDismiss = onCloseBatchDetail,
             onSave = onSaveBatchDetail,
+            initialSection = batchDetailInitialSection,
+            onScanEntry = onScanBatchEntry,
+            onUpgradeProClick = if (isBillingAvailable) {
+                { showUpgradeProSheet = true }
+            } else {
+                null
+            },
             profiles = uiState.installerProfiles,
             appProfileMapping = uiState.appProfileMapping,
             allUsers = uiState.allUsers,

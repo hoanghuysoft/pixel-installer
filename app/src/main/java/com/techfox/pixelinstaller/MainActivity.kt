@@ -82,6 +82,10 @@ class MainActivity : ComponentActivity() {
         val isDeepLink = intent?.data?.scheme == "universalinstaller"
         val forceOnboarding =
             intent?.getBooleanExtra(EXTRA_SHOW_ONBOARDING, false) == true
+        val onboardingStartAtPermission = intent?.getBooleanExtra(
+            EXTRA_ONBOARDING_START_LAST,
+            false,
+        ) == true
         setContent {
             val themeStateFlow = remember {
                 dataStore.data.map { prefs ->
@@ -134,7 +138,11 @@ class MainActivity : ComponentActivity() {
             val onboardingCompleted by remember {
                 dataStore.data.map { prefs -> prefs[SharedPrefsKeys.ONBOARDING_COMPLETED] ?: false }
             }.collectAsState(initial = null)
-            val onboardingLoaded = forceOnboarding || isDeepLink || onboardingCompleted != null
+            val onboardingSkipped by remember {
+                dataStore.data.map { prefs -> prefs[SharedPrefsKeys.ONBOARDING_SKIPPED] ?: false }
+            }.collectAsState(initial = null)
+            val onboardingLoaded = forceOnboarding || isDeepLink ||
+                (onboardingCompleted != null && onboardingSkipped != null)
 
             PixelInstallerTheme(
                 darkTheme = darkTheme,
@@ -166,6 +174,7 @@ class MainActivity : ComponentActivity() {
                             // there is no sink, so the page would be a question about nothing.
                             showAnalyticsConsent = Telemetry.isCollecting,
                             onRestoreBackup = { openRestorePicker?.invoke() },
+                            startAtPermissionPage = onboardingStartAtPermission || (onboardingSkipped == true),
                         )
 
                         com.techfox.pixelinstaller.presentation.setting.backup.BackupSheetsHost(
@@ -267,5 +276,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_SHOW_ONBOARDING = "show_onboarding"
+        const val EXTRA_ONBOARDING_START_LAST = "onboarding_start_last"
     }
 }

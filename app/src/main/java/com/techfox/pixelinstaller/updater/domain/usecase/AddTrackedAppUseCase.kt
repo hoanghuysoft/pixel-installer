@@ -9,6 +9,9 @@ import com.techfox.pixelinstaller.updater.domain.model.TrackedApp
 import com.techfox.pixelinstaller.updater.domain.model.UpdateSourceType
 import com.techfox.pixelinstaller.updater.domain.provider.GitHubReleaseProvider
 import com.techfox.pixelinstaller.updater.domain.provider.UpdateSourceProvider
+import com.techfox.pixelinstaller.updater.domain.provider.CodebergReleaseProvider
+import com.techfox.pixelinstaller.updater.domain.provider.FDroidReleaseProvider
+import com.techfox.pixelinstaller.updater.domain.provider.GitLabReleaseProvider
 
 class AddTrackedAppUseCase(
     private val providers: List<UpdateSourceProvider> = listOf(GitHubReleaseProvider()),
@@ -31,11 +34,15 @@ class AddTrackedAppUseCase(
             apiToken = effectiveToken,
         )
 
-        val release = releaseResult.getOrNull()
-            ?: throw IllegalStateException("Could not fetch release information")
+        val release = releaseResult.getOrElse { err ->
+            throw IllegalStateException(
+                err.message?.takeIf { it.isNotBlank() } ?: "Could not fetch release information",
+                err,
+            )
+        } ?: throw IllegalStateException("Could not fetch release information")
 
         val bestAsset = SmartAbiMatcher.selectBestAsset(release.assets)
-        val rawRepoName = url.substringBefore('?').removeSuffix(".git").substringAfterLast('/')
+        val rawRepoName = extractRepoDisplaySlug(url)
         val cleanAppName = rawRepoName.split('-', '_', '.').joinToString(" ") { word ->
             word.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
         }
@@ -92,5 +99,23 @@ class AddTrackedAppUseCase(
             eTag = release.eTag,
             availableAssets = release.assets.filter { SmartAbiMatcher.isPackageAsset(it.name) }.ifEmpty { release.assets },
         )
+    }
+
+    companion object {
+        fun extractRepoDisplaySlug(url: String): String {
+            GitHubReleaseProvider.extractRepoPath(url)?.substringAfter('/')
+                ?.takeIf { it.isNotBlank() }?.let { return it }
+            GitLabReleaseProvider.extractProjectPath(url)?.substringAfterLast('/')
+                ?.takeIf { it.isNotBlank() }?.let { return it }
+            CodebergReleaseProvider.extractHostAndRepo(url)?.second?.substringAfter('/')
+                ?.takeIf { it.isNotBlank() }?.let { return it }
+            FDroidReleaseProvider.extractPackageName(url)
+                ?.takeIf { it.isNotBlank() }?.let { return it }
+
+            var clean = url.trim().substringBefore('?').substringBefore('#')
+            val releasesIdx = clean.indexOf("/releases", ignoreCase = true)
+            if (releasesIdx > 0) clean = clean.substring(0, releasesIdx)
+            return clean.trimEnd('/').removeSuffix(".git").substringAfterLast('/').ifBlank { "app" }
+        }
     }
 }

@@ -111,6 +111,8 @@ class InstallViewModel(
     private val batchDelegate = InstallBatchDelegate(
         application = application,
         scope = appScope,
+        securityScannerOrchestrator = securityScannerOrchestrator,
+        virusTotalNotifier = virusTotalNotifier,
         resolveController = { activeController(it) },
         onStorageInsufficient = { showStorageWarning(it) },
         onSessionTracked = { id, pkg, app, icon ->
@@ -368,6 +370,9 @@ class InstallViewModel(
 
     // ── Batch Delegates ─────────────────────────────────────────────────────
 
+    val batchDetailInitialSection: StateFlow<com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection> =
+        batchDelegate.batchDetailInitialSection
+
     fun parseBatch(context: Context, uris: List<Uri>) {
         batchDelegate.parseBatch(context, uris, _mergeSplits.value)
     }
@@ -375,9 +380,14 @@ class InstallViewModel(
     fun toggleBatchSelection(uri: Uri) = batchDelegate.toggleBatchSelection(uri)
     fun setBatchAllSelected(selected: Boolean) = batchDelegate.setBatchAllSelected(selected)
     fun dismissBatchInstall() = batchDelegate.dismissBatchInstall()
-    fun openBatchDetail(uri: Uri) = batchDelegate.openBatchDetail(uri)
+    fun openBatchDetail(
+        uri: Uri,
+        initialSection: com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection =
+            com.techfox.pixelinstaller.presentation.install.components.ApkDetailSection.INFO,
+    ) = batchDelegate.openBatchDetail(uri, initialSection)
     fun closeBatchDetail() = batchDelegate.closeBatchDetail()
     fun saveBatchDetail(uri: Uri, newSplitUris: List<Uri>) = batchDelegate.saveBatchDetail(uri, newSplitUris)
+    fun scanBatchEntry(context: Context, uri: Uri) = batchDelegate.scanBatchEntry(context, uri)
 
     fun confirmBatchInstall() {
         scanDelegate.resetScanState()

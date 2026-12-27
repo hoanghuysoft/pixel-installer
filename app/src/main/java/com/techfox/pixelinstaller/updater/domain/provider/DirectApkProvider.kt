@@ -2,8 +2,8 @@ package com.techfox.pixelinstaller.updater.domain.provider
 
 import com.techfox.pixelinstaller.updater.domain.model.AssetArtifact
 import com.techfox.pixelinstaller.updater.domain.model.ReleaseDetails
+import com.techfox.pixelinstaller.updater.data.remote.createUpdaterHttpClient
 import io.ktor.client.HttpClient
-import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.header
 import io.ktor.client.request.request
 import io.ktor.http.HttpMethod
@@ -16,7 +16,7 @@ import timber.log.Timber
  * Update source provider for direct APK links or self-hosted static files.
  */
 class DirectApkProvider(
-    private val client: HttpClient = HttpClient(CIO),
+    private val client: HttpClient = createUpdaterHttpClient(),
 ) : UpdateSourceProvider {
 
     override fun canHandle(url: String): Boolean {

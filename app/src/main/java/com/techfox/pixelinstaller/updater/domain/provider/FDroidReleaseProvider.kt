@@ -2,8 +2,8 @@ package com.techfox.pixelinstaller.updater.domain.provider
 
 import com.techfox.pixelinstaller.updater.domain.model.AssetArtifact
 import com.techfox.pixelinstaller.updater.domain.model.ReleaseDetails
+import com.techfox.pixelinstaller.updater.data.remote.createUpdaterHttpClient
 import io.ktor.client.HttpClient
-import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.statement.bodyAsText
@@ -22,7 +22,7 @@ import timber.log.Timber
  * Update source provider for F-Droid and IzzyOnDroid repositories.
  */
 class FDroidReleaseProvider(
-    private val client: HttpClient = HttpClient(CIO),
+    private val client: HttpClient = createUpdaterHttpClient(),
 ) : UpdateSourceProvider {
 
     private val json = Json {
