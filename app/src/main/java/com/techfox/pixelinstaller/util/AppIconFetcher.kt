@@ -8,10 +8,15 @@ import coil3.decode.DataSource
 import coil3.fetch.FetchResult
 import coil3.fetch.Fetcher
 import coil3.fetch.ImageFetchResult
+import coil3.key.Keyer
 import coil3.request.Options
 
 @JvmInline
 value class AppIconData(val packageName: String)
+
+class AppIconKeyer : Keyer<AppIconData> {
+    override fun key(data: AppIconData, options: Options): String = "app_icon:${data.packageName}"
+}
 
 class AppIconFetcher(
     private val data: AppIconData,

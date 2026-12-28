@@ -29,6 +29,7 @@ data class ReliabilityUiState(
     val isLoading: Boolean = true,
     val isRefreshing: Boolean = false,
     val groups: List<AppCrashGroup> = emptyList(),
+    val groupsByType: Map<CrashType?, List<AppCrashGroup>> = emptyMap(),
     val filters: CrashFilters = CrashFilters(),
     val totalCrashCount: Int = 0,
     val javaCount: Int = 0,
@@ -154,25 +155,38 @@ class ReliabilityViewModel(
         val nativeCount = scopedByDateAndSystem.count { it.type == CrashType.NATIVE }
         val anrCount = scopedByDateAndSystem.count { it.type == CrashType.ANR }
 
+        val q = filters.query.trim().lowercase()
+        fun groupsForType(type: CrashType?): List<AppCrashGroup> {
+            val typeEntries = type?.let { t -> scopedByDateAndSystem.filter { it.type == t } }
+                ?: scopedByDateAndSystem
+            val grouped = CrashRepository.groupByApp(typeEntries)
+            return if (q.isEmpty()) {
+                grouped
+            } else {
+                grouped.filter {
+                    it.appName.lowercase().contains(q) || it.packageName.lowercase().contains(q)
+                }
+            }
+        }
+
         val entries = filters.type?.let { t ->
             scopedByDateAndSystem.filter { it.type == t }
         } ?: scopedByDateAndSystem
-
         filteredGroups = CrashRepository.groupByApp(entries)
 
-        val q = filters.query.trim().lowercase()
-        val groups = if (q.isEmpty()) {
-            filteredGroups
-        } else {
-            filteredGroups.filter {
-                it.appName.lowercase().contains(q) || it.packageName.lowercase().contains(q)
-            }
-        }
+        val groupsByType = mapOf<CrashType?, List<AppCrashGroup>>(
+            null to groupsForType(null),
+            CrashType.JAVA to groupsForType(CrashType.JAVA),
+            CrashType.NATIVE to groupsForType(CrashType.NATIVE),
+            CrashType.ANR to groupsForType(CrashType.ANR),
+        )
+        val groups = groupsByType[filters.type].orEmpty()
         _uiState.update {
             it.copy(
                 isLoading = false,
                 isRefreshing = false,
                 groups = groups,
+                groupsByType = groupsByType,
                 totalCrashCount = scopedByDateAndSystem.size,
                 javaCount = javaCount,
                 nativeCount = nativeCount,

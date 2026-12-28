@@ -19,6 +19,7 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.techfox.pixelinstaller.R
@@ -43,11 +45,16 @@ fun CrashAppIcon(
     size: Dp = 44.dp,
 ) {
     val context = LocalContext.current
-    AsyncImage(
-        model = ImageRequest.Builder(context)
+    val request = remember(context, packageName) {
+        ImageRequest.Builder(context)
             .data(AppIconData(packageName))
-            .crossfade(true)
-            .build(),
+            .memoryCacheKey("app_icon:$packageName")
+            .memoryCachePolicy(CachePolicy.ENABLED)
+            .crossfade(false)
+            .build()
+    }
+    AsyncImage(
+        model = request,
         contentDescription = contentDescription,
         modifier = modifier
             .size(size)

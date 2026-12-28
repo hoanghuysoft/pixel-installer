@@ -61,7 +61,7 @@ import com.techfox.pixelinstaller.core.ui.component.ButtonMode
 import com.techfox.pixelinstaller.core.ui.component.EmptyStateView
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
-import com.techfox.pixelinstaller.core.ui.component.PrimaryTextTabRow
+import com.techfox.pixelinstaller.core.ui.component.PrimaryTextTabs
 import com.techfox.pixelinstaller.presentation.composable.UniversalSearchBar
 import com.techfox.pixelinstaller.presentation.reliability.components.CrashAppIcon
 import com.techfox.pixelinstaller.presentation.reliability.components.CrashFilterSheet
@@ -179,108 +179,115 @@ fun ReliabilityOverviewScreen(
                     placeholder = stringResource(R.string.reliability_search_hint),
                     focusRequester = focusRequester,
                 )
-                PrimaryTextTabRow(
-                    titles = tabTitles,
-                    selectedTabIndex = selectedTabIndex,
-                    onTabSelected = { idx -> onTypeSelected(tabTypes[idx]) },
-                )
             }
         },
     ) { innerPadding ->
-        PullToRefreshBox(
-            isRefreshing = uiState.isRefreshing,
-            onRefresh = onRefresh,
-            state = pullRefreshState,
-            indicator = {
-                PullToRefreshDefaults.LoadingIndicator(
-                    state = pullRefreshState,
-                    isRefreshing = uiState.isRefreshing,
-                    modifier = Modifier.align(Alignment.TopCenter),
-                )
-            },
+        PrimaryTextTabs(
+            titles = tabTitles,
+            selectedTabIndex = selectedTabIndex,
+            onTabSelected = { idx -> onTypeSelected(tabTypes[idx]) },
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-        ) {
-            when {
-                uiState.isLoading -> ReliabilityLoadingList()
-                uiState.error != null -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        EmptyStateView(
-                            icon = if (uiState.isPermissionError) Icons.Rounded.Security else Icons.Rounded.HealthAndSafety,
-                            title = stringResource(R.string.reliability_empty_title),
-                            subtitle = uiState.error,
-                            illustrationRes = null,
-                            actionLabel = if (uiState.isPermissionError) {
-                                stringResource(R.string.reliability_open_permissions)
-                            } else {
-                                stringResource(R.string.reliability_retry)
-                            },
-                            onAction = if (uiState.isPermissionError) onOpenPermissions else onRefresh,
-                        )
-                        if (uiState.isPermissionError) {
-                            Spacer(Modifier.size(12.dp))
-                            ExpressiveButton(
-                                onClick = onRefresh,
-                                text = stringResource(R.string.reliability_retry),
-                                mode = ButtonMode.Outline,
+        ) { page ->
+            val pageType = tabTypes[page]
+            val pageGroups = uiState.groupsByType[pageType] ?: emptyList()
+            PullToRefreshBox(
+                isRefreshing = uiState.isRefreshing,
+                onRefresh = onRefresh,
+                state = pullRefreshState,
+                indicator = {
+                    PullToRefreshDefaults.LoadingIndicator(
+                        state = pullRefreshState,
+                        isRefreshing = uiState.isRefreshing,
+                        modifier = Modifier.align(Alignment.TopCenter),
+                    )
+                },
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                when {
+                    uiState.isLoading -> ReliabilityLoadingList()
+                    uiState.error != null -> {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                        ) {
+                            EmptyStateView(
+                                icon = if (uiState.isPermissionError) Icons.Rounded.Security else Icons.Rounded.HealthAndSafety,
+                                title = stringResource(R.string.reliability_empty_title),
+                                subtitle = uiState.error,
+                                illustrationRes = null,
+                                actionLabel = if (uiState.isPermissionError) {
+                                    stringResource(R.string.reliability_open_permissions)
+                                } else {
+                                    stringResource(R.string.reliability_retry)
+                                },
+                                onAction = if (uiState.isPermissionError) onOpenPermissions else onRefresh,
+                            )
+                            if (uiState.isPermissionError) {
+                                Spacer(Modifier.size(12.dp))
+                                ExpressiveButton(
+                                    onClick = onRefresh,
+                                    text = stringResource(R.string.reliability_retry),
+                                    mode = ButtonMode.Outline,
+                                )
+                            }
+                        }
+                    }
+                    pageGroups.isEmpty() -> {
+                        val hasActiveFilters = uiState.filters.dateStart != null ||
+                            uiState.filters.systemOnly ||
+                            uiState.filters.query.isNotBlank() ||
+                            pageType != null
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(24.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            EmptyStateView(
+                                icon = if (hasActiveFilters) Icons.Rounded.SearchOff else Icons.Rounded.HealthAndSafety,
+                                title = stringResource(
+                                    if (hasActiveFilters) R.string.reliability_empty_filtered_title
+                                    else R.string.reliability_empty_title,
+                                ),
+                                subtitle = stringResource(
+                                    if (hasActiveFilters) R.string.reliability_empty_filtered_body
+                                    else R.string.reliability_empty_body,
+                                ),
+                                illustrationRes = if (hasActiveFilters) null else com.techfox.pixelinstaller.core.R.drawable.ic_empty_not_found,
+                                actionLabel = if (hasActiveFilters) {
+                                    stringResource(R.string.reliability_filter_clear_all)
+                                } else {
+                                    stringResource(R.string.reliability_open_permissions)
+                                },
+                                onAction = if (hasActiveFilters) onClearFilters else onOpenPermissions,
                             )
                         }
                     }
-                }
-                uiState.groups.isEmpty() -> {
-                    val hasActiveFilters = uiState.filters.isActive || uiState.filters.query.isNotBlank()
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                            .padding(24.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        EmptyStateView(
-                            icon = if (hasActiveFilters) Icons.Rounded.SearchOff else Icons.Rounded.HealthAndSafety,
-                            title = stringResource(
-                                if (hasActiveFilters) R.string.reliability_empty_filtered_title
-                                else R.string.reliability_empty_title,
-                            ),
-                            subtitle = stringResource(
-                                if (hasActiveFilters) R.string.reliability_empty_filtered_body
-                                else R.string.reliability_empty_body,
-                            ),
-                            illustrationRes = if (hasActiveFilters) null else com.techfox.pixelinstaller.core.R.drawable.ic_empty_not_found,
-                            actionLabel = if (hasActiveFilters) {
-                                stringResource(R.string.reliability_filter_clear_all)
-                            } else {
-                                stringResource(R.string.reliability_open_permissions)
-                            },
-                            onAction = if (hasActiveFilters) onClearFilters else onOpenPermissions,
-                        )
-                    }
-                }
-                else -> {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-                    ) {
-                        itemsIndexed(
-                            items = uiState.groups,
-                            key = { _, group -> group.packageName },
-                        ) { index, group ->
-                            AppCrashGroupRow(
-                                group = group,
-                                index = index,
-                                count = uiState.groups.size,
-                                selected = group.packageName == selectedPackage,
-                                onClick = { onAppClick(group) },
-                            )
+                    else -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+                        ) {
+                            itemsIndexed(
+                                items = pageGroups,
+                                key = { _, group -> "${pageType?.name ?: "ALL"}_${group.packageName}" },
+                            ) { index, group ->
+                                AppCrashGroupRow(
+                                    group = group,
+                                    index = index,
+                                    count = pageGroups.size,
+                                    selected = group.packageName == selectedPackage,
+                                    onClick = { onAppClick(group) },
+                                )
+                            }
                         }
                     }
                 }

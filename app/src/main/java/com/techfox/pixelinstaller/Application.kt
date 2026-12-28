@@ -151,6 +151,7 @@ class App : Application(), SingletonImageLoader.Factory {
     override fun newImageLoader(context: android.content.Context): ImageLoader {
         return ImageLoader.Builder(context)
             .components {
+                add(com.techfox.pixelinstaller.util.AppIconKeyer())
                 add(AppIconFetcher.Factory(context))
                 add(ApkFileIconFetcher.Factory(context))
             }
