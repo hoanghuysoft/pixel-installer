@@ -64,6 +64,7 @@
     <string name="nav_install">Встановити</string>
     <string name="nav_updates">Оновлення</string>
     <string name="nav_manage">Керувати</string>
+    <string name="nav_reliability">Надійність</string>
     <string name="nav_settings">Налаштування</string>
     <string name="transfer_eta_seconds">залишилося ~%1$d с</string>
     <string name="transfer_eta_minutes_seconds">залишилося ~%1$d хв %2$d с</string>

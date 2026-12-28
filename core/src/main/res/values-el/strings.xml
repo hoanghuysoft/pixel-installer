@@ -64,6 +64,7 @@
     <string name="nav_install">Εγκατάσταση</string>
     <string name="nav_updates">Ενημερώσεις</string>
     <string name="nav_manage">Διαχείριση</string>
+    <string name="nav_reliability">Αξιοπιστία</string>
     <string name="nav_settings">Ρυθμίσεις</string>
     <string name="transfer_eta_seconds">απομένουν ~%1$d δευτ.</string>
     <string name="transfer_eta_minutes_seconds">απομένουν ~%1$d λεπ. %2$d δευτ.</string>

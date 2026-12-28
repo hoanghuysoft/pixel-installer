@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reliability_title">Độ tin cậy</string>
+    <string name="reliability_search_hint">Tìm ứng dụng bị crash…</string>
+    <string name="reliability_crash_count">%1$d lần crash</string>
+    <string name="reliability_crash_count_one">%1$d lần crash</string>
+    <string name="reliability_crash_count_last">%1$d lần crash · %2$s</string>
+    <string name="reliability_system_badge">Hệ thống</string>
+    <string name="reliability_empty_title">Chưa có dữ liệu crash</string>
+    <string name="reliability_empty_body">Lịch sử crash được đọc trực tiếp từ DropBox hệ thống khi bạn mở tab này.\nNếu vẫn trống, hãy kiểm tra quyền đã cấp trong Cài đặt.</string>
+    <string name="reliability_empty_filtered_title">Không có kết quả phù hợp</string>
+    <string name="reliability_empty_filtered_body">Hãy xóa từ khóa tìm kiếm hoặc bộ lọc để xem thêm nhật ký crash.</string>
+    <string name="reliability_open_permissions">Kiểm tra quyền</string>
+    <string name="reliability_retry">Thử lại</string>
+    <string name="reliability_error_permission">Thiếu quyền đọc dữ liệu crash hệ thống.\nCấp quyền qua ADB trong Cài đặt rồi thử lại.</string>
+    <string name="reliability_error_generic">Không đọc được dữ liệu: %1$s</string>
+
+    <string name="reliability_tab_all">Tất cả</string>
+    <string name="reliability_tab_java">Java</string>
+    <string name="reliability_tab_native">Native</string>
+    <string name="reliability_tab_anr">ANR</string>
+
+    <string name="reliability_filter_title">Bộ lọc</string>
+    <string name="reliability_filter_date">Ngày</string>
+    <string name="reliability_filter_pick_date">Chọn ngày</string>
+    <string name="reliability_filter_no_date">Chưa chọn — hiện mọi ngày</string>
+    <string name="reliability_filter_clear_date">Xóa ngày đã chọn</string>
+    <string name="reliability_filter_system_apps">Chỉ app hệ thống</string>
+    <string name="reliability_filter_system_apps_body">Chỉ hiện crash của các ứng dụng có sẵn trong hệ thống.</string>
+    <string name="reliability_filter_clear_all">Xóa bộ lọc</string>
+    <string name="reliability_filter_apply">Xong</string>
+
+    <string name="reliability_detail_title">Chi tiết crash</string>
+    <string name="reliability_app_info">Thông tin app</string>
+    <string name="reliability_copy">Sao chép</string>
+    <string name="reliability_share">Chia sẻ</string>
+    <string name="reliability_copied">Đã sao chép</string>
+    <string name="reliability_package_copied">Đã sao chép tên gói</string>
+    <string name="reliability_no_log">Không có nội dung log crash.</string>
+
+    <string name="reliability_ai_button">AI</string>
+    <string name="reliability_ai_title">Phân tích crash bằng AI</string>
+    <string name="reliability_ai_analyzing">Đang phân tích bằng AI…</string>
+    <string name="reliability_ai_failed">Phân tích thất bại: %1$s</string>
+    <string name="reliability_ai_close">Đóng</string>
+    <string name="reliability_ai_no_config_title">Cần cấu hình nhà cung cấp AI</string>
+    <string name="reliability_ai_no_config_body">Bật và cấu hình nhà cung cấp AI tương thích OpenAI trong Cài đặt để phân tích log crash.</string>
+    <string name="reliability_ai_open_settings">Mở Cài đặt AI</string>
+    <string name="reliability_ai_cancel">Hủy</string>
+
+    <string name="setting_section_reliability">Độ tin cậy &amp; Quyền</string>
+    <string name="setting_reliability_perms_title">Quyền hệ thống</string>
+    <string name="setting_reliability_perms_summary_ok">Đã cấp %1$d/%2$d · Sẵn sàng đọc log crash</string>
+    <string name="setting_reliability_perms_summary_missing">Đã cấp %1$d/%2$d · Nhấn để kiểm tra quyền ADB</string>
+
+    <string name="reliability_perms_title">Quyền Độ tin cậy</string>
+    <string name="reliability_perms_all_ok">Đã cấp đủ quyền. Mở tab Độ tin cậy để xem lịch sử crash.</string>
+    <string name="reliability_perms_need_grant">Chưa đủ quyền. Chạy các lệnh ADB bên dưới (chỉ một lần), rồi nhấn Kiểm tra lại.</string>
+    <string name="reliability_perms_recheck">Kiểm tra lại</string>
+    <string name="reliability_perm_granted">Đã cấp</string>
+    <string name="reliability_perm_missing">Chưa cấp</string>
+    <string name="reliability_perm_open_usage_settings">Mở quyền sử dụng</string>
+    <string name="reliability_copy_all_commands">Sao chép tất cả lệnh ADB</string>
+    <string name="reliability_grant_help_title">Cách cấp quyền qua ADB</string>
+    <string name="reliability_grant_help_body">1. Bật USB debugging trên điện thoại và cắm cáp vào máy tính.\n\n2. Chạy từng lệnh bên dưới (nhấn Sao chép cạnh lệnh hoặc Sao chép tất cả).\n\n3. Chỉ cần làm một lần duy nhất — quyền được giữ vĩnh viễn, không cần Shizuku hay root.\n\n4. Quay lại đây và nhấn “Kiểm tra lại”.</string>
+    <string name="reliability_how_to_grant">Hướng dẫn cấp quyền</string>
+    <string name="reliability_about_title">Về lịch sử crash</string>
+    <string name="reliability_about_body">Đọc lịch sử crash (Java / Native / ANR) trực tiếp từ DropBox hệ thống khi bạn mở mục Độ tin cậy. Không chạy nền, không tự khởi động, không theo dõi realtime.</string>
+    <string name="reliability_perm_desc_read_logs">Cần trên Android 14 trở xuống để đọc nhật ký crash.</string>
+    <string name="reliability_perm_desc_read_dropbox">Cần trên Android 15+ để đọc dữ liệu DropBox hệ thống.</string>
+    <string name="reliability_perm_desc_usage_stats">Cần trên Android 15+ cùng với DropBox, đồng thời hiển thị dung lượng và lần dùng gần nhất.</string>
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reliability_title">稳定性</string>
+    <string name="reliability_search_hint">搜索崩溃应用…</string>
+    <string name="reliability_crash_count">%1$d 次崩溃</string>
+    <string name="reliability_crash_count_one">%1$d 次崩溃</string>
+    <string name="reliability_crash_count_last">%1$d 次崩溃 · %2$s</string>
+    <string name="reliability_system_badge">系统</string>
+    <string name="reliability_empty_title">暂无崩溃数据</string>
+    <string name="reliability_empty_body">按需直接从系统 DropBox 读取崩溃历史。\n如果仍为空，请在设置中检查已授予的权限。</string>
+    <string name="reliability_empty_filtered_title">没有匹配的崩溃记录</string>
+    <string name="reliability_empty_filtered_body">请尝试清除搜索或筛选条件以查看更多日志。</string>
+    <string name="reliability_open_permissions">检查权限</string>
+    <string name="reliability_retry">重试</string>
+    <string name="reliability_error_permission">缺少读取系统崩溃数据的权限。\n请在设置中通过 ADB 授权后重试。</string>
+    <string name="reliability_error_generic">无法读取数据：%1$s</string>
+
+    <string name="reliability_tab_all">全部</string>
+    <string name="reliability_tab_java">Java</string>
+    <string name="reliability_tab_native">Native</string>
+    <string name="reliability_tab_anr">ANR</string>
+
+    <string name="reliability_filter_title">筛选</string>
+    <string name="reliability_filter_date">日期</string>
+    <string name="reliability_filter_pick_date">选择日期</string>
+    <string name="reliability_filter_no_date">未选择 — 显示所有日期</string>
+    <string name="reliability_filter_clear_date">清除所选日期</string>
+    <string name="reliability_filter_system_apps">仅系统应用</string>
+    <string name="reliability_filter_system_apps_body">仅显示系统预装应用的崩溃记录。</string>
+    <string name="reliability_filter_clear_all">清除筛选</string>
+    <string name="reliability_filter_apply">完成</string>
+
+    <string name="reliability_detail_title">崩溃详情</string>
+    <string name="reliability_app_info">应用信息</string>
+    <string name="reliability_copy">复制</string>
+    <string name="reliability_share">分享</string>
+    <string name="reliability_copied">已复制</string>
+    <string name="reliability_package_copied">已复制包名</string>
+    <string name="reliability_no_log">未记录崩溃日志内容。</string>
+
+    <string name="reliability_ai_button">AI</string>
+    <string name="reliability_ai_title">AI 崩溃分析</string>
+    <string name="reliability_ai_analyzing">正在使用 AI 分析…</string>
+    <string name="reliability_ai_failed">分析失败：%1$s</string>
+    <string name="reliability_ai_close">关闭</string>
+    <string name="reliability_ai_no_config_title">需要配置 AI 提供商</string>
+    <string name="reliability_ai_no_config_body">请在设置中启用并配置兼容 OpenAI 的 AI 提供商以分析崩溃日志。</string>
+    <string name="reliability_ai_open_settings">打开 AI 设置</string>
+    <string name="reliability_ai_cancel">取消</string>
+
+    <string name="setting_section_reliability">稳定性与权限</string>
+    <string name="setting_reliability_perms_title">系统权限</string>
+    <string name="setting_reliability_perms_summary_ok">已授予 %1$d/%2$d · 可读取崩溃日志</string>
+    <string name="setting_reliability_perms_summary_missing">已授予 %1$d/%2$d · 点击检查 ADB 权限</string>
+
+    <string name="reliability_perms_title">稳定性权限</string>
+    <string name="reliability_perms_all_ok">所有权限已授予。打开“稳定性”标签页即可查看崩溃历史。</string>
+    <string name="reliability_perms_need_grant">缺少权限。运行下方 ADB 命令（仅需一次），然后点击“重新检查”。</string>
+    <string name="reliability_perms_recheck">重新检查</string>
+    <string name="reliability_perm_granted">已授予</string>
+    <string name="reliability_perm_missing">未授予</string>
+    <string name="reliability_perm_open_usage_settings">打开使用情况访问权限</string>
+    <string name="reliability_copy_all_commands">复制全部 ADB 命令</string>
+    <string name="reliability_grant_help_title">如何通过 ADB 授权</string>
+    <string name="reliability_grant_help_body">1. 在手机上开启 USB 调试并连接电脑。\n\n2. 依次运行下方命令（点击复制按钮或复制全部）。\n\n3. 仅需一次 — 授权会持久保留，无需 Shizuku 或 Root。\n\n4. 返回此处点击“重新检查”。</string>
+    <string name="reliability_how_to_grant">授权指南</string>
+    <string name="reliability_about_title">关于崩溃历史</string>
+    <string name="reliability_about_body">打开“稳定性”时直接从系统 DropBox 读取 Java、Native 与 ANR 崩溃历史。无后台服务、无自启、无实时日志监控。</string>
+    <string name="reliability_perm_desc_read_logs">Android 14 及以下读取崩溃日志所需。</string>
+    <string name="reliability_perm_desc_read_dropbox">Android 15+ 读取系统 DropBox 条目所需。</string>
+    <string name="reliability_perm_desc_usage_stats">Android 15+ 配合 DropBox 访问所需，并用于应用大小和最近使用统计。</string>
+</resources>

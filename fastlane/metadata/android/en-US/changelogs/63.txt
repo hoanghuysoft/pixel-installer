@@ -1,0 +1,6 @@
+- New Reliability tab powered by system DropBox crash history (Java, Native, ANR)
+- Adaptive two-pane list/detail experience in Jetpack Compose with Material 3 Expressive components
+- Search, type tabs (All, Java, Native, ANR), date filter, and system-apps-only filter
+- Crash details with Copy, Share, App info shortcut, and selectable monospace log viewer
+- AI crash analysis powered by your configured OpenAI-compatible AI provider with Markdown rendering
+- New Settings → Reliability & Permissions screen to check READ_LOGS, READ_DROPBOX_DATA, and PACKAGE_USAGE_STATS with ADB grant commands, copy-all button, Grant guide, and Usage Access shortcut

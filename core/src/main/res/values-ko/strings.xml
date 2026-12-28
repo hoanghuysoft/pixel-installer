@@ -64,6 +64,7 @@
     <string name="nav_install">설치</string>
     <string name="nav_updates">업데이트</string>
     <string name="nav_manage">관리</string>
+    <string name="nav_reliability">안정성</string>
     <string name="nav_settings">설정</string>
     <string name="transfer_eta_seconds">약 %1$d초 남음</string>
     <string name="transfer_eta_minutes_seconds">약 %1$d분 %2$d초 남음</string>

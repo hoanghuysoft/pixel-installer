@@ -29,6 +29,7 @@ import com.techfox.pixelinstaller.presentation.manage.ManageViewModel
 import com.techfox.pixelinstaller.presentation.manage.inspector.AppInspectorViewModel
 import com.techfox.pixelinstaller.presentation.manage.logs.UninstallLogsViewModel
 import com.techfox.pixelinstaller.presentation.manage.permissions.AppPermissionsViewModel
+import com.techfox.pixelinstaller.presentation.reliability.ReliabilityViewModel
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import com.techfox.pixelinstaller.presentation.setting.backup.BackupViewModel
 import com.techfox.pixelinstaller.presentation.setting.keystore.KeystoreLibraryViewModel
@@ -123,6 +124,8 @@ val appModule = module {
     single { VirusTotalService(get()) }
     single { com.techfox.pixelinstaller.core.network.ai.OpenAiCompatibleClient(get()) }
     single { com.techfox.pixelinstaller.core.network.ai.ChangelogAiService(get()) }
+    single { com.techfox.pixelinstaller.presentation.reliability.data.CrashRepository(androidContext()) }
+    single { com.techfox.pixelinstaller.presentation.reliability.data.CrashAiAnalyzer(get()) }
     single { VirusDetecScanner(get<VirusDetectService>()) }
     single { VirusTotalScanner(get<VirusTotalService>()) }
     single { OfflineStaticScanner() }
@@ -185,6 +188,7 @@ val appModule = module {
     viewModelOf(::BackupViewModel)
     viewModelOf(::SecurityViewModel)
     viewModelOf(::KeystoreLibraryViewModel)
+    viewModelOf(::ReliabilityViewModel)
 }
 
 

@@ -95,6 +95,7 @@
     <string name="nav_install">نصب</string>
     <string name="nav_updates">به‌روزرسانی‌ها</string>
     <string name="nav_manage">مدیریت</string>
+    <string name="nav_reliability">پایداری</string>
     <string name="nav_settings">تنظیمات</string>
     <string name="transfer_eta_seconds">حدود %1$d ثانیه باقی‌مانده</string>
     <string name="transfer_eta_minutes_seconds">حدود %1$d دقیقه و %2$d ثانیه باقی‌مانده</string>

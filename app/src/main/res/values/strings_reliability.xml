@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reliability_title">Reliability</string>
+    <string name="reliability_search_hint">Search crashed apps…</string>
+    <string name="reliability_crash_count">%1$d crashes</string>
+    <string name="reliability_crash_count_one">%1$d crash</string>
+    <string name="reliability_crash_count_last">%1$d crashes · %2$s</string>
+    <string name="reliability_system_badge">System</string>
+    <string name="reliability_empty_title">No crash data yet</string>
+    <string name="reliability_empty_body">Crash history is read straight from the system DropBox on demand.\nIf it stays empty, check your granted permissions in Settings.</string>
+    <string name="reliability_empty_filtered_title">No matching crashes</string>
+    <string name="reliability_empty_filtered_body">Try clearing your search or filters to see more crash logs.</string>
+    <string name="reliability_open_permissions">Check permissions</string>
+    <string name="reliability_retry">Retry</string>
+    <string name="reliability_error_permission">Missing permission to read system crash data.\nGrant permissions via ADB in Settings, then try again.</string>
+    <string name="reliability_error_generic">Could not read data: %1$s</string>
+
+    <string name="reliability_tab_all">All</string>
+    <string name="reliability_tab_java">Java</string>
+    <string name="reliability_tab_native">Native</string>
+    <string name="reliability_tab_anr">ANR</string>
+
+    <string name="reliability_filter_title">Filters</string>
+    <string name="reliability_filter_date">Date</string>
+    <string name="reliability_filter_pick_date">Pick a date</string>
+    <string name="reliability_filter_no_date">Not selected — show all dates</string>
+    <string name="reliability_filter_clear_date">Clear selected date</string>
+    <string name="reliability_filter_system_apps">System apps only</string>
+    <string name="reliability_filter_system_apps_body">Only show crashes from apps that ship with the system.</string>
+    <string name="reliability_filter_clear_all">Clear filters</string>
+    <string name="reliability_filter_apply">Done</string>
+
+    <string name="reliability_detail_title">Crash details</string>
+    <string name="reliability_app_info">App info</string>
+    <string name="reliability_copy">Copy</string>
+    <string name="reliability_share">Share</string>
+    <string name="reliability_copied">Copied</string>
+    <string name="reliability_package_copied">Package name copied</string>
+    <string name="reliability_no_log">No crash log text recorded.</string>
+
+    <string name="reliability_ai_button">AI</string>
+    <string name="reliability_ai_title">AI crash analysis</string>
+    <string name="reliability_ai_analyzing">Analyzing crash with AI…</string>
+    <string name="reliability_ai_failed">Analysis failed: %1$s</string>
+    <string name="reliability_ai_close">Close</string>
+    <string name="reliability_ai_no_config_title">AI provider required</string>
+    <string name="reliability_ai_no_config_body">Enable and configure your OpenAI-compatible AI provider in Settings to analyze crash logs.</string>
+    <string name="reliability_ai_open_settings">Open AI Settings</string>
+    <string name="reliability_ai_cancel">Cancel</string>
+
+    <string name="setting_section_reliability">Reliability &amp; Permissions</string>
+    <string name="setting_reliability_perms_title">System Permissions</string>
+    <string name="setting_reliability_perms_summary_ok">%1$d/%2$d granted · Ready to read crash logs</string>
+    <string name="setting_reliability_perms_summary_missing">%1$d/%2$d granted · Tap to check ADB grants</string>
+
+    <string name="reliability_perms_title">Reliability Permissions</string>
+    <string name="reliability_perms_all_ok">All permissions granted. Open the Reliability tab to inspect crash history.</string>
+    <string name="reliability_perms_need_grant">Missing permissions. Run the ADB commands below (one time only), then tap Re-check.</string>
+    <string name="reliability_perms_recheck">Re-check</string>
+    <string name="reliability_perm_granted">Granted</string>
+    <string name="reliability_perm_missing">Not granted</string>
+    <string name="reliability_perm_open_usage_settings">Open Usage Access</string>
+    <string name="reliability_copy_all_commands">Copy all ADB commands</string>
+    <string name="reliability_grant_help_title">How to grant via ADB</string>
+    <string name="reliability_grant_help_body">1. Enable USB debugging on your phone and connect it to a computer.\n\n2. Run each command below (tap Copy next to a command or Copy all).\n\n3. One time only — the grants persist with no Shizuku or root required.\n\n4. Return here and tap “Re-check”.</string>
+    <string name="reliability_how_to_grant">Grant guide</string>
+    <string name="reliability_about_title">About crash history</string>
+    <string name="reliability_about_body">Reads Java, Native, and ANR crash history straight from the system DropBox whenever you open Reliability. No background service, no auto-start, and no realtime logcat monitoring.</string>
+    <string name="reliability_perm_desc_read_logs">Required on Android 14 and below to read crash logs.</string>
+    <string name="reliability_perm_desc_read_dropbox">Required on Android 15+ to read system DropBox entries.</string>
+    <string name="reliability_perm_desc_usage_stats">Required on Android 15+ alongside DropBox access, and enables app size &amp; last-used stats.</string>
+</resources>

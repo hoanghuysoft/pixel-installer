@@ -64,6 +64,7 @@
     <string name="nav_install">تثبيت</string>
     <string name="nav_updates">التحديثات</string>
     <string name="nav_manage">إدارة</string>
+    <string name="nav_reliability">الموثوقية</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="transfer_eta_seconds">متبقي ~%1$d ث</string>
     <string name="transfer_eta_minutes_seconds">متبقي ~%1$d د %2$d ث</string>

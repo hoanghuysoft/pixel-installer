@@ -64,6 +64,7 @@
     <string name="nav_install">इंस्टॉल करें</string>
     <string name="nav_updates">अपडेट</string>
     <string name="nav_manage">प्रबंधित करें</string>
+    <string name="nav_reliability">विश्वसनीयता</string>
     <string name="nav_settings">सेटिंग्स</string>
     <string name="transfer_eta_seconds">~%1$d से. शेष</string>
     <string name="transfer_eta_minutes_seconds">~%1$d मि. %2$d से. शेष</string>

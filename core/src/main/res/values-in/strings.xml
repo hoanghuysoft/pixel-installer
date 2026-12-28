@@ -64,6 +64,7 @@
     <string name="nav_install">Instal</string>
     <string name="nav_updates">Pembaruan</string>
     <string name="nav_manage">Kelola</string>
+    <string name="nav_reliability">Keandalan</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="transfer_eta_seconds">tersisa ~%1$d dtk</string>
     <string name="transfer_eta_minutes_seconds">tersisa ~%1$d mnt %2$d dtk</string>

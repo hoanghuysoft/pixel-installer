@@ -48,6 +48,7 @@ import com.techfox.pixelinstaller.presentation.setting.help.HelpActivity
 import com.techfox.pixelinstaller.presentation.setting.installer.InstallerSettingsActivity
 import com.techfox.pixelinstaller.presentation.setting.installui.InstallUiActivity
 import com.techfox.pixelinstaller.presentation.setting.keystore.KeystoreLibraryActivity
+import com.techfox.pixelinstaller.presentation.setting.permissions.reliabilitySettingsHubItem
 import com.techfox.pixelinstaller.presentation.setting.security.SecurityActivity
 import com.techfox.pixelinstaller.presentation.setting.theme.ThemeActivity
 import com.techfox.pixelinstaller.presentation.setting.virustotal.VirusTotalSettingActivity
@@ -275,6 +276,12 @@ internal fun LazyListScope.SettingsHubSections(
             items = rows,
         )
     }
+
+    // ── 3a-2. Reliability & Permissions ──────────────────────────
+    reliabilitySettingsHubItem(
+        q = q,
+        context = context,
+    )
 
     // ── 3b. Sync & Share ─────────────────────────────────────────
     item(key = "hub_sync_share") {

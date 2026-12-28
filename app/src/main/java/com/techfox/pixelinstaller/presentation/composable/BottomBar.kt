@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.MoveToInbox
 import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.Settings
@@ -32,6 +33,7 @@ import com.techfox.pixelinstaller.core.util.InstallationSourceHelper
 import com.techfox.pixelinstaller.BuildConfig
 import com.techfox.pixelinstaller.presentation.install.InstallActivity
 import com.techfox.pixelinstaller.presentation.manage.ManageActivity
+import com.techfox.pixelinstaller.presentation.reliability.ReliabilityActivity
 import com.techfox.pixelinstaller.presentation.setting.SettingActivity
 import com.techfox.pixelinstaller.updater.data.repo.AppUpdateRepository
 import com.techfox.pixelinstaller.updater.presentation.UpdatesActivity
@@ -64,6 +66,11 @@ enum class BottomBarItem(
         activityClass = ManageActivity::class.java,
         label = CoreR.string.nav_manage,
         icon = Icons.Rounded.Apps,
+    ),
+    Reliability(
+        activityClass = ReliabilityActivity::class.java,
+        label = CoreR.string.nav_reliability,
+        icon = Icons.Rounded.HealthAndSafety,
     ),
     Settings(
         activityClass = SettingActivity::class.java,

@@ -49,6 +49,14 @@
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
+    <!-- Used by the Reliability tab to read crash history (Java / Native / ANR)
+         on demand from DropBoxManager. Granted once via ADB. -->
+    <uses-permission
+        android:name="android.permission.READ_LOGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.READ_DROPBOX_DATA"
+        tools:ignore="ProtectedPermissions" />
     <uses-permission
         android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
         tools:node="remove" />
@@ -521,6 +529,17 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:exported="false"
             android:launchMode="singleTop" />
+        <activity
+            android:name=".presentation.setting.permissions.ReliabilityPermissionsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <activity
+            android:name=".presentation.reliability.ReliabilityActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.PixelInstaller" />
         <activity
             android:name=".updater.presentation.UpdatesActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"

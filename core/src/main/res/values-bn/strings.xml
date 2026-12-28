@@ -102,6 +102,7 @@
     <string name="nav_install">ইনস্টল</string>
     <string name="nav_updates">আপডেট</string>
     <string name="nav_manage">পরিচালনা</string>
+    <string name="nav_reliability">নির্ভরযোগ্যতা</string>
     <string name="nav_settings">সেটিংস</string>
 
     <!-- Transfer Estimator -->

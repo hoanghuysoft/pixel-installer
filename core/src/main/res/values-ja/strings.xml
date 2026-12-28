@@ -64,6 +64,7 @@
     <string name="nav_install">インストール</string>
     <string name="nav_updates">更新</string>
     <string name="nav_manage">管理</string>
+    <string name="nav_reliability">信頼性</string>
     <string name="nav_settings">設定</string>
     <string name="transfer_eta_seconds">残り約 %1$d 秒</string>
     <string name="transfer_eta_minutes_seconds">残り約 %1$d 分 %2$d 秒</string>

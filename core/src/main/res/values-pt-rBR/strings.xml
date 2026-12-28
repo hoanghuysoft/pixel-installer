@@ -64,6 +64,7 @@
     <string name="nav_install">Instalar</string>
     <string name="nav_updates">Atualizações</string>
     <string name="nav_manage">Gerenciar</string>
+    <string name="nav_reliability">Confiabilidade</string>
     <string name="nav_settings">Configurações</string>
     <string name="transfer_eta_seconds">restam ~%1$d s</string>
     <string name="transfer_eta_minutes_seconds">restam ~%1$d min %2$d s</string>
