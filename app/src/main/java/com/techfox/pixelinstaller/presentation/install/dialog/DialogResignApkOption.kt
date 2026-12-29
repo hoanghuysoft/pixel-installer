@@ -130,6 +130,8 @@ fun DialogResignApkOption(
     onCheckedChange: (Boolean) -> Unit,
     onSelectKeystore: (KeystoreEntry) -> Unit,
     modifier: Modifier = Modifier,
+    segmentedIndex: Int = 0,
+    segmentedCount: Int = 1,
 ) {
     if (keystores.isEmpty()) return
     val activeKeystore = selectedKeystore ?: proposal?.entry ?: keystores.firstOrNull() ?: return
@@ -137,29 +139,26 @@ fun DialogResignApkOption(
     val isProposedMatch = matchedProposal != null
     var showPickerMenu by remember { mutableStateOf(false) }
 
-    val borderColor = if (checked || isProposedMatch) {
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-    } else {
-        MaterialTheme.colorScheme.outlineVariant
-    }
-    val containerColor = if (checked) {
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
-    } else {
-        MaterialTheme.colorScheme.surfaceContainerLow
+    val containerColor = when {
+        checked -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+        isProposedMatch -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
+        else -> MaterialTheme.colorScheme.surfaceContainer
     }
 
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable { onCheckedChange(!checked) },
-        shape = MaterialTheme.shapes.medium,
-        color = containerColor,
-        border = BorderStroke(width = 1.dp, color = borderColor),
+    androidx.compose.material3.SegmentedListItem(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = modifier.fillMaxWidth(),
+        colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = containerColor),
+        shapes = androidx.compose.material3.ListItemDefaults.segmentedShapes(
+            index = segmentedIndex,
+            count = segmentedCount,
+        ),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(vertical = 2.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),

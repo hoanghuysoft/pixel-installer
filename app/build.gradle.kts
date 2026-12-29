@@ -53,8 +53,8 @@ android {
         applicationId = "com.techfox.pixelinstaller"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 63
-        versionName = "2.3.5"
+        versionCode = 64
+        versionName = "2.3.6"
 
         buildConfigField("String", "APKMIRROR_API_USER", "\"${secretProp("APKMIRROR_API_USER")}\"")
         buildConfigField("String", "APKMIRROR_API_PASS", "\"${secretProp("APKMIRROR_API_PASS")}\"")

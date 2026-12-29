@@ -283,81 +283,15 @@ fun VirusTotalDetailSheet(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
 
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 220.dp),
-                    ) {
-                        LazyColumn(
-                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                        ) {
-                            items(sortedEngines, key = { it.engineName }) { engine ->
-                                val isThreat = engine.category == "malicious" || engine.category == "suspicious"
-                                val engineColor = when (engine.category) {
-                                    "malicious" -> MaterialTheme.colorScheme.error
-                                    "suspicious" -> extendedColors.warning
-                                    else -> extendedColors.success
-                                }
-
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(
-                                        text = engine.engineName,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        modifier = Modifier.weight(1f),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-
-                                    Spacer(modifier = Modifier.width(8.dp))
-
-                                    if (isThreat) {
-                                        Text(
-                                            text = engine.result ?: engine.category,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = engineColor,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    } else {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Check,
-                                                contentDescription = null,
-                                                tint = extendedColors.success,
-                                                modifier = Modifier.size(14.dp),
-                                            )
-                                            Spacer(modifier = Modifier.width(4.dp))
-                                            Text(
-                                                text = stringResource(R.string.virustotal_detail_engine_clean),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = extendedColors.success,
-                                            )
-                                        }
-                                    }
-                                }
-                                HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                    thickness = 0.5.dp,
-                                )
-                            }
-                        }
-                    }
+                    VirusTotalEngineList(engines = sortedEngines)
                 }
             }
 
             // ── SHA-256 Hash with Copy Action ──
             if (apkInfo.sha256.isNotBlank()) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
@@ -419,12 +353,11 @@ fun VirusTotalDetailSheet(
                     HorizontalDivider(
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
                     )
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 20.dp, vertical = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         if (apkInfo.sha256.isNotBlank()) {
                             ExpressiveButton(
@@ -433,18 +366,20 @@ fun VirusTotalDetailSheet(
                                     if (isClean && vt.report?.verdict != Verdict.RISKWARE) R.string.fn_report_button_title
                                     else R.string.fp_dispute_button_title
                                 ),
-                                modifier = Modifier.weight(1.3f),
+                                modifier = Modifier.fillMaxWidth(),
                                 mode = ButtonMode.FilledTonal,
                                 icon = Icons.Rounded.Flag,
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                                height = 46.dp,
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                             )
                         }
 
                         ExpressiveButton(
                             onClick = onDismiss,
                             text = stringResource(R.string.virustotal_detail_close),
-                            modifier = Modifier.weight(1f),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                            height = 48.dp,
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                         )
                     }
                 }

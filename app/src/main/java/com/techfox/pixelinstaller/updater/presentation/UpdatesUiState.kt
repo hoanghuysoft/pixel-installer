@@ -69,6 +69,8 @@ data class UpdatesUiState(
     val radarTierMaxApps: Int = CommunityRadarLimits.FREE_MAX_APPS,
     val aiConfig: AiProviderConfig = AiProviderConfig(),
     val changelogAiStates: Map<String, ChangelogAiEntry> = emptyMap(),
+    /** Packages added during the current session, ordered newest-first for top-pinning + dot badge. */
+    val recentlyAddedPackages: List<String> = emptyList(),
 ) {
     fun changelogAiEntryFor(app: TrackedApp): ChangelogAiEntry =
         changelogAiStates[changelogCacheKey(app)] ?: ChangelogAiEntry()
@@ -115,7 +117,7 @@ data class UpdatesUiState(
             matchesSearch && matchesCategory
         }
 
-        return when (sortOption) {
+        val sorted = when (sortOption) {
             AppSortOption.NAME_ASC -> base.sortedBy { it.appName.lowercase() }
             AppSortOption.NAME_DESC -> base.sortedByDescending { it.appName.lowercase() }
             AppSortOption.UPDATES_FIRST -> base.sortedWith(
@@ -123,6 +125,12 @@ data class UpdatesUiState(
                     .thenBy { it.appName.lowercase() }
             )
             AppSortOption.LAST_CHECKED -> base.sortedByDescending { it.lastCheckedAt }
+        }
+
+        if (recentlyAddedPackages.isEmpty()) return sorted
+        return sorted.sortedBy { app ->
+            val idx = recentlyAddedPackages.indexOf(app.packageName)
+            if (idx >= 0) idx else Int.MAX_VALUE
         }
     }
 

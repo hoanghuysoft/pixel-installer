@@ -248,7 +248,14 @@ class UpdatesViewModel(
     }
 
     fun selectAppForDetail(app: TrackedApp?) {
-        _uiState.update { it.copy(selectedAppForDetail = app) }
+        _uiState.update { state ->
+            val updatedRecent = if (app != null) {
+                state.recentlyAddedPackages - app.packageName
+            } else {
+                state.recentlyAddedPackages
+            }
+            state.copy(selectedAppForDetail = app, recentlyAddedPackages = updatedRecent)
+        }
     }
 
     fun updateTrackedApp(app: TrackedApp) {
@@ -376,7 +383,43 @@ class UpdatesViewModel(
             result.fold(
                 onSuccess = { trackedApp ->
                     repository.saveTrackedApp(trackedApp)
-                    _uiState.update { it.copy(isAdding = false, showAddDialog = false, showAppPickerDialog = false) }
+                    _uiState.update { state ->
+                        val nextCategory = when (state.selectedCategory) {
+                            null -> null
+                            UpdatesUiState.CATEGORY_INSTALLED -> if (trackedApp.isInstalled) {
+                                state.selectedCategory
+                            } else {
+                                UpdatesUiState.CATEGORY_NOT_INSTALLED
+                            }
+                            UpdatesUiState.CATEGORY_NOT_INSTALLED -> if (!trackedApp.isInstalled) {
+                                state.selectedCategory
+                            } else {
+                                UpdatesUiState.CATEGORY_INSTALLED
+                            }
+                            UpdatesUiState.CATEGORY_UPDATES -> if (trackedApp.hasUpdate) {
+                                state.selectedCategory
+                            } else if (trackedApp.isInstalled) {
+                                UpdatesUiState.CATEGORY_INSTALLED
+                            } else {
+                                UpdatesUiState.CATEGORY_NOT_INSTALLED
+                            }
+                            else -> if (trackedApp.category?.equals(state.selectedCategory, ignoreCase = true) == true) {
+                                state.selectedCategory
+                            } else if (trackedApp.isInstalled) {
+                                UpdatesUiState.CATEGORY_INSTALLED
+                            } else {
+                                UpdatesUiState.CATEGORY_NOT_INSTALLED
+                            }
+                        }
+                        state.copy(
+                            isAdding = false,
+                            showAddDialog = false,
+                            showAppPickerDialog = false,
+                            selectedCategory = nextCategory,
+                            recentlyAddedPackages = listOf(trackedApp.packageName) +
+                                (state.recentlyAddedPackages - trackedApp.packageName),
+                        )
+                    }
                     onSuccess()
                 },
                 onFailure = { e ->
@@ -413,6 +456,9 @@ class UpdatesViewModel(
             val app = _uiState.value.trackedApps.firstOrNull { it.packageName == packageName }
             if (app != null && DefaultAppSeeder.isSelfUpdateApp(app)) return@launch
             repository.removeTrackedApp(packageName)
+            _uiState.update { state ->
+                state.copy(recentlyAddedPackages = state.recentlyAddedPackages - packageName)
+            }
         }
     }
 

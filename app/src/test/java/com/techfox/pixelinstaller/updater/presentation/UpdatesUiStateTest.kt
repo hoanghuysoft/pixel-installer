@@ -60,4 +60,17 @@ class UpdatesUiStateTest {
             state.filteredAppsFor(null).map { it.packageName },
         )
     }
+
+    @Test
+    fun `recentlyAddedPackages float to the top in recency order`() {
+        val state = UpdatesUiState(
+            trackedApps = sampleApps,
+            sortOption = AppSortOption.NAME_ASC,
+            recentlyAddedPackages = listOf("com.example.notinstalled", "com.example.installed"),
+        )
+        assertEquals(
+            listOf("com.example.notinstalled", "com.example.installed", "com.example.blankversion"),
+            state.filteredAppsFor(null).map { it.packageName },
+        )
+    }
 }

@@ -61,26 +61,17 @@ internal fun ManageSecurityScanFooter(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (hasVerdict && sha256.isNotBlank()) {
-            OutlinedButton(
+            ExpressiveButton(
                 onClick = { showReportDialog = true },
+                text = stringResource(
+                    if (isCleanVerdict) R.string.fn_report_button_title
+                    else R.string.fp_dispute_button_title,
+                ),
+                icon = Icons.Rounded.Flag,
+                mode = ButtonMode.Outline,
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Flag,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(
-                        if (isCleanVerdict) R.string.fn_report_button_title
-                        else R.string.fp_dispute_button_title,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                height = 46.dp,
+            )
         }
 
         Row(

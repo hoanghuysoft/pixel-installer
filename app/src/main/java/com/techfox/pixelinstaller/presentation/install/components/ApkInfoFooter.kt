@@ -17,18 +17,20 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
@@ -38,6 +40,7 @@ import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.domain.model.VtStatus
 import androidx.compose.material.icons.rounded.Radar
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ApkInfoFooter(
     apkInfo: ApkInfo,
@@ -84,40 +87,33 @@ fun ApkInfoFooter(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (!isExpanded) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable(onClick = onExpand)
-                    .padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
+            TextButton(
+                onClick = onExpand,
+                shapes = ButtonDefaults.shapes(),
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Info,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(R.string.dialog_menu_details),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
                 )
                 Spacer(Modifier.width(4.dp))
                 Icon(
                     imageVector = Icons.Rounded.KeyboardArrowDown,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.primary,
                 )
             }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(androidx.compose.material3.ButtonGroupDefaults.ConnectedSpaceBetween),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ExpressiveButton(
@@ -133,44 +129,28 @@ fun ApkInfoFooter(
                 } else {
                     stringResource(R.string.cancel)
                 },
-                modifier = Modifier
-                    .weight(0.35f),
+                modifier = Modifier.weight(0.38f),
                 mode = ButtonMode.Outline,
                 height = 52.dp,
+                shapes = com.techfox.pixelinstaller.core.ui.component.expressiveConnectedLeadingShapes(),
             )
 
-            Button(
+            ExpressiveButton(
                 onClick = onInstall,
-                modifier = Modifier
-                    .weight(0.65f)
-                    .height(52.dp),
-                shape = MaterialTheme.shapes.medium,
-                enabled = !apkInfo.isBlocked,
-                colors = if (isDowngrade) {
-                    ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                text = confirmText ?: if (isDowngrade) {
+                    stringResource(R.string.dialog_downgrade_btn)
                 } else {
-                    ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary,
-                    )
+                    stringResource(R.string.txt_install)
                 },
-            ) {
-                if (confirmText == null) {
-                    Icon(Icons.Rounded.InstallMobile, null, modifier = Modifier.size(20.dp))
-                    Spacer(Modifier.width(8.dp))
-                }
-                Text(
-                    text = confirmText ?: if (isDowngrade) {
-                        stringResource(R.string.dialog_downgrade_btn)
-                    } else {
-                        stringResource(R.string.txt_install)
-                    },
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                icon = if (confirmText == null) Icons.Rounded.InstallMobile else null,
+                modifier = Modifier.weight(0.62f),
+                mode = ButtonMode.Normal,
+                containerColor = if (isDowngrade) MaterialTheme.colorScheme.error else null,
+                contentColor = if (isDowngrade) MaterialTheme.colorScheme.onError else null,
+                enabled = !apkInfo.isBlocked,
+                height = 52.dp,
+                shapes = com.techfox.pixelinstaller.core.ui.component.expressiveConnectedTrailingShapes(),
+            )
         }
 
         if (strictSecurity && !isScanCompleted) {
@@ -178,8 +158,8 @@ fun ApkInfoFooter(
                 onClick = onCheckVirusTotal,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(44.dp),
-                shape = MaterialTheme.shapes.medium,
+                    .height(46.dp),
+                shapes = ButtonDefaults.shapes(),
                 enabled = !isScanning,
             ) {
                 if (isScanning) {
@@ -188,11 +168,21 @@ fun ApkInfoFooter(
                         strokeWidth = 2.dp,
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.scanning_progress), style = MaterialTheme.typography.labelMedium)
+                    Text(
+                        text = stringResource(R.string.scanning_progress),
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 } else {
                     Icon(Icons.Rounded.Radar, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.scan_virustotal_btn), style = MaterialTheme.typography.labelMedium)
+                    Text(
+                        text = stringResource(R.string.scan_virustotal_btn),
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }

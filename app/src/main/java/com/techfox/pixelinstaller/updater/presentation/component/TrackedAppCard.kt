@@ -75,6 +75,7 @@ fun TrackedAppCard(
     isChecking: Boolean = false,
     onEditCategoryClick: (() -> Unit)? = null,
     isSelected: Boolean = false,
+    isNewlyAdded: Boolean = false,
     changelogAiEntry: ChangelogAiEntry = ChangelogAiEntry(),
     onShowOriginalChangelog: () -> Unit = {},
     onTranslateChangelog: () -> Unit = {},
@@ -87,14 +88,16 @@ fun TrackedAppCard(
     var showMoreMenu by remember { mutableStateOf(false) }
 
     // Flat row, no card container — like the Play Store updates list. The selected
-    // row (two-pane) keeps a flat background tint so it stays visible.
+    // row (two-pane) and newly tracked row keep a subtle background tint so they stay easy to spot.
+    val rowBackground = when {
+        isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+        isNewlyAdded -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.24f)
+        else -> Color.Transparent
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(
-                if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
-                else Color.Transparent,
-            )
+            .background(rowBackground)
             .clickable(onClick = onClick)
             .padding(horizontal = Spacing.M, vertical = Spacing.S),
     ) {
@@ -102,35 +105,46 @@ fun TrackedAppCard(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Update progress rings the icon while downloading.
-            Box(contentAlignment = Alignment.Center) {
-                if (isDownloading) {
-                    val animatedProgress by animateFloatAsState(
-                        targetValue = downloadProgress.coerceIn(0f, 1f),
-                        animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
-                        label = "DownloadProgress",
-                    )
-                    if (downloadProgress > 0f) {
-                        CircularProgressIndicator(
-                            progress = { animatedProgress },
-                            modifier = Modifier.size(52.dp),
-                            strokeWidth = 2.5.dp,
-                        )
-                    } else {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(52.dp),
-                            strokeWidth = 2.5.dp,
+            // Update progress rings the icon while downloading; newly added apps show a point badge.
+            androidx.compose.material3.BadgedBox(
+                badge = {
+                    if (isNewlyAdded) {
+                        androidx.compose.material3.Badge(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(10.dp),
                         )
                     }
+                },
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    if (isDownloading) {
+                        val animatedProgress by animateFloatAsState(
+                            targetValue = downloadProgress.coerceIn(0f, 1f),
+                            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                            label = "DownloadProgress",
+                        )
+                        if (downloadProgress > 0f) {
+                            CircularProgressIndicator(
+                                progress = { animatedProgress },
+                                modifier = Modifier.size(52.dp),
+                                strokeWidth = 2.5.dp,
+                            )
+                        } else {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(52.dp),
+                                strokeWidth = 2.5.dp,
+                            )
+                        }
+                    }
+                    AppIconView(
+                        packageName = app.packageName,
+                        appName = app.appName,
+                        iconUrl = app.iconUrl,
+                        sourceUrl = app.sourceUrl,
+                        isInstalled = app.isInstalled,
+                        size = 44.dp,
+                    )
                 }
-                AppIconView(
-                    packageName = app.packageName,
-                    appName = app.appName,
-                    iconUrl = app.iconUrl,
-                    sourceUrl = app.sourceUrl,
-                    isInstalled = app.isInstalled,
-                    size = 44.dp,
-                )
             }
             Spacer(modifier = Modifier.width(Spacing.M))
             Column(modifier = Modifier.weight(1f)) {

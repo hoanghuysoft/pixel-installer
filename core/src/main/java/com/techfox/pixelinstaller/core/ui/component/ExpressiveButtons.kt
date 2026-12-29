@@ -2,7 +2,7 @@ package com.techfox.pixelinstaller.core.ui.component
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -78,7 +79,9 @@ fun ExpressiveButton(
     contentColor: Color? = null,
     enabled: Boolean = true,
     height: Dp = 44.dp,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 10.dp)
+    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+    maxLines: Int = 1,
+    shapes: androidx.compose.material3.ButtonShapes = ButtonDefaults.shapes(),
 ) {
     // Resolve dynamic defaults based on the chosen ButtonMode
     val resolvedContainerColor = containerColor ?: when (mode) {
@@ -113,7 +116,9 @@ fun ExpressiveButton(
         Text(
             text = text,
             fontWeight = FontWeight.SemiBold,
-            style = MaterialTheme.typography.labelLarge
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 
@@ -122,8 +127,8 @@ fun ExpressiveButton(
         ButtonMode.Normal -> {
             Button(
                 onClick = onClick,
-                modifier = modifier.height(height),
-                shapes = ButtonDefaults.shapes(),
+                modifier = modifier.heightIn(min = height),
+                shapes = shapes,
                 enabled = enabled,
                 colors = buttonColors,
                 contentPadding = contentPadding
@@ -132,8 +137,8 @@ fun ExpressiveButton(
         ButtonMode.Outline -> {
             OutlinedButton(
                 onClick = onClick,
-                modifier = modifier.height(height),
-                shapes = ButtonDefaults.shapes(),
+                modifier = modifier.heightIn(min = height),
+                shapes = shapes,
                 enabled = enabled,
                 colors = buttonColors,
                 border = ButtonDefaults.outlinedButtonBorder(enabled),
@@ -143,8 +148,8 @@ fun ExpressiveButton(
         ButtonMode.FilledTonal -> {
             FilledTonalButton(
                 onClick = onClick,
-                modifier = modifier.height(height),
-                shapes = ButtonDefaults.shapes(),
+                modifier = modifier.heightIn(min = height),
+                shapes = shapes,
                 enabled = enabled,
                 colors = buttonColors,
                 contentPadding = contentPadding
@@ -152,3 +157,31 @@ fun ExpressiveButton(
         }
     }
 }
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+fun expressiveConnectedLeadingShapes(
+    innerCorner: Dp = 8.dp,
+    pressedCorner: Dp = 14.dp,
+): androidx.compose.material3.ButtonShapes = androidx.compose.material3.ButtonShapes(
+    shape = androidx.compose.foundation.shape.RoundedCornerShape(
+        topStart = androidx.compose.foundation.shape.CornerSize(50),
+        bottomStart = androidx.compose.foundation.shape.CornerSize(50),
+        topEnd = androidx.compose.foundation.shape.CornerSize(innerCorner),
+        bottomEnd = androidx.compose.foundation.shape.CornerSize(innerCorner),
+    ),
+    pressedShape = androidx.compose.foundation.shape.RoundedCornerShape(pressedCorner),
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+fun expressiveConnectedTrailingShapes(
+    innerCorner: Dp = 8.dp,
+    pressedCorner: Dp = 14.dp,
+): androidx.compose.material3.ButtonShapes = androidx.compose.material3.ButtonShapes(
+    shape = androidx.compose.foundation.shape.RoundedCornerShape(
+        topStart = androidx.compose.foundation.shape.CornerSize(innerCorner),
+        bottomStart = androidx.compose.foundation.shape.CornerSize(innerCorner),
+        topEnd = androidx.compose.foundation.shape.CornerSize(50),
+        bottomEnd = androidx.compose.foundation.shape.CornerSize(50),
+    ),
+    pressedShape = androidx.compose.foundation.shape.RoundedCornerShape(pressedCorner),
+)

@@ -607,6 +607,7 @@ private fun UpdatesAppList(
                     downloadInfo = uiState.downloadProgressMap[app.packageName],
                     isChecking = uiState.checkingPackageNames.contains(app.packageName),
                     isSelected = useTwoPane && uiState.selectedAppForDetail?.packageName == app.packageName,
+                    isNewlyAdded = uiState.recentlyAddedPackages.contains(app.packageName),
                     onClick = { viewModel.selectAppForDetail(app) },
                     onUpdateClick = {
                         if (needsAssetPicker(app)) {
@@ -623,6 +624,7 @@ private fun UpdatesAppList(
                     onShowOriginalChangelog = { viewModel.showOriginalChangelog(app) },
                     onTranslateChangelog = { viewModel.translateChangelog(app) },
                     onSummarizeChangelog = { viewModel.summarizeChangelog(app) },
+                    modifier = Modifier.animateItem(),
                 )
             }
         }

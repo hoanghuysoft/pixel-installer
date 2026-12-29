@@ -131,23 +131,15 @@ fun generateDialogParams(
                 DialogParams(
                     icon = DialogInnerParams("icon_${info.packageName}") {
                         Box(modifier = Modifier.fillMaxWidth()) {
-                            androidx.compose.material3.Surface(
+                            com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton(
                                 onClick = onMenu,
-                                shape = androidx.compose.foundation.shape.CircleShape,
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .size(32.dp),
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Info,
-                                        contentDescription = stringResource(R.string.dialog_menu_details),
-                                        modifier = Modifier.size(18.dp),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
+                                icon = Icons.Rounded.Info,
+                                contentDescription = stringResource(R.string.dialog_menu_details),
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                size = 36.dp,
+                                modifier = Modifier.align(Alignment.TopEnd),
+                            )
                             AnimatedContent(
                                 targetState = info.icon,
                                 transitionSpec = {

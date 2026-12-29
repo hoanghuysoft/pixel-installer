@@ -1,5 +1,6 @@
 package com.techfox.pixelinstaller.presentation.install
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -402,25 +403,36 @@ internal fun ApkInfoContent(
             }
         }
 
-        if (resignState != null && resignState.keystores.isNotEmpty()) {
-            DialogResignApkOption(
-                keystores = resignState.keystores,
-                selectedKeystore = resignState.selectedKeystore,
-                proposal = resignState.proposal,
-                checked = resignState.enabled,
-                onCheckedChange = resignState.onEnabledChanged,
-                onSelectKeystore = resignState.onSelectKeystore,
-                modifier = Modifier.padding(horizontal = 24.dp),
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        if (showKeepApkOption) {
-            DialogKeepApkOption(
-                checked = keepApk,
-                onCheckedChange = onKeepApkChanged,
-                modifier = Modifier.padding(horizontal = 24.dp),
-            )
+        val showResign = resignState != null && resignState.keystores.isNotEmpty()
+        val optionCount = (if (showResign) 1 else 0) + (if (showKeepApkOption) 1 else 0)
+        if (optionCount > 0) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(androidx.compose.material3.ListItemDefaults.SegmentedGap),
+            ) {
+                if (showResign) {
+                    DialogResignApkOption(
+                        keystores = resignState.keystores,
+                        selectedKeystore = resignState.selectedKeystore,
+                        proposal = resignState.proposal,
+                        checked = resignState.enabled,
+                        onCheckedChange = resignState.onEnabledChanged,
+                        onSelectKeystore = resignState.onSelectKeystore,
+                        segmentedIndex = 0,
+                        segmentedCount = optionCount,
+                    )
+                }
+                if (showKeepApkOption) {
+                    DialogKeepApkOption(
+                        checked = keepApk,
+                        onCheckedChange = onKeepApkChanged,
+                        segmentedIndex = if (showResign) 1 else 0,
+                        segmentedCount = optionCount,
+                    )
+                }
+            }
         }
 
         ApkInfoFooter(

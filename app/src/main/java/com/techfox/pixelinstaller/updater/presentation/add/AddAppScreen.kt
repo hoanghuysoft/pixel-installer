@@ -77,7 +77,11 @@ import com.techfox.pixelinstaller.updater.presentation.InstalledAppItem
 import com.techfox.pixelinstaller.updater.presentation.UpdatesViewModel
 import com.techfox.pixelinstaller.updater.presentation.dialog.AppPickerDialog
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalLayoutApi::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
 @Composable
 fun AddAppScreen(
     viewModel: UpdatesViewModel,
@@ -167,15 +171,14 @@ fun AddAppScreen(
                             )
                         },
                         enabled = urlText.isNotBlank() && !uiState.isAdding,
-                        shape = MaterialTheme.shapes.large,
+                        shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(52.dp),
                     ) {
                         if (uiState.isAdding) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp,
+                            androidx.compose.material3.LoadingIndicator(
+                                modifier = Modifier.size(24.dp),
                                 color = MaterialTheme.colorScheme.onPrimary,
                             )
                             Spacer(modifier = Modifier.width(Spacing.S))
@@ -205,241 +208,184 @@ fun AddAppScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.L),
         ) {
             // Source URL Section
-            OutlinedCard(
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.S)) {
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(Spacing.L),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.M),
+                        .padding(horizontal = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = "App Source URL",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
+                    Text(
+                        text = "App Source URL",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
 
-                        if (detectedSourceType != null && detectedSourceType != UpdateSourceType.UNKNOWN) {
-                            Surface(
-                                shape = MaterialTheme.shapes.small,
-                                color = MaterialTheme.colorScheme.primaryContainer,
-                            ) {
-                                Text(
-                                    text = detectedSourceType.name,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = Spacing.S, vertical = Spacing.XS),
-                                )
-                            }
+                    if (detectedSourceType != null && detectedSourceType != UpdateSourceType.UNKNOWN) {
+                        Surface(
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                        ) {
+                            Text(
+                                text = detectedSourceType.name,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = Spacing.S, vertical = Spacing.XS),
+                            )
                         }
                     }
-
-                    Text(
-                        text = "Paste a GitHub repository, GitLab, Codeberg, F-Droid package, or direct APK URL.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-
-                    OutlinedTextField(
-                        value = urlText,
-                        onValueChange = { urlText = it },
-                        label = { Text(stringResource(R.string.updates_dialog_url_label)) },
-                        placeholder = { Text("https://github.com/owner/repo") },
-                        leadingIcon = {
-                            Icon(Icons.Rounded.Link, contentDescription = null)
-                        },
-                        trailingIcon = {
-                            if (urlText.isNotBlank()) {
-                                ExpressiveIconButton(
-                                    onClick = { urlText = "" },
-                                    icon = Icons.Rounded.Clear,
-                                    contentDescription = "Clear",
-                                    containerColor = Color.Transparent,
-                                )
-                            } else {
-                                ExpressiveIconButton(
-                                    onClick = {
-                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                        val clip = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()
-                                        if (!clip.isNullOrBlank()) {
-                                            urlText = clip.trim()
-                                        }
-                                    },
-                                    icon = Icons.Rounded.ContentPaste,
-                                    contentDescription = "Paste",
-                                    containerColor = Color.Transparent,
-                                )
-                            }
-                        },
-                        singleLine = true,
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.fillMaxWidth(),
-                        isError = !uiState.error.isNullOrBlank(),
-                    )
                 }
-            }
 
-            // Link to Installed App Section
-            OutlinedCard(
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(Spacing.L),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.M),
+                androidx.compose.material3.SegmentedListItem(
+                    selected = false,
+                    onClick = {},
+                    colors = androidx.compose.material3.ListItemDefaults.colors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    shapes = androidx.compose.material3.ListItemDefaults.segmentedShapes(index = 0, count = 1),
                 ) {
-                    Text(
-                        text = "Installed App Link",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-
-                    if (selectedApp != null) {
-                        Surface(
-                            shape = MaterialTheme.shapes.medium,
-                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(Spacing.M),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = selectedApp!!.appName,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                    Text(
-                                        text = "${selectedApp!!.packageName} (v${selectedApp!!.versionName})",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                ExpressiveIconButton(
-                                    onClick = { selectedApp = null },
-                                    icon = Icons.Rounded.Close,
-                                    contentDescription = "Remove",
-                                    containerColor = Color.Transparent,
-                                )
-                            }
-                        }
-                    } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = Spacing.XS),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.M),
+                    ) {
                         Text(
-                            text = "Optionally select an installed app to guarantee exact package matching and auto-version detection.",
+                            text = "Paste a GitHub repository, GitLab, Codeberg, F-Droid package, or direct APK URL.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
 
-                        ExpressiveButton(
-                            onClick = { showAppPicker = true },
-                            text = "Pick from installed apps",
+                        OutlinedTextField(
+                            value = urlText,
+                            onValueChange = { urlText = it },
+                            label = { Text(stringResource(R.string.updates_dialog_url_label)) },
+                            placeholder = { Text("https://github.com/owner/repo") },
+                            leadingIcon = {
+                                Icon(Icons.Rounded.Link, contentDescription = null)
+                            },
+                            trailingIcon = {
+                                if (urlText.isNotBlank()) {
+                                    ExpressiveIconButton(
+                                        onClick = { urlText = "" },
+                                        icon = Icons.Rounded.Clear,
+                                        contentDescription = "Clear",
+                                        containerColor = Color.Transparent,
+                                    )
+                                } else {
+                                    ExpressiveIconButton(
+                                        onClick = {
+                                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                            val clip = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()
+                                            if (!clip.isNullOrBlank()) {
+                                                urlText = clip.trim()
+                                            }
+                                        },
+                                        icon = Icons.Rounded.ContentPaste,
+                                        contentDescription = "Paste",
+                                        containerColor = Color.Transparent,
+                                    )
+                                }
+                            },
+                            singleLine = true,
+                            shape = MaterialTheme.shapes.medium,
                             modifier = Modifier.fillMaxWidth(),
-                            mode = ButtonMode.Outline,
-                            icon = Icons.Rounded.Apps,
+                            isError = !uiState.error.isNullOrBlank(),
                         )
                     }
                 }
             }
 
-            // Configuration & Preferences Section
-            OutlinedCard(
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(Spacing.L),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.M),
+            // Link to Installed App Section
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.S)) {
+                Text(
+                    text = "Installed App Link",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+
+                androidx.compose.material3.SegmentedListItem(
+                    selected = false,
+                    onClick = { if (selectedApp == null) showAppPicker = true },
+                    colors = androidx.compose.material3.ListItemDefaults.colors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    shapes = androidx.compose.material3.ListItemDefaults.segmentedShapes(index = 0, count = 1),
                 ) {
-                    Text(
-                        text = "App Configuration",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-
-                    // Category
-                    OutlinedTextField(
-                        value = categoryText,
-                        onValueChange = { categoryText = it },
-                        label = { Text("Category (Optional)") },
-                        placeholder = { Text("e.g. Tools, Games, Social") },
-                        singleLine = true,
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-
-                    if (uiState.categories.isNotEmpty()) {
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.S),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.XS),
-                        ) {
-                            uiState.categories.take(5).forEach { cat ->
-                                SuggestionChip(
-                                    onClick = { categoryText = cat },
-                                    label = { Text(cat) },
-                                )
-                            }
-                        }
-                    }
-
-                    HorizontalDivider()
-
-                    // Pre-releases switch
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = Spacing.XS),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.M),
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        if (selectedApp != null) {
+                            Surface(
+                                shape = MaterialTheme.shapes.medium,
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(Spacing.M),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = selectedApp!!.appName,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                        Text(
+                                            text = "${selectedApp!!.packageName} (v${selectedApp!!.versionName})",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                    ExpressiveIconButton(
+                                        onClick = { selectedApp = null },
+                                        icon = Icons.Rounded.Close,
+                                        contentDescription = "Remove",
+                                        containerColor = Color.Transparent,
+                                    )
+                                }
+                            }
+                        } else {
                             Text(
-                                text = stringResource(R.string.updates_dialog_prerelease),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium,
-                            )
-                            Text(
-                                text = "Include alpha/beta/RC versions in update checks",
+                                text = "Optionally select an installed app to guarantee exact package matching and auto-version detection.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+
+                            ExpressiveButton(
+                                onClick = { showAppPicker = true },
+                                text = "Pick from installed apps",
+                                modifier = Modifier.fillMaxWidth(),
+                                mode = ButtonMode.FilledTonal,
+                                icon = Icons.Rounded.Apps,
+                                height = 48.dp,
+                            )
                         }
-                        Switch(
-                            checked = includePrereleases,
-                            onCheckedChange = { includePrereleases = it },
-                        )
                     }
-
-                    HorizontalDivider()
-
-                    // Asset Regex Filter
-                    OutlinedTextField(
-                        value = customRegexText,
-                        onValueChange = { customRegexText = it },
-                        label = { Text("Asset Regex Filter (Optional)") },
-                        placeholder = { Text("e.g. .*-arm64-v8a.*\\.apk") },
-                        leadingIcon = {
-                            Icon(Icons.Rounded.FilterAlt, contentDescription = null)
-                        },
-                        singleLine = true,
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
                 }
             }
+
+            // Configuration & Preferences Section (connected SegmentedListItem group)
+            AddAppConfigSection(
+                categoryText = categoryText,
+                onCategoryChange = { categoryText = it },
+                categories = uiState.categories,
+                includePrereleases = includePrereleases,
+                onIncludePrereleasesChange = { includePrereleases = it },
+                customRegexText = customRegexText,
+                onCustomRegexChange = { customRegexText = it },
+            )
 
             Spacer(modifier = Modifier.height(60.dp))
         }

@@ -23,8 +23,10 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -56,6 +58,7 @@ import com.techfox.pixelinstaller.presentation.install.components.UpdateDiffDial
 import com.techfox.pixelinstaller.presentation.install.dialog.AbiIncompatibleDialog
 import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DialogPrepareContent(
     apkInfo: ApkInfo,
@@ -99,8 +102,9 @@ fun DialogPrepareContent(
         ) { (update, downgrade, newVersion) ->
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 val oldVersionLabel = if (installedVersionCode != null && installedVersionCode > 0) {
                     "${installedVersionName ?: "?"} ($installedVersionCode)"
@@ -172,7 +176,7 @@ fun DialogPrepareContent(
                 }
                 if (sizeText != null) {
                     Text(
-                        text = sizeText,
+                        text = "·  $sizeText",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -358,7 +362,10 @@ fun DialogPrepareContent(
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = { onUnblock(apkInfo.packageName) }) {
+                    TextButton(
+                        onClick = { onUnblock(apkInfo.packageName) },
+                        shapes = androidx.compose.material3.ButtonDefaults.shapes(),
+                    ) {
                         Text(
                             text = stringResource(R.string.install_blocked_unblock),
                             color = MaterialTheme.colorScheme.onErrorContainer,
@@ -368,40 +375,53 @@ fun DialogPrepareContent(
             }
         }
 
-        if (resignState != null && resignState.keystores.isNotEmpty()) {
-            DialogResignApkOption(
-                keystores = resignState.keystores,
-                selectedKeystore = resignState.selectedKeystore,
-                proposal = resignState.proposal,
-                checked = resignState.enabled,
-                onCheckedChange = resignState.onEnabledChanged,
-                onSelectKeystore = resignState.onSelectKeystore,
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        if (showKeepApkOption) {
-            DialogKeepApkOption(
-                checked = keepApk,
-                onCheckedChange = onKeepApkChanged,
-            )
-            Spacer(modifier = Modifier.height(8.dp))
+        val showResign = resignState != null && resignState.keystores.isNotEmpty()
+        val optionCount = (if (showResign) 1 else 0) + (if (showKeepApkOption) 1 else 0)
+        if (optionCount > 0) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(androidx.compose.material3.ListItemDefaults.SegmentedGap),
+            ) {
+                if (showResign) {
+                    DialogResignApkOption(
+                        keystores = resignState.keystores,
+                        selectedKeystore = resignState.selectedKeystore,
+                        proposal = resignState.proposal,
+                        checked = resignState.enabled,
+                        onCheckedChange = resignState.onEnabledChanged,
+                        onSelectKeystore = resignState.onSelectKeystore,
+                        segmentedIndex = 0,
+                        segmentedCount = optionCount,
+                    )
+                }
+                if (showKeepApkOption) {
+                    DialogKeepApkOption(
+                        checked = keepApk,
+                        onCheckedChange = onKeepApkChanged,
+                        segmentedIndex = if (showResign) 1 else 0,
+                        segmentedCount = optionCount,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
         }
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(androidx.compose.material3.ButtonGroupDefaults.ConnectedSpaceBetween),
         ) {
             // Neutral tonal Cancel button — keeps visual focus on primary Install/Update CTA
             ExpressiveButton(
                 onClick = onCancel,
                 text = stringResource(R.string.dialog_cancel_btn),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(0.42f),
                 mode = ButtonMode.FilledTonal,
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                height = 50.dp,
+                shapes = com.techfox.pixelinstaller.core.ui.component.expressiveConnectedLeadingShapes(),
             )
 
             // Install/Update/Downgrade button
@@ -421,10 +441,13 @@ fun DialogPrepareContent(
                     isUpdate -> stringResource(R.string.dialog_update_btn)
                     else -> stringResource(R.string.dialog_install_btn)
                 },
-                modifier = Modifier.weight(1f),
+                icon = androidx.compose.material.icons.Icons.Rounded.InstallMobile,
+                modifier = Modifier.weight(0.58f),
                 containerColor = if (isDowngrade) MaterialTheme.colorScheme.error else null,
                 contentColor = if (isDowngrade) MaterialTheme.colorScheme.onError else null,
                 enabled = !apkInfo.isBlocked,
+                height = 50.dp,
+                shapes = com.techfox.pixelinstaller.core.ui.component.expressiveConnectedTrailingShapes(),
             )
         }
 

@@ -1,0 +1,5 @@
+- Upgraded installer sheet, in-app install sheet, VirusTotal detail sheet, and Track App screen to Material 3 Expressive components (ButtonDefaults.shapes, LoadingIndicator, ExpressiveIconButton, ExpressiveButton)
+- Added connected ButtonGroup-style leading/trailing morphing shapes on Cancel / Install pairs
+- Converted Re-sign APK & Keep APK options, VirusTotal antivirus engine breakdown, and Track App configuration sections into tonal SegmentedListItem groups
+- Fixed vertically clipped "Report wrong / unsafe verdict" button and missing separator between APK version and file size
+- Added point dot badge, subtle tint, and temporary top-pinning for newly tracked apps in Updates (auto-switches tab when needed and clears once viewed)

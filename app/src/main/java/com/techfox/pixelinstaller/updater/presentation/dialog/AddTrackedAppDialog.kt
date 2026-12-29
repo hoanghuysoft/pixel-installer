@@ -35,6 +35,7 @@ import com.techfox.pixelinstaller.core.ui.theme.Spacing
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.window.DialogProperties
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AddTrackedAppDialog(
     isAdding: Boolean,
@@ -133,12 +134,11 @@ fun AddTrackedAppDialog(
             Button(
                 onClick = { onConfirm(urlText.trim(), includePrereleases, categoryText.trim().takeIf { it.isNotBlank() }) },
                 enabled = urlText.isNotBlank() && !isAdding,
-                shape = MaterialTheme.shapes.medium,
+                shapes = androidx.compose.material3.ButtonDefaults.shapes(),
             ) {
                 if (isAdding) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp,
+                    androidx.compose.material3.LoadingIndicator(
+                        modifier = Modifier.size(20.dp),
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                 } else {
@@ -147,7 +147,11 @@ fun AddTrackedAppDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isAdding) {
+            TextButton(
+                onClick = onDismiss,
+                enabled = !isAdding,
+                shapes = androidx.compose.material3.ButtonDefaults.shapes(),
+            ) {
                 Text(stringResource(android.R.string.cancel))
             }
         },
