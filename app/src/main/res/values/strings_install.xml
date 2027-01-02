@@ -584,4 +584,11 @@
     <string name="apk_cert_debug_warning">Signed with Android Debug key — not for production release</string>
     <string name="apk_cert_unavailable">Signing certificate details are not available for this package.</string>
     <string name="apk_cert_copied_toast">Copied %1$s</string>
+
+    <string name="apk_test_only_title">Test-only package</string>
+    <string name="apk_test_only_enabled_desc">\"%1$s\" is enabled — ready to install.</string>
+    <string name="apk_test_only_enable_desc">This APK is marked as test-only. Enable \"%1$s\" to install it.</string>
+    <string name="apk_test_only_requires_privileged_desc">This APK is marked as test-only. Switch to Shizuku or Root and enable \"%1$s\" to install it.</string>
+    <string name="install_error_test_only_title">Test-only package blocked</string>
+    <string name="install_error_test_only_guidance">This APK has the android:testOnly flag. Switch to Shizuku or Root and enable \"%1$s\" to install it.</string>
 </resources>

@@ -71,6 +71,12 @@ data class UpdatesUiState(
     val changelogAiStates: Map<String, ChangelogAiEntry> = emptyMap(),
     /** Packages added during the current session, ordered newest-first for top-pinning + dot badge. */
     val recentlyAddedPackages: List<String> = emptyList(),
+    val showUpdateSettingsDialog: Boolean = false,
+    val autoCheckIntervalHours: Long = com.techfox.pixelinstaller.updater.worker.PeriodicUpdateCheckWorker.DEFAULT_INTERVAL_HOURS,
+    val autoCheckWifiOnly: Boolean = false,
+    val updateNotificationsEnabled: Boolean = true,
+    val lastSuccessfulCheckAt: Long = 0L,
+    val nextScheduledCheckAt: Long? = null,
 ) {
     fun changelogAiEntryFor(app: TrackedApp): ChangelogAiEntry =
         changelogAiStates[changelogCacheKey(app)] ?: ChangelogAiEntry()

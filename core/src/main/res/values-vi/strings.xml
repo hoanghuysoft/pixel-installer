@@ -198,4 +198,20 @@
     <string name="apkmirror_status_pending">Chờ kiểm duyệt</string>
     <string name="apkmirror_status_likely_received">Có thể đã nhận</string>
     <string name="apkmirror_status_rejected">Không được duyệt</string>
+
+    <string name="updates_menu_auto_check_settings">Cài đặt kiểm tra tự động</string>
+    <string name="updates_settings_title">Kiểm tra cập nhật nền</string>
+    <string name="updates_settings_last_check">Kiểm tra gần nhất</string>
+    <string name="updates_settings_next_check">Lần kiểm tra tiếp theo</string>
+    <string name="updates_settings_never">Chưa kiểm tra</string>
+    <string name="updates_settings_disabled">Đã tắt</string>
+    <string name="updates_settings_scheduled">Đã lên lịch</string>
+    <string name="updates_settings_enable">Tự động kiểm tra nền</string>
+    <string name="updates_settings_enable_desc">Định kỳ kiểm tra phiên bản mới cho các ứng dụng đang theo dõi</string>
+    <string name="updates_settings_interval">Tần suất kiểm tra</string>
+    <string name="updates_settings_interval_hours">Mỗi %1$d giờ</string>
+    <string name="updates_settings_wifi_only">Chỉ qua Wi-Fi</string>
+    <string name="updates_settings_wifi_only_desc">Chỉ kiểm tra cập nhật khi kết nối Wi-Fi</string>
+    <string name="updates_settings_notifications">Thông báo cập nhật</string>
+    <string name="updates_settings_notifications_desc">Thông báo khi có phiên bản mới</string>
 </resources>

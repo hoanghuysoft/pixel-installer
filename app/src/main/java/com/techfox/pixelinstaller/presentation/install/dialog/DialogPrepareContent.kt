@@ -1,13 +1,7 @@
 package com.techfox.pixelinstaller.presentation.install.dialog
 
-import android.text.format.Formatter
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -19,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.DirectionsCar
@@ -42,9 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
@@ -54,8 +44,8 @@ import com.techfox.pixelinstaller.core.ui.component.ExpressiveButton
 import com.techfox.pixelinstaller.domain.model.ApkInfo
 import com.techfox.pixelinstaller.presentation.install.components.AbiIncompatibleBanner
 import com.techfox.pixelinstaller.presentation.install.components.LegacyTargetSdkHintBanner
+import com.techfox.pixelinstaller.presentation.install.components.TestOnlyPackageBanner
 import com.techfox.pixelinstaller.presentation.install.components.UpdateDiffDialogPill
-import com.techfox.pixelinstaller.presentation.install.dialog.AbiIncompatibleDialog
 import com.techfox.pixelinstaller.presentation.install.dialog.components.DialogPill
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -74,6 +64,7 @@ fun DialogPrepareContent(
     keepApk: Boolean = false,
     onKeepApkChanged: (Boolean) -> Unit = {},
     resignState: ResignSelectionState? = null,
+    onChangeEngine: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     var showTrackersDialog by remember { mutableStateOf(false) }
@@ -91,100 +82,14 @@ fun DialogPrepareContent(
             .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // ── Version & Size (single compact metadata row) ──
-        val sizeText = if (apkInfo.fileSizeBytes > 0) Formatter.formatFileSize(context, apkInfo.fileSizeBytes) else null
-        AnimatedContent(
-            targetState = Triple(isUpdate, isDowngrade, apkInfo.versionName),
-            transitionSpec = {
-                fadeIn(tween(200)) togetherWith fadeOut(tween(200))
-            },
-            label = "VersionAnimation",
-        ) { (update, downgrade, newVersion) ->
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
-            ) {
-                val oldVersionLabel = if (installedVersionCode != null && installedVersionCode > 0) {
-                    "${installedVersionName ?: "?"} ($installedVersionCode)"
-                } else {
-                    installedVersionName ?: "?"
-                }
-                val newVersionLabel = "$newVersion (${apkInfo.versionCode})"
-                when {
-                    downgrade -> {
-                        Text(
-                            text = stringResource(
-                                R.string.dialog_version_downgrade,
-                                oldVersionLabel,
-                                newVersionLabel,
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.error,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    update -> {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                            itemVerticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = oldVersionLabel,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier
-                                        .padding(end = 4.dp)
-                                        .size(15.dp),
-                                )
-                                Text(
-                                    text = newVersionLabel,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontWeight = FontWeight.SemiBold,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    }
-                    else -> {
-                        Text(
-                            text = newVersionLabel,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                if (sizeText != null) {
-                    Text(
-                        text = "·  $sizeText",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        softWrap = false,
-                    )
-                }
-            }
-        }
+        // ── Version & Size (compact row, stacks cleanly for long version strings) ──
+        DialogVersionComparisonSection(
+            apkInfo = apkInfo,
+            installedVersionName = installedVersionName,
+            installedVersionCode = installedVersionCode,
+            isUpdate = isUpdate,
+            isDowngrade = isDowngrade,
+        )
 
         // ── Warning Chips ──
         val hasChips = isDowngrade || apkInfo.splitCount > 1 || apkInfo.obbFileNames.isNotEmpty() || apkInfo.isAndroidAutoSupported || apkInfo.isRootRequested || apkInfo.isShizukuRequested
@@ -328,6 +233,12 @@ fun DialogPrepareContent(
 
         LegacyTargetSdkHintBanner(
             targetSdkVersion = apkInfo.targetSdkVersion,
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
+
+        TestOnlyPackageBanner(
+            isTestOnly = apkInfo.isTestOnly,
+            onChangeEngine = onChangeEngine,
             modifier = Modifier.padding(bottom = 12.dp),
         )
 

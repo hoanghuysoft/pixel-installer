@@ -173,6 +173,7 @@ class UpdatesViewModel(
                 val gh = prefs[SharedPrefsKeys.GITHUB_PAT_TOKEN].orEmpty()
                 val gl = prefs[SharedPrefsKeys.GITLAB_PAT_TOKEN].orEmpty()
                 val cb = prefs[SharedPrefsKeys.CODEBERG_PAT_TOKEN].orEmpty()
+                val autoCheck = com.techfox.pixelinstaller.updater.worker.UpdateCheckScheduleHelper.readPrefs(prefs)
                 val aiConfig = AiProviderConfig.fromPreferences(prefs)
                 val hasPro = CommunityUpdateRadarUseCase.hasProOrTrialAccess(prefs)
                 val tierMax = CommunityUpdateRadarUseCase.resolveTierMaxApps(hasPro)
@@ -181,6 +182,10 @@ class UpdatesViewModel(
                         githubToken = gh,
                         gitlabToken = gl,
                         codebergToken = cb,
+                        autoCheckIntervalHours = autoCheck.intervalHours,
+                        autoCheckWifiOnly = autoCheck.wifiOnly,
+                        updateNotificationsEnabled = autoCheck.notificationsEnabled,
+                        lastSuccessfulCheckAt = autoCheck.lastSuccessfulCheckAt,
                         hasRadarProAccess = hasPro,
                         radarTierMaxApps = tierMax,
                         aiConfig = aiConfig,
@@ -191,6 +196,35 @@ class UpdatesViewModel(
                     scanCommunityRadar()
                 }
             }
+        }
+    }
+
+    fun showUpdateCheckSettingsDialog(show: Boolean) {
+        _uiState.update { it.copy(showUpdateSettingsDialog = show) }
+        if (show) refreshNextScheduledCheck()
+    }
+
+    private fun refreshNextScheduledCheck() {
+        viewModelScope.launch {
+            val nextRun = com.techfox.pixelinstaller.updater.worker.UpdateCheckScheduleHelper.queryNextScheduledRunMillis(context)
+            _uiState.update { it.copy(nextScheduledCheckAt = nextRun) }
+        }
+    }
+
+    fun saveUpdateCheckSettings(enabled: Boolean, intervalHours: Long, wifiOnly: Boolean, notificationsEnabled: Boolean) {
+        viewModelScope.launch {
+            val persisted = com.techfox.pixelinstaller.updater.worker.UpdateCheckScheduleHelper.saveAndSync(
+                context, enabled, intervalHours, wifiOnly, notificationsEnabled,
+            )
+            _uiState.update {
+                it.copy(
+                    showUpdateSettingsDialog = false,
+                    autoCheckIntervalHours = persisted,
+                    autoCheckWifiOnly = wifiOnly,
+                    updateNotificationsEnabled = notificationsEnabled,
+                )
+            }
+            refreshNextScheduledCheck()
         }
     }
 
@@ -308,6 +342,9 @@ class UpdatesViewModel(
                         Timber.w(err, "Update check failed for ${app.packageName}")
                     }
                 }
+                context.dataStore.edit { prefs ->
+                    prefs[SharedPrefsKeys.UPDATE_CHECK_LAST_SUCCESS_AT] = System.currentTimeMillis()
+                }
                 val freshApps = _uiState.value.trackedApps
                 val foundCount = freshApps.count { it.hasUpdate }
                 val message = if (foundCount > 0) {
@@ -384,33 +421,8 @@ class UpdatesViewModel(
                 onSuccess = { trackedApp ->
                     repository.saveTrackedApp(trackedApp)
                     _uiState.update { state ->
-                        val nextCategory = when (state.selectedCategory) {
-                            null -> null
-                            UpdatesUiState.CATEGORY_INSTALLED -> if (trackedApp.isInstalled) {
-                                state.selectedCategory
-                            } else {
-                                UpdatesUiState.CATEGORY_NOT_INSTALLED
-                            }
-                            UpdatesUiState.CATEGORY_NOT_INSTALLED -> if (!trackedApp.isInstalled) {
-                                state.selectedCategory
-                            } else {
-                                UpdatesUiState.CATEGORY_INSTALLED
-                            }
-                            UpdatesUiState.CATEGORY_UPDATES -> if (trackedApp.hasUpdate) {
-                                state.selectedCategory
-                            } else if (trackedApp.isInstalled) {
-                                UpdatesUiState.CATEGORY_INSTALLED
-                            } else {
-                                UpdatesUiState.CATEGORY_NOT_INSTALLED
-                            }
-                            else -> if (trackedApp.category?.equals(state.selectedCategory, ignoreCase = true) == true) {
-                                state.selectedCategory
-                            } else if (trackedApp.isInstalled) {
-                                UpdatesUiState.CATEGORY_INSTALLED
-                            } else {
-                                UpdatesUiState.CATEGORY_NOT_INSTALLED
-                            }
-                        }
+                        val nextCategory = com.techfox.pixelinstaller.updater.worker.UpdateCheckScheduleHelper
+                            .resolveCategoryAfterAdd(state.selectedCategory, trackedApp)
                         state.copy(
                             isAdding = false,
                             showAddDialog = false,

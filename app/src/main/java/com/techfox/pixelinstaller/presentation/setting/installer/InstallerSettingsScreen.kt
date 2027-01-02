@@ -20,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.ButtonGroupDefaults
@@ -37,6 +36,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,6 +59,7 @@ import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
 import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsCardGroup
+import com.techfox.pixelinstaller.presentation.setting.components.SettingsNavRow
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsSegmentedCard
 import com.techfox.pixelinstaller.presentation.setting.components.SettingsSwitchRow
 import org.koin.androidx.compose.koinViewModel
@@ -72,12 +75,14 @@ fun InstallerSettingsScreen(
     val downloadMaxConnections by viewModel.downloadMaxConnections.collectAsState()
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
+    var showDefaultInstallerGuideSheet by remember { mutableStateOf(false) }
+    var defaultInstallerStatus by remember { mutableStateOf(resolveDefaultInstallerStatus(context)) }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                viewModel.updateDefaultInstallerStatus()
-                viewModel.updateDefaultUninstallerStatus()
+                defaultInstallerStatus = resolveDefaultInstallerStatus(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -173,21 +178,19 @@ fun InstallerSettingsScreen(
                         title = stringResource(R.string.setting_group_defaults),
                         items = listOf(
                             {
-                                SettingsSwitchRow(
+                                val status = defaultInstallerStatus
+                                SettingsNavRow(
                                     title = stringResource(R.string.setting_default_installer_title),
-                                    subtitle = stringResource(R.string.setting_default_installer_subtitle),
+                                    subtitle = when (status) {
+                                        DefaultInstallerStatus.AlreadyDefault ->
+                                            stringResource(R.string.setting_default_installer_already_subtitle)
+                                        is DefaultInstallerStatus.OtherAppDefault ->
+                                            stringResource(R.string.setting_default_installer_current_subtitle, status.appLabel)
+                                        DefaultInstallerStatus.NoDefaultSet ->
+                                            stringResource(R.string.setting_default_installer_not_set_subtitle)
+                                    },
                                     icon = Icons.Rounded.InstallMobile,
-                                    checked = uiState.isDefaultInstaller,
-                                    onCheckedChange = viewModel::toggleDefaultInstaller,
-                                )
-                            },
-                            {
-                                SettingsSwitchRow(
-                                    title = stringResource(R.string.setting_default_uninstaller_title),
-                                    subtitle = stringResource(R.string.setting_default_uninstaller_subtitle),
-                                    icon = Icons.Rounded.DeleteSweep,
-                                    checked = uiState.isDefaultUninstaller,
-                                    onCheckedChange = viewModel::toggleDefaultUninstaller,
+                                    onClick = { showDefaultInstallerGuideSheet = true },
                                 )
                             },
                         ),
@@ -195,6 +198,16 @@ fun InstallerSettingsScreen(
                 }
             }
         }
+    }
+
+    if (showDefaultInstallerGuideSheet) {
+        DefaultInstallerGuideSheet(
+            status = defaultInstallerStatus,
+            onOpenAppSettings = { pkg ->
+                openAppDetailsSettings(context, pkg)
+            },
+            onDismiss = { showDefaultInstallerGuideSheet = false },
+        )
     }
 }
 

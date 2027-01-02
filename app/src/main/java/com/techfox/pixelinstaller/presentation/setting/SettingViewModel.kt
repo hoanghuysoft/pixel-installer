@@ -112,8 +112,6 @@ class SettingViewModel(
             )
         },
         _selectedLanguage,
-        privilegeDelegate.isDefaultInstaller,
-        privilegeDelegate.isDefaultUninstaller,
     ) { flows ->
         SettingUiStateBuilder.build(application, flows)
     }.stateIn(
@@ -129,15 +127,7 @@ class SettingViewModel(
     fun setAmoledMode(enabled: Boolean) = preferencesDelegate.setAmoledMode(enabled)
     fun setThemePreset(preset: AppThemePreset) = preferencesDelegate.setThemePreset(preset)
 
-    // ── Default installer / uninstaller role ──────────────────────────────
-
-    fun toggleDefaultInstaller(enabled: Boolean) = privilegeDelegate.toggleDefaultInstaller(enabled)
-    fun toggleDefaultUninstaller(enabled: Boolean) = privilegeDelegate.toggleDefaultUninstaller(enabled)
-    fun updateDefaultInstallerStatus() = privilegeDelegate.updateDefaultInstallerStatus()
-    fun updateDefaultUninstallerStatus() = privilegeDelegate.updateDefaultUninstallerStatus()
-
-    // No-op stubs kept for out-of-set callers (InstallActivity,
-    // InstallTipOverlay) that still refresh the old privilege states on
+    // No-op stubs kept for out-of-set callers (InstallTipOverlay)
     // resume. There is no Shizuku / Root state left to refresh.
     fun updateShizukuState() {}
     fun refreshRootState() {}

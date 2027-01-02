@@ -118,8 +118,16 @@ fun detectInstallRisks(
     val risks = mutableListOf<InstallRisk>()
     if (isDowngrade(apkInfo)) {
         risks += InstallRisk.Downgrade(
-            installedVersionName = apkInfo.installedVersionName.orEmpty().ifBlank { "?" },
-            newVersionName = apkInfo.versionName.ifBlank { "?" },
+            installedVersionName = com.techfox.pixelinstaller.presentation.install.util.VersionDisplayFormatter.format(
+                versionName = apkInfo.installedVersionName,
+                versionCode = apkInfo.installedVersionCode,
+                fallbackWhenBlank = "?",
+            ),
+            newVersionName = com.techfox.pixelinstaller.presentation.install.util.VersionDisplayFormatter.format(
+                versionName = apkInfo.versionName,
+                versionCode = apkInfo.versionCode,
+                fallbackWhenBlank = "?",
+            ),
         )
     }
     // Only `true` counts. `null` means the check couldn't run and must not raise an alarm.

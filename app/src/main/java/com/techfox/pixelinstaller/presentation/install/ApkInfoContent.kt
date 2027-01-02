@@ -354,6 +354,10 @@ internal fun ApkInfoContent(
                 onUnblock = onUnblock,
             )
         }
+        com.techfox.pixelinstaller.presentation.install.components.TestOnlyPackageBanner(
+            isTestOnly = apkInfo.isTestOnly,
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp),
+        )
 
         if (!installError.isNullOrBlank()) {
             Surface(

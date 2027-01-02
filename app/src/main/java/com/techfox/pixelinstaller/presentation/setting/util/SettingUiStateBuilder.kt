@@ -13,7 +13,7 @@ object SettingUiStateBuilder {
      * Flow indices, matching the combine() in SettingViewModel:
      * 0 themeState, 1 virusTotal key, 2 delete-after-install, 3 sync options,
      * 4 biometric flags, 5 interface flags, 6 extractor + profiles,
-     * 7 selected language, 8 is-default-installer, 9 is-default-uninstaller.
+     * 7 selected language.
      */
     fun build(
         application: Application,
@@ -42,8 +42,6 @@ object SettingUiStateBuilder {
         val mappingJson = extractorAndProfiles[3]
         val autoApproveCount = extractorAndProfiles.getOrNull(4)?.toIntOrNull() ?: 0
         val selectedLang = flows[7] as String
-        val isDefault = flows[8] as Boolean
-        val isDefaultUninstaller = flows[9] as Boolean
 
         val versionName = try {
             application.packageManager
@@ -79,8 +77,6 @@ object SettingUiStateBuilder {
             installerProfiles = ProfileManager.parseProfiles(profilesJson),
             appProfileMapping = ProfileManager.parseMapping(mappingJson),
             selectedLanguage = selectedLang,
-            isDefaultInstaller = isDefault,
-            isDefaultUninstaller = isDefaultUninstaller,
         )
     }
 }

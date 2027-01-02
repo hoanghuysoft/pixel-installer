@@ -14,6 +14,7 @@ import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Badge
@@ -54,6 +55,7 @@ fun UpdatesTopAppBar(
     onBackClick: (() -> Unit)?,
     onUpdateAll: () -> Unit,
     onSortOptionChanged: (AppSortOption) -> Unit,
+    onUpdateSettingsClick: () -> Unit = {},
     onTokensClick: () -> Unit = {},
     onImportClick: () -> Unit,
     onExportClick: () -> Unit,
@@ -188,6 +190,14 @@ fun UpdatesTopAppBar(
                     expanded = showMenu,
                     onDismissRequest = { showMenu = false },
                 ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.updates_menu_auto_check_settings)) },
+                        leadingIcon = { Icon(Icons.Rounded.NotificationsActive, contentDescription = null) },
+                        onClick = {
+                            showMenu = false
+                            onUpdateSettingsClick()
+                        },
+                    )
                     DropdownMenuItem(
                         text = { Text("Source API Tokens") },
                         leadingIcon = { Icon(Icons.Rounded.Key, contentDescription = null) },

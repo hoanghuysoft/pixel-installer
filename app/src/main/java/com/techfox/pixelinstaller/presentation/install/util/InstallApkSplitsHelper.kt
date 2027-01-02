@@ -246,6 +246,7 @@ object InstallApkSplitsHelper {
         var certSha256 = ""
         var isAndroidAutoSupported = false
         var isWearOsSupported = false
+        var isTestOnly = false
 
         try {
             val directFile = InstallScanHelper.resolveDirectFile(context, uriForParsing)
@@ -321,6 +322,7 @@ object InstallApkSplitsHelper {
                 } ?: false
                 isAndroidAutoSupported = hasCarMeta || hasCarService
                 isWearOsSupported = packageInfo.reqFeatures?.any { it.name == WatchAppCheck.WATCH_FEATURE } == true
+                isTestOnly = ((packageInfo.applicationInfo?.flags ?: 0) and android.content.pm.ApplicationInfo.FLAG_TEST_ONLY) != 0
 
                 if (ackpinePackageName.isEmpty()) ackpinePackageName = packageInfo.packageName
                 if (ackpineVersionName.isEmpty()) ackpineVersionName = packageInfo.versionName ?: ""
@@ -343,6 +345,7 @@ object InstallApkSplitsHelper {
                 targetSdk = fb.targetSdk.takeIf { it > 0 } ?: targetSdk
                 isAndroidAutoSupported = isAndroidAutoSupported || fb.isAndroidAutoSupported
                 isWearOsSupported = isWearOsSupported || fb.isWearOsSupported
+                isTestOnly = isTestOnly || fb.isTestOnly
                 ackpinePackageName = ackpinePackageName.ifEmpty { fb.packageName.orEmpty() }
                 ackpineVersionName = ackpineVersionName.ifEmpty { fb.versionName.orEmpty() }
                 if (ackpineVersionCode == 0L && fb.versionCode > 0L) ackpineVersionCode = fb.versionCode
@@ -415,6 +418,7 @@ object InstallApkSplitsHelper {
             isBlocked = isBlocked,
             isAndroidAutoSupported = isAndroidAutoSupported,
             isWearOsSupported = isWearOsSupported,
+            isTestOnly = isTestOnly,
             trackers = emptyList(),
         )
     }

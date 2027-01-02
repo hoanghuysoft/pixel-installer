@@ -32,8 +32,6 @@ internal fun LazyListScope.InstallSection(
     context: Context,
     onDeleteApkChanged: (Boolean) -> Unit,
     onAutoOpenAfterInstallChanged: (Boolean) -> Unit,
-    onDefaultInstallerChanged: (Boolean) -> Unit,
-    onDefaultUninstallerChanged: (Boolean) -> Unit = {},
 ) {
     if (matchesQuery(q, installLabels)) item {
         SettingsSection(title = stringResource(R.string.setting_section_installation), icon = Icons.Rounded.SettingsApplications) {
@@ -82,22 +80,6 @@ internal fun LazyListScope.InstallSection(
                 ) {
                     Text(stringResource(R.string.install_ui_screen_title))
                 }
-            }
-            SearchableItem(q, stringResource(R.string.setting_default_installer_title), stringResource(R.string.setting_default_installer_subtitle)) {
-                SwitchPreference(
-                    title = stringResource(R.string.setting_default_installer_title),
-                    subtitle = stringResource(R.string.setting_default_installer_subtitle),
-                    checked = uiState.isDefaultInstaller,
-                    onCheckedChange = onDefaultInstallerChanged,
-                )
-            }
-            SearchableItem(q, stringResource(R.string.setting_default_uninstaller_title), stringResource(R.string.setting_default_uninstaller_subtitle)) {
-                SwitchPreference(
-                    title = stringResource(R.string.setting_default_uninstaller_title),
-                    subtitle = stringResource(R.string.setting_default_uninstaller_subtitle),
-                    checked = uiState.isDefaultUninstaller,
-                    onCheckedChange = onDefaultUninstallerChanged,
-                )
             }
         }
     }

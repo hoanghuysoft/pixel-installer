@@ -18,6 +18,9 @@ object InstallErrorClassifier {
         if (InstallErrorHelper.isFrpFailure(failure)) {
             return "security_frp"
         }
+        if (InstallErrorHelper.isTestOnlyFailure(failure)) {
+            return "test_only"
+        }
         val isStorage = InstallErrorHelper.isInsufficientStorageMessage(failure.message) ||
             (failure is InstallFailure.Exceptional && InstallErrorHelper.isInsufficientStorageMessage(failure.exception.message))
         if (isStorage) {
@@ -44,6 +47,9 @@ object InstallErrorClassifier {
     fun extractErrorCode(failure: InstallFailure): String {
         if (InstallErrorHelper.isFrpFailure(failure)) {
             return "INSTALL_FAILED_SECURITY_FRP"
+        }
+        if (InstallErrorHelper.isTestOnlyFailure(failure)) {
+            return "INSTALL_FAILED_TEST_ONLY"
         }
         val rawMessage = failure.message.orEmpty()
         if (AbiCompatibilityHelper.isAbiErrorMessage(rawMessage)) {
@@ -105,6 +111,9 @@ object InstallErrorClassifier {
         if (InstallErrorHelper.isFrpFailure(failure) || errorCode == "INSTALL_FAILED_SECURITY_FRP" || errorCode.equals("security_frp", ignoreCase = true)) {
             return "security_frp"
         }
+        if (InstallErrorHelper.isTestOnlyFailure(failure) || errorCode == "INSTALL_FAILED_TEST_ONLY" || errorCode.equals("test_only", ignoreCase = true)) {
+            return "test_only"
+        }
         val upperCode = errorCode.uppercase()
         val rawMessage = failure.message.orEmpty().uppercase()
         return when {
@@ -157,6 +166,9 @@ object InstallErrorClassifier {
         }
         if (InstallErrorHelper.isIsolationViolationMessage(rawMessage)) {
             return "INSTALL_FAILED_HYPEROS_ISOLATION_VIOLATION"
+        }
+        if (InstallErrorHelper.isTestOnlyMessage(rawMessage)) {
+            return "INSTALL_FAILED_TEST_ONLY"
         }
         if (InstallErrorHelper.isSecurityMessage(rawMessage)) {
             return "INSTALL_FAILED_SECURITY_EXCEPTION"

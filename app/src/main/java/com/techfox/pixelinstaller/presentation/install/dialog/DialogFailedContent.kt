@@ -231,7 +231,14 @@ fun DialogFailedContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        if (InstallErrorHelper.shouldSuggestShizuku(errorMessage)) {
+        val isTestOnlyError = InstallErrorHelper.isTestOnlyError(context, errorMessage)
+        if (isTestOnlyError) {
+            com.techfox.pixelinstaller.presentation.install.components.TestOnlyPackageBanner(
+                isTestOnly = true,
+                onChangeEngine = onChangeEngine,
+                modifier = Modifier.padding(bottom = 10.dp),
+            )
+        } else if (InstallErrorHelper.shouldSuggestShizuku(errorMessage)) {
             ExpressiveButton(
                 onClick = {
                     context.startActivity(Intent(context, SettingActivity::class.java))

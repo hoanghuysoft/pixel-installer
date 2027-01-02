@@ -191,8 +191,20 @@ object InstallErrorHelper {
             "NOT ENOUGH SPACE" in upper
     }
 
+    fun isTestOnlyMessage(message: String?): Boolean = "TEST_ONLY" in message.orEmpty().uppercase()
+    fun isTestOnlyFailure(failure: InstallFailure): Boolean =
+        isTestOnlyMessage(failure.message) ||
+            (failure is InstallFailure.Exceptional && isTestOnlyMessage(failure.exception.message))
+    fun isTestOnlyError(context: Context, message: String?): Boolean =
+        isTestOnlyMessage(message) ||
+            message.orEmpty().contains(context.getString(R.string.install_error_test_only_title), ignoreCase = true)
+    private fun testOnlyErrorInfo(context: Context): ErrorInfo = ErrorInfo(
+        context.getString(R.string.install_error_test_only_title),
+        context.getString(R.string.install_error_test_only_guidance, context.getString(R.string.dialog_menu_allow_test)),
+    )
+
     fun isMiuiSuspect(failure: InstallFailure): Boolean {
-        if (isFrpFailure(failure)) return false
+        if (isFrpFailure(failure) || isTestOnlyFailure(failure)) return false
         val msg = failure.message.orEmpty()
         if (isInsufficientStorageMessage(msg)) return false
         if (failure is InstallFailure.Exceptional && isInsufficientStorageMessage(failure.exception.message)) {
@@ -304,6 +316,7 @@ object InstallErrorHelper {
                 guidance = context.getString(R.string.install_error_storage_guidance),
             )
         }
+        if (isTestOnlyFailure(failure)) return testOnlyErrorInfo(context)
         return when (failure) {
             is InstallFailure.Aborted -> ErrorInfo(
                 title = context.getString(R.string.install_error_cancelled_title),
@@ -404,6 +417,7 @@ object InstallErrorHelper {
                 title = context.getString(R.string.install_error_conflict_title),
                 guidance = context.getString(R.string.install_error_conflict_signature_guidance),
             )
+            isTestOnlyMessage(message) -> testOnlyErrorInfo(context)
             isInsufficientStorageMessage(message) -> ErrorInfo(
                 title = context.getString(R.string.install_error_storage_title),
                 guidance = context.getString(R.string.install_error_storage_guidance),

@@ -15,20 +15,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
-import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.base.BaseActivity
 import com.techfox.pixelinstaller.bridge.AntiSplitBridge
-import com.techfox.pixelinstaller.core.data.local.SharedPrefsKeys
-import com.techfox.pixelinstaller.core.data.local.dataStore
 import com.techfox.pixelinstaller.presentation.composable.AdaptiveNavScaffold
 import com.techfox.pixelinstaller.presentation.composable.AntiSplitPromptDialog
 import com.techfox.pixelinstaller.presentation.composable.BottomBarItem
-import com.techfox.pixelinstaller.presentation.install.components.DefaultInstallerPromptCard
-import com.techfox.pixelinstaller.presentation.setting.SettingViewModel
 import com.techfox.pixelinstaller.review.AppReview
 import com.techfox.pixelinstaller.review.ReviewGate
 import com.techfox.pixelinstaller.telemetry.Telemetry
@@ -100,11 +95,9 @@ class InstallActivity : BaseActivity() {
     }
 
     private val viewModel: InstallViewModel by viewModel()
-    private val settingViewModel: SettingViewModel by viewModel()
 
-    // Prompt Priority Arbiter state: max 1 prompt per install session (#1 Review > #2 Default Installer)
+    // Prompt Priority Arbiter state: max 1 prompt per install session
     private var promptClaimedInSession by mutableStateOf(false)
-    private var showDefaultInstallerPrompt by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -117,30 +110,6 @@ class InstallActivity : BaseActivity() {
                         viewModel = viewModel,
                         onMergeSplits = { uri -> requestMergeExternalFile(uri) },
                     )
-                    DefaultInstallerPromptCard(
-                        visible = showDefaultInstallerPrompt,
-                        onSetDefaultClick = {
-                            showDefaultInstallerPrompt = false
-                            lifecycleScope.launch {
-                                runCatching {
-                                    dataStore.edit { it[SharedPrefsKeys.DEFAULT_INSTALLER_PROMPT_DISMISSED] = true }
-                                }
-                            }
-                            settingViewModel.toggleDefaultInstaller(true)
-                        },
-                        onDismissClick = {
-                            showDefaultInstallerPrompt = false
-                            com.techfox.pixelinstaller.core.telemetry.AnalyticsHelper.logDefaultInstallerAction(
-                                com.techfox.pixelinstaller.core.telemetry.TelemetryEvents.DEFAULT_INSTALLER_CANCELLED,
-                            )
-                            lifecycleScope.launch {
-                                runCatching {
-                                    dataStore.edit { it[SharedPrefsKeys.DEFAULT_INSTALLER_PROMPT_DISMISSED] = true }
-                                }
-                            }
-                        },
-                        modifier = Modifier.align(Alignment.BottomCenter),
-                    )
                 }
             }
             if (showAntiSplitPrompt) {
@@ -152,21 +121,12 @@ class InstallActivity : BaseActivity() {
         }
     }
 
-    private fun maybeShowDefaultInstallerPrompt() {
-        // The default-installer prompt only fired when a privileged backend
-        // (Shizuku/Root) was ready but Pixel Installer was not the default
-        // installer. With only the Default backend there is no privileged
-        // state to prompt about, so the prompt never shows.
-        return
-    }
-
     private fun observeReviewOpportunities() {
         lifecycleScope.launch {
             if (AppReview.isAvailable && ReviewGate.isEligible(this@InstallActivity)) {
                 AppReview.prepare()
             }
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                // Priority Arbiter on RESUMED: #1 Pending Review > #2 Default Installer
                 launch {
                     if (!promptClaimedInSession && AppReview.isAvailable && ReviewGate.hasPendingPrompt(this@InstallActivity)) {
                         AppReview.prepare()
@@ -177,8 +137,6 @@ class InstallActivity : BaseActivity() {
                             return@launch
                         }
                     }
-                    delay(1_000L.milliseconds)
-                    maybeShowDefaultInstallerPrompt()
                 }
                 // Live install completion observer while InstallActivity is in the foreground.
                 if (AppReview.isAvailable) {

@@ -199,9 +199,13 @@ fun ApkInfoChipsRow(
                 onClick = { onExpandSection(ApkDetailSection.PERMISSIONS) },
             )
         }
-        if (isExpanded && apkInfo.versionName.isNotBlank()) {
+        if (isExpanded && (apkInfo.versionName.isNotBlank() || apkInfo.versionCode > 0L)) {
             InfoChip(
-                label = stringResource(R.string.apk_info_version_chip, apkInfo.versionName),
+                label = com.techfox.pixelinstaller.presentation.install.util.VersionDisplayFormatter.format(
+                    versionName = apkInfo.versionName,
+                    versionCode = apkInfo.versionCode,
+                    prefixV = true,
+                ),
             )
         }
         if (apkInfo.splitCount > 1) {

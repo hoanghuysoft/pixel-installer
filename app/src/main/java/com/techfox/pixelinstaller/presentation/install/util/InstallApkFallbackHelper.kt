@@ -24,6 +24,7 @@ internal data class FallbackApkParsed(
     val permissions: List<String> = emptyList(),
     val isAndroidAutoSupported: Boolean = false,
     val isWearOsSupported: Boolean = false,
+    val isTestOnly: Boolean = false,
 )
 
 /**
@@ -66,6 +67,7 @@ internal object InstallApkFallbackHelper {
             permissions = manifest?.permissions.orEmpty(),
             isAndroidAutoSupported = manifest?.isAndroidAutoSupported == true,
             isWearOsSupported = manifest?.isWearOsSupported == true,
+            isTestOnly = manifest?.isTestOnly == true,
         )
     }
 

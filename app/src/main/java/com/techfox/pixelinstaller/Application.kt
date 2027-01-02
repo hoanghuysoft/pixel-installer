@@ -118,6 +118,9 @@ class App : Application(), SingletonImageLoader.Factory {
             com.techfox.pixelinstaller.domain.keystore.ApkResigner.pruneStaleResignedCache(this@App)
             com.techfox.pixelinstaller.domain.pro.ProTrialManager.checkAndGrantNewUserTrial(this@App)
             com.techfox.pixelinstaller.core.network.sync.CloudSyncSessionRefresher.refreshIfSignedIn(this@App)
+            runCatching {
+                com.techfox.pixelinstaller.updater.worker.PeriodicUpdateCheckWorker.syncScheduleFromPreferences(this@App)
+            }.onFailure { Timber.w(it, "Failed to sync periodic update check schedule") }
         }
     }
 

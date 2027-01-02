@@ -102,10 +102,36 @@ fun ApkInfoHeader(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val newVersionText = com.techfox.pixelinstaller.presentation.install.util.VersionDisplayFormatter.format(
+                    versionName = apkInfo.versionName,
+                    versionCode = apkInfo.versionCode,
+                    prefixV = true,
+                    fallbackWhenBlank = "?",
+                )
+                val isDowngrade = apkInfo.isUpdateInstalled &&
+                    apkInfo.versionCode < (apkInfo.installedVersionCode ?: 0L)
+                val versionText = if (apkInfo.isUpdateInstalled) {
+                    val oldVersionText = com.techfox.pixelinstaller.presentation.install.util.VersionDisplayFormatter.format(
+                        versionName = apkInfo.installedVersionName,
+                        versionCode = apkInfo.installedVersionCode,
+                        prefixV = true,
+                        fallbackWhenBlank = "?",
+                    )
+                    "$oldVersionText → $newVersionText"
+                } else {
+                    newVersionText
+                }
                 Text(
-                    text = "v${apkInfo.versionName}",
+                    text = versionText,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = when {
+                        isDowngrade -> MaterialTheme.colorScheme.error
+                        apkInfo.isUpdateInstalled -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    fontWeight = if (apkInfo.isUpdateInstalled) FontWeight.Medium else FontWeight.Normal,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

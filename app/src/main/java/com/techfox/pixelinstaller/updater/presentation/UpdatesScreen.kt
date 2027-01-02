@@ -195,6 +195,7 @@ fun UpdatesScreen(
                     onBackClick = onBackClick,
                     onUpdateAll = { viewModel.updateAll(context) },
                     onSortOptionChanged = viewModel::onSortOptionChanged,
+                    onUpdateSettingsClick = { viewModel.showUpdateCheckSettingsDialog(true) },
                     onTokensClick = { viewModel.showSourceTokensDialog(true) },
                     onImportClick = { importLauncher.launch("*/*") },
                     onExportClick = {
@@ -505,6 +506,20 @@ fun UpdatesScreen(
             onDismiss = { viewModel.showSourceTokensDialog(false) },
             onSave = { gh, gl, cb ->
                 viewModel.saveSourceTokens(gh, gl, cb)
+            },
+        )
+    }
+
+    if (uiState.showUpdateSettingsDialog) {
+        com.techfox.pixelinstaller.updater.presentation.dialog.UpdateCheckSettingsDialog(
+            intervalHours = uiState.autoCheckIntervalHours,
+            wifiOnly = uiState.autoCheckWifiOnly,
+            notificationsEnabled = uiState.updateNotificationsEnabled,
+            lastSuccessfulCheckAt = uiState.lastSuccessfulCheckAt,
+            nextScheduledCheckAt = uiState.nextScheduledCheckAt,
+            onDismiss = { viewModel.showUpdateCheckSettingsDialog(false) },
+            onSave = { enabled, intervalHours, wifiOnly, notificationsEnabled ->
+                viewModel.saveUpdateCheckSettings(enabled, intervalHours, wifiOnly, notificationsEnabled)
             },
         )
     }

@@ -13,17 +13,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.LockReset
 import androidx.compose.material.icons.rounded.Restore
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -38,7 +35,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import com.techfox.pixelinstaller.R
 import com.techfox.pixelinstaller.core.presentation.adaptive.MaxWidthContainer
 import com.techfox.pixelinstaller.core.ui.component.ExpressiveIconButton
@@ -64,7 +60,6 @@ fun SecurityScreen(
 
     // Dialog state
     var activePinDialog by remember { mutableStateOf<PinDialogMode?>(null) }
-    var showRevokeConfirmDialog by remember { mutableStateOf(false) }
 
     // If settings are protected by PIN and not yet unlocked in this session
     val isLockedOut = uiState.hasPinSet && uiState.pinLockProtectSettings && !uiState.isSettingsUnlocked
@@ -109,38 +104,6 @@ fun SecurityScreen(
                 }
                 activePinDialog = null
             },
-        )
-    }
-
-    if (showRevokeConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showRevokeConfirmDialog = false },
-            modifier = Modifier.padding(horizontal = 24.dp),
-            properties = DialogProperties(usePlatformDefaultWidth = false),
-            title = { Text(stringResource(R.string.setting_revoke_other_installers_dialog_title)) },
-            text = { Text(stringResource(R.string.setting_revoke_other_installers_dialog_desc)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showRevokeConfirmDialog = false
-                        viewModel.revokeOtherAppsInstallPermissions { count ->
-                            val msg = if (count > 0) {
-                                resources.getString(R.string.setting_revoke_other_installers_toast_success, count)
-                            } else {
-                                resources.getString(R.string.setting_revoke_other_installers_toast_none)
-                            }
-                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                ) {
-                    Text(stringResource(android.R.string.ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showRevokeConfirmDialog = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            }
         )
     }
 
@@ -326,16 +289,13 @@ fun SecurityScreen(
                     )
                 }
 
-                // ── Advanced Protection Group (Shizuku / Root) ────────────
-                item {
-                    SettingsCardGroup(
-                        title = stringResource(R.string.setting_security_group_privileged),
-                        items = buildList<@Composable () -> Unit> {
-                            // Freeze switch removed (upstream 2cee2943): freezing the
-                            // system installer can bootloop OEM firmware. A recovery-only
-                            // Restore row is shown when an installer is already frozen.
-                            if (uiState.isSystemInstallerDisabled) {
-                                add {
+                // ── Recovery Group (only shown if a legacy freeze left components disabled) ──
+                if (uiState.isSystemInstallerDisabled) {
+                    item {
+                        SettingsCardGroup(
+                            title = stringResource(R.string.setting_security_group_privileged),
+                            items = listOf(
+                                {
                                     SettingsNavRow(
                                         title = stringResource(R.string.setting_restore_system_installer_title),
                                         subtitle = stringResource(R.string.setting_restore_system_installer_subtitle),
@@ -354,26 +314,16 @@ fun SecurityScreen(
                                         },
                                     )
                                 }
-                            }
-                            add {
-                                SettingsNavRow(
-                                    title = stringResource(R.string.setting_revoke_other_installers_title),
-                                    subtitle = stringResource(R.string.setting_revoke_other_installers_subtitle),
-                                    icon = Icons.Rounded.DeleteSweep,
-                                    iconTint = MaterialTheme.colorScheme.primary,
-                                    enabled = uiState.isPrivilegeAvailable,
-                                    onClick = { showRevokeConfirmDialog = true },
-                                )
-                            }
-                        },
-                    )
-                    if (!uiState.isPrivilegeAvailable) {
-                        Text(
-                            text = stringResource(R.string.setting_security_privileged_not_running),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.padding(start = 12.dp, top = 8.dp),
+                            ),
                         )
+                        if (!uiState.isPrivilegeAvailable) {
+                            Text(
+                                text = stringResource(R.string.setting_security_privileged_not_running),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.padding(start = 12.dp, top = 8.dp),
+                            )
+                        }
                     }
                 }
             }

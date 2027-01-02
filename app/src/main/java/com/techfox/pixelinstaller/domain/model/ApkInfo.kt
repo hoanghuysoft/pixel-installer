@@ -56,6 +56,8 @@ data class ApkInfo(
     val isAndroidAutoSupported: Boolean = false,
     /** Whether the APK declares `uses-feature android.hardware.type.watch`. */
     val isWearOsSupported: Boolean = false,
+    /** Whether the APK declares `android:testOnly="true"` in its manifest. */
+    val isTestOnly: Boolean = false,
     /** Trackers detected in the APK bytecode matching Exodus Privacy database. */
     val trackers: List<TrackerInfo> = emptyList(),
     /** Whether tracker detection is currently running in the background. */

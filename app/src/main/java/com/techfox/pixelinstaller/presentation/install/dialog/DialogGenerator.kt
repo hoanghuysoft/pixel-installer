@@ -203,6 +203,7 @@ fun generateDialogParams(
                             keepApk = keepApk,
                             onKeepApkChanged = onKeepApkChanged,
                             resignState = resignState,
+                            onChangeEngine = onChangeEngine,
                         )
                     }
                 )

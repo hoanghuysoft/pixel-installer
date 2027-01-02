@@ -79,7 +79,8 @@ class SecurityViewModel(
         // No privileged backend (Shizuku / Root) remains, so privilege-gated
         // actions are unavailable.
         val isPrivilege = false
-        val isInstallerDisabled = SystemInstallerManager.isSystemPackageInstallerDisabled(application)
+        val isInstallerDisabled = SystemInstallerManager.isSystemPackageInstallerDisabled(application) ||
+            SystemInstallerManager.isSystemUninstallerComponentDisabled(application)
 
         SecurityUiState(
             pinLockEnabled = pinEnabled && hasPin,
@@ -278,14 +279,5 @@ class SecurityViewModel(
                 onResult(success)
             }
         }
-    }
-
-    /**
-     * Revoking other apps' install permission required a privileged backend,
-     * which Pixel Installer no longer ships — nothing can be revoked.
-     * Kept for the SecurityScreen call site.
-     */
-    fun revokeOtherAppsInstallPermissions(onResult: (Int) -> Unit) {
-        onResult(0)
     }
 }

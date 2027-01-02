@@ -164,9 +164,13 @@ internal fun EntryRow(
                 )
                 AnimatedVisibility(visible = !failed, enter = fadeIn(), exit = fadeOut()) {
                     val detail = buildList {
-                        val ver = entry.apkInfo.versionName
-                        if (ver.isNotBlank()) {
-                            add(if (ver.startsWith("v", ignoreCase = true)) ver else "v$ver")
+                        val formattedVer = com.techfox.pixelinstaller.presentation.install.util.VersionDisplayFormatter.format(
+                            versionName = entry.apkInfo.versionName,
+                            versionCode = entry.apkInfo.versionCode,
+                            prefixV = true,
+                        )
+                        if (formattedVer.isNotEmpty()) {
+                            add(formattedVer)
                         }
                         if (entry.apkInfo.fileSizeBytes > 0) {
                             add(Formatter.formatShortFileSize(context, entry.apkInfo.fileSizeBytes))
